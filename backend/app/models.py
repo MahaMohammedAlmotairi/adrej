@@ -4,12 +4,36 @@ from datetime import datetime, timezone
 
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.types import TypeDecorator
 
 from app.database import Base
 
 
 def utc_now() -> datetime:
     return datetime.now(timezone.utc)
+
+
+class UTCDateTime(TypeDecorator):
+    """Timezone-aware UTC datetime column.
+
+    SQLite has no timezone support, so values are stored as naive UTC and the
+    UTC timezone is attached again when they are read back.
+    """
+
+    impl = DateTime
+    cache_ok = True
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return None
+        if value.tzinfo is None:
+            raise ValueError("UTCDateTime requires a timezone-aware datetime.")
+        return value.astimezone(timezone.utc).replace(tzinfo=None)
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return None
+        return value.replace(tzinfo=timezone.utc)
 
 
 class Company(Base):
@@ -19,7 +43,7 @@ class Company(Base):
     name: Mapped[str] = mapped_column(String(255))
     legal_form: Mapped[str] = mapped_column(String(50), default="LLC")
     market: Mapped[str] = mapped_column(String(50), default="Main")
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     documents: Mapped[list["Document"]] = relationship(back_populates="company")
     assessments: Mapped[list["Assessment"]] = relationship(back_populates="company")
@@ -49,7 +73,7 @@ class Document(Base):
     original_name: Mapped[str] = mapped_column(String(255))
     file_path: Mapped[str] = mapped_column(String(500))
     extracted_text: Mapped[str | None] = mapped_column(Text)
-    uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    uploaded_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     company: Mapped[Company] = relationship(back_populates="documents")
 
@@ -59,7 +83,7 @@ class Assessment(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
     overall_score: Mapped[float | None] = mapped_column(Float)
     readiness_level: Mapped[str | None] = mapped_column(String(20))
 
