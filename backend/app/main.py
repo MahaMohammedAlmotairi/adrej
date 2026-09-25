@@ -4,10 +4,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.database import BACKEND_DIR, init_db
-from app.routes import health, requirements
-
-UPLOAD_DIR = BACKEND_DIR / "uploads"
+from app.database import init_db
+from app.routes import companies, document_types, documents, health, requirements
+from app.services.storage import UPLOAD_DIR
 
 
 @asynccontextmanager
@@ -26,3 +25,6 @@ app = FastAPI(
 
 app.include_router(health.router)
 app.include_router(requirements.router)
+app.include_router(companies.router)
+app.include_router(document_types.router)
+app.include_router(documents.router)

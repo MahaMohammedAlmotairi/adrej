@@ -18,7 +18,7 @@ class Company(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(255))
     legal_form: Mapped[str] = mapped_column(String(50), default="LLC")
-    market: Mapped[str] = mapped_column(String(50), default="Main Market")
+    market: Mapped[str] = mapped_column(String(50), default="Main")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
 
     documents: Mapped[list["Document"]] = relationship(back_populates="company")

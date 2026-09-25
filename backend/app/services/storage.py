@@ -1,0 +1,47 @@
+"""Storage of uploaded PDF files on disk."""
+
+import uuid
+from pathlib import Path
+
+from fastapi import UploadFile
+
+from app.database import BACKEND_DIR
+
+UPLOAD_DIR = BACKEND_DIR / "uploads"
+MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB
+CHUNK_SIZE = 1024 * 1024
+
+
+class FileTooLargeError(Exception):
+    pass
+
+
+async def read_upload_limited(file: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
+    """Read an upload into memory, stopping as soon as it exceeds max_bytes."""
+    chunks = []
+    total = 0
+    while chunk := await file.read(CHUNK_SIZE):
+        total += len(chunk)
+        if total > max_bytes:
+            raise FileTooLargeError
+        chunks.append(chunk)
+    return b"".join(chunks)
+
+
+def is_pdf(data: bytes) -> bool:
+    """Check the PDF magic bytes instead of trusting the file extension."""
+    return data.startswith(b"%PDF-")
+
+
+def save_pdf(company_id: int, data: bytes) -> Path:
+    """Write the PDF under a random name; the original file name is never used in the path."""
+    company_dir = UPLOAD_DIR / str(company_id)
+    company_dir.mkdir(parents=True, exist_ok=True)
+    path = company_dir / f"{uuid.uuid4().hex}.pdf"
+    path.write_bytes(data)
+    return path
+
+
+def delete_file(path: str | Path) -> None:
+    """Remove a stored file; a file that is already gone is not an error."""
+    Path(path).unlink(missing_ok=True)

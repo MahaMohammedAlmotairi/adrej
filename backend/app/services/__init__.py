@@ -1,1 +1,1 @@
-# Business logic (scoring, document analysis, LLM integration) will live here.
+# Business logic (document handling, scoring, LLM integration) lives here, not in the routes.
