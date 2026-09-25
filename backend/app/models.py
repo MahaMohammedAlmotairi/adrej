@@ -1,0 +1,84 @@
+"""SQLAlchemy ORM models for Adrej."""
+
+from datetime import datetime, timezone
+
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from app.database import Base
+
+
+def utc_now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+class Company(Base):
+    __tablename__ = "companies"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(255))
+    legal_form: Mapped[str] = mapped_column(String(50), default="LLC")
+    market: Mapped[str] = mapped_column(String(50), default="Main Market")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+    documents: Mapped[list["Document"]] = relationship(back_populates="company")
+    assessments: Mapped[list["Assessment"]] = relationship(back_populates="company")
+
+
+class Requirement(Base):
+    """One atomic item from the CMA readiness checklist."""
+
+    __tablename__ = "requirements"
+
+    checklist_id: Mapped[str] = mapped_column(String(20), primary_key=True)
+    source_article: Mapped[str | None] = mapped_column(Text)
+    chapter: Mapped[str | None] = mapped_column(Text)
+    condition_text: Mapped[str | None] = mapped_column(Text)
+    category: Mapped[str | None] = mapped_column(String(255))
+    special_handling: Mapped[str | None] = mapped_column(Text)
+    evidence_document: Mapped[str | None] = mapped_column(String(255), index=True)
+    evidence_note: Mapped[str | None] = mapped_column(Text)
+
+
+class Document(Base):
+    __tablename__ = "documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    document_type: Mapped[str] = mapped_column(String(255))
+    original_name: Mapped[str] = mapped_column(String(255))
+    file_path: Mapped[str] = mapped_column(String(500))
+    extracted_text: Mapped[str | None] = mapped_column(Text)
+    uploaded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+    company: Mapped[Company] = relationship(back_populates="documents")
+
+
+class Assessment(Base):
+    __tablename__ = "assessments"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+    overall_score: Mapped[float | None] = mapped_column(Float)
+    readiness_level: Mapped[str | None] = mapped_column(String(20))
+
+    company: Mapped[Company] = relationship(back_populates="assessments")
+    results: Mapped[list["AssessmentResult"]] = relationship(back_populates="assessment")
+
+
+class AssessmentResult(Base):
+    """Evaluation outcome for one checklist item within one assessment."""
+
+    __tablename__ = "assessment_results"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), index=True)
+    checklist_id: Mapped[str] = mapped_column(ForeignKey("requirements.checklist_id"))
+    status: Mapped[str | None] = mapped_column(String(50))
+    evidence: Mapped[str | None] = mapped_column(Text)
+    gap: Mapped[str | None] = mapped_column(Text)
+    recommendation: Mapped[str | None] = mapped_column(Text)
+
+    assessment: Mapped[Assessment] = relationship(back_populates="results")
+    requirement: Mapped[Requirement] = relationship()

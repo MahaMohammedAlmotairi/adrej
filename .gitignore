@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local data
+backend/uploads/
+*.db
+
+# Secrets
+.env
