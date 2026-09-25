@@ -1,6 +1,6 @@
 # Adrej: An AI-Powered IPO Readiness Evaluation System
 
-CPIT 498 graduation project (Group 5, King Abdulaziz University, Spring 2026), supervised by Dr. Suhair Alshehri.
+CPIT 498 graduation project (Group 5, King Abdulaziz University, Fall 2026), supervised by Dr. Suhair Alshehri.
 
 Adrej helps Saudi Limited Liability Companies (LLCs) check whether they are ready to list on the Main Market. A company creates a profile and uploads its documents. An LLM then analyses them against the Capital Market Authority (CMA) Rules on the Offer of Securities and Continuing Obligations (ROSCO), identifies compliance gaps, and produces a readiness score with recommendations.
 
