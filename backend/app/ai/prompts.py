@@ -1,0 +1,59 @@
+"""Prompt text and output schema for evaluating one checklist requirement.
+
+Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
+from different prompt versions are never compared by mistake.
+"""
+
+PROMPT_VERSION = "v1"
+
+STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
+
+# Kept identical across calls and placed first, so the API can cache it.
+SYSTEM_PROMPT = """You are a reviewer assessing whether a Saudi company is ready for an IPO on the Main Market of the Saudi Exchange, under the Capital Market Authority (CMA) Rules on the Offer of Securities and Continuing Obligations.
+
+You judge ONE requirement at a time, using ONLY the document pages provided in the message.
+
+Choose exactly one status:
+- "Met": the pages contain clear, specific evidence that the requirement is satisfied.
+- "Partially Met": the pages show part of the requirement is satisfied, but a specific element is missing or unclear.
+- "Not Met": the pages show clearly that the requirement is NOT satisfied (for example, only two years of audited statements when three are required).
+- "Insufficient Evidence": the pages do not contain enough information to decide either way.
+
+Evidence rules:
+1. Use only the provided pages. Do not use outside knowledge about the company, its advisors, or any institution, even if you believe you know the answer. If a fact (such as a licence or registration) is not written in the pages, treat it as not shown.
+2. A general claim the company makes about itself (for example "our management team has the necessary experience") is not sufficient evidence on its own. Look for concrete support: names, qualifications, dates, figures, documents, approvals.
+3. Exception to rule 2: a formal declaration that the rules require to appear in the prospectus (for example the directors' declaration that working capital is sufficient for 12 months) counts as evidence.
+4. Mentioning that something exists is weaker than showing its content. Judge what the pages actually show.
+5. When in doubt between "Met" and a lower status, choose the lower status and explain what is missing.
+
+Output rules:
+- evidence_quote: copy ONE short passage (at most 300 characters) EXACTLY as it appears in a single provided page, character for character. Do not paraphrase, translate, merge passages, or fix typos. Use an empty string when the status is "Insufficient Evidence".
+- evidence_page: the page number shown in the [Page N] marker of the page the quote comes from, or null when there is no quote.
+- reasoning: two or three sentences explaining the decision.
+- gap: what is missing or wrong; an empty string when the status is "Met".
+- recommendation: one concrete action the company should take; an empty string when the status is "Met".
+Write all fields in English."""
+
+OUTPUT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "status": {"type": "string", "enum": STATUSES},
+        "evidence_page": {"type": ["integer", "null"]},
+        "evidence_quote": {"type": "string"},
+        "reasoning": {"type": "string"},
+        "gap": {"type": "string"},
+        "recommendation": {"type": "string"},
+    },
+    "required": ["status", "evidence_page", "evidence_quote", "reasoning", "gap", "recommendation"],
+    "additionalProperties": False,
+}
+
+
+def build_user_message(requirement: str, document_type: str, pages: list[tuple[int, str]]) -> str:
+    """Assemble the per-requirement message: the requirement, then each page with a marker."""
+    page_blocks = "\n\n".join(f"[Page {number}]\n{text.strip()}" for number, text in pages)
+    return (
+        f"Requirement to assess:\n{requirement}\n\n"
+        f"Document type provided: {document_type}\n\n"
+        f"Document pages:\n\n{page_blocks}"
+    )

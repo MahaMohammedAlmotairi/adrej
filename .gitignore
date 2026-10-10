@@ -9,3 +9,6 @@ backend/uploads/
 
 # Secrets
 .env
+
+# Model evaluation outputs (kept locally)
+backend/results/

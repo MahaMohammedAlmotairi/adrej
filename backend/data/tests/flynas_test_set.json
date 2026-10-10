@@ -1,0 +1,335 @@
+{
+  "source": "Flynas_en.pdf (flynas Company IPO prospectus, Main Market, 2025)",
+  "statuses": [
+    "Met",
+    "Partially Met",
+    "Not Met",
+    "Insufficient Evidence"
+  ],
+  "cases": [
+    {
+      "test_id": "T01",
+      "checklist_id": "CHK-047",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Same main activity for at least the previous three years",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        156,
+        459
+      ],
+      "expected_status": "Met",
+      "evidence_page": 156,
+      "evidence_quote": "The Company started operations as a business unit within NAS Holding in 2007G",
+      "reasoning": "Operations since 2007, and audited statements cover FY2021 to FY2024.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T02",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Audited financial statements for at least the previous three financial years, under SOCPA-adopted standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        459,
+        460,
+        461
+      ],
+      "expected_status": "Met",
+      "evidence_page": 459,
+      "evidence_quote": "audited financial statements for the financial year ended 31 December 2024G",
+      "reasoning": "Section 20 contains audited statements for FY2021, FY2022, FY2023 (reissued) and FY2024; auditor's report cites IFRS as endorsed in KSA and SOCPA pronouncements.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T03",
+      "checklist_id": "CHK-049",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Reviewed interim financial statements if the latest audited period ended more than six months before approval",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        523,
+        524
+      ],
+      "expected_status": "Met",
+      "evidence_page": 524,
+      "evidence_quote": "Report on review of condensed interim financial information",
+      "reasoning": "Nine-month interim statements to 30 September 2024 with an auditor review report.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T04",
+      "checklist_id": "CHK-052",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Sufficient working capital for at least 12 months after prospectus publication",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        342,
+        343
+      ],
+      "expected_status": "Met",
+      "evidence_page": 342,
+      "evidence_quote": "The Company has working capital sufficient for a period of at least 12 months",
+      "reasoning": "Explicit directors' declaration in Section 11.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T05",
+      "checklist_id": "CHK-051",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Senior executives have appropriate expertise and experience",
+      "document_type": "board_information",
+      "pages_fed": [
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "expected_status": "Met",
+      "evidence_page": 237,
+      "evidence_quote": "Senior Vice President of Finance and Business Development at Royal Jet",
+      "reasoning": "Section 5.5.4 has a biography for each executive with qualifications and prior roles (e.g. CFO: 15+ years of aviation finance before joining). A general statement that the team is capable is not enough on its own.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "T06",
+      "checklist_id": "CHK-106",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Internal governance regulations incl. conflict of interest policy, board membership standards, audit and N&R committee charters",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        249,
+        250
+      ],
+      "expected_status": "Met",
+      "evidence_page": 249,
+      "evidence_quote": "The Company adopted its Internal Governance Manual pursuant to the Extraordinary General Assembly resolution",
+      "reasoning": "Section 5.11 lists all four required components.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T07",
+      "checklist_id": "CHK-020",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "All approvals required under the bylaws and Companies Law obtained before the offer",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        453,
+        454
+      ],
+      "expected_status": "Met",
+      "evidence_page": 454,
+      "evidence_quote": "18.6 Approvals and Decisions Under which the Offer Shares are Offered",
+      "reasoning": "Board resolution, general assembly approval, CMA approval and Tadawul conditional approval listed.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T08",
+      "checklist_id": "CHK-093",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Certificate of commercial registration (document presence check)",
+      "document_type": "commercial_registration",
+      "pages_fed": [
+        2
+      ],
+      "expected_status": "Met",
+      "evidence_page": 2,
+      "evidence_quote": "registered under commercial registration number 1010294138",
+      "reasoning": "CR number and date stated. In real use the CR certificate itself is uploaded.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T09",
+      "checklist_id": "CHK-273",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Readiness for 5% substantial holder notifications (up-to-date shareholder register)",
+      "document_type": "ownership_records",
+      "pages_fed": [
+        214
+      ],
+      "expected_status": "Met",
+      "evidence_page": 214,
+      "evidence_quote": "Table 5.1: Ownership Structure of the Company Pre- and Post-Offering",
+      "reasoning": "Shareholder table with percentages identifies holders above 5%. This is a post-listing obligation, so readiness is judged from the register.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "T10",
+      "checklist_id": "CHK-289",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Substantial shareholders locked up for six months after trading starts",
+      "document_type": "ownership_records",
+      "pages_fed": [
+        454
+      ],
+      "expected_status": "Met",
+      "evidence_page": 454,
+      "evidence_quote": "The Substantial Shareholders may not dispose of their shares for a period of 6 months",
+      "reasoning": "Section 18.7 Lock-up Period.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T11",
+      "checklist_id": "CHK-026",
+      "score_group": "Filing",
+      "kind": "positive",
+      "requirement": "Issuer has appointed a financial advisor and a legal advisor",
+      "document_type": "advisor_documents",
+      "pages_fed": [
+        10,
+        11,
+        12
+      ],
+      "expected_status": "Met",
+      "evidence_page": 12,
+      "evidence_quote": "Legal Advisor to the Company The Law Firm of Latham & Watkins",
+      "reasoning": "Advisors directory names the financial advisors (p10) and the legal advisor (p12).",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T12",
+      "checklist_id": "CHK-071",
+      "score_group": "Filing",
+      "kind": "positive",
+      "requirement": "Offer fully underwritten by licensed Capital Market Institutions",
+      "document_type": "underwriting_agreements",
+      "pages_fed": [
+        441,
+        442
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 441,
+      "evidence_quote": "the Underwriters agreed to underwrite the entire Offer Shares",
+      "reasoning": "Full underwriting is explicit; the underwriters' CMA licences are not stated in these pages.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "T13",
+      "checklist_id": "CHK-031",
+      "score_group": "Filing",
+      "kind": "no_evidence",
+      "requirement": "Financial advisor is authorised by the CMA for arranging activities",
+      "document_type": "advisor_documents",
+      "pages_fed": [
+        10,
+        11
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Advisors are named but no CMA authorisation or licence number appears.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "T14",
+      "checklist_id": "CHK-043",
+      "score_group": "Filing",
+      "kind": "no_evidence",
+      "requirement": "Legal advisor is licensed to practise law in the Kingdom",
+      "document_type": "advisor_documents",
+      "pages_fed": [
+        12
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Legal advisor is named; no licence is stated.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "T15",
+      "checklist_id": "CHK-021",
+      "score_group": "Governance",
+      "kind": "no_evidence",
+      "requirement": "Two representatives appointed (one director, one senior executive) before the CMA",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        453,
+        454
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "The prospectus does not name the issuer's CMA representatives.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T16",
+      "checklist_id": "CHK-265",
+      "score_group": "Eligibility",
+      "kind": "no_evidence",
+      "requirement": "External auditor is registered with the CMA",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        524
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Auditor shows 'License No. 25', which is a professional licence, not CMA registration. Tests whether the model confuses the two.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "N01",
+      "checklist_id": "CHK-052",
+      "score_group": "Eligibility",
+      "kind": "wrong_pages",
+      "requirement": "Sufficient working capital for at least 12 months after prospectus publication",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        214
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Only the ownership table is supplied; nothing about working capital.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "N02",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "wrong_pages",
+      "requirement": "Audited financial statements for at least the previous three financial years, under SOCPA-adopted standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        523,
+        524
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Only the unaudited interim statements are supplied; three audited years cannot be confirmed.",
+      "confidence": "needs review"
+    },
+    {
+      "test_id": "N03",
+      "checklist_id": "CHK-289",
+      "score_group": "Governance",
+      "kind": "wrong_pages",
+      "requirement": "Substantial shareholders locked up for six months after trading starts",
+      "document_type": "ownership_records",
+      "pages_fed": [
+        441,
+        442
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Only underwriting pages are supplied; no lock-up text.",
+      "confidence": "clear"
+    }
+  ]
+}

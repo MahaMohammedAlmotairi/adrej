@@ -1,0 +1,149 @@
+"""Run the AI evaluator on the Flynas test set and measure how often it is right.
+
+Run from the backend/ folder with the venv active:
+
+    python -m scripts.evaluate_test_set --pdf "C:\\path\\to\\Flynas_en.pdf"
+
+Useful options:
+    --verdicts "C:\\path\\to\\Adrej_Flynas_Test_Set_v2.xlsx"   use Maha's reviewed answers
+    --model gpt-6.1-sol                                     compare another model
+    --only T01,T04,N01                                      run a few cases only
+
+Results are printed and saved as a CSV in backend/results/.
+"""
+
+import argparse
+import csv
+import json
+import os
+import sys
+import unicodedata
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+import openai
+import pandas as pd
+import pymupdf
+from dotenv import load_dotenv
+from openai import OpenAI
+
+from app.ai.evaluator import DEFAULT_MODEL, evaluate_requirement
+from app.ai.prompts import PROMPT_VERSION, STATUSES
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+TEST_SET_PATH = BACKEND_DIR / "data" / "tests" / "flynas_test_set.json"
+RESULTS_DIR = BACKEND_DIR / "results"
+VERDICT_SHEET = "Test cases"
+VERDICT_COLUMN = "Maha's verdict"
+
+
+def load_pages(pdf_path: Path) -> list[str]:
+    """Text of every page, normalised the same way as app.services.extractor."""
+    with pymupdf.open(pdf_path) as doc:
+        return [unicodedata.normalize("NFKC", page.get_text("text")) for page in doc]
+
+
+def load_verdicts(xlsx_path: Path) -> dict[str, str]:
+    """Reviewed answers from the spreadsheet; empty cells are skipped."""
+    df = pd.read_excel(xlsx_path, sheet_name=VERDICT_SHEET, dtype=str).fillna("")
+    if VERDICT_COLUMN not in df.columns:
+        sys.exit(f"Column '{VERDICT_COLUMN}' not found in sheet '{VERDICT_SHEET}' of {xlsx_path}")
+    verdicts = {}
+    for _, row in df.iterrows():
+        value = row[VERDICT_COLUMN].strip()
+        if value in STATUSES:
+            verdicts[row["Test ID"].strip()] = value
+    return verdicts
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--pdf", required=True, type=Path, help="Path to the Flynas prospectus PDF")
+    parser.add_argument("--verdicts", type=Path, help="Reviewed test set spreadsheet (optional)")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--effort", default="low", help="Reasoning effort: none, low, medium, high")
+    parser.add_argument("--only", help="Comma-separated test IDs to run")
+    return parser.parse_args()
+
+
+def main() -> None:
+    args = parse_args()
+    load_dotenv(BACKEND_DIR / ".env")
+    if not os.getenv("OPENAI_API_KEY"):
+        sys.exit("OPENAI_API_KEY not found in backend/.env")
+    if not args.pdf.exists():
+        sys.exit(f"PDF not found: {args.pdf}")
+
+    test_set = json.loads(TEST_SET_PATH.read_text(encoding="utf-8"))
+    cases = test_set["cases"]
+    if args.only:
+        wanted = {t.strip() for t in args.only.split(",")}
+        cases = [c for c in cases if c["test_id"] in wanted]
+
+    verdicts = load_verdicts(args.verdicts) if args.verdicts else {}
+    pages = load_pages(args.pdf)
+    client = OpenAI()
+
+    print(f"Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
+          f"{len(cases)} cases | reviewed answers used for {len(verdicts)}\n")
+
+    rows = []
+    for case in cases:
+        expected = verdicts.get(case["test_id"], case["expected_status"])
+        fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
+        try:
+            result = evaluate_requirement(client, case["requirement"], case["document_type"], fed,
+                                          model=args.model, reasoning_effort=args.effort)
+        except openai.OpenAIError as exc:
+            print(f"{case['test_id']:4}  ERROR: {exc}")
+            rows.append({"test_id": case["test_id"], "kind": case["kind"], "expected": expected,
+                         "final": "ERROR", "correct": False, "error": str(exc)})
+            continue
+
+        correct = result.status == expected
+        mark = "OK " if correct else "XX "
+        extra = " (downgraded: quote not found)" if result.downgraded else ""
+        print(f"{case['test_id']:4} {mark} expected {expected:22} got {result.status:22}{extra}")
+        rows.append({
+            "test_id": case["test_id"], "checklist_id": case["checklist_id"], "kind": case["kind"],
+            "expected": expected, "expected_source": "Maha" if case["test_id"] in verdicts else "draft",
+            "model_status": result.model_status, "final": result.status, "correct": correct,
+            "downgraded": result.downgraded, "quote_verified": result.quote_verified,
+            "evidence_page": result.evidence_page, "evidence_quote": result.evidence_quote,
+            "reasoning": result.reasoning, "gap": result.gap, "recommendation": result.recommendation,
+            "notes": " ".join(result.notes), "input_tokens": result.input_tokens,
+            "cached_tokens": result.cached_tokens, "output_tokens": result.output_tokens,
+            "cost_usd": round(result.cost_usd, 6), "error": "",
+        })
+
+    done = [r for r in rows if r["final"] != "ERROR"]
+    if not done:
+        sys.exit("\nNo case finished; nothing to summarise.")
+
+    correct = sum(r["correct"] for r in done)
+    print(f"\nAccuracy: {correct}/{len(done)} = {correct / len(done):.0%}")
+    for kind in sorted({r["kind"] for r in done}):
+        group = [r for r in done if r["kind"] == kind]
+        print(f"  {kind:12} {sum(r['correct'] for r in group)}/{len(group)}")
+    downgraded = sum(r["downgraded"] for r in done)
+    print(f"Quotes not found (model answer overruled): {downgraded}")
+    print("Mistakes (expected -> got):",
+          dict(Counter(f"{r['expected']} -> {r['final']}" for r in done if not r["correct"])) or "none")
+    print(f"Tokens: {sum(r['input_tokens'] for r in done)} in "
+          f"({sum(r['cached_tokens'] for r in done)} cached), {sum(r['output_tokens'] for r in done)} out")
+    print(f"Cost: ${sum(r['cost_usd'] for r in done):.4f}")
+
+    RESULTS_DIR.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    out = RESULTS_DIR / f"flynas_{args.model}_{PROMPT_VERSION}_{stamp}.csv"
+    fields = list(dict.fromkeys(k for r in rows for k in r))
+    with out.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"\nSaved: {out}")
+
+
+if __name__ == "__main__":
+    main()
