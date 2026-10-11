@@ -8,6 +8,7 @@ Useful options:
     --verdicts "C:\\path\\to\\Adrej_Flynas_Test_Set_v2.xlsx"   use Maha's reviewed answers
     --model gpt-6.1-sol                                     compare another model
     --only T01,T04,N01                                      run a few cases only
+    --repeat 3                                              run each case 3 times to check stability
 
 Results are printed and saved as a CSV in backend/results/.
 """
@@ -57,6 +58,29 @@ def load_verdicts(xlsx_path: Path) -> dict[str, str]:
     return verdicts
 
 
+CAUTION = {status: rank for rank, status in enumerate(STATUSES)}  # later in STATUSES = more cautious
+
+
+def majority(answers: list[str]) -> str:
+    """Most common answer; a tie goes to the more cautious status."""
+    counts = Counter(answers)
+    return max(counts, key=lambda s: (counts[s], CAUTION.get(s, 0)))
+
+
+def print_stability(done: list[dict], repeat: int) -> None:
+    """How often the model gives the same answer to the same case."""
+    by_case: dict[str, list[dict]] = {}
+    for r in done:
+        by_case.setdefault(r["test_id"], []).append(r)
+    unstable = [t for t, rs in by_case.items() if len({r["final"] for r in rs}) > 1]
+    majority_right = sum(majority([r["final"] for r in rs]) == rs[0]["expected"] for rs in by_case.values())
+    total = len(by_case)
+    print(f"Stable cases (same answer every run): {total - len(unstable)}/{total}"
+          + (f"  | unstable: {', '.join(unstable)}" if unstable else ""))
+    print(f"Accuracy if we take the majority answer of {repeat} runs: "
+          f"{majority_right}/{total} = {majority_right / total:.0%}")
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pdf", required=True, type=Path, help="Path to the Flynas prospectus PDF")
@@ -64,6 +88,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--effort", default="low", help="Reasoning effort: none, low, medium, high")
     parser.add_argument("--only", help="Comma-separated test IDs to run")
+    parser.add_argument("--repeat", type=int, default=1,
+                        help="Run each case this many times to see whether the answer is stable")
     return parser.parse_args()
 
 
@@ -85,48 +111,60 @@ def main() -> None:
     pages = load_pages(args.pdf)
     client = OpenAI()
 
+    repeat = max(args.repeat, 1)
     print(f"Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
-          f"{len(cases)} cases | reviewed answers used for {len(verdicts)}\n")
+          f"{len(cases)} cases x {repeat} run(s) | reviewed answers used for {len(verdicts)}\n")
 
     rows = []
     for case in cases:
         expected = verdicts.get(case["test_id"], case["expected_status"])
         fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
-        try:
-            result = evaluate_requirement(client, case["requirement"], case["document_type"], fed,
-                                          model=args.model, reasoning_effort=args.effort,
-                                          guidance=case.get("guidance", ""))
-        except openai.OpenAIError as exc:
-            print(f"{case['test_id']:4}  ERROR: {exc}")
-            rows.append({"test_id": case["test_id"], "kind": case["kind"], "expected": expected,
-                         "final": "ERROR", "correct": False, "error": str(exc)})
-            continue
+        answers = []
+        for run in range(1, repeat + 1):
+            try:
+                result = evaluate_requirement(client, case["requirement"], case["document_type"], fed,
+                                              model=args.model, reasoning_effort=args.effort,
+                                              guidance=case.get("guidance", ""))
+            except openai.OpenAIError as exc:
+                answers.append("ERROR")
+                rows.append({"test_id": case["test_id"], "run": run, "kind": case["kind"],
+                             "expected": expected, "final": "ERROR", "correct": False, "error": str(exc)})
+                continue
+            answers.append(result.status)
+            rows.append({
+                "test_id": case["test_id"], "run": run, "checklist_id": case["checklist_id"],
+                "kind": case["kind"], "expected": expected,
+                "expected_source": "Maha" if case["test_id"] in verdicts else "draft",
+                "model_status": result.model_status, "final": result.status,
+                "correct": result.status == expected,
+                "downgraded": result.downgraded, "quote_verified": result.quote_verified,
+                "evidence_page": result.evidence_page, "evidence_quote": result.evidence_quote,
+                "reasoning": result.reasoning, "gap": result.gap, "recommendation": result.recommendation,
+                "notes": " ".join(result.notes), "input_tokens": result.input_tokens,
+                "cached_tokens": result.cached_tokens, "output_tokens": result.output_tokens,
+                "cost_usd": round(result.cost_usd, 6), "error": "",
+            })
 
-        correct = result.status == expected
-        mark = "OK " if correct else "XX "
-        extra = " (downgraded: quote not found)" if result.downgraded else ""
-        print(f"{case['test_id']:4} {mark} expected {expected:22} got {result.status:22}{extra}")
-        rows.append({
-            "test_id": case["test_id"], "checklist_id": case["checklist_id"], "kind": case["kind"],
-            "expected": expected, "expected_source": "Maha" if case["test_id"] in verdicts else "draft",
-            "model_status": result.model_status, "final": result.status, "correct": correct,
-            "downgraded": result.downgraded, "quote_verified": result.quote_verified,
-            "evidence_page": result.evidence_page, "evidence_quote": result.evidence_quote,
-            "reasoning": result.reasoning, "gap": result.gap, "recommendation": result.recommendation,
-            "notes": " ".join(result.notes), "input_tokens": result.input_tokens,
-            "cached_tokens": result.cached_tokens, "output_tokens": result.output_tokens,
-            "cost_usd": round(result.cost_usd, 6), "error": "",
-        })
+        right = sum(a == expected for a in answers)
+        mark = "OK " if right == repeat else ("XX " if right == 0 else "~~ ")
+        if repeat == 1:
+            print(f"{case['test_id']:4} {mark} expected {expected:22} got {answers[0]}")
+        else:
+            flag = "" if len(set(answers)) == 1 else "   UNSTABLE"
+            print(f"{case['test_id']:4} {mark} {right}/{repeat} right | expected {expected:22} "
+                  f"got {', '.join(answers)}{flag}")
 
     done = [r for r in rows if r["final"] != "ERROR"]
     if not done:
         sys.exit("\nNo case finished; nothing to summarise.")
 
     correct = sum(r["correct"] for r in done)
-    print(f"\nAccuracy: {correct}/{len(done)} = {correct / len(done):.0%}")
+    print(f"\nAccuracy (all answers): {correct}/{len(done)} = {correct / len(done):.0%}")
     for kind in sorted({r["kind"] for r in done}):
         group = [r for r in done if r["kind"] == kind]
         print(f"  {kind:12} {sum(r['correct'] for r in group)}/{len(group)}")
+    if repeat > 1:
+        print_stability(done, repeat)
     downgraded = sum(r["downgraded"] for r in done)
     print(f"Quotes not found (model answer overruled): {downgraded}")
     print("Mistakes (expected -> got):",
@@ -137,7 +175,7 @@ def main() -> None:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = RESULTS_DIR / f"flynas_{args.model}_{PROMPT_VERSION}_{stamp}.csv"
+    out = RESULTS_DIR / f"flynas_{args.model}_{PROMPT_VERSION}_x{repeat}_{stamp}.csv"
     fields = list(dict.fromkeys(k for r in rows for k in r))
     with out.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
