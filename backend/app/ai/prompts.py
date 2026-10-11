@@ -4,7 +4,7 @@ Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
 from different prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v3"
+PROMPT_VERSION = "v4"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 
@@ -27,6 +27,7 @@ Evidence rules:
 5. When in doubt between "Met" and a lower status, choose the lower status and explain what is missing.
 6. When the document presents a list as the complete set (for example "the following are the approvals under which the shares are offered"), treat that list as complete. Do not require proof that nothing else exists.
 7. Some requirements depend on a date or fact that no company document can contain, such as the expected date of CMA approval. Judge what the pages can show, mention the outside fact in the gap, but do not lower the status for that missing fact alone.
+8. "Partially Met" versus "Insufficient Evidence": use "Partially Met" only when at least one element of the requirement is itself shown as satisfied, or when the pages state that the required document or policy exists but do not show its content. If the pages only contain information related to the topic that does not satisfy any element of the requirement (for example, naming an advisor without showing the licence the requirement asks about, or an ownership table when the requirement is about keeping the shareholder register up to date), use "Insufficient Evidence".
 
 Output rules:
 - evidence_quote: copy ONE short passage (at most 300 characters) EXACTLY as it appears in a single provided page, character for character. Do not paraphrase, translate, merge passages, or fix typos. Use an empty string when the status is "Insufficient Evidence".
