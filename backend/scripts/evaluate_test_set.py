@@ -9,6 +9,7 @@ Useful options:
     --model gpt-6.1-sol                                     compare another model
     --only T01,T04,N01                                      run a few cases only
     --repeat 3                                              run each case 3 times to check stability
+    --test-set data/tests/tanmiah_test_set.json             use another prospectus (default: Flynas)
 
 Results are printed and saved as a CSV in backend/results/.
 """
@@ -83,7 +84,9 @@ def print_stability(done: list[dict], repeat: int) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--pdf", required=True, type=Path, help="Path to the Flynas prospectus PDF")
+    parser.add_argument("--pdf", required=True, type=Path, help="Path to the prospectus PDF")
+    parser.add_argument("--test-set", type=Path, default=TEST_SET_PATH,
+                        help="Test set JSON (default: data/tests/flynas_test_set.json)")
     parser.add_argument("--verdicts", type=Path, help="Reviewed test set spreadsheet (optional)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--effort", default="low", help="Reasoning effort: none, low, medium, high")
@@ -101,7 +104,11 @@ def main() -> None:
     if not args.pdf.exists():
         sys.exit(f"PDF not found: {args.pdf}")
 
-    test_set = json.loads(TEST_SET_PATH.read_text(encoding="utf-8"))
+    test_set_path = args.test_set if args.test_set.is_absolute() else BACKEND_DIR / args.test_set
+    if not test_set_path.exists():
+        sys.exit(f"Test set not found: {test_set_path}")
+    test_set = json.loads(test_set_path.read_text(encoding="utf-8"))
+    set_name = test_set_path.stem.replace("_test_set", "")
     cases = test_set["cases"]
     if args.only:
         wanted = {t.strip() for t in args.only.split(",")}
@@ -112,7 +119,7 @@ def main() -> None:
     client = OpenAI()
 
     repeat = max(args.repeat, 1)
-    print(f"Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
+    print(f"Test set: {set_name} | Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
           f"{len(cases)} cases x {repeat} run(s) | reviewed answers used for {len(verdicts)}\n")
 
     rows = []
@@ -175,7 +182,7 @@ def main() -> None:
 
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = RESULTS_DIR / f"flynas_{args.model}_{PROMPT_VERSION}_x{repeat}_{stamp}.csv"
+    out = RESULTS_DIR / f"{set_name}_{args.model}_{PROMPT_VERSION}_x{repeat}_{stamp}.csv"
     fields = list(dict.fromkeys(k for r in rows for k in r))
     with out.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
