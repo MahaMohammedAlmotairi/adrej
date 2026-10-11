@@ -22,7 +22,8 @@
       "evidence_page": 156,
       "evidence_quote": "The Company started operations as a business unit within NAS Holding in 2007G",
       "reasoning": "Operations since 2007, and audited statements cover FY2021 to FY2024.",
-      "confidence": "clear"
+      "confidence": "clear",
+      "guidance": "1. Find the year the company started its current main activity.\n2. Check the pages describe the same main activity today.\n3. If that activity started before the three most recent financial years, still continues, and nothing in the pages shows a change of main activity or a long stop, the status is Met. You do not need a separate statement for each year.\n4. Lower the status only if the pages show a change of main activity, a long interruption, or a start date inside the last three financial years."
     },
     {
       "test_id": "T02",
@@ -121,10 +122,10 @@
         249,
         250
       ],
-      "expected_status": "Met",
+      "expected_status": "Partially Met",
       "evidence_page": 249,
       "evidence_quote": "The Company adopted its Internal Governance Manual pursuant to the Extraordinary General Assembly resolution",
-      "reasoning": "Section 5.11 lists all four required components.",
+      "reasoning": "The prospectus says the Internal Governance Manual was adopted and lists its components, but does not show the documents themselves. In real use the company uploads the manual, so a mention is Partially Met (rule 4). (Changed after run 2 with Maha's agreement.)",
       "confidence": "clear"
     },
     {
@@ -142,23 +143,8 @@
       "evidence_page": 454,
       "evidence_quote": "18.6 Approvals and Decisions Under which the Offer Shares are Offered",
       "reasoning": "Board resolution, general assembly approval, CMA approval and Tadawul conditional approval listed. The prospectus presents this as the full list of approvals; prompt v2 tells the model to treat such lists as complete.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T08",
-      "checklist_id": "CHK-093",
-      "score_group": "Governance",
-      "kind": "no_evidence",
-      "requirement": "Certificate of commercial registration (document presence check)",
-      "document_type": "commercial_registration",
-      "pages_fed": [
-        2
-      ],
-      "expected_status": "Insufficient Evidence",
-      "evidence_page": null,
-      "evidence_quote": null,
-      "reasoning": "The prospectus states the CR number but is not the CR certificate the item asks for. In real use the company uploads the certificate itself. (Changed after run 1: the model was right.)",
-      "confidence": "clear"
+      "confidence": "clear",
+      "guidance": "The approvals normally required before a Main Market IPO of new shares are:\na) a board of directors' resolution on the offering;\nb) the shareholders' general assembly approval of the offering;\nc) the CMA's approval of the offering;\nd) the Exchange's (Saudi Tadawul) approval of the listing, which may be conditional.\n1. Check each of a) to d) appears in the pages; list the ones you found with their dates.\n2. If all four appear, the status is Met. Do not require a separate legal confirmation that nothing else is needed.\n3. If any of them is missing, the status cannot be Met; name the missing approval in the gap."
     },
     {
       "test_id": "T09",
@@ -348,5 +334,8 @@
       "reasoning": "Only underwriting pages are supplied; no lock-up text.",
       "confidence": "clear"
     }
-  ]
+  ],
+  "removed": {
+    "T08": "CHK-093 (commercial registration certificate) is a document presence check. It is decided in code from the uploaded document type, not by the model."
+  }
 }
