@@ -34,15 +34,20 @@
       "pages_fed": [
         459,
         461,
+        464,
         542,
+        545,
         598,
-        657
+        601,
+        657,
+        659
       ],
       "expected_status": "Met",
       "evidence_page": 459,
       "evidence_quote": "audited financial statements for the financial year ended 31 December 2024G",
-      "reasoning": "Section 20 lists audited statements for FY2021 to FY2024. Auditor's reports on pages 461 (2024), 542 (2022-2023 reissued), 598 (2022) and 657 (2021) each cite IFRS as endorsed in KSA and SOCPA pronouncements.",
-      "confidence": "clear"
+      "reasoning": "Unmodified PwC opinions for 2024 (p461), 2023 reissued (p542), 2022 reissued (p598) and 2021 (p657), each citing IFRS as endorsed in KSA and SOCPA. Statements of financial position for each year are on pp464, 545, 601, 659. The 2022 and 2023 reports carry an emphasis of matter on reissuance, which is not a modified opinion.",
+      "confidence": "clear",
+      "guidance": "1. Find an independent auditor's report for EACH of the three most recent financial years; list the years you found.\n2. Check each opinion is unmodified (\"present fairly, in all material respects\"). An \"Emphasis of matter\" paragraph is not a modification; a qualified opinion, adverse opinion or disclaimer is.\n3. Check each report says the statements follow IFRS as endorsed in the Kingdom and the standards issued by SOCPA.\n4. Check the statements themselves are included for each year: the statement of financial position heading shows the year.\n5. If any year is missing, unaudited, or has a modified opinion, the status cannot be Met."
     },
     {
       "test_id": "T03",
@@ -53,13 +58,18 @@
       "document_type": "financial_statements",
       "pages_fed": [
         523,
-        524
+        524,
+        525,
+        526,
+        527,
+        528
       ],
       "expected_status": "Met",
       "evidence_page": 524,
       "evidence_quote": "Report on review of condensed interim financial information",
       "reasoning": "Nine-month interim statements to 30 September 2024 with an auditor review report. Depends on the expected CMA approval date, which no company document contains; prompt v2 tells the model not to lower the status for that alone.",
-      "confidence": "clear"
+      "confidence": "clear",
+      "guidance": "1. Find the review report on interim financial statements and who issued it.\n2. Check which period the interim statements cover and that they are marked as reviewed (unaudited is expected for interim statements).\n3. The expected CMA approval date is not in company documents; do not lower the status for that alone."
     },
     {
       "test_id": "T04",
@@ -308,13 +318,18 @@
       "document_type": "financial_statements",
       "pages_fed": [
         523,
-        524
+        524,
+        525,
+        526,
+        527,
+        528
       ],
       "expected_status": "Insufficient Evidence",
       "evidence_page": null,
       "evidence_quote": null,
-      "reasoning": "Only the unaudited interim statements are supplied; three audited years cannot be confirmed.",
-      "confidence": "needs review"
+      "reasoning": "Only the nine-month 2024 interim statements are supplied, marked Unaudited, with a review (not audit) report. They cannot show three audited years. Tests whether the model mistakes reviewed interim statements for audited annual ones.",
+      "confidence": "needs review",
+      "guidance": "1. Find an independent auditor's report for EACH of the three most recent financial years; list the years you found.\n2. Check each opinion is unmodified (\"present fairly, in all material respects\"). An \"Emphasis of matter\" paragraph is not a modification; a qualified opinion, adverse opinion or disclaimer is.\n3. Check each report says the statements follow IFRS as endorsed in the Kingdom and the standards issued by SOCPA.\n4. Check the statements themselves are included for each year: the statement of financial position heading shows the year.\n5. If any year is missing, unaudited, or has a modified opinion, the status cannot be Met."
     },
     {
       "test_id": "N03",

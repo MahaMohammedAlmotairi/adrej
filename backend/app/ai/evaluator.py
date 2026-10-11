@@ -81,12 +81,13 @@ def evaluate_requirement(
     pages: list[tuple[int, str]],
     model: str = DEFAULT_MODEL,
     reasoning_effort: str = "low",
+    guidance: str = "",
 ) -> ItemResult:
     """Ask the model to judge one requirement, then verify its evidence quote."""
     response = client.responses.create(
         model=model,
         instructions=SYSTEM_PROMPT,
-        input=build_user_message(requirement, document_type, pages),
+        input=build_user_message(requirement, document_type, pages, guidance),
         reasoning={"effort": reasoning_effort},
         text={"format": {"type": "json_schema", "name": "requirement_assessment",
                          "schema": OUTPUT_SCHEMA, "strict": True}},

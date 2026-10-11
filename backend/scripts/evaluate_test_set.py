@@ -94,7 +94,8 @@ def main() -> None:
         fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
         try:
             result = evaluate_requirement(client, case["requirement"], case["document_type"], fed,
-                                          model=args.model, reasoning_effort=args.effort)
+                                          model=args.model, reasoning_effort=args.effort,
+                                          guidance=case.get("guidance", ""))
         except openai.OpenAIError as exc:
             print(f"{case['test_id']:4}  ERROR: {exc}")
             rows.append({"test_id": case["test_id"], "kind": case["kind"], "expected": expected,

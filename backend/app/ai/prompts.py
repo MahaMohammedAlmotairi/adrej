@@ -4,7 +4,7 @@ Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
 from different prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 
@@ -51,11 +51,15 @@ OUTPUT_SCHEMA = {
 }
 
 
-def build_user_message(requirement: str, document_type: str, pages: list[tuple[int, str]]) -> str:
-    """Assemble the per-requirement message: the requirement, then each page with a marker."""
+def build_user_message(
+    requirement: str, document_type: str, pages: list[tuple[int, str]], guidance: str = ""
+) -> str:
+    """Assemble the per-requirement message: the requirement, optional checking steps, then each page."""
     page_blocks = "\n\n".join(f"[Page {number}]\n{text.strip()}" for number, text in pages)
+    how_to_check = f"How to check this requirement:\n{guidance.strip()}\n\n" if guidance.strip() else ""
     return (
         f"Requirement to assess:\n{requirement}\n\n"
+        f"{how_to_check}"
         f"Document type provided: {document_type}\n\n"
         f"Document pages:\n\n{page_blocks}"
     )
