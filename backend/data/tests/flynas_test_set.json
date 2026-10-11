@@ -33,13 +33,15 @@
       "document_type": "financial_statements",
       "pages_fed": [
         459,
-        460,
-        461
+        461,
+        542,
+        598,
+        657
       ],
       "expected_status": "Met",
       "evidence_page": 459,
       "evidence_quote": "audited financial statements for the financial year ended 31 December 2024G",
-      "reasoning": "Section 20 contains audited statements for FY2021, FY2022, FY2023 (reissued) and FY2024; auditor's report cites IFRS as endorsed in KSA and SOCPA pronouncements.",
+      "reasoning": "Section 20 lists audited statements for FY2021 to FY2024. Auditor's reports on pages 461 (2024), 542 (2022-2023 reissued), 598 (2022) and 657 (2021) each cite IFRS as endorsed in KSA and SOCPA pronouncements.",
       "confidence": "clear"
     },
     {
@@ -56,7 +58,7 @@
       "expected_status": "Met",
       "evidence_page": 524,
       "evidence_quote": "Report on review of condensed interim financial information",
-      "reasoning": "Nine-month interim statements to 30 September 2024 with an auditor review report.",
+      "reasoning": "Nine-month interim statements to 30 September 2024 with an auditor review report. Depends on the expected CMA approval date, which no company document contains; prompt v2 tells the model not to lower the status for that alone.",
       "confidence": "clear"
     },
     {
@@ -129,39 +131,39 @@
       "expected_status": "Met",
       "evidence_page": 454,
       "evidence_quote": "18.6 Approvals and Decisions Under which the Offer Shares are Offered",
-      "reasoning": "Board resolution, general assembly approval, CMA approval and Tadawul conditional approval listed.",
+      "reasoning": "Board resolution, general assembly approval, CMA approval and Tadawul conditional approval listed. The prospectus presents this as the full list of approvals; prompt v2 tells the model to treat such lists as complete.",
       "confidence": "clear"
     },
     {
       "test_id": "T08",
       "checklist_id": "CHK-093",
       "score_group": "Governance",
-      "kind": "positive",
+      "kind": "no_evidence",
       "requirement": "Certificate of commercial registration (document presence check)",
       "document_type": "commercial_registration",
       "pages_fed": [
         2
       ],
-      "expected_status": "Met",
-      "evidence_page": 2,
-      "evidence_quote": "registered under commercial registration number 1010294138",
-      "reasoning": "CR number and date stated. In real use the CR certificate itself is uploaded.",
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "The prospectus states the CR number but is not the CR certificate the item asks for. In real use the company uploads the certificate itself. (Changed after run 1: the model was right.)",
       "confidence": "clear"
     },
     {
       "test_id": "T09",
       "checklist_id": "CHK-273",
       "score_group": "Governance",
-      "kind": "positive",
+      "kind": "no_evidence",
       "requirement": "Readiness for 5% substantial holder notifications (up-to-date shareholder register)",
       "document_type": "ownership_records",
       "pages_fed": [
         214
       ],
-      "expected_status": "Met",
-      "evidence_page": 214,
-      "evidence_quote": "Table 5.1: Ownership Structure of the Company Pre- and Post-Offering",
-      "reasoning": "Shareholder table with percentages identifies holders above 5%. This is a post-listing obligation, so readiness is judged from the register.",
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "An ownership table is not a shareholder register and shows nothing about readiness to notify 5% holdings. (Changed after run 1: the model was right.)",
       "confidence": "needs review"
     },
     {

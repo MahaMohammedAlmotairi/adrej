@@ -4,7 +4,7 @@ Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
 from different prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 
@@ -25,6 +25,8 @@ Evidence rules:
 3. Exception to rule 2: a formal declaration that the rules require to appear in the prospectus (for example the directors' declaration that working capital is sufficient for 12 months) counts as evidence.
 4. Mentioning that something exists is weaker than showing its content. Judge what the pages actually show.
 5. When in doubt between "Met" and a lower status, choose the lower status and explain what is missing.
+6. When the document presents a list as the complete set (for example "the following are the approvals under which the shares are offered"), treat that list as complete. Do not require proof that nothing else exists.
+7. Some requirements depend on a date or fact that no company document can contain, such as the expected date of CMA approval. Judge what the pages can show, mention the outside fact in the gap, but do not lower the status for that missing fact alone.
 
 Output rules:
 - evidence_quote: copy ONE short passage (at most 300 characters) EXACTLY as it appears in a single provided page, character for character. Do not paraphrase, translate, merge passages, or fix typos. Use an empty string when the status is "Insufficient Evidence".
