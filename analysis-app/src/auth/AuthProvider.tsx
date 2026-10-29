@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   ApiError,
+  forgotPassword,
   hasStoredSession,
   login,
   logout,
@@ -8,7 +9,9 @@ import {
   onUnauthorized,
   register,
   resendOtp,
+  resetPassword,
   verifyOtp,
+  verifyResetCode,
 } from '../services'
 import type { Account, Challenge } from '../types/auth'
 import { AuthContext, type AuthContextValue } from './AuthContext'
@@ -25,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     account: null,
   }))
   const [challenge, setChallenge] = useState<Challenge | null>(null)
+  const [resetToken, setResetToken] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
 
   // Restore a stored session on start (and on retry).
@@ -62,11 +66,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       challenge,
       startRegister: async (email, password, companyName) => setChallenge(await register(email, password, companyName)),
       startLogin: async (email, password) => setChallenge(await login(email, password)),
+      startPasswordReset: async (email) => {
+        setResetToken(null)
+        setChallenge(await forgotPassword(email))
+      },
       verifyCode: async (code) => {
         if (!challenge) throw new ApiError('invalid_challenge')
+        if (challenge.purpose === 'reset') {
+          const { resetToken: token } = await verifyResetCode(challenge.challengeId, code)
+          setResetToken(token)
+          setChallenge(null)
+          return 'reset_ready'
+        }
         const { user, company } = await verifyOtp(challenge.challengeId, code)
         setSession({ status: 'ready', account: { user, company } })
         setChallenge(null)
+        return 'signed_in'
       },
       resendCode: async () => {
         if (!challenge) throw new ApiError('invalid_challenge')
@@ -75,6 +90,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       },
       setResendAvailableAt: (iso) => setChallenge((current) => current && { ...current, resendAvailableAt: iso }),
       clearChallenge: () => setChallenge(null),
+      resetToken,
+      completePasswordReset: async (newPassword) => {
+        if (!resetToken) throw new ApiError('invalid_reset_token')
+        const { user, company } = await resetPassword(resetToken, newPassword)
+        setSession({ status: 'ready', account: { user, company } })
+        setResetToken(null)
+      },
       signOut: async () => {
         try {
           await logout()
@@ -83,7 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         }
       },
     }),
-    [session, challenge, retry],
+    [session, challenge, resetToken, retry],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

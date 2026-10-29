@@ -66,18 +66,25 @@ def create_challenge(db: Session, user: User, purpose: str) -> tuple[OtpChalleng
     return challenge, code
 
 
-def _get_open_challenge(db: Session, challenge_id: str) -> OtpChallenge:
+def _get_open_challenge(db: Session, challenge_id: str, purposes: set[str] | None = None) -> OtpChallenge:
     challenge = db.get(OtpChallenge, challenge_id)
     if challenge is None or challenge.consumed_at is not None:
+        raise OtpError("invalid_challenge", 404)
+    # A challenge used on the wrong endpoint looks the same as an unknown one,
+    # and doesn't spend an attempt.
+    if purposes is not None and challenge.purpose not in purposes:
         raise OtpError("invalid_challenge", 404)
     if challenge.locked_at is not None:
         raise OtpError("too_many_attempts", 429)
     return challenge
 
 
-def verify(db: Session, challenge_id: str, code: str) -> OtpChallenge:
-    """Consume the challenge if `code` matches. Commits attempt counts; the caller commits success."""
-    challenge = _get_open_challenge(db, challenge_id)
+def verify(db: Session, challenge_id: str, code: str, purposes: set[str]) -> OtpChallenge:
+    """Consume the challenge if `code` matches and its purpose is one of `purposes`.
+
+    Commits attempt counts; the caller commits success.
+    """
+    challenge = _get_open_challenge(db, challenge_id, purposes)
     now = utc_now()
     if now >= challenge.expires_at:
         raise OtpError("expired", 410)

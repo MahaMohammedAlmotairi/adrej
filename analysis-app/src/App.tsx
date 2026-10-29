@@ -4,12 +4,14 @@ import { RequireAuth } from './auth/RequireAuth'
 import { ROUTES } from './config/routes'
 import { AppLayout } from './layouts/AppLayout'
 import { AnalysisPage } from './pages/analysis/AnalysisPage'
+import { ForgotPasswordPage } from './pages/forgot-password/ForgotPasswordPage'
 import { HistoryPage } from './pages/history/HistoryPage'
 import { HomePage } from './pages/home/HomePage'
 import { LoginPage } from './pages/login/LoginPage'
 import { NewAnalysisPage } from './pages/new-analysis/NewAnalysisPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
 import { RegisterPage } from './pages/register/RegisterPage'
+import { ResetPasswordPage } from './pages/reset-password/ResetPasswordPage'
 import { ResultsPage } from './pages/results/ResultsPage'
 import { SettingsPage } from './pages/settings/SettingsPage'
 import { VerifyPage } from './pages/verify/VerifyPage'
@@ -22,6 +24,8 @@ export default function App() {
           <Route path={ROUTES.login} element={<LoginPage />} />
           <Route path={ROUTES.register} element={<RegisterPage />} />
           <Route path={ROUTES.verify} element={<VerifyPage />} />
+          <Route path={ROUTES.forgotPassword} element={<ForgotPasswordPage />} />
+          <Route path={ROUTES.resetPassword} element={<ResetPasswordPage />} />
           <Route
             element={
               <RequireAuth>

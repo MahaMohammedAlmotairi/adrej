@@ -44,6 +44,27 @@ export const strings = {
     invalidCredentials: 'البريد أو كلمة المرور غير صحيحة',
     noAccount: 'ليس لديك حساب؟',
     createAccount: 'إنشاء حساب',
+    forgotPassword: 'نسيت كلمة المرور؟',
+  },
+
+  forgotPassword: {
+    title: 'نسيت كلمة المرور',
+    subtitle: 'أدخل بريدك الإلكتروني وسنرسل لك رمزًا لإعادة تعيين كلمة المرور.',
+    email: 'البريد الإلكتروني',
+    submit: 'إرسال الرمز',
+    sentNotice: 'إذا كان البريد مسجّلاً لدينا، سيصلك رمز خلال دقائق.',
+    backToLogin: 'العودة لتسجيل الدخول',
+  },
+
+  resetPassword: {
+    title: 'كلمة مرور جديدة',
+    subtitle: 'اختر كلمة مرور جديدة لحسابك. سيتم تسجيل خروجك من الأجهزة الأخرى.',
+    newPassword: 'كلمة المرور الجديدة',
+    confirmPassword: 'تأكيد كلمة المرور',
+    submit: 'حفظ كلمة المرور',
+    success: 'تم تغيير كلمة المرور بنجاح',
+    invalidToken: 'انتهت صلاحية الطلب، ابدأ من جديد',
+    startOver: 'إعادة تعيين كلمة المرور',
   },
 
   register: {
@@ -72,6 +93,7 @@ export const strings = {
     title: 'التحقق من البريد',
     sentRegister: (email: string) => `أرسلنا رمز تفعيل الحساب إلى ${email}`,
     sentLogin: (email: string) => `أرسلنا رمز تسجيل الدخول إلى ${email}`,
+    sentReset: (email: string) => `أرسلنا رمز إعادة تعيين كلمة المرور إلى ${email}`,
     codeLabel: 'رمز التحقق',
     codeHint: 'أدخل الرمز المكوّن من 6 أرقام',
     submit: 'تحقق',
@@ -86,6 +108,10 @@ export const strings = {
     tooManyAttempts: 'تجاوزت عدد المحاولات المسموح. سجّل الدخول مرة أخرى.',
     invalidChallenge: 'انتهى طلب التحقق. سجّل الدخول مرة أخرى.',
     resendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. سجّل الدخول مرة أخرى.',
+    // Password reset challenges send the user back to /forgot-password, not /login.
+    resetTooManyAttempts: 'تجاوزت عدد المحاولات المسموح. ابدأ من جديد.',
+    resetInvalidChallenge: 'انتهى طلب التحقق. ابدأ من جديد.',
+    resetResendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. ابدأ من جديد.',
     emailSendFailed: 'تعذر إرسال البريد، حاول مرة أخرى',
     backToLogin: 'العودة لتسجيل الدخول',
   },
@@ -248,6 +274,7 @@ export const strings = {
     resend_too_soon: 'انتظر قليلًا قبل طلب رمز جديد.',
     resend_limit_reached: 'تجاوزت عدد مرات إعادة الإرسال. سجّل الدخول مرة أخرى.',
     email_send_failed: 'تعذر إرسال البريد، حاول مرة أخرى',
+    invalid_reset_token: 'انتهت صلاحية الطلب، ابدأ من جديد',
     unauthorized: 'انتهت الجلسة. سجّل الدخول مرة أخرى.',
     validation_error: 'البيانات المدخلة غير صالحة.',
     network: 'تعذر الاتصال بالخادم',

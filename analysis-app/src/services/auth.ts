@@ -1,6 +1,6 @@
 /** Real /auth endpoints. snake_case stays inside this file; callers get camelCase types. */
 
-import type { Account, Challenge, Company, ResendResult, Session, User } from '../types/auth'
+import type { Account, Challenge, Company, ResendResult, ResetToken, Session, User } from '../types/auth'
 import { setCurrentAccount } from './accountCache'
 import { apiRequest } from './http'
 import { clearToken, getToken, setToken } from './tokenStore'
@@ -34,9 +34,14 @@ interface SessionDto extends MeDto {
 interface ChallengeDto {
   challenge_id: string
   masked_email: string
-  purpose: 'register' | 'login'
+  purpose: 'register' | 'login' | 'reset'
   expires_at: string
   resend_available_at: string
+}
+
+interface ResetTokenDto {
+  reset_token: string
+  expires_at: string
 }
 
 interface ResendDto {
@@ -89,6 +94,35 @@ export async function verifyOtp(challengeId: string, code: string): Promise<Sess
   const dto = await apiRequest<SessionDto>('/auth/verify-otp', {
     method: 'POST',
     body: { challenge_id: challengeId, code },
+  })
+  setToken(dto.token)
+  const session: Session = { ...toAccount(dto), token: dto.token, expiresAt: dto.expires_at }
+  setCurrentAccount(session)
+  return session
+}
+
+/**
+ * Emails a reset code. The response looks the same whether or not the email is registered;
+ * for an unknown email no code is sent and the challenge can't be verified.
+ */
+export async function forgotPassword(email: string): Promise<Challenge> {
+  return toChallenge(await apiRequest<ChallengeDto>('/auth/forgot-password', { method: 'POST', body: { email } }))
+}
+
+/** Checks a reset code. Returns a short-lived reset token, not a session. */
+export async function verifyResetCode(challengeId: string, code: string): Promise<ResetToken> {
+  const dto = await apiRequest<ResetTokenDto>('/auth/reset-password/verify', {
+    method: 'POST',
+    body: { challenge_id: challengeId, code },
+  })
+  return { resetToken: dto.reset_token, expiresAt: dto.expires_at }
+}
+
+/** Sets the new password. The backend logs out every other session and returns a new one. */
+export async function resetPassword(resetToken: string, newPassword: string): Promise<Session> {
+  const dto = await apiRequest<SessionDto>('/auth/reset-password', {
+    method: 'POST',
+    body: { reset_token: resetToken, new_password: newPassword },
   })
   setToken(dto.token)
   const session: Session = { ...toAccount(dto), token: dto.token, expiresAt: dto.expires_at }

@@ -29,6 +29,21 @@ class VerifyOtpIn(BaseModel):
     code: str = Field(pattern=r"^\d{6}$")
 
 
+class ForgotPasswordIn(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordIn(BaseModel):
+    reset_token: str = Field(min_length=1, max_length=100)
+    # Same rules as RegisterIn.password, and likewise not trimmed.
+    new_password: str = Field(min_length=8, max_length=128)
+
+
+class ResetTokenOut(BaseModel):
+    reset_token: str
+    expires_at: datetime
+
+
 class ResendOtpIn(BaseModel):
     challenge_id: str = Field(min_length=1, max_length=64)
 
@@ -37,7 +52,8 @@ class ChallengeOut(BaseModel):
     challenge_id: str
     masked_email: str
     # "register": verifying activates the account. "login": verifying starts a session.
-    purpose: Literal["register", "login"]
+    # "reset": verify with /auth/reset-password/verify to get a reset token.
+    purpose: Literal["register", "login", "reset"]
     expires_at: datetime
     resend_available_at: datetime
 

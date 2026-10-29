@@ -5,12 +5,13 @@ import { useAuth } from '../../auth/useAuth'
 import { Button } from '../../components/Button'
 import { Input } from '../../components/Input'
 import { LoadingState } from '../../components/LoadingState'
-import { COMPANY_NAME_MAX_LENGTH, PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from '../../config/company'
+import { COMPANY_NAME_MAX_LENGTH } from '../../config/company'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
 import { AuthLayout } from '../../layouts/AuthLayout'
 import { ApiError } from '../../services'
 import { errorMessage } from '../../utils/errors'
+import { confirmPasswordError, passwordError } from '../../utils/passwordRules'
 
 interface Fields {
   email: string
@@ -32,9 +33,10 @@ function validate(fields: Fields): FieldErrors {
   else if (!EMAIL_PATTERN.test(email)) errors.email = strings.register.emailInvalid
   if (!companyName) errors.companyName = strings.register.companyNameRequired
   else if (companyName.length > COMPANY_NAME_MAX_LENGTH) errors.companyName = strings.register.companyNameTooLong
-  if (fields.password.length < PASSWORD_MIN_LENGTH) errors.password = strings.register.passwordTooShort
-  else if (fields.password.length > PASSWORD_MAX_LENGTH) errors.password = strings.register.passwordTooLong
-  if (fields.confirmPassword !== fields.password) errors.confirmPassword = strings.register.passwordsDontMatch
+  const password = passwordError(fields.password)
+  if (password) errors.password = password
+  const confirmPassword = confirmPasswordError(fields.password, fields.confirmPassword)
+  if (confirmPassword) errors.confirmPassword = confirmPassword
   return errors
 }
 
