@@ -9,6 +9,7 @@ export type ApiErrorCode =
   | 'resend_too_soon'
   | 'resend_limit_reached'
   | 'email_send_failed'
+  | 'invalid_reset_token'
   | 'unauthorized'
   // Client-side and mock errors
   | 'validation_error'

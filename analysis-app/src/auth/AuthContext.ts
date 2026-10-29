@@ -13,11 +13,20 @@ export interface AuthContextValue {
   challenge: Challenge | null
   startRegister: (email: string, password: string, companyName: string) => Promise<void>
   startLogin: (email: string, password: string) => Promise<void>
-  verifyCode: (code: string) => Promise<void>
+  startPasswordReset: (email: string) => Promise<void>
+  /**
+   * Checks the code for the pending challenge. Register/login challenges sign in ('signed_in');
+   * reset challenges store a reset token instead ('reset_ready').
+   */
+  verifyCode: (code: string) => Promise<'signed_in' | 'reset_ready'>
   resendCode: () => Promise<void>
   /** Moves the resend countdown, e.g. after a resend_too_soon error. */
   setResendAvailableAt: (iso: string) => void
   clearChallenge: () => void
+  /** Set after a correct reset code; needed by /reset-password. Memory only. */
+  resetToken: string | null
+  /** Sets the new password with the stored reset token, then signs in. */
+  completePasswordReset: (newPassword: string) => Promise<void>
   signOut: () => Promise<void>
 }
 

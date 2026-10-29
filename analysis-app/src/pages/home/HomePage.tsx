@@ -1,5 +1,6 @@
-import { FilePlus2, Rocket } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
+import { CheckCircle2, FilePlus2, Rocket } from 'lucide-react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { readAuthState } from '../../auth/redirect'
 import { useAuth } from '../../auth/useAuth'
 import { AnalysisListItem } from '../../components/AnalysisListItem'
 import { Button } from '../../components/Button'
@@ -18,11 +19,19 @@ const RECENT_COUNT = 3
 export function HomePage() {
   const { account } = useAuth()
   const navigate = useNavigate()
+  // One-time message passed in router state, e.g. after a password reset.
+  const { notice } = readAuthState(useLocation().state)
   const recent = useAsync(listAnalyses)
   const startNew = () => navigate(ROUTES.newAnalysis)
 
   return (
     <>
+      {notice && (
+        <p role="status" className="mb-6 flex items-center gap-2 rounded-lg bg-success/10 px-4 py-3 text-sm text-success">
+          <CheckCircle2 aria-hidden className="size-4 shrink-0" />
+          {notice}
+        </p>
+      )}
       <PageHeader
         title={strings.home.welcome(account?.company.name ?? '')}
         subtitle={strings.home.intro}

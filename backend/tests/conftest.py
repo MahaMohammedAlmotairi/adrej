@@ -49,6 +49,9 @@ def inbox(caplog):
     caplog.set_level(logging.WARNING, logger="app.services.email_sender")
 
     class Inbox:
+        def messages(self) -> list[str]:
+            return [record.getMessage() for record in caplog.records if "[console email]" in record.getMessage()]
+
         def codes(self) -> list[str]:
             return [
                 re.search(r"\b(\d{6})\b", record.getMessage()).group(1)

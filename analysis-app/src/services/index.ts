@@ -4,7 +4,18 @@
  * signatures the real API will have.
  */
 export { createAnalysis, getAnalysis, getLatestAnalysis, listAnalyses } from './analyses'
-export { hasStoredSession, login, logout, me, register, resendOtp, verifyOtp } from './auth'
+export {
+  forgotPassword,
+  hasStoredSession,
+  login,
+  logout,
+  me,
+  register,
+  resendOtp,
+  resetPassword,
+  verifyOtp,
+  verifyResetCode,
+} from './auth'
 export { getCompanyProfile } from './company'
 export { ApiError, type ApiErrorCode, type ApiErrorExtra } from './errors'
 export { onUnauthorized } from './http'

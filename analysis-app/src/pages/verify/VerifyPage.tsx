@@ -1,6 +1,6 @@
 import { CheckCircle2 } from 'lucide-react'
 import { useRef, useState, type ClipboardEvent, type FormEvent } from 'react'
-import { Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { destinationFrom, readAuthState } from '../../auth/redirect'
 import { useAuth } from '../../auth/useAuth'
 import { Button } from '../../components/Button'
@@ -26,7 +26,6 @@ type Feedback = { tone: 'error' | 'success'; text: string } | null
 
 export function VerifyPage() {
   const { challenge, verifyCode, resendCode, setResendAvailableAt, clearChallenge } = useAuth()
-  const navigate = useNavigate()
   const authState = readAuthState(useLocation().state)
   const now = useNow()
   const inputRef = useRef<HTMLInputElement>(null)
@@ -36,10 +35,13 @@ export function VerifyPage() {
   const [feedback, setFeedback] = useState<Feedback>(null)
   // Why the challenge ended, shown on /login.
   const [exitNotice, setExitNotice] = useState<string>()
+  // Where the redirect below goes once the challenge is gone: the next step after success,
+  // or back to the step that created it. Default covers reloads and direct visits.
+  const [exitTarget, setExitTarget] = useState<string>(ROUTES.login)
 
-  // The challenge only lives in memory: a reload or direct visit starts over at /login.
+  // The challenge only lives in memory: a reload or direct visit starts over.
   if (!challenge) {
-    return <Navigate to={ROUTES.login} replace state={{ from: authState.from, notice: exitNotice }} />
+    return <Navigate to={exitTarget} replace state={{ from: authState.from, notice: exitNotice }} />
   }
 
   const secondsUntilResend = Math.max(0, Math.ceil((Date.parse(challenge.resendAvailableAt) - now) / 1000))
@@ -50,6 +52,7 @@ export function VerifyPage() {
       if (terminal) {
         // Clearing the challenge re-renders into the redirect above, carrying this notice.
         setExitNotice(terminal)
+        setExitTarget(challenge?.purpose === 'reset' ? ROUTES.forgotPassword : ROUTES.login)
         clearChallenge()
         return
       }
@@ -83,9 +86,10 @@ export function VerifyPage() {
     }
     setVerifying(true)
     setFeedback(null)
+    // Success clears the challenge, which re-renders into the redirect above; aim it first.
+    setExitTarget(challenge?.purpose === 'reset' ? ROUTES.resetPassword : destinationFrom(authState))
     try {
       await verifyCode(value)
-      navigate(destinationFrom(authState), { replace: true })
     } catch (error) {
       handleError(error)
       setVerifying(false)
@@ -120,13 +124,23 @@ export function VerifyPage() {
     }
   }
 
-  const sentText =
-    challenge.purpose === 'register'
-      ? strings.verify.sentRegister(challenge.maskedEmail)
-      : strings.verify.sentLogin(challenge.maskedEmail)
+  const sentText = {
+    register: strings.verify.sentRegister,
+    login: strings.verify.sentLogin,
+    reset: strings.verify.sentReset,
+  }[challenge.purpose](challenge.maskedEmail)
 
   return (
-    <AuthLayout title={strings.verify.title} subtitle={<bdi>{sentText}</bdi>}>
+    <AuthLayout
+      title={challenge.purpose === 'reset' ? strings.forgotPassword.title : strings.verify.title}
+      subtitle={<bdi>{sentText}</bdi>}
+    >
+      {challenge.purpose === 'reset' && (
+        // Shown whether or not the email exists, so the screen doesn't reveal registered emails.
+        <p role="status" className="mb-4 rounded-lg bg-primary-soft px-3 py-2 text-sm text-primary">
+          {strings.forgotPassword.sentNotice}
+        </p>
+      )}
       <form
         onSubmit={(event: FormEvent) => {
           event.preventDefault()

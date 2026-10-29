@@ -86,6 +86,9 @@ export function LoginPage() {
           onChange={(e) => setPassword(e.target.value)}
           error={fieldErrors.password}
         />
+        <Link to={ROUTES.forgotPassword} className="-mt-2 w-fit text-sm font-medium text-primary hover:underline">
+          {strings.login.forgotPassword}
+        </Link>
         {formError && (
           <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
             {formError}

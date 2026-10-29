@@ -5,6 +5,8 @@ export const ROUTES = {
   login: '/login',
   register: '/register',
   verify: '/verify',
+  forgotPassword: '/forgot-password',
+  resetPassword: '/reset-password',
   home: '/',
   newAnalysis: '/analysis/new',
   analysisPattern: '/analysis/:id',

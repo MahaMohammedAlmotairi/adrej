@@ -8,14 +8,15 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
-from app.auth_models import AuthSession, User
+from app.auth_models import AuthSession, PasswordResetToken, User
 from app.database import get_db
 from app.models import utc_now
 
 SESSION_TTL = timedelta(days=7)
+RESET_TOKEN_TTL = timedelta(minutes=15)
 
 _hasher = PasswordHasher()
 # Checked when the email is unknown, so both failure paths take about the same time.
@@ -64,6 +65,43 @@ def create_session(db: Session, user: User) -> tuple[str, AuthSession]:
     session = AuthSession(user_id=user.id, token_hash=_hash_token(token), expires_at=utc_now() + SESSION_TTL)
     db.add(session)
     return token, session
+
+
+def revoke_all_sessions(db: Session, user: User) -> None:
+    """Log the user out everywhere."""
+    db.execute(delete(AuthSession).where(AuthSession.user_id == user.id))
+
+
+def create_reset_token(db: Session, user: User) -> tuple[str, PasswordResetToken]:
+    """Issue a single-use reset token, replacing any unused ones. Returns the plain token once."""
+    db.execute(
+        delete(PasswordResetToken).where(PasswordResetToken.user_id == user.id, PasswordResetToken.used_at.is_(None))
+    )
+    token = secrets.token_urlsafe(32)
+    reset = PasswordResetToken(
+        user_id=user.id, token_hash=_hash_token(token), expires_at=utc_now() + RESET_TOKEN_TTL
+    )
+    db.add(reset)
+    return token, reset
+
+
+def consume_reset_token(db: Session, token: str) -> User | None:
+    """Mark the token used and return its user, or None if it is unknown, used, or expired."""
+    now = utc_now()
+    # Conditional update, so two requests can't both use the same token.
+    reset_id = db.execute(
+        update(PasswordResetToken)
+        .where(
+            PasswordResetToken.token_hash == _hash_token(token),
+            PasswordResetToken.used_at.is_(None),
+            PasswordResetToken.expires_at > now,
+        )
+        .values(used_at=now)
+        .returning(PasswordResetToken.id)
+    ).scalar_one_or_none()
+    if reset_id is None:
+        return None
+    return db.get(PasswordResetToken, reset_id).user
 
 
 def get_current_session(

@@ -25,8 +25,8 @@ export interface Session extends Account {
   expiresAt: string
 }
 
-/** "register" activates the account on success; "login" starts a session. */
-export type ChallengePurpose = 'register' | 'login'
+/** "register" activates the account; "login" starts a session; "reset" leads to a password reset token. */
+export type ChallengePurpose = 'register' | 'login' | 'reset'
 
 /** A pending email code. Kept in memory only. */
 export interface Challenge {
@@ -35,6 +35,12 @@ export interface Challenge {
   purpose: ChallengePurpose
   expiresAt: string
   resendAvailableAt: string
+}
+
+/** Proof of a correct reset code; lets the user set a new password once. Memory only. */
+export interface ResetToken {
+  resetToken: string
+  expiresAt: string
 }
 
 export interface ResendResult {

@@ -19,6 +19,12 @@ SMTP_TIMEOUT_SECONDS = 15
 OTP_SUBJECT = "رمز التحقق - Adrej"
 OTP_BODY = "رمز التحقق الخاص بك هو: {code} — صالح لمدة {minutes} دقائق. إذا لم تطلب هذا الرمز فتجاهل الرسالة."
 
+RESET_SUBJECT = "إعادة تعيين كلمة المرور - Adrej"
+RESET_BODY = (
+    "رمز إعادة تعيين كلمة المرور هو: {code} — صالح لمدة {minutes} دقائق. "
+    "إذا لم تطلب ذلك فتجاهل الرسالة، وكلمة مرورك الحالية لم تتغير."
+)
+
 
 class EmailSendError(Exception):
     """The message could not be delivered to the mail server."""
@@ -70,5 +76,7 @@ def get_email_backend() -> EmailBackend:
     raise RuntimeError(f"Unknown EMAIL_BACKEND: {settings.email_backend!r} (use 'smtp' or 'console').")
 
 
-def send_otp_email(backend: EmailBackend, to: str, code: str, valid_minutes: int) -> None:
-    backend.send(to, OTP_SUBJECT, OTP_BODY.format(code=code, minutes=valid_minutes))
+def send_otp_email(backend: EmailBackend, to: str, code: str, valid_minutes: int, purpose: str) -> None:
+    """Sends the code with the wording for its challenge purpose ("reset" or register/login)."""
+    subject, body = (RESET_SUBJECT, RESET_BODY) if purpose == "reset" else (OTP_SUBJECT, OTP_BODY)
+    backend.send(to, subject, body.format(code=code, minutes=valid_minutes))
