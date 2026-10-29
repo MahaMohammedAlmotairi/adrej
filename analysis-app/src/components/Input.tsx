@@ -1,17 +1,20 @@
 import { Eye, EyeOff } from 'lucide-react'
-import { useId, useState, type InputHTMLAttributes } from 'react'
+import { useId, useState, type ComponentProps } from 'react'
 import { strings } from '../config/strings'
 import { cn } from '../utils/cn'
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
+interface InputProps extends ComponentProps<'input'> {
   label: string
   error?: string
+  /** Guidance shown under the field while there is no error. */
+  hint?: string
 }
 
-export function Input({ label, error, type = 'text', id, className, ...rest }: InputProps) {
+export function Input({ label, error, hint, type = 'text', id, dir, className, ...rest }: InputProps) {
   const generatedId = useId()
   const inputId = id ?? generatedId
   const errorId = `${inputId}-error`
+  const hintId = `${inputId}-hint`
   const isPassword = type === 'password'
   const [visible, setVisible] = useState(false)
 
@@ -20,12 +23,14 @@ export function Input({ label, error, type = 'text', id, className, ...rest }: I
       <label htmlFor={inputId} className="text-sm font-medium text-text">
         {label}
       </label>
-      <div className="relative">
+      {/* Same direction as the input, so the show/hide button sits on the side its padding reserves. */}
+      <div className="relative" dir={dir}>
         <input
           id={inputId}
+          dir={dir}
           type={isPassword && visible ? 'text' : type}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={error ? errorId : hint ? hintId : undefined}
           className={cn(
             'h-10 w-full rounded-lg border bg-surface px-3 text-sm text-text transition-colors',
             'placeholder:text-muted focus:outline-2 focus:-outline-offset-1',
@@ -46,10 +51,16 @@ export function Input({ label, error, type = 'text', id, className, ...rest }: I
           </button>
         )}
       </div>
-      {error && (
+      {error ? (
         <p id={errorId} className="text-sm text-danger">
           {error}
         </p>
+      ) : (
+        hint && (
+          <p id={hintId} className="text-xs text-muted">
+            {hint}
+          </p>
+        )
       )}
     </div>
   )

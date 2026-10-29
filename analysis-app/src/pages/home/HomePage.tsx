@@ -16,7 +16,7 @@ import { listAnalyses } from '../../services'
 const RECENT_COUNT = 3
 
 export function HomePage() {
-  const { user } = useAuth()
+  const { account } = useAuth()
   const navigate = useNavigate()
   const recent = useAsync(listAnalyses)
   const startNew = () => navigate(ROUTES.newAnalysis)
@@ -24,7 +24,7 @@ export function HomePage() {
   return (
     <>
       <PageHeader
-        title={strings.home.welcome(user?.name ?? '')}
+        title={strings.home.welcome(account?.company.name ?? '')}
         subtitle={strings.home.intro}
         actions={
           <Button icon={<FilePlus2 aria-hidden className="size-4" />} onClick={startNew}>

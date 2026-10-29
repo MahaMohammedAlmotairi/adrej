@@ -3,7 +3,8 @@ import { ApiError } from '../services'
 
 /** User-facing message for any error thrown by a service call. */
 export function errorMessage(error: unknown): string {
-  return error instanceof ApiError ? strings.errors[error.code] : strings.common.genericError
+  if (!(error instanceof ApiError)) return strings.common.genericError
+  return strings.errors[error.code] ?? strings.common.genericError
 }
 
 export function isNotFound(error: unknown): boolean {

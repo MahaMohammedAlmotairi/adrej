@@ -1,16 +1,30 @@
 # Adrej frontend (analysis-app)
 
 React + Vite + TypeScript + Tailwind CSS + React Router. Arabic, right-to-left UI.
-The backend is not connected yet: all data comes from a mock layer in `src/services/`.
+Sign-up and login (email + one-time code) use the real FastAPI backend. Analyses, history and
+results still come from a mock layer in `src/services/`.
 
 ## Run
 
+Start the backend first (from `backend/`, venv active):
+
+```bash
+uvicorn app.main:app --reload    # http://127.0.0.1:8000
+```
+
+With `EMAIL_BACKEND=console` in `backend/.env`, verification codes are printed in that terminal.
+
+Then the frontend:
+
 ```bash
 npm install
-npm run dev      # http://localhost:5173 (any non-empty email/password logs in)
+npm run dev      # http://localhost:5173
 npm run build    # type-check + production build into dist/
 npm run lint     # oxlint
 ```
+
+The dev server proxies `/api/*` to `http://127.0.0.1:8000` (prefix stripped), so no CORS setup is needed.
+Set `API_PROXY_TARGET` to proxy to another port, or `VITE_API_BASE_URL` (see `.env.example`) to call a backend directly.
 
 ## Structure
 
@@ -24,31 +38,35 @@ src/
   theme/        tokens.css, the only place colors and fonts are defined
   config/       strings.ts (all UI text), upload.ts (slot labels, file types, max size),
                 company.ts (name length limit), routes.ts
-  auth/         AuthProvider, useAuth, RequireAuth
+  auth/         AuthProvider (session + pending OTP challenge), useAuth, RequireAuth
 ```
 
 ## Connecting the real backend
 
-Screens import data only from `src/services/index.ts`. Replace the bodies of
-`src/services/auth.ts`, `src/services/company.ts` and `src/services/analyses.ts` with real
-API calls that keep the same signatures and throw `ApiError` on failure, then delete
-`src/services/mock/`. No screen needs to change.
+Screens import data only from `src/services/index.ts`.
+
+- `auth.ts` and `company.ts` already call the backend through `http.ts`, which adds the bearer token,
+  turns `{"detail": {"code", ...}}` and 422 errors into `ApiError`, and signs the user out on any 401.
+- `analyses.ts` is still a mock. Replace its bodies with real calls that keep the same signatures, then
+  delete `src/services/mock/`. No screen needs to change.
+- snake_case from the backend is converted to camelCase inside the services; screens never see it.
 
 Analysis and company IDs are opaque strings: the UI displays them as-is and never parses them.
 
 ## Pages
 
-- `/analysis/new`: upload screen. Hidden until the company name is saved on `/profile`.
+- `/register`, `/login`: create an account or sign in; both lead to `/verify`.
+- `/verify`: enter the emailed 6-digit code. The pending challenge is kept in memory only, so a reload returns to `/login`.
+- `/analysis/new`: upload screen.
 - `/analysis/:id`: step progress while running, then the score, group scores, summary and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
 - `/history`: all of the company's analyses.
-- `/profile`: company ID and name, account details, logout.
+- `/profile`: company ID and name (read-only; the backend has no edit endpoint yet), email, logout.
 
 ## Mock behaviour
 
-- Data is kept in memory and in `localStorage`, so it survives reloads.
-- Each signed-in email gets its own company (`CO-0001`, `CO-0002`, …), and only sees that company's analyses.
+- Mock analyses are kept in memory and in `localStorage`, scoped to the real company ID from `/auth/me`.
 - Analysis IDs are `AN-0001`, `AN-0002`, … in creation order.
 - Step 1 (company type check) takes ~3 s, step 2 (file analysis) ~5 s.
-- In development, every page shows a "بيانات تجريبية" banner, and the upload screen shows "محاكاة الرفض (للتجربة)" to make step 1 fail.
+- In development, every page shows a banner saying analyses are mock data, and the upload screen shows "محاكاة الرفض (للتجربة)" to make step 1 fail.
 - To reset, clear the site's localStorage in the browser dev tools.

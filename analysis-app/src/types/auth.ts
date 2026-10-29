@@ -1,9 +1,43 @@
+/** IDs are opaque strings: display them as-is, never parse them. */
+
 export interface User {
-  name: string
+  id: string
   email: string
+  isActive: boolean
+  createdAt: string
 }
 
-export interface Session {
-  token: string
+export interface Company {
+  id: string
+  name: string
+  legalForm: string
+  market: string
+  createdAt: string
+}
+
+export interface Account {
   user: User
+  company: Company
+}
+
+export interface Session extends Account {
+  token: string
+  expiresAt: string
+}
+
+/** "register" activates the account on success; "login" starts a session. */
+export type ChallengePurpose = 'register' | 'login'
+
+/** A pending email code. Kept in memory only. */
+export interface Challenge {
+  challengeId: string
+  maskedEmail: string
+  purpose: ChallengePurpose
+  expiresAt: string
+  resendAvailableAt: string
+}
+
+export interface ResendResult {
+  resendAvailableAt: string
+  expiresAt: string
 }

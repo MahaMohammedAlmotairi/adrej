@@ -1,28 +1,123 @@
-import type { Session, User } from '../types/auth'
-import { ApiError } from './errors'
-import { networkDelay } from './mock/latency'
-import { SESSION_KEY } from './mock/session'
-import { readJson, removeKey, writeJson } from './mock/storage'
+/** Real /auth endpoints. snake_case stays inside this file; callers get camelCase types. */
 
-/** Mock: any non-empty email and password succeed. */
-export async function login(email: string, password: string): Promise<User> {
-  await networkDelay()
-  const trimmed = email.trim()
-  if (!trimmed || !password) throw new ApiError('invalid_credentials')
-  const session: Session = {
-    token: `mock-${Date.now().toString(36)}`,
-    user: { email: trimmed, name: trimmed.split('@')[0] },
-  }
-  writeJson(SESSION_KEY, session)
-  return session.user
+import type { Account, Challenge, Company, ResendResult, Session, User } from '../types/auth'
+import { setCurrentAccount } from './accountCache'
+import { apiRequest } from './http'
+import { clearToken, getToken, setToken } from './tokenStore'
+
+interface UserDto {
+  id: number | string
+  email: string
+  is_active: boolean
+  created_at: string
 }
 
+interface CompanyDto {
+  id: number | string
+  name: string
+  legal_form: string
+  market: string
+  created_at: string
+}
+
+interface MeDto {
+  user: UserDto
+  company: CompanyDto
+}
+
+interface SessionDto extends MeDto {
+  token: string
+  token_type: 'bearer'
+  expires_at: string
+}
+
+interface ChallengeDto {
+  challenge_id: string
+  masked_email: string
+  purpose: 'register' | 'login'
+  expires_at: string
+  resend_available_at: string
+}
+
+interface ResendDto {
+  resend_available_at: string
+  expires_at: string
+}
+
+const toUser = (dto: UserDto): User => ({
+  id: String(dto.id),
+  email: dto.email,
+  isActive: dto.is_active,
+  createdAt: dto.created_at,
+})
+
+const toCompany = (dto: CompanyDto): Company => ({
+  id: String(dto.id),
+  name: dto.name,
+  legalForm: dto.legal_form,
+  market: dto.market,
+  createdAt: dto.created_at,
+})
+
+const toAccount = (dto: MeDto): Account => ({ user: toUser(dto.user), company: toCompany(dto.company) })
+
+const toChallenge = (dto: ChallengeDto): Challenge => ({
+  challengeId: dto.challenge_id,
+  maskedEmail: dto.masked_email,
+  purpose: dto.purpose,
+  expiresAt: dto.expires_at,
+  resendAvailableAt: dto.resend_available_at,
+})
+
+/** Creates an inactive account and emails a verification code. */
+export async function register(email: string, password: string, companyName: string): Promise<Challenge> {
+  const dto = await apiRequest<ChallengeDto>('/auth/register', {
+    method: 'POST',
+    body: { email, password, company_name: companyName },
+  })
+  return toChallenge(dto)
+}
+
+/** Checks the password and emails a code. No session until verifyOtp. */
+export async function login(email: string, password: string): Promise<Challenge> {
+  const dto = await apiRequest<ChallengeDto>('/auth/login', { method: 'POST', body: { email, password } })
+  return toChallenge(dto)
+}
+
+/** Exchanges the emailed code for a session and stores its token. */
+export async function verifyOtp(challengeId: string, code: string): Promise<Session> {
+  const dto = await apiRequest<SessionDto>('/auth/verify-otp', {
+    method: 'POST',
+    body: { challenge_id: challengeId, code },
+  })
+  setToken(dto.token)
+  const session: Session = { ...toAccount(dto), token: dto.token, expiresAt: dto.expires_at }
+  setCurrentAccount(session)
+  return session
+}
+
+export async function resendOtp(challengeId: string): Promise<ResendResult> {
+  const dto = await apiRequest<ResendDto>('/auth/resend-otp', { method: 'POST', body: { challenge_id: challengeId } })
+  return { resendAvailableAt: dto.resend_available_at, expiresAt: dto.expires_at }
+}
+
+/** Ends the session on the backend, then clears the local token even if that call fails. */
 export async function logout(): Promise<void> {
-  await networkDelay()
-  removeKey(SESSION_KEY)
+  try {
+    await apiRequest<void>('/auth/logout', { method: 'POST', auth: true })
+  } finally {
+    clearToken()
+    setCurrentAccount(null)
+  }
 }
 
-/** Restores the signed-in user on page load, or null when signed out. */
-export async function getCurrentUser(): Promise<User | null> {
-  return readJson<Session | null>(SESSION_KEY, null)?.user ?? null
+export async function me(): Promise<Account> {
+  const account = toAccount(await apiRequest<MeDto>('/auth/me', { auth: true }))
+  setCurrentAccount(account)
+  return account
+}
+
+/** True when a token is stored, so the app should restore the session with me(). */
+export function hasStoredSession(): boolean {
+  return getToken() !== null
 }
