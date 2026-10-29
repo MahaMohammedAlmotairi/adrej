@@ -1,0 +1,30 @@
+/*
+ * Design tokens. The only place colors and fonts are defined.
+ * Tailwind's default palette is cleared so components can only use these.
+ */
+@theme {
+  --color-*: initial;
+
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-soft: #eff6ff;
+  --color-on-primary: #ffffff;
+
+  --color-sidebar: #0f1e3d;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-hover: #1a2c52;
+  --color-sidebar-muted: #8a9bb8;
+
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+  --color-overlay: #0f172a;
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
