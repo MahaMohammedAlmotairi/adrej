@@ -3,6 +3,8 @@ export type ResultView = 'result' | 'gaps' | 'recommendations'
 
 export const ROUTES = {
   login: '/login',
+  register: '/register',
+  verify: '/verify',
   home: '/',
   newAnalysis: '/analysis/new',
   analysisPattern: '/analysis/:id',

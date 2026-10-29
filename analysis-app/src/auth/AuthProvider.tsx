@@ -1,37 +1,89 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { getCurrentUser, login, logout } from '../services'
-import type { User } from '../types/auth'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import {
+  ApiError,
+  hasStoredSession,
+  login,
+  logout,
+  me,
+  onUnauthorized,
+  register,
+  resendOtp,
+  verifyOtp,
+} from '../services'
+import type { Account, Challenge } from '../types/auth'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [status, setStatus] = useState<AuthContextValue['status']>('loading')
+interface SessionState {
+  status: AuthContextValue['status']
+  account: Account | null
+  signedOutByUser?: boolean
+}
 
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<SessionState>(() => ({
+    status: hasStoredSession() ? 'loading' : 'ready',
+    account: null,
+  }))
+  const [challenge, setChallenge] = useState<Challenge | null>(null)
+  const [attempt, setAttempt] = useState(0)
+
+  // Restore a stored session on start (and on retry).
   useEffect(() => {
+    if (!hasStoredSession()) return
     let cancelled = false
-    getCurrentUser()
-      .catch(() => null)
-      .then((restored) => {
+    me().then(
+      (account) => !cancelled && setSession({ status: 'ready', account }),
+      (error: unknown) => {
         if (cancelled) return
-        setUser(restored)
-        setStatus('ready')
-      })
+        // A 401 already cleared the token: treat as signed out. Anything else is retryable.
+        const signedOut = error instanceof ApiError && error.code === 'unauthorized'
+        setSession({ status: signedOut ? 'ready' : 'error', account: null })
+      },
+    )
     return () => {
       cancelled = true
     }
+  }, [attempt])
+
+  // Any 401 on an authenticated call signs the user out; RequireAuth then redirects to /login.
+  useEffect(() => onUnauthorized(() => setSession({ status: 'ready', account: null })), [])
+
+  const retry = useCallback(() => {
+    setSession({ status: 'loading', account: null })
+    setAttempt((n) => n + 1)
   }, [])
 
   const value = useMemo<AuthContextValue>(
     () => ({
-      user,
-      status,
-      signIn: async (email, password) => setUser(await login(email, password)),
+      account: session.account,
+      status: session.status,
+      signedOutByUser: Boolean(session.signedOutByUser),
+      retry,
+      challenge,
+      startRegister: async (email, password, companyName) => setChallenge(await register(email, password, companyName)),
+      startLogin: async (email, password) => setChallenge(await login(email, password)),
+      verifyCode: async (code) => {
+        if (!challenge) throw new ApiError('invalid_challenge')
+        const { user, company } = await verifyOtp(challenge.challengeId, code)
+        setSession({ status: 'ready', account: { user, company } })
+        setChallenge(null)
+      },
+      resendCode: async () => {
+        if (!challenge) throw new ApiError('invalid_challenge')
+        const result = await resendOtp(challenge.challengeId)
+        setChallenge((current) => current && { ...current, ...result })
+      },
+      setResendAvailableAt: (iso) => setChallenge((current) => current && { ...current, resendAvailableAt: iso }),
+      clearChallenge: () => setChallenge(null),
       signOut: async () => {
-        await logout()
-        setUser(null)
+        try {
+          await logout()
+        } finally {
+          setSession({ status: 'ready', account: null, signedOutByUser: true })
+        }
       },
     }),
-    [user, status],
+    [session, challenge, retry],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

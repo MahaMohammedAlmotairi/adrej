@@ -1,9 +1,10 @@
 /**
- * The only module screens import for data. Everything behind it is a mock
- * today; to use the real backend, replace the implementations in auth.ts,
- * company.ts and analyses.ts and keep these signatures.
+ * The only module screens import for data. Auth and the company profile use
+ * the real backend; analyses (analyses.ts) are still a mock with the same
+ * signatures the real API will have.
  */
 export { createAnalysis, getAnalysis, getLatestAnalysis, listAnalyses } from './analyses'
-export { getCurrentUser, login, logout } from './auth'
-export { getCompanyProfile, updateCompanyName } from './company'
-export { ApiError, type ApiErrorCode } from './errors'
+export { hasStoredSession, login, logout, me, register, resendOtp, verifyOtp } from './auth'
+export { getCompanyProfile } from './company'
+export { ApiError, type ApiErrorCode, type ApiErrorExtra } from './errors'
+export { onUnauthorized } from './http'

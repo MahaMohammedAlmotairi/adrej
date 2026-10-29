@@ -1,6 +1,6 @@
 import type { Analysis, AnalysisFile, AnalysisUpload, CreateAnalysisOptions } from '../types/analysis'
 import { ApiError } from './errors'
-import { currentCompany } from './mock/companyStore'
+import { getCurrentAccount } from './accountCache'
 import { mockGaps, mockRecommendations, mockResult } from './mock/fixtures'
 import { networkDelay } from './mock/latency'
 import { readJson, writeJson } from './mock/storage'
@@ -49,6 +49,13 @@ function toAnalysis(record: StoredAnalysis, now = Date.now()): Analysis {
     gaps: mockGaps,
     recommendations: mockRecommendations,
   }
+}
+
+/** The real signed-in company (from /auth). The mock scopes analyses to it. */
+function currentCompany() {
+  const account = getCurrentAccount()
+  if (!account) throw new ApiError('unauthorized')
+  return { companyId: account.company.id, companyName: account.company.name }
 }
 
 /** The signed-in company's analyses, newest first. */

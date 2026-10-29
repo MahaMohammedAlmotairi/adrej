@@ -9,8 +9,10 @@ import { HomePage } from './pages/home/HomePage'
 import { LoginPage } from './pages/login/LoginPage'
 import { NewAnalysisPage } from './pages/new-analysis/NewAnalysisPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
+import { RegisterPage } from './pages/register/RegisterPage'
 import { ResultsPage } from './pages/results/ResultsPage'
 import { SettingsPage } from './pages/settings/SettingsPage'
+import { VerifyPage } from './pages/verify/VerifyPage'
 
 export default function App() {
   return (
@@ -18,6 +20,8 @@ export default function App() {
       <AuthProvider>
         <Routes>
           <Route path={ROUTES.login} element={<LoginPage />} />
+          <Route path={ROUTES.register} element={<RegisterPage />} />
+          <Route path={ROUTES.verify} element={<VerifyPage />} />
           <Route
             element={
               <RequireAuth>
