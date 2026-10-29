@@ -15,11 +15,16 @@ import { errorMessage } from '../../utils/errors'
 
 const CODE_LENGTH = 6
 
-/** Errors after which this challenge is dead and the user must log in again. */
+/** Errors after which this challenge is dead and the user must start over, worded per flow. */
 const TERMINAL_ERRORS: Partial<Record<ApiErrorCode, string>> = {
   too_many_attempts: strings.verify.tooManyAttempts,
   invalid_challenge: strings.verify.invalidChallenge,
   resend_limit_reached: strings.verify.resendLimitReached,
+}
+const RESET_TERMINAL_ERRORS: Partial<Record<ApiErrorCode, string>> = {
+  too_many_attempts: strings.verify.resetTooManyAttempts,
+  invalid_challenge: strings.verify.resetInvalidChallenge,
+  resend_limit_reached: strings.verify.resetResendLimitReached,
 }
 
 type Feedback = { tone: 'error' | 'success'; text: string } | null
@@ -48,11 +53,12 @@ export function VerifyPage() {
 
   function handleError(error: unknown) {
     if (error instanceof ApiError) {
-      const terminal = TERMINAL_ERRORS[error.code]
+      const isReset = challenge?.purpose === 'reset'
+      const terminal = (isReset ? RESET_TERMINAL_ERRORS : TERMINAL_ERRORS)[error.code]
       if (terminal) {
         // Clearing the challenge re-renders into the redirect above, carrying this notice.
         setExitNotice(terminal)
-        setExitTarget(challenge?.purpose === 'reset' ? ROUTES.forgotPassword : ROUTES.login)
+        setExitTarget(isReset ? ROUTES.forgotPassword : ROUTES.login)
         clearChallenge()
         return
       }

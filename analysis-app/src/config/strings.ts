@@ -108,6 +108,10 @@ export const strings = {
     tooManyAttempts: 'تجاوزت عدد المحاولات المسموح. سجّل الدخول مرة أخرى.',
     invalidChallenge: 'انتهى طلب التحقق. سجّل الدخول مرة أخرى.',
     resendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. سجّل الدخول مرة أخرى.',
+    // Password reset challenges send the user back to /forgot-password, not /login.
+    resetTooManyAttempts: 'تجاوزت عدد المحاولات المسموح. ابدأ من جديد.',
+    resetInvalidChallenge: 'انتهى طلب التحقق. ابدأ من جديد.',
+    resetResendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. ابدأ من جديد.',
     emailSendFailed: 'تعذر إرسال البريد، حاول مرة أخرى',
     backToLogin: 'العودة لتسجيل الدخول',
   },
