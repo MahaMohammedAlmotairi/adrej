@@ -173,7 +173,7 @@ export const strings = {
   upload: {
     title: 'تحليل جديد',
     subtitle: 'ارفع ملفات الشركة. الملف الأول مطلوب وبقية الملفات اختيارية.',
-    helper: `PDF أو Word، حتى ${MAX_FILE_SIZE_MB}MB`,
+    helper: `PDF فقط، حتى ${MAX_FILE_SIZE_MB}MB`,
     dropPrompt: 'اسحب الملفات هنا أو',
     browse: 'اختر ملفات',
     addMore: 'إضافة ملفات',
@@ -181,7 +181,7 @@ export const strings = {
     removeFile: (name: string) => `إزالة ${name}`,
     uploading: 'جارٍ الرفع…',
     // `name` is the rejected file's name; only that file is skipped, the others are kept.
-    invalidType: (name: string) => `${name}: نوع الملف غير مدعوم. المسموح: PDF أو Word.`,
+    invalidType: (name: string) => `${name}: نوع الملف غير مدعوم. المسموح: PDF فقط.`,
     tooLarge: (name: string) => `${name}: حجم الملف يتجاوز ${MAX_FILE_SIZE_MB}MB، لذلك لم يُضف.`,
     submit: 'ابدأ التحليل',
     submitError: 'تعذّر بدء التحليل. حاول مرة أخرى.',

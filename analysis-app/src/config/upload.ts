@@ -14,14 +14,9 @@ export const UPLOAD_SLOTS: UploadSlotConfig[] = [
   { id: 'file-6', label: 'الملف 6', required: false },
 ]
 
-/** Each accepted extension with the MIME types browsers report for it. */
+/** Each accepted extension with the MIME types browsers report for it. PDF only, matching the backend. */
 export const ACCEPTED_FILE_TYPES: { extension: string; mimeTypes: string[] }[] = [
   { extension: '.pdf', mimeTypes: ['application/pdf'] },
-  { extension: '.doc', mimeTypes: ['application/msword'] },
-  {
-    extension: '.docx',
-    mimeTypes: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
-  },
 ]
 
 /** Per-file limit. The single place to change it on the frontend; keep it equal to the backend's MAX_UPLOAD_MB. */
