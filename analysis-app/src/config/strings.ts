@@ -3,7 +3,7 @@ import { MAX_FILE_SIZE_MB } from './upload'
 
 /** All user-facing text. Components read from here, never hardcode strings. */
 export const strings = {
-  appName: 'Adrej',
+  appName: 'أدرِج',
   appTagline: 'تقييم الجاهزية للطرح العام',
   devBanner: 'بيانات التحليلات تجريبية — غير مرتبطة بالخادم',
 
@@ -134,7 +134,7 @@ export const strings = {
     },
     getStarted: 'ابدأ الآن',
     heroTitle: 'اعرف إن كانت شركتك جاهزة للطرح العام',
-    heroText: 'يقيّم Adrej جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك بالضبط ما يجب إصلاحه قبل الإدراج.',
+    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك بالضبط ما يجب إصلاحه قبل الإدراج.',
     servicesTitle: 'خدماتنا',
     services: [
       {
@@ -152,8 +152,11 @@ export const strings = {
     ],
     aboutTitle: 'من نحن',
     aboutText:
-      'Adrej مشروع تخرج (CPIT 499) يساعد الشركات على معرفة موقعها قبل الطرح العام الأولي، فيحوّل قائمة طويلة من متطلبات الإدراج إلى درجة واضحة وخطة عملية.',
-    footer: (year: number) => `© ${year} Adrej`,
+      'أدرِج مشروع تخرج (CPIT 499) يساعد الشركات على معرفة موقعها قبل الطرح العام الأولي، فيحوّل قائمة طويلة من متطلبات الإدراج إلى درجة واضحة وخطة عملية.',
+    // The footer stays in English, so it has its own brand name instead of appName.
+    footerBrand: 'Adrej',
+    footerCopyright: (year: number, brand: string) => `© ${year} ${brand}`,
+    footerCredits: 'Graduation Project 2027 · Maha - Raghad - Duha - Rifal',
   },
 
   home: {

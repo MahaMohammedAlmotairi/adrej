@@ -96,8 +96,14 @@ export function LandingPage() {
         <p className="max-w-[40rem] text-[1.05rem] leading-relaxed text-muted">{strings.landing.aboutText}</p>
       </section>
 
-      <footer className={`bg-sidebar py-6 text-sm text-on-primary/70 ${PAGE_X}`}>
-        <bdi>{strings.landing.footer(CURRENT_YEAR)}</bdi>
+      {/* English lines inside <bdi> keep their left-to-right order in the RTL page. */}
+      <footer className={`flex flex-col gap-1 bg-sidebar py-6 text-sm text-on-primary/70 ${PAGE_X}`}>
+        <p>
+          <bdi>{strings.landing.footerCopyright(CURRENT_YEAR, strings.landing.footerBrand)}</bdi>
+        </p>
+        <p>
+          <bdi>{strings.landing.footerCredits}</bdi>
+        </p>
       </footer>
     </div>
   )
