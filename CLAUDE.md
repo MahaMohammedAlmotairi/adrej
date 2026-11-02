@@ -17,7 +17,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Codebase
 
-- `backend/` — FastAPI backend (`app/`), scripts (`scripts/`), and the checklist used by the code (`data/Adrej_CMA_Readiness_Checklist_with_evidence.xlsx`).
+- `backend/` — FastAPI backend (`app/`), scripts (`scripts/`), and the checklist used by the code (`data/Adrej_CMA_Readiness_Checklist_v6.xlsx`).
 
 ### Backend commands (run from `backend/`)
 
@@ -51,8 +51,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Checklist file
 
-- The checklist is now "Adrej_CMA_Readiness_Checklist_with_evidence.xlsx" (264 items).
-- Column I "evidence_document" maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
+- The checklist is now "Adrej_CMA_Readiness_Checklist_v6.xlsx" (282 items: 264 ROSCO items + 15 Listing Rules / Governance additions + 3 Part 7 policy checks). It is the single source of truth: edit the Excel, then re-run the import script.
+- Column "evidence_document" maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
+- Column "evaluated_by" decides who evaluates each item: MODEL (AI evaluator), DOC (is the document uploaded?), CODE (rule engine compares a company profile value), INFO (not scored).
 
 ### Items excluded from scoring
 

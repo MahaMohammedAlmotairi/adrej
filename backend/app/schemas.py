@@ -41,15 +41,29 @@ class DocumentOut(BaseModel):
 class DocumentUploadOut(DocumentOut):
     warning: str | None = None
 
-
 class RequirementOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     checklist_id: str
     source_article: str | None
+    source_article_2026: str | None
+    paragraph: str | None
     chapter: str | None
     condition_text: str | None
     category: str | None
     special_handling: str | None
     evidence_document: str | None
     evidence_note: str | None
+    evaluated_by: str
+    score_group: str | None
+    is_critical: bool
+    required_at: str | None
+    applies_if: str | None
+    parent_check: str | None
+    profile_field: str | None
+    operator: str | None
+    expected_value: float | None
+    default_gap: str | None
+    default_recommendation: str | None
+    guidance: str | None
+    review_status: str | None

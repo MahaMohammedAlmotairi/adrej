@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text 
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
@@ -50,12 +50,14 @@ class Company(Base):
 
 
 class Requirement(Base):
-    """One atomic item from the CMA readiness checklist."""
+    """One atomic item from the CMA readiness checklist (v6)."""
 
     __tablename__ = "requirements"
 
     checklist_id: Mapped[str] = mapped_column(String(20), primary_key=True)
     source_article: Mapped[str | None] = mapped_column(Text)
+    source_article_2026: Mapped[str | None] = mapped_column(Text)
+    paragraph: Mapped[str | None] = mapped_column(String(50))
     chapter: Mapped[str | None] = mapped_column(Text)
     condition_text: Mapped[str | None] = mapped_column(Text)
     category: Mapped[str | None] = mapped_column(String(255))
@@ -63,6 +65,24 @@ class Requirement(Base):
     evidence_document: Mapped[str | None] = mapped_column(String(255), index=True)
     evidence_note: Mapped[str | None] = mapped_column(Text)
 
+    # Who evaluates the item: MODEL, DOC, CODE, or INFO (not scored).
+    evaluated_by: Mapped[str] = mapped_column(String(10), index=True)
+    score_group: Mapped[str | None] = mapped_column(String(30))
+    is_critical: Mapped[bool] = mapped_column(Boolean, default=False)
+    required_at: Mapped[str | None] = mapped_column(String(30))
+    applies_if: Mapped[str | None] = mapped_column(String(50))
+    parent_check: Mapped[str | None] = mapped_column(String(20))
+
+    # CODE items only: compare a company profile field with a threshold.
+    profile_field: Mapped[str | None] = mapped_column(String(50))
+    operator: Mapped[str | None] = mapped_column(String(30))
+    expected_value: Mapped[float | None] = mapped_column(Float)
+    default_gap: Mapped[str | None] = mapped_column(Text)
+    default_recommendation: Mapped[str | None] = mapped_column(Text)
+
+    # MODEL items only: checking steps passed to the AI evaluator.
+    guidance: Mapped[str | None] = mapped_column(Text)
+    review_status: Mapped[str | None] = mapped_column(String(20))
 
 class Document(Base):
     __tablename__ = "documents"

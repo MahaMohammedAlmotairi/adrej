@@ -1,4 +1,4 @@
-"""Load the CMA readiness checklist into the requirements table.
+"""Load the CMA readiness checklist (v6) into the requirements table.
 
 Run from the backend/ folder:
     python -m scripts.import_checklist
@@ -14,21 +14,38 @@ import pandas as pd
 from app.database import BACKEND_DIR, SessionLocal, init_db
 from app.models import Requirement
 
-CHECKLIST_PATH = BACKEND_DIR / "data" / "Adrej_CMA_Readiness_Checklist_with_evidence.xlsx"
+CHECKLIST_PATH = BACKEND_DIR / "data" / "Adrej_CMA_Readiness_Checklist_v6.xlsx"
 SHEET_NAME = "Readiness Checklist"
-EXPECTED_COUNT = 264
+EXPECTED_COUNT = 282
 
-# Excel header -> Requirement column. The template columns "Status" and
-# "Notes / Evidence" are intentionally not imported.
+EVALUATED_BY_VALUES = {"MODEL", "DOC", "CODE", "INFO"}
+
+# Excel header -> Requirement column. Team-only columns (decision_note,
+# condition_text_2024, change_2026, reference_change_2026) are not imported.
 COLUMN_MAP = {
     "Checklist ID": "checklist_id",
     "Source Article": "source_article",
+    "source_article_2026": "source_article_2026",
+    "paragraph": "paragraph",
     "Chapter": "chapter",
     "Condition Text": "condition_text",
     "Category": "category",
     "Special Handling": "special_handling",
     "evidence_document": "evidence_document",
     "evidence_note": "evidence_note",
+    "evaluated_by": "evaluated_by",
+    "score_group": "score_group",
+    "is_critical": "is_critical",
+    "required_at": "required_at",
+    "applies_if": "applies_if",
+    "parent_check": "parent_check",
+    "field": "profile_field",
+    "operator": "operator",
+    "expected_value": "expected_value",
+    "default_gap": "default_gap",
+    "default_recommendation": "default_recommendation",
+    "guidance": "guidance",
+    "review_status": "review_status",
 }
 
 
@@ -38,6 +55,25 @@ def clean(value):
         return None
     value = str(value).strip()
     return value or None
+
+
+def convert_types(row: dict) -> dict:
+    """Turn the text read from Excel into the right types and check the values."""
+    item = row["checklist_id"]
+
+    if row["evaluated_by"] not in EVALUATED_BY_VALUES:
+        sys.exit(f"{item}: evaluated_by must be one of {sorted(EVALUATED_BY_VALUES)}, got {row['evaluated_by']!r}")
+
+    row["is_critical"] = row["is_critical"] in ("1", "1.0")
+
+    if row["expected_value"] is not None:
+        row["expected_value"] = float(row["expected_value"])
+
+    if row["evaluated_by"] == "CODE":
+        missing = [k for k in ("profile_field", "operator", "expected_value") if row[k] is None]
+        if missing:
+            sys.exit(f"{item}: CODE items need {missing}")
+    return row
 
 
 def load_rows() -> list[dict]:
@@ -55,7 +91,7 @@ def load_rows() -> list[dict]:
     duplicates = sorted({i for i in ids if ids.count(i) > 1})
     if duplicates:
         sys.exit(f"Duplicate checklist IDs in the sheet: {duplicates}")
-    return rows
+    return [convert_types(row) for row in rows]
 
 
 def main() -> None:
