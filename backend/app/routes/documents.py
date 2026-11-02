@@ -7,43 +7,49 @@ from app.models import Company, Document
 from app.routes.companies import get_company_or_404
 from app.schemas import DocumentOut, DocumentUploadOut
 from app.services import documents as document_service
-from app.services.storage import MAX_UPLOAD_BYTES, FileTooLargeError
+from app.services.storage import MAX_UPLOAD_MB, FileTooLargeError
 
 router = APIRouter(prefix="/companies/{company_id}/documents", tags=["documents"])
 
 
-@router.post("", response_model=DocumentUploadOut, status_code=status.HTTP_201_CREATED)
-async def upload_document(
+@router.post("", response_model=list[DocumentUploadOut], status_code=status.HTTP_201_CREATED)
+async def upload_documents(
     document_type: str = Form(...),
-    file: UploadFile = File(...),
+    # Repeat the "file" field to send several files for the same document type.
+    file: list[UploadFile] = File(...),
     company: Company = Depends(get_company_or_404),
     db: Session = Depends(get_db),
-) -> DocumentUploadOut:
-    """Upload a PDF, extract its text, and store it for the company."""
+) -> list[DocumentUploadOut]:
+    """Upload one or more PDFs of the same document type, extract their text, and store them.
+
+    All or nothing: if any file is rejected, none are saved.
+    """
     try:
-        result = await document_service.upload_document(db, company.id, document_type, file)
+        results = await document_service.upload_documents(db, company.id, document_type, file)
     except document_service.InvalidDocumentTypeError:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Unknown document_type '{document_type}'. See GET /document-types.",
         )
-    except document_service.InvalidFileError as exc:
+    except (document_service.InvalidFileError, document_service.TooManyFilesError) as exc:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
-    except FileTooLargeError:
+    except FileTooLargeError as exc:
         raise HTTPException(
             status_code=status.HTTP_413_CONTENT_TOO_LARGE,
-            detail=f"File exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit.",
+            detail=f"'{exc.args[0]}' exceeds the {MAX_UPLOAD_MB} MB limit.",
         )
 
-    document = result.document
-    return DocumentUploadOut(
-        id=document.id,
-        document_type=document.document_type,
-        original_name=document.original_name,
-        uploaded_at=document.uploaded_at,
-        text_length=len(document.extracted_text or ""),
-        warning=result.warning,
-    )
+    return [
+        DocumentUploadOut(
+            id=result.document.id,
+            document_type=result.document.document_type,
+            original_name=result.document.original_name,
+            uploaded_at=result.document.uploaded_at,
+            text_length=len(result.document.extracted_text or ""),
+            warning=result.warning,
+        )
+        for result in results
+    ]
 
 
 @router.get("", response_model=list[DocumentOut])
