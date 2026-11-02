@@ -16,10 +16,10 @@ logger = logging.getLogger(__name__)
 
 SMTP_TIMEOUT_SECONDS = 15
 
-OTP_SUBJECT = "رمز التحقق - Adrej"
+OTP_SUBJECT = "رمز التحقق - أدرِج"
 OTP_BODY = "رمز التحقق الخاص بك هو: {code} — صالح لمدة {minutes} دقائق. إذا لم تطلب هذا الرمز فتجاهل الرسالة."
 
-RESET_SUBJECT = "إعادة تعيين كلمة المرور - Adrej"
+RESET_SUBJECT = "إعادة تعيين كلمة المرور - أدرِج"
 RESET_BODY = (
     "رمز إعادة تعيين كلمة المرور هو: {code} — صالح لمدة {minutes} دقائق. "
     "إذا لم تطلب ذلك فتجاهل الرسالة، وكلمة مرورك الحالية لم تتغير."
