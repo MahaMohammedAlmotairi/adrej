@@ -7,7 +7,10 @@ export const ROUTES = {
   verify: '/verify',
   forgotPassword: '/forgot-password',
   resetPassword: '/reset-password',
-  home: '/',
+  /** Public landing page. */
+  landing: '/',
+  /** Signed-in home (dashboard). */
+  home: '/dashboard',
   newAnalysis: '/analysis/new',
   analysisPattern: '/analysis/:id',
   analysis: (id: string) => `/analysis/${encodeURIComponent(id)}`,

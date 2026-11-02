@@ -7,6 +7,7 @@ import { AnalysisPage } from './pages/analysis/AnalysisPage'
 import { ForgotPasswordPage } from './pages/forgot-password/ForgotPasswordPage'
 import { HistoryPage } from './pages/history/HistoryPage'
 import { HomePage } from './pages/home/HomePage'
+import { LandingPage } from './pages/landing/LandingPage'
 import { LoginPage } from './pages/login/LoginPage'
 import { NewAnalysisPage } from './pages/new-analysis/NewAnalysisPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
@@ -21,6 +22,7 @@ export default function App() {
     <BrowserRouter>
       <AuthProvider>
         <Routes>
+          <Route path={ROUTES.landing} element={<LandingPage />} />
           <Route path={ROUTES.login} element={<LoginPage />} />
           <Route path={ROUTES.register} element={<RegisterPage />} />
           <Route path={ROUTES.verify} element={<VerifyPage />} />
