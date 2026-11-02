@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text 
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
@@ -43,6 +43,15 @@ class Company(Base):
     name: Mapped[str] = mapped_column(String(255))
     legal_form: Mapped[str] = mapped_column(String(50), default="LLC")
     market: Mapped[str] = mapped_column(String(50), default="Main")
+
+    # Planned offering values typed by the company (used by CODE rules).
+    expected_market_value: Mapped[float | None] = mapped_column(Float)
+    public_ownership_percentage: Mapped[float | None] = mapped_column(Float)
+
+    # Yes/no answers that decide whether conditional requirements apply (applies_if).
+    has_employee_share_plan: Mapped[bool] = mapped_column(Boolean, default=False)
+    has_material_restructuring: Mapped[bool] = mapped_column(Boolean, default=False)
+
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     documents: Mapped[list["Document"]] = relationship(back_populates="company")
@@ -83,6 +92,7 @@ class Requirement(Base):
     # MODEL items only: checking steps passed to the AI evaluator.
     guidance: Mapped[str | None] = mapped_column(Text)
     review_status: Mapped[str | None] = mapped_column(String(20))
+
 
 class Document(Base):
     __tablename__ = "documents"

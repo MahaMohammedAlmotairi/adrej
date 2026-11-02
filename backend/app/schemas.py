@@ -1,6 +1,8 @@
+
 """Pydantic models that define the API response shapes."""
 
 from datetime import datetime
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -14,8 +16,12 @@ class CompanyCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     name: str = Field(min_length=1, max_length=255)
-    legal_form: str = Field(default="LLC", min_length=1, max_length=50)
-    market: str = Field(default="Main", min_length=1, max_length=50)
+    legal_form: Literal["LLC", "JSC"] = "LLC"
+    market: Literal["Main"] = "Main"
+    expected_market_value: float | None = Field(default=None, ge=0)
+    public_ownership_percentage: float | None = Field(default=None, ge=0, le=100)
+    has_employee_share_plan: bool = False
+    has_material_restructuring: bool = False
 
 
 class CompanyOut(BaseModel):
@@ -25,6 +31,10 @@ class CompanyOut(BaseModel):
     name: str
     legal_form: str
     market: str
+    expected_market_value: float | None
+    public_ownership_percentage: float | None
+    has_employee_share_plan: bool
+    has_material_restructuring: bool
     created_at: datetime
 
 
@@ -40,6 +50,7 @@ class DocumentOut(BaseModel):
 
 class DocumentUploadOut(DocumentOut):
     warning: str | None = None
+
 
 class RequirementOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
