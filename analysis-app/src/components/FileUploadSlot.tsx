@@ -1,4 +1,4 @@
-import { AlertCircle, FileText, RefreshCw, Trash2, UploadCloud } from 'lucide-react'
+import { AlertCircle, FileText, Plus, Trash2, UploadCloud } from 'lucide-react'
 import { useId, useRef, useState, type DragEvent } from 'react'
 import { strings } from '../config/strings'
 import { cn } from '../utils/cn'
@@ -8,18 +8,26 @@ import { Spinner } from './Spinner'
 
 export type UploadSlotState = 'empty' | 'uploading' | 'uploaded' | 'error'
 
+/** One accepted file shown in a slot. `key` must be unique within the slot. */
+export interface SlotFile {
+  key: string
+  name: string
+  size: number
+}
+
 interface FileUploadSlotProps {
   label: string
   required?: boolean
   helperText?: string
   state: UploadSlotState
-  fileName?: string
-  fileSize?: number
-  error?: string
+  files: SlotFile[]
+  /** Messages for files rejected in the last selection, one per file. */
+  errors?: string[]
   accept?: string
   disabled?: boolean
-  onSelect: (file: File) => void
-  onRemove: () => void
+  /** Every file picked or dropped in one go; the parent validates each one. */
+  onSelect: (files: File[]) => void
+  onRemove: (key: string) => void
 }
 
 export function FileUploadSlot({
@@ -27,9 +35,8 @@ export function FileUploadSlot({
   required = false,
   helperText,
   state,
-  fileName,
-  fileSize,
-  error,
+  files,
+  errors = [],
   accept,
   disabled = false,
   onSelect,
@@ -49,8 +56,8 @@ export function FileUploadSlot({
     event.preventDefault()
     setDragging(false)
     if (locked) return
-    const file = event.dataTransfer.files[0]
-    if (file) onSelect(file)
+    const dropped = Array.from(event.dataTransfer.files)
+    if (dropped.length > 0) onSelect(dropped)
   }
 
   function handleDragOver(event: DragEvent) {
@@ -58,7 +65,7 @@ export function FileUploadSlot({
     if (!locked) setDragging(true)
   }
 
-  const hasFile = state === 'uploaded' || state === 'uploading'
+  const hasFiles = files.length > 0
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -75,13 +82,14 @@ export function FileUploadSlot({
         ref={inputRef}
         type="file"
         accept={accept}
+        multiple
         className="hidden"
         tabIndex={-1}
         aria-hidden
         onChange={(event) => {
-          const file = event.target.files?.[0]
-          if (file) onSelect(file)
-          // Reset so choosing the same file again still fires onChange.
+          const picked = Array.from(event.target.files ?? [])
+          if (picked.length > 0) onSelect(picked)
+          // Reset so choosing the same files again still fires onChange.
           event.target.value = ''
         }}
       />
@@ -92,7 +100,7 @@ export function FileUploadSlot({
         onDrop={handleDrop}
         className={cn(
           'rounded-xl border-2 transition-colors',
-          hasFile ? 'border-solid' : 'border-dashed',
+          hasFiles ? 'border-solid' : 'border-dashed',
           dragging
             ? 'border-primary bg-primary-soft'
             : state === 'error'
@@ -102,41 +110,53 @@ export function FileUploadSlot({
                 : 'border-border bg-surface hover:border-primary',
         )}
       >
-        {hasFile ? (
-          <div className="flex flex-wrap items-center gap-3 p-4">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
-              {state === 'uploading' ? <Spinner className="size-5" /> : <FileText aria-hidden className="size-5" />}
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-text" dir="auto" title={fileName}>
-                {fileName}
-              </p>
-              <p className="text-xs text-muted">
-                {state === 'uploading' ? strings.upload.uploading : fileSize !== undefined && formatFileSize(fileSize)}
-              </p>
-            </div>
+        {hasFiles ? (
+          <div className="flex flex-col p-2">
+            <ul className="flex flex-col">
+              {files.map((file) => (
+                <li key={file.key} className="flex flex-wrap items-center gap-3 rounded-lg p-2">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
+                    {state === 'uploading' ? (
+                      <Spinner className="size-5" />
+                    ) : (
+                      <FileText aria-hidden className="size-5" />
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-text" dir="auto" title={file.name}>
+                      {file.name}
+                    </p>
+                    <p className="text-xs text-muted">
+                      {state === 'uploading' ? strings.upload.uploading : formatFileSize(file.size)}
+                    </p>
+                  </div>
+                  {state === 'uploaded' && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="text-danger hover:bg-danger/10"
+                      icon={<Trash2 aria-hidden className="size-4" />}
+                      aria-label={strings.upload.removeFile(file.name)}
+                      onClick={() => onRemove(file.key)}
+                      disabled={disabled}
+                    >
+                      {strings.upload.remove}
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ul>
             {state === 'uploaded' && (
-              <div className="flex gap-1">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  icon={<RefreshCw aria-hidden className="size-4" />}
-                  onClick={browse}
-                  disabled={disabled}
-                >
-                  {strings.upload.replace}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="text-danger hover:bg-danger/10"
-                  icon={<Trash2 aria-hidden className="size-4" />}
-                  onClick={onRemove}
-                  disabled={disabled}
-                >
-                  {strings.upload.remove}
-                </Button>
-              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon={<Plus aria-hidden className="size-4" />}
+                onClick={browse}
+                disabled={disabled}
+                className="m-2 self-start"
+              >
+                {strings.upload.addMore}
+              </Button>
             )}
           </div>
         ) : (
@@ -160,11 +180,11 @@ export function FileUploadSlot({
         )}
       </div>
 
-      {state === 'error' && error && (
-        <p role="alert" className="text-sm text-danger">
+      {errors.map((error, index) => (
+        <p key={index} role="alert" className="text-sm text-danger">
           {error}
         </p>
-      )}
+      ))}
       {helperText && (
         <p id={helperId} className="text-xs text-muted">
           {helperText}

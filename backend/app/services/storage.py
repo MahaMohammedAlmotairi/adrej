@@ -8,7 +8,9 @@ from fastapi import UploadFile
 from app.database import BACKEND_DIR
 
 UPLOAD_DIR = BACKEND_DIR / "uploads"
-MAX_UPLOAD_BYTES = 20 * 1024 * 1024  # 20 MB
+# Per-file upload limit. The single place to change it on the backend.
+MAX_UPLOAD_MB = 50
+MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 CHUNK_SIZE = 1024 * 1024
 
 
