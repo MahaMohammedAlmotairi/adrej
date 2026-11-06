@@ -1,4 +1,3 @@
-
 """Pydantic models that define the API response shapes."""
 
 from datetime import datetime
