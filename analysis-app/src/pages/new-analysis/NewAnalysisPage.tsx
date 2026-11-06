@@ -59,7 +59,10 @@ function addFiles(slot: SlotValue, incoming: File[]): SlotValue {
   return { files, errors }
 }
 
-/** Upload screen. Analyses can only start once the company profile has a name. */
+/**
+ * Upload screen. The page needs a company name to show the form at all; starting
+ * the analysis also needs a complete profile (checked when the user submits).
+ */
 export function NewAnalysisPage() {
   const navigate = useNavigate()
   const company = useAsync(getCompanyProfile)
@@ -75,7 +78,7 @@ export function NewAnalysisPage() {
       )}
       {company.status === 'success' &&
         (company.data.companyName ? (
-          <UploadForm />
+          <UploadForm profileComplete={company.data.profileComplete} />
         ) : (
           <Card>
             <EmptyState
@@ -90,11 +93,12 @@ export function NewAnalysisPage() {
   )
 }
 
-function UploadForm() {
+function UploadForm({ profileComplete }: { profileComplete: boolean }) {
   const navigate = useNavigate()
   const [slots, setSlots] = useState<Record<string, SlotValue>>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [showProfileRequired, setShowProfileRequired] = useState(false)
   const [simulateRejection, setSimulateRejection] = useState(false)
 
   const canSubmit =
@@ -120,6 +124,11 @@ function UploadForm() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (!canSubmit) return
+    // profile_complete comes from the backend; the rule itself is not repeated here.
+    if (!profileComplete) {
+      setShowProfileRequired(true)
+      return
+    }
     const uploads: AnalysisUpload[] = UPLOAD_SLOTS.flatMap((slot) =>
       (slots[slot.id]?.files ?? []).map((file) => ({ slotId: slot.id, file })),
     )
@@ -170,6 +179,17 @@ function UploadForm() {
               />
               {strings.upload.simulateRejection}
             </label>
+          )}
+          {showProfileRequired && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger"
+            >
+              <span>{strings.upload.profileIncomplete}</span>
+              <Button variant="secondary" size="sm" to={ROUTES.profile}>
+                {strings.upload.goToProfile}
+              </Button>
+            </div>
           )}
           {submitError && (
             <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">

@@ -1,3 +1,5 @@
+import type { ProfileAnswers, ProfileStatus } from './company'
+
 /** IDs are opaque strings: display them as-is, never parse them. */
 
 export interface User {
@@ -7,11 +9,9 @@ export interface User {
   createdAt: string
 }
 
-export interface Company {
+export interface Company extends ProfileAnswers, ProfileStatus {
   id: string
   name: string
-  legalForm: string
-  market: string
   createdAt: string
 }
 

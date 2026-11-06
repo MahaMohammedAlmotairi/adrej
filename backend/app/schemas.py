@@ -1,8 +1,31 @@
 """Pydantic models that define the API response shapes."""
 
-from datetime import datetime
+from datetime import date, datetime, timedelta, timezone
+from decimal import Decimal
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, ValidationInfo, field_validator
+from pydantic_core import PydanticCustomError
+
+from app.models import LegalForm, Market
+
+# Saudi Arabia is UTC+3 all year (no daylight saving), so a fixed offset is exact
+# and avoids needing the tzdata package on Windows.
+RIYADH_TZ = timezone(timedelta(hours=3))
+
+# Largest value a SQLite INTEGER / BigInteger column can hold.
+BIGINT_MAX = 2**63 - 1
+
+# Percentages are sent to the frontend as JSON numbers, not Pydantic's default decimal strings.
+Percent = Annotated[
+    Decimal,
+    Field(ge=0, le=100, max_digits=5, decimal_places=2),
+    PlainSerializer(float, return_type=float, when_used="json"),
+]
+
+
+def today_in_riyadh() -> date:
+    return datetime.now(RIYADH_TZ).date()
 
 
 class HealthOut(BaseModel):
@@ -14,8 +37,40 @@ class CompanyCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True)
 
     name: str = Field(min_length=1, max_length=255)
-    legal_form: str = Field(default="LLC", min_length=1, max_length=50)
-    market: str = Field(default="Main", min_length=1, max_length=50)
+    legal_form: LegalForm | None = None
+    market: Market | None = None
+
+
+class CompanyProfileUpdate(BaseModel):
+    """The IPO readiness questions on the profile page (PUT /profile replaces all of them).
+
+    Every field may be null so a partly answered profile can be saved; whether the
+    profile is complete is reported separately by CompanyOut.profile_complete.
+    """
+
+    legal_form: LegalForm | None = None
+    market: Market | None = None
+    expected_market_value: int | None = Field(default=None, ge=0, le=BIGINT_MAX)
+    public_ownership_percentage: Percent | None = None
+    has_employee_share_plan: bool | None = None
+    has_material_restructuring: bool | None = None
+    # Declared after has_material_restructuring so its validator can read that answer;
+    # validate_default makes the "required when true" check run when it is omitted.
+    material_restructuring_completed_on: date | None = Field(default=None, validate_default=True)
+
+    @field_validator("material_restructuring_completed_on")
+    @classmethod
+    def check_restructuring_date(cls, value: date | None, info: ValidationInfo) -> date | None:
+        if info.data.get("has_material_restructuring") is not True:
+            # No restructuring (or not answered yet): a completion date makes no sense, so drop it.
+            return None
+        if value is None:
+            raise PydanticCustomError(
+                "restructuring_date_required", "Required when has_material_restructuring is true."
+            )
+        if value > today_in_riyadh():
+            raise PydanticCustomError("date_in_future", "The date must not be in the future.")
+        return value
 
 
 class CompanyOut(BaseModel):
@@ -23,9 +78,17 @@ class CompanyOut(BaseModel):
 
     id: int
     name: str
-    legal_form: str
-    market: str
+    legal_form: LegalForm | None
+    market: Market | None
+    expected_market_value: int | None
+    public_ownership_percentage: Percent | None
+    has_employee_share_plan: bool | None
+    has_material_restructuring: bool | None
+    material_restructuring_completed_on: date | None
     created_at: datetime
+    # Computed by Company.missing_profile_fields; analyses may only start when complete.
+    profile_complete: bool
+    missing_fields: list[str] = Field(validation_alias="missing_profile_fields")
 
 
 class DocumentOut(BaseModel):

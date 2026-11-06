@@ -1,5 +1,5 @@
 import { Eye, EyeOff } from 'lucide-react'
-import { useId, useState, type ComponentProps } from 'react'
+import { useId, useState, type ComponentProps, type ReactNode } from 'react'
 import { strings } from '../config/strings'
 import { cn } from '../utils/cn'
 
@@ -8,13 +8,18 @@ interface InputProps extends ComponentProps<'input'> {
   error?: string
   /** Guidance shown under the field while there is no error. */
   hint?: string
+  /** Explanation shown under the label at all times, even when there is an error. */
+  description?: ReactNode
 }
 
-export function Input({ label, error, hint, type = 'text', id, dir, className, ...rest }: InputProps) {
+export function Input({ label, error, hint, description, type = 'text', id, dir, className, ...rest }: InputProps) {
   const generatedId = useId()
   const inputId = id ?? generatedId
   const errorId = `${inputId}-error`
   const hintId = `${inputId}-hint`
+  const descriptionId = `${inputId}-description`
+  const describedBy =
+    [description && descriptionId, error ? errorId : hint && hintId].filter(Boolean).join(' ') || undefined
   const isPassword = type === 'password'
   const [visible, setVisible] = useState(false)
 
@@ -23,6 +28,11 @@ export function Input({ label, error, hint, type = 'text', id, dir, className, .
       <label htmlFor={inputId} className="text-sm font-medium text-text">
         {label}
       </label>
+      {description && (
+        <div id={descriptionId} className="text-xs leading-relaxed text-muted">
+          {description}
+        </div>
+      )}
       {/* Same direction as the input, so the show/hide button sits on the side its padding reserves. */}
       <div className="relative" dir={dir}>
         <input
@@ -30,7 +40,7 @@ export function Input({ label, error, hint, type = 'text', id, dir, className, .
           dir={dir}
           type={isPassword && visible ? 'text' : type}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : hint ? hintId : undefined}
+          aria-describedby={describedBy}
           className={cn(
             'h-10 w-full rounded-lg border bg-surface px-3 text-sm text-text transition-colors',
             'placeholder:text-muted focus:outline-2 focus:-outline-offset-1',

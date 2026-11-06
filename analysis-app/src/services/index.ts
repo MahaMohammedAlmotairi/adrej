@@ -16,6 +16,6 @@ export {
   verifyOtp,
   verifyResetCode,
 } from './auth'
-export { getCompanyProfile } from './company'
+export { getCompanyProfile, updateCompanyProfile } from './company'
 export { ApiError, type ApiErrorCode, type ApiErrorExtra } from './errors'
 export { onUnauthorized } from './http'

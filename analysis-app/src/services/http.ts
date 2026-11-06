@@ -16,7 +16,7 @@ export function onUnauthorized(listener: UnauthorizedListener): () => void {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST'
+  method?: 'GET' | 'POST' | 'PUT'
   body?: unknown
   /** Attach the stored token. 401s on these requests sign the user out. */
   auth?: boolean
