@@ -94,57 +94,87 @@ DOCTYPE = {"CHK-047": "financial_statements", "CHK-048": "financial_statements",
            "CG-08": "governance_documents", "CG-09": "governance_documents", "CG-10": "governance_documents", "CHK-021": "corporate_approvals",
            "POL-01": "disclosure_and_insider_policies", "POL-02": "disclosure_and_insider_policies", "POL-03": "ownership_records"}
 
-# (test id, checklist id, kind, pages fed, expected, evidence page, quote, why)
+# Pages fed are given as (document, texts): every page of that document that contains one of the texts,
+# or the whole document when texts is None. Page numbers are then looked up in the generated data room.
+FS25, FS24, FS23 = "03a_audited_financial_statements_2025", "03b_audited_financial_statements_2024", "03c_audited_financial_statements_2023"
+REPORT = ["Our opinion"]
+NOTE1 = ["1. Corporate information"]
+
+# (test id, checklist id, kind, pages fed, expected, quote, why). The evidence page is the fed page that holds the quote.
 CASES = [
-    ("T01", "CHK-047", "positive", [3, 7], "Met", 7, "Since its establishment in 2012 the Company has been engaged in the manufacture of upholstered furniture",
+    ("T01", "CHK-047", "positive", [(FS25, REPORT + NOTE1)], "Met",
+     "Since its establishment in 2012 the Company has been engaged in the manufacture of upholstered furniture",
      "Same activity since 2012; note 1 says no change in principal activity."),
-    ("T02", "CHK-048", "positive", [3, 4, 5, 7], "Met", 3, "endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)",
-     "Audit opinions for FY2023, FY2024 and FY2025 under IFRS as endorsed in KSA / SOCPA."),
-    ("T03", "CHK-049", "negative", [3, 8, 15], "Not Met", 8, "These management accounts have not been audited or reviewed by the Company's external auditor.",
+    ("T02", "CHK-048", "positive", [(FS25, REPORT), (FS24, REPORT), (FS23, REPORT)], "Met",
+     "in accordance with International Financial Reporting Standards, that are endorsed in the Kingdom of Saudi Arabia",
+     "Audit opinions for FY2023, FY2024 and FY2025 under IFRS as endorsed in KSA and SOCPA pronouncements."),
+    ("T03", "CHK-049", "negative", [(FS25, REPORT), ("04_interim_management_accounts_H1_2026", None),
+                                    ("08_partners_and_board_resolutions", ["Indicative timeline"])], "Not Met",
+     "These management accounts have not been audited or reviewed by the Company's external auditor.",
      "Latest audited year ends 31/12/2025; expected approval Q2 2027 (more than six months later). The H1 2026 figures are not reviewed."),
-    ("T04", "CHK-052", "positive", [9], "Met", 9, "the Company has sufficient working capital for at least the twelve months following the date of publication of the prospectus",
-     "Board-approved 12-month forecast; closing cash above SAR 100m each quarter plus an SAR 80m undrawn facility."),
-    ("T05", "CHK-051", "positive", [10, 11, 12], "Met", 11, "Over 16 years of experience in finance.",
+    ("T04", "CHK-052", "positive", [("05_working_capital_statement", None)], "Met",
+     "the Managers are of the opinion that the Company has sufficient working capital for at least the twelve months",
+     "12-month forecast approved by the Managers; closing cash above SAR 100m each quarter plus an SAR 80m undrawn facility."),
+    ("T05", "CHK-051", "positive", [("06_board_and_senior_management", None)], "Met",
+     "Over 16 years of experience in finance.",
      "All four senior executives have CVs with relevant experience (14 to 22 years)."),
-    ("T06", "CHK-020", "partial", [15], "Partially Met", 15, "The decision to offer the shares to the public will be presented to the first Extraordinary General Assembly",
+    ("T06", "CHK-020", "partial", [("08_partners_and_board_resolutions", ["Partners' Assembly Meeting"])], "Partially Met",
+     "The decision to offer the shares to the public will be presented to the first Extraordinary General Assembly",
      "Partners approved the conversion and the bylaws, but the decision to offer the shares is still pending."),
-    ("T07", "CHK-106", "partial", [13, 14], "Partially Met", 14, "The charter of the Nomination and Remuneration Committee, setting out its duties, rules and procedures, has not yet been prepared.",
+    ("T07", "CHK-106", "partial", [("07_corporate_governance_manual", None)], "Partially Met",
+     "The charter of the Nomination and Remuneration Committee, setting out its duties, rules and procedures, has not yet been prepared.",
      "Conflict of interest policy, board membership standards and audit committee charter exist; the NRC charter is missing."),
-    ("T08", "LR-04", "negative", [2], "Not Met", 2, "The other shareholders shall have a right of pre-emption over the offered shares",
-     "Draft bylaws keep LLC-style pre-emption rights and board approval for transfers to outsiders."),
-    ("T09", "CG-01", "positive", [10], "Met", 10, "The Board consists of seven (7) members.",
+    ("T08", "LR-04", "negative", [("02_draft_bylaws", None)], "Not Met",
+     "The other shareholders shall have a right of pre-emption over the offered shares",
+     "Article 11 keeps LLC-style pre-emption rights and board approval for transfers to outsiders."),
+    ("T09", "CG-01", "positive", [("06_board_and_senior_management", ["1. Board of Directors"])], "Met",
+     "The Board consists of seven (7) members.",
      "Four of seven directors are non-executive (Fahad, Nora, Saleh, and Omar who is independent)."),
-    ("T10", "CG-02", "negative", [10], "Not Met", 10, "Independent",
+    ("T10", "CG-02", "negative", [("06_board_and_senior_management", ["1. Board of Directors"])], "Not Met",
+     "Independent",
      "Board of 7 requires 3 independents (one third, rounded up); only Omar Al-Harbi is independent."),
-    ("T11", "CG-03", "positive", [2], "Met", 2, "a Board of Directors consisting of seven (7) members",
-     "Draft bylaws set the board at seven members."),
-    ("T12", "CG-04", "negative", [10], "Not Met", 10, "Chairman of the Board and Chief Executive Officer",
+    ("T11", "CG-03", "positive", [("02_draft_bylaws", None)], "Met",
+     "consisting of seven (7) members elected by the Ordinary General Assembly",
+     "Article 15 sets the board at seven members."),
+    ("T12", "CG-04", "negative", [("06_board_and_senior_management", ["1. Board of Directors"])], "Not Met",
+     "Chairman of the Board and Chief Executive Officer",
      "Khalid Al-Munjid is both Chairman and CEO."),
-    ("T13", "CG-05", "negative", [13], "Not Met", 13, "Majed Turki Al-Otaibi (director and Chief Operating Officer)",
+    ("T13", "CG-05", "negative", [("07_corporate_governance_manual", ["3. Audit Committee Charter"])], "Not Met",
+     "Majed Turki Al-Otaibi (director and Chief Operating Officer)",
      "Three members, one independent chartered accountant, but the COO (an executive director) is a member."),
-    ("T14", "CG-06", "positive", [14], "Met", 14, "No executive director is a member of the Committee.",
+    ("T14", "CG-06", "positive", [("07_corporate_governance_manual", ["4. Nomination and Remuneration Committee"])], "Met",
+     "No executive director is a member of the Committee.",
      "Combined NRC of three non-executive directors chaired by the independent director."),
-    ("T15", "CG-07", "positive", [14], "Met", 14, "Senior executives receive a fixed salary and an annual bonus",
+    ("T15", "CG-07", "positive", [("07_corporate_governance_manual", ["5. Remuneration Policy"])], "Met",
+     "Senior executives receive a fixed salary and an annual bonus",
      "The policy covers directors' fees and executive pay."),
-    ("T16", "CG-08", "partial", [14], "Partially Met", 14, "The company does not yet have an internal audit unit.",
+    ("T16", "CG-08", "partial", [("07_corporate_governance_manual", ["6. Internal Control and Risk Management"])], "Partially Met",
+     "The company does not yet have an internal audit unit.",
      "Board-approved internal control framework and a risk unit exist; no internal audit unit yet."),
-    ("T22", "CG-09", "negative", [13, 14], "Not Met", 13, "1. Conflict of interest policy. 2. Standards and procedures for Board membership.",
-     "The complete governance manual (contents list: 7 sections) has no whistleblowing or complaints procedure."),
-    ("T17", "CG-10", "positive", [14], "Met", 14, "All directors, executives and employees shall act honestly and in good faith",
+    ("T17", "CG-10", "positive", [("07_corporate_governance_manual", ["7. Code of Professional Conduct"])], "Met",
+     "All directors, executives and employees shall act honestly and in good faith",
      "Code of professional conduct applies to everyone."),
-    ("T18", "CHK-021", "positive", [16], "Met", 16, "Vice Chairman (director)",
+    ("T18", "CHK-021", "positive", [("08_partners_and_board_resolutions", ["Resolution No. (3/2026)"])], "Met",
+     "Vice Chairman (director)",
      "Vice Chairman (director) and CFO (senior executive) appointed, with contact details."),
-    ("T19", "POL-01", "partial", [17, 18], "Partially Met", 18, "Interim and annual financial statements are disclosed after they are approved by the Board.",
-     "Items 1-6, 9 and 10 are covered. Missing: the 30-day and three-month deadlines and signatures for financial statements (7) and the three-month deadline for the board report (8)."),
-    ("T20", "POL-02", "partial", [19], "Partially Met", 19, "during the fifteen (15) calendar days before the end of the financial year",
+    ("T19", "POL-01", "partial", [("09_disclosure_policy", None)], "Partially Met",
+     "Interim and annual financial statements are disclosed after they are approved by the Board.",
+     "Items 1-6, 9 and 10 are covered. Missing: the 30-day and three-month deadlines and signatures for financial statements (7) "
+     "and the three-month deadline for the board report (8)."),
+    ("T20", "POL-02", "partial", [("10_insider_dealing_policy", None)], "Partially Met",
+     "during the fifteen (15) calendar days before the end of the financial year",
      "Quarterly blackout is correct, but the annual blackout is 15 days instead of the required 30."),
-    ("T21", "POL-03", "positive", [20], "Met", 20, "shall not dispose of any of their shares for six months from the start of trading",
+    ("T21", "POL-03", "positive", [("11_partners_register_and_procedures", None)], "Met",
+     "shall not dispose of any of their shares for six months from the start of trading",
      "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares."),
-    ("N01", "CHK-048", "wrong_pages", [13], "Insufficient Evidence", None, None,
-     "Governance manual page only: no financial statements or audit reports."),
-    ("N02", "CG-04", "wrong_pages", [11], "Insufficient Evidence", None, None,
+    ("T22", "CG-09", "negative", [("07_corporate_governance_manual", None)], "Not Met",
+     "Conflict of Interest Policy",
+     "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure."),
+    ("N01", "CHK-048", "wrong_pages", [("07_corporate_governance_manual", ["3. Audit Committee Charter"])], "Insufficient Evidence", None,
+     "Governance manual page only: it mentions financial statements but contains no audit report."),
+    ("N02", "CG-04", "wrong_pages", [("06_board_and_senior_management", ["3. Summary of the Curriculum Vitae"])], "Insufficient Evidence", None,
      "CV page only: it does not say who the Chairman of the Board is."),
-    ("N03", "POL-02", "wrong_pages", [17], "Insufficient Evidence", None, None,
+    ("N03", "POL-02", "wrong_pages", [("09_disclosure_policy", ["2. Principles"])], "Insufficient Evidence", None,
      "Disclosure policy page: mentions confidentiality but no blackout periods."),
 ]
 
@@ -152,12 +182,29 @@ CASES = [
 def main():
     with pymupdf.open(PDF) as doc:
         pages = [unicodedata.normalize("NFKC", p.get_text("text")) for p in doc]
-    cases = []
+    index = {d["document"]: d for d in json.loads((PDF.parent / "index.json").read_text())}
+
+    def fed_pages(spec):
+        out = []
+        for name, texts in spec:
+            d = index[name]
+            for n in range(d["first_page"], d["last_page"] + 1):
+                if texts is None or any(normalize(t) in normalize(pages[n - 1]) for t in texts):
+                    out.append(n)
+        assert out, spec
+        return sorted(set(out))
+
     CASES.sort(key=lambda c: (c[0][0] != "T", int(c[0][1:])))
-    for tid, cid, kind, fed, status, page, quote, why in CASES:
+    cases = []
+    for tid, cid, kind, spec, status, quote, why in CASES:
+        fed = fed_pages(spec)
+        page = None
         if quote:
-            assert page in fed, (tid, "evidence page not fed")
-            assert normalize(quote) in normalize(pages[page - 1]), (tid, "quote not on page", quote)
+            hits = [n for n in fed if normalize(quote) in normalize(pages[n - 1])]
+            assert hits, (tid, "quote not on any fed page", quote)
+            page = hits[0]
+        types = {index[name]["document_type"] for name, _ in spec}
+        assert DOCTYPE[cid] in types or kind == "wrong_pages", (tid, types)
         cases.append({"test_id": tid, "checklist_id": cid, "score_group": GROUP.get(cid, "Governance"), "kind": kind,
                       "requirement": REQ[cid], "document_type": DOCTYPE[cid], "pages_fed": fed, "expected_status": status,
                       "evidence_page": page, "evidence_quote": quote, "reasoning": why, "confidence": "clear",
@@ -171,6 +218,8 @@ def main():
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     from collections import Counter
     print(len(cases), "cases", dict(Counter(c["expected_status"] for c in cases)))
+    for c in cases:
+        print(f"  {c['test_id']} {c['checklist_id']:8} {c['expected_status']:22} pages {c['pages_fed']}")
 
 
 if __name__ == "__main__":
