@@ -17,6 +17,8 @@ export interface SlotFile {
 
 interface FileUploadSlotProps {
   label: string
+  /** Keeps the label for screen readers only, when the parent already shows the name. */
+  hideLabel?: boolean
   required?: boolean
   helperText?: string
   state: UploadSlotState
@@ -32,6 +34,7 @@ interface FileUploadSlotProps {
 
 export function FileUploadSlot({
   label,
+  hideLabel = false,
   required = false,
   helperText,
   state,
@@ -69,7 +72,7 @@ export function FileUploadSlot({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <span id={labelId} className="text-sm font-medium text-text">
+      <span id={labelId} className={cn('text-sm font-medium text-text', hideLabel && 'sr-only')}>
         {label}
         {required && (
           <span className="ms-1 text-danger" aria-label={strings.common.required}>

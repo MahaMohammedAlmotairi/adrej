@@ -10,12 +10,13 @@ import { LoadingState } from '../../components/LoadingState'
 import { PageHeader } from '../../components/PageHeader'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
-import { UPLOAD_SLOTS } from '../../config/upload'
 import { useAsync } from '../../hooks/useAsync'
-import { createAnalysis, getCompanyProfile } from '../../services'
+import { createAnalysis, getCompanyProfile, getDocumentTypes } from '../../services'
 import type { AnalysisUpload } from '../../types/analysis'
+import type { DocumentType } from '../../types/documentType'
 import { errorMessage } from '../../utils/errors'
 import { FILE_ACCEPT_ATTRIBUTE, validateFile, type FileValidationError } from '../../utils/files'
+import { cn } from '../../utils/cn'
 import { isolate } from '../../utils/format'
 
 interface SlotValue {
@@ -59,6 +60,16 @@ function addFiles(slot: SlotValue, incoming: File[]): SlotValue {
   return { files, errors }
 }
 
+/** Critical documents first, then the ones more conditions depend on, then the backend's display order. */
+function sortDocumentTypes(types: DocumentType[]): DocumentType[] {
+  return [...types].sort(
+    (a, b) =>
+      Number(b.criticalCount > 0) - Number(a.criticalCount > 0) ||
+      b.conditionCount - a.conditionCount ||
+      a.displayOrder - b.displayOrder,
+  )
+}
+
 /**
  * Upload screen. The page needs a company name to show the form at all; starting
  * the analysis also needs a complete profile (checked when the user submits).
@@ -78,7 +89,7 @@ export function NewAnalysisPage() {
       )}
       {company.status === 'success' &&
         (company.data.companyName ? (
-          <UploadForm profileComplete={company.data.profileComplete} />
+          <DocumentChecklist profileComplete={company.data.profileComplete} />
         ) : (
           <Card>
             <EmptyState
@@ -93,16 +104,38 @@ export function NewAnalysisPage() {
   )
 }
 
-function UploadForm({ profileComplete }: { profileComplete: boolean }) {
+/** Loads the document types, then shows the upload form. */
+function DocumentChecklist({ profileComplete }: { profileComplete: boolean }) {
+  const documentTypes = useAsync(getDocumentTypes)
+
+  if (documentTypes.status === 'loading') return <LoadingState />
+  if (documentTypes.status === 'error') {
+    return (
+      <Card>
+        <ErrorState text={strings.upload.documentTypesLoadError} onRetry={documentTypes.reload} />
+      </Card>
+    )
+  }
+  return <UploadForm documentTypes={sortDocumentTypes(documentTypes.data)} profileComplete={profileComplete} />
+}
+
+function UploadForm({ documentTypes, profileComplete }: { documentTypes: DocumentType[]; profileComplete: boolean }) {
   const navigate = useNavigate()
   const [slots, setSlots] = useState<Record<string, SlotValue>>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [showProfileRequired, setShowProfileRequired] = useState(false)
+  // Set on the first submit; afterwards missing required documents are flagged live.
+  const [requiredChecked, setRequiredChecked] = useState(false)
   const [simulateRejection, setSimulateRejection] = useState(false)
 
-  const canSubmit =
-    UPLOAD_SLOTS.every((slot) => !slot.required || (slots[slot.id]?.files.length ?? 0) > 0) && !submitting
+  // Enabled once any file is added; missing required documents are reported on click.
+  const canSubmit = Object.values(slots).some((slot) => slot.files.length > 0) && !submitting
+  const hasFiles = (code: string) => (slots[code]?.files.length ?? 0) > 0
+  const missingRequired = documentTypes.filter((type) => type.required && !hasFiles(type.code))
+  const showRequiredMissing = requiredChecked && missingRequired.length > 0
+  const mainTypes = documentTypes.filter((type) => !type.afterAdvisors)
+  const afterAdvisorsTypes = documentTypes.filter((type) => type.afterAdvisors)
 
   function selectFiles(slotId: string, incoming: File[]) {
     setSlots((prev) => ({ ...prev, [slotId]: addFiles(prev[slotId] ?? EMPTY_SLOT, incoming) }))
@@ -124,13 +157,14 @@ function UploadForm({ profileComplete }: { profileComplete: boolean }) {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (!canSubmit) return
+    // Both checks run so that, when both fail, both messages show (documents first).
+    setRequiredChecked(true)
     // profile_complete comes from the backend; the rule itself is not repeated here.
-    if (!profileComplete) {
-      setShowProfileRequired(true)
-      return
-    }
-    const uploads: AnalysisUpload[] = UPLOAD_SLOTS.flatMap((slot) =>
-      (slots[slot.id]?.files ?? []).map((file) => ({ slotId: slot.id, file })),
+    if (!profileComplete) setShowProfileRequired(true)
+    if (missingRequired.length > 0 || !profileComplete) return
+    // The slot id is the document type code, so each file is already tagged with its type.
+    const uploads: AnalysisUpload[] = documentTypes.flatMap((type) =>
+      (slots[type.code]?.files ?? []).map((file) => ({ slotId: type.code, file })),
     )
     setSubmitting(true)
     setSubmitError(null)
@@ -143,29 +177,75 @@ function UploadForm({ profileComplete }: { profileComplete: boolean }) {
     }
   }
 
+  function renderItem(type: DocumentType) {
+    const value = slots[type.code] ?? EMPTY_SLOT
+    const uploaded = value.files.length > 0
+    const flagged = showRequiredMissing && type.required && !uploaded
+    return (
+      <li
+        key={type.code}
+        className={cn(
+          'grid gap-4 py-5 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]',
+          flagged && 'rounded-lg bg-danger/5 px-3 outline-2 outline-danger',
+        )}
+      >
+        <div className="flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-base font-semibold text-text">
+              <span aria-hidden className="me-2">
+                {type.icon}
+              </span>
+              {type.nameAr}
+              {type.required && (
+                <span className="ms-1 text-danger" aria-label={strings.common.required}>
+                  *
+                </span>
+              )}
+            </h3>
+            <span className={cn('text-xs font-medium', uploaded ? 'text-success' : 'text-muted')}>
+              {uploaded ? strings.upload.statusUploaded : strings.upload.statusMissing}
+            </span>
+          </div>
+          <p className="text-sm leading-relaxed text-muted">{type.descriptionAr}</p>
+          <p className={cn('text-xs', type.criticalCount > 0 ? 'font-medium text-danger' : 'text-muted')}>
+            {strings.upload.dependsOn(
+              strings.upload.conditionCount(type.conditionCount),
+              type.criticalCount > 0 ? strings.upload.criticalCount(type.criticalCount) : null,
+            )}
+          </p>
+        </div>
+        <FileUploadSlot
+          label={type.nameAr}
+          hideLabel
+          required={type.required}
+          helperText={strings.upload.helper}
+          accept={FILE_ACCEPT_ATTRIBUTE}
+          state={slotState(value)}
+          files={value.files.map((file) => ({ key: fileKey(file), name: file.name, size: file.size }))}
+          errors={value.errors}
+          disabled={submitting}
+          onSelect={(files) => selectFiles(type.code, files)}
+          onRemove={(key) => removeFile(type.code, key)}
+        />
+      </li>
+    )
+  }
+
   return (
     <form onSubmit={handleSubmit} noValidate>
       <Card>
-        <div className="grid gap-6 md:grid-cols-2">
-          {UPLOAD_SLOTS.map((slot) => {
-            const value = slots[slot.id] ?? EMPTY_SLOT
-            return (
-              <FileUploadSlot
-                key={slot.id}
-                label={slot.label}
-                required={slot.required}
-                helperText={strings.upload.helper}
-                accept={FILE_ACCEPT_ATTRIBUTE}
-                state={slotState(value)}
-                files={value.files.map((file) => ({ key: fileKey(file), name: file.name, size: file.size }))}
-                errors={value.errors}
-                disabled={submitting}
-                onSelect={(files) => selectFiles(slot.id, files)}
-                onRemove={(key) => removeFile(slot.id, key)}
-              />
-            )
-          })}
-        </div>
+        <ul aria-label={strings.upload.checklistLabel} className="flex flex-col divide-y divide-border">
+          {mainTypes.map(renderItem)}
+        </ul>
+
+        {afterAdvisorsTypes.length > 0 && (
+          <section className="mt-6 border-t border-border pt-6">
+            <h2 className="mb-2 text-base font-semibold text-text">{strings.upload.afterAdvisorsTitle}</h2>
+            <ul aria-label={strings.upload.afterAdvisorsTitle} className="flex flex-col divide-y divide-border">
+              {afterAdvisorsTypes.map(renderItem)}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6">
           {import.meta.env.DEV && (
@@ -180,6 +260,12 @@ function UploadForm({ profileComplete }: { profileComplete: boolean }) {
               {strings.upload.simulateRejection}
             </label>
           )}
+          {showRequiredMissing &&
+            missingRequired.map((type) => (
+              <p key={type.code} role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
+                {strings.upload.requiredDocumentMissing(type.nameAr)}
+              </p>
+            ))}
           {showProfileRequired && (
             <div
               role="alert"
