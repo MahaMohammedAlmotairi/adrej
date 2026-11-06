@@ -65,6 +65,7 @@ export interface Analysis {
 
 /** One file chosen on the upload screen, tagged with its slot. */
 export interface AnalysisUpload {
+  /** The document type code (evidence_document), e.g. "financial_statements". */
   slotId: string
   file: File
 }

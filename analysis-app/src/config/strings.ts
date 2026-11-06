@@ -186,7 +186,21 @@ export const strings = {
 
   upload: {
     title: 'تحليل جديد',
-    subtitle: 'ارفع ملفات الشركة. الملف الأول مطلوب وبقية الملفات اختيارية.',
+    subtitle: 'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير.',
+    checklistLabel: 'مستندات الشركة',
+    afterAdvisorsTitle: 'مستندات مرحلة ما بعد تعيين المستشارين (اختيارية)',
+    // `name` is the document type's Arabic name, e.g. "القوائم المالية".
+    requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
+    documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
+    statusUploaded: '✅ مرفوع',
+    statusMissing: '⬜ ناقص',
+    // Arabic number agreement: 1 and 2 have their own forms, 3-10 take a plural, 11+ a singular accusative.
+    conditionCount: (count: number) =>
+      count === 1 ? 'شرط واحد' : count === 2 ? 'شرطان' : count <= 10 ? `${count} شروط` : `${count} شرطًا`,
+    criticalCount: (count: number) =>
+      count === 1 ? 'منها واحد حرج' : count === 2 ? 'منها اثنان حرجان' : count <= 10 ? `منها ${count} حرجة` : `منها ${count} حرجًا`,
+    dependsOn: (conditions: string, critical: string | null) =>
+      critical ? `يعتمد عليه ${conditions} (${critical})` : `يعتمد عليه ${conditions}`,
     helper: `PDF فقط، حتى ${MAX_FILE_SIZE_MB}MB`,
     dropPrompt: 'اسحب الملفات هنا أو',
     browse: 'اختر ملفات',
