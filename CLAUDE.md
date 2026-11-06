@@ -51,29 +51,31 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Checklist file
 
-- The checklist is now "Adrej_CMA_Readiness_Checklist_with_evidence.xlsx" (264 items).
-- Column I "evidence_document" maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
+- The final checklist is `backend/data/Adrej_CMA_Readiness_Checklist_v8.xlsx` (282 rows: 34 scored, 21 later steps with advisors, the rest INFO). Earlier versions (`_with_evidence`, v5-v7) are superseded.
+- `evidence_document` maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
+- `evaluated_by` decides who checks a row: MODEL (LLM reads the pages), DOC (code checks the document type was uploaded), CODE (code compares a profile field), INFO (not scored, not sent to the model).
+- Coverage of ROSCO 2026, the Listing Rules and the Corporate Governance Regulations is recorded article by article in the "Coverage Matrix" and "Coverage - ROSCO paragraphs" sheets.
 
 ### Items excluded from scoring
 
-- Items with evidence_document = "none" (definitions, CMA process, advisor obligations, debt instruments, SPE, already-listed or foreign issuers) are excluded from the score and shown in the report as "Informational / Not applicable".
-- "Reference (Annex Pointer)" items are context only, not scored.
-- Conditional items (Article 49 supplementary prospectus, Article 53 employee share schemes) are excluded unless the company states they apply.
+- Every row with `evaluated_by = INFO`: definitions, CMA process, debt instruments, already-listed or foreign issuers, Annex pointers, permissions, duplicates, and Part 7 items checked inside POL-01/02/03.
+- Rows with `required_at = WITH_ADVISORS` (advisor appointment and licences, due diligence, prospectus, advisor letters, underwriting, filing-stage forms). Adrej is a pre-advisor assessment, so these are not scored; the report shows them as next steps (roadmap).
+- Rows with `applies_if` set are scored only when the company says the condition applies.
 - CHK-045 (must be a joint stock company) is the mandatory first step, not scored.
 
 ### Part 7 (continuing obligations)
 
-- Not scored item by item. Evaluated as 3 documents: disclosure policy, insider trading / blackout policy, and shareholder register.
-- The Part 7 checklist items are used as a coverage list: the LLM checks whether each policy covers the required events and obligations.
+- Not scored item by item. Evaluated as 3 checks: POL-01 disclosure policy, POL-02 insider trading / blackout policy, POL-03 substantial-shareholder procedures.
+- Rows with `parent_check` = POL-0x are the coverage list: the LLM checks whether the policy covers each of them.
 
 ### Scoring
 
 - Item points: Met = 1, Partially Met = 0.5, Not Met / Insufficient Evidence = 0.
 - Score groups and weights:
-  - Eligibility (financial statements, operating history, working capital, senior executives' expertise): 35%
-  - Corporate documents & governance (CR, articles of association, governance documents, board information, corporate approvals): 25%
-  - Post-listing readiness (Part 7 policies): 20%
-  - Filing preparation (advisors, prospectus, filing documents, underwriting): 20%
+  - ELIGIBILITY (financial statements, operating history, working capital, senior executives' expertise, market value, public float): 35%
+  - DOCS_GOVERNANCE (CR, articles of association, governance documents, board composition, committees, corporate approvals): 25%
+  - POST_LISTING (POL-01/02/03): 20%
+  - SUBMISSION = readiness to engage advisors (issuer representatives, list of directors and shareholders, group structure presentation, employee share scheme if it applies): 20%
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met, the overall level is capped at Low regardless of the percentage.

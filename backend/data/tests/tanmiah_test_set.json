@@ -120,106 +120,9 @@
       "guidance": "The approvals normally required before a Main Market IPO of new shares are:\na) a board of directors' resolution on the offering;\nb) the shareholders' general assembly approval of the offering;\nc) the CMA's approval of the offering;\nd) the Exchange's (Saudi Tadawul) approval of the listing, which may be conditional.\n1. Check each of a) to d) appears in the pages; list the ones you found with their dates.\n2. If all four appear, the status is Met. Do not require a separate legal confirmation that nothing else is needed.\n3. If any of them is missing, the status cannot be Met; name the missing approval in the gap."
     },
     {
-      "test_id": "T09",
-      "checklist_id": "CHK-273",
-      "score_group": "Governance",
-      "kind": "no_evidence",
-      "requirement": "Readiness for 5% substantial holder notifications (up-to-date shareholder register)",
-      "document_type": "ownership_records",
-      "pages_fed": [
-        11
-      ],
-      "expected_status": "Insufficient Evidence",
-      "evidence_page": null,
-      "evidence_quote": null,
-      "reasoning": "Only the substantial shareholder table is given; nothing about keeping the register up to date or 5% notifications.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T10",
-      "checklist_id": "CHK-289",
-      "score_group": "Governance",
-      "kind": "positive",
-      "requirement": "Substantial shareholders locked up for six months after trading starts",
-      "document_type": "ownership_records",
-      "pages_fed": [
-        303
-      ],
-      "expected_status": "Met",
-      "evidence_page": 303,
-      "evidence_quote": "may not dispose of any of their Shares for a period of (6) six months from the date on which trading of the Shares commences",
-      "reasoning": "Section 17.7 Lock-up Period.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T11",
-      "checklist_id": "CHK-026",
-      "score_group": "Filing",
-      "kind": "positive",
-      "requirement": "Issuer has appointed a financial advisor and a legal advisor",
-      "document_type": "advisor_documents",
-      "pages_fed": [
-        8
-      ],
-      "expected_status": "Met",
-      "evidence_page": 8,
-      "evidence_quote": "Legal Advisor Zeyad Yousef AlSalloum and AlToaimi Company for Legal Services and Consultation",
-      "reasoning": "Advisors page names Saudi Fransi Capital as financial advisor and a legal advisor.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T12",
-      "checklist_id": "CHK-071",
-      "score_group": "Filing",
-      "kind": "positive",
-      "requirement": "Offer fully underwritten by licensed Capital Market Institutions",
-      "document_type": "underwriting_agreements",
-      "pages_fed": [
-        294
-      ],
-      "expected_status": "Partially Met",
-      "evidence_page": 294,
-      "evidence_quote": "The Underwriter (Saudi Fransi Capital) has undertaken to fully underwrite the Offering of 6,000,000 Offer Shares",
-      "reasoning": "Full underwriting is explicit; the underwriter's CMA licence is not stated on this page.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T13",
-      "checklist_id": "CHK-031",
-      "score_group": "Filing",
-      "kind": "no_evidence",
-      "requirement": "Financial advisor is authorised by the CMA for arranging activities",
-      "document_type": "advisor_documents",
-      "pages_fed": [
-        3,
-        8
-      ],
-      "expected_status": "Insufficient Evidence",
-      "evidence_page": null,
-      "evidence_quote": null,
-      "reasoning": "Saudi Fransi Capital is named as financial advisor; no CMA authorisation for arranging is stated.",
-      "confidence": "clear"
-    },
-    {
-      "test_id": "T14",
-      "checklist_id": "CHK-043",
-      "score_group": "Filing",
-      "kind": "no_evidence",
-      "requirement": "Legal advisor is licensed to practise law in the Kingdom",
-      "document_type": "advisor_documents",
-      "pages_fed": [
-        8
-      ],
-      "expected_status": "Insufficient Evidence",
-      "evidence_page": null,
-      "evidence_quote": null,
-      "reasoning": "Legal advisor is named; no licence to practise is stated.",
-      "confidence": "clear"
-    },
-    {
       "test_id": "T15",
       "checklist_id": "CHK-021",
-      "score_group": "Governance",
+      "score_group": "Submission",
       "kind": "positive",
       "requirement": "Two representatives appointed (one director, one senior executive) before the CMA",
       "document_type": "corporate_approvals",
@@ -235,21 +138,55 @@
       "confidence": "clear"
     },
     {
-      "test_id": "T16",
-      "checklist_id": "CHK-265",
-      "score_group": "Eligibility",
-      "kind": "no_evidence",
-      "requirement": "External auditor is registered with the CMA",
-      "document_type": "financial_statements",
+      "test_id": "T17",
+      "checklist_id": "CG-01",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Majority of board members are non-executive directors",
+      "document_type": "board_information",
       "pages_fed": [
-        8,
-        355
+        106
       ],
-      "expected_status": "Insufficient Evidence",
-      "evidence_page": null,
-      "evidence_quote": null,
-      "reasoning": "PwC shows 'License No. 25', a professional licence, not CMA registration.",
-      "confidence": "clear"
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Non-executive",
+      "reasoning": "Six directors: Chairman, Vice Chairman and Jazeel non-executive, Parsons and Al Munajjed independent, Sheikh (Managing Director) executive. Five of six are non-executive.",
+      "confidence": "needs review",
+      "guidance": "1. Find the list of the current directors and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T18",
+      "checklist_id": "CG-02",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Independent directors: at least two or one third of the board, whichever is greater",
+      "document_type": "board_information",
+      "pages_fed": [
+        106
+      ],
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Independent",
+      "reasoning": "Board of 6, so two independents are required. Stephen Mark Parsons and Kamel Al Munajjed are independent.",
+      "confidence": "needs review",
+      "guidance": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of current directors.\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T19",
+      "checklist_id": "CG-04",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        106
+      ],
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Chairman",
+      "reasoning": "The Chairman, Amr Al-Dabbagh, is non-executive / non-independent; the executive director is the Managing Director, Muhammad Sajid Saeed Sheikh.",
+      "confidence": "needs review",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
     },
     {
       "test_id": "N01",
@@ -288,24 +225,34 @@
       "guidance": "1. Find an independent auditor's report for EACH of the three most recent financial years; list the years you found.\n2. Check each opinion is unmodified (\"present fairly, in all material respects\"). An \"Emphasis of matter\" paragraph is not a modification; a qualified opinion, adverse opinion or disclaimer is.\n3. Check each report says the statements follow IFRS as endorsed in the Kingdom and the standards issued by SOCPA.\n4. Check the statements themselves are included for each year: the statement of financial position heading shows the year.\n5. If any year is missing, unaudited, or has a modified opinion, the status cannot be Met."
     },
     {
-      "test_id": "N03",
-      "checklist_id": "CHK-289",
+      "test_id": "N04",
+      "checklist_id": "CG-04",
       "score_group": "Governance",
       "kind": "wrong_pages",
-      "requirement": "Substantial shareholders locked up for six months after trading starts",
-      "document_type": "ownership_records",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
       "pages_fed": [
-        294
+        108
       ],
       "expected_status": "Insufficient Evidence",
       "evidence_page": null,
       "evidence_quote": null,
-      "reasoning": "Only the underwriting page is supplied; no lock-up text.",
-      "confidence": "clear"
+      "reasoning": "Page lists the Chairman's responsibilities but not who the Chairman is or the Chairman's capacity.",
+      "confidence": "needs review",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
     }
   ],
   "removed": {
     "T03": "CHK-049 does not apply: latest audited period 31 Dec 2020, CMA approval 8 Jun 2021 (under six months), so no interim statements are required. Whether a conditional item applies is a date check for code, not the model.",
-    "T08": "CHK-093 (commercial registration certificate) is a document presence check. It is decided in code from the uploaded document type, not by the model."
-  }
+    "T08": "CHK-093 (commercial registration certificate) is a document presence check. It is decided in code from the uploaded document type, not by the model.",
+    "N03": "CHK-289 is checked inside POL-03, not as its own scored row.",
+    "T09": "CHK-273 is checked inside POL-03 (substantial-shareholder procedures), not as its own scored row. Test POL-03 on the policy document instead.",
+    "T10": "CHK-289 is checked inside POL-03 (substantial-shareholder procedures), not as its own scored row.",
+    "T11": "CHK-026 (appoint advisors) is a later step with advisors in checklist v8 (required_at = WITH_ADVISORS): not scored, not sent to the model.",
+    "T12": "CHK-071 (underwriting) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T13": "CHK-031 (financial advisor licence) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T14": "CHK-043 (legal advisor licence) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T16": "CHK-265 (auditor registered with the CMA) is INFO since checklist v6: not scored, not sent to the model."
+  },
+  "checklist_version": "v8"
 }

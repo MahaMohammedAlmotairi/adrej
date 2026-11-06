@@ -77,10 +77,12 @@ Raw JSON the model returns (for reference only; the backend receives `ItemResult
 
 - Points: `Met` = 1, `Partially Met` = 0.5, `Not Met` and `Insufficient Evidence` = 0.
 - Group score = points earned / scoreable points in the group.
-- Overall = Eligibility 35% + Corporate documents & governance 25% + Post-listing readiness 20% + Filing preparation 20%.
+- Overall = Eligibility 35% + Corporate documents & governance 25% + Post-listing readiness 20% + Readiness to engage advisors (SUBMISSION) 20%.
 - Levels: High >= 80%, Medium 50-79%, Low < 50%.
 - If CHK-047, CHK-048 or CHK-052 is `Not Met`, the level is capped at Low.
-- Not scored: items with `evidence_document = "none"`, Annex pointers, conditional items that do not apply, CHK-045.
+- Not scored: rows with `evaluated_by = INFO`, conditional rows (`applies_if`) that do not apply, CHK-045.
+- Rows with `required_at = WITH_ADVISORS` are INFO too, but the report lists them as the company's next steps
+  after it hires advisors (roadmap), not as gaps. Only MODEL rows are sent to the evaluator.
 
 ## Decided in code, not by the model
 
