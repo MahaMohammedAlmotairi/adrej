@@ -19,9 +19,11 @@ class Base(DeclarativeBase):
 
 
 def init_db() -> None:
-    """Create all tables that do not exist yet."""
+    """Upgrade older tables, then create all tables that do not exist yet."""
     from app import models  # noqa: F401  (registers models on Base.metadata)
+    from app.migrations import upgrade_companies_table
 
+    upgrade_companies_table(engine)
     Base.metadata.create_all(bind=engine)
 
 

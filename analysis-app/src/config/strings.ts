@@ -18,6 +18,8 @@ export const strings = {
     copy: 'نسخ',
     copied: 'تم النسخ',
     copyFailed: 'تعذّر النسخ',
+    yes: 'نعم',
+    no: 'لا',
   },
 
   nav: {
@@ -123,6 +125,18 @@ export const strings = {
     string_too_long: 'القيمة طويلة جدًا',
     string_pattern_mismatch: 'الصيغة غير صحيحة',
     value_error: 'الصيغة غير صحيحة',
+    // Backend error types for the profile questions (PUT /profile).
+    enum: 'اختر أحد الخيارات المتاحة',
+    literal_error: 'اختر أحد الخيارات المتاحة',
+    int_parsing: 'أدخل رقمًا صحيحًا بدون كسور',
+    int_from_float: 'أدخل رقمًا صحيحًا بدون كسور',
+    greater_than_equal: 'القيمة أقل من المسموح',
+    less_than_equal: 'القيمة أكبر من المسموح',
+    decimal_max_places: 'يُسمح بخانتين عشريتين كحد أقصى',
+    decimal_max_digits: 'القيمة أكبر من المسموح',
+    date_from_datetime_parsing: 'التاريخ غير صحيح',
+    restructuring_date_required: 'حدد تاريخ انتهاء إعادة الهيكلة',
+    date_in_future: 'التاريخ لا يمكن أن يكون في المستقبل',
   },
 
   landing: {
@@ -190,6 +204,7 @@ export const strings = {
     companyRequiredText: 'لا يوجد اسم لشركتك في بيانات الحساب. راجع الملف الشخصي.',
     goToProfile: 'الانتقال إلى الملف الشخصي',
     companyLoadError: 'تعذّر تحميل بيانات الشركة.',
+    profileIncomplete: 'يجب إكمال الملف الشخصي قبل البدء',
   },
 
   analysis: {
@@ -279,6 +294,60 @@ export const strings = {
     accountTitle: 'الحساب',
     email: 'البريد الإلكتروني',
     logout: 'تسجيل الخروج',
+
+    questionsTitle: 'أسئلة الجاهزية للطرح',
+    optional: '(اختياري)',
+    choose: 'اختر',
+    save: 'حفظ البيانات',
+    saved: 'تم حفظ البيانات',
+    saveError: 'تعذّر حفظ البيانات.',
+    fixErrors: 'صحّح الحقول المظللة ثم احفظ مرة أخرى.',
+    complete: 'الملف الشخصي مكتمل، ويمكنك بدء التحليل.',
+    incomplete: (fields: string) => `الملف الشخصي غير مكتمل. الحقول الناقصة: ${fields}`,
+    fieldSeparator: '، ',
+
+    legalForm: {
+      label: 'الشكل القانوني',
+      description: 'نوع الشركة حسب نظام الشركات.',
+      options: { LLC: 'ذات مسؤولية محدودة (LLC)', JSC: 'مساهمة (JSC)' },
+    },
+    market: {
+      label: 'السوق',
+      description: 'السوق اللي تبي تطرح فيه الشركة.',
+      options: { Main: 'السوق الرئيسية (Main)' },
+    },
+    marketCap: {
+      label: 'القيمة السوقية المتوقعة (بالريال)',
+      description:
+        'كم تساوي كل أسهم الشركة يوم الإدراج، حسب التقييم اللي تسويه مع المستشار المالي. مثال: 450000000 (يعني 450 مليون).',
+      invalid: 'أدخل رقمًا صحيحًا موجبًا بدون فواصل عشرية',
+      tooLarge: 'الرقم أكبر من المسموح',
+    },
+    publicFloat: {
+      label: 'نسبة الأسهم المطروحة للعامة (%)',
+      description: 'كم بالمية من الأسهم بتصير عند عامة الناس بعد الطرح (مو عند الملاك الكبار). مثال: 35 (يعني 35%).',
+      invalid: 'أدخل رقمًا من 0 إلى 100',
+      tooPrecise: 'يُسمح بخانتين عشريتين كحد أقصى',
+    },
+    employeeShares: {
+      label: 'هل فيه برنامج أسهم للموظفين ضمن الطرح؟',
+      description: 'الشركة تخصص جزء من الأسهم لموظفيها.',
+    },
+    restructuring: {
+      label: 'هل مرت الشركة بإعادة هيكلة جوهرية؟',
+      description: 'حسب النظام، أي وحدة من الثلاث:',
+      cases: [
+        'باعت أصل يجيب 30% أو أكثر من إيراداتها أو أرباحها',
+        'اشترت أصول قيمتها أكثر من 30% من صافي أصولها',
+        'استحوذت على شركة حقوق ملكيتها 30% أو أكثر من حقوق ملكية الشركة',
+      ],
+    },
+    restructuringDate: {
+      label: 'متى انتهت إعادة الهيكلة؟',
+      required: 'حدد تاريخ انتهاء إعادة الهيكلة',
+      future: 'التاريخ لا يمكن أن يكون في المستقبل',
+    },
+    nameField: 'اسم الشركة',
   },
 
   settings: {

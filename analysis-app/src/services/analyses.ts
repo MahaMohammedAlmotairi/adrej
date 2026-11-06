@@ -55,7 +55,7 @@ function toAnalysis(record: StoredAnalysis, now = Date.now()): Analysis {
 function currentCompany() {
   const account = getCurrentAccount()
   if (!account) throw new ApiError('unauthorized')
-  return { companyId: account.company.id, companyName: account.company.name }
+  return { companyId: account.company.id, profileComplete: account.company.profileComplete }
 }
 
 /** The signed-in company's analyses, newest first. */
@@ -66,11 +66,11 @@ function companyRecords(): StoredAnalysis[] {
     .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
 }
 
-/** The analysis is attached to the signed-in user's company, which must have a name. */
+/** The analysis is attached to the signed-in user's company, whose profile must be complete. */
 export async function createAnalysis(files: AnalysisUpload[], options: CreateAnalysisOptions = {}): Promise<Analysis> {
   await networkDelay()
   const company = currentCompany()
-  if (!company.companyName) throw new ApiError('company_incomplete')
+  if (!company.profileComplete) throw new ApiError('company_incomplete')
   const record: StoredAnalysis = {
     id: nextId(),
     companyId: company.companyId,

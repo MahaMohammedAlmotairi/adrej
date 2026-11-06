@@ -125,5 +125,5 @@ def get_current_session(
 
 
 def get_current_user(session: AuthSession = Depends(get_current_session)) -> User:
-    """Dependency for protected endpoints. Not applied to any existing endpoint yet."""
+    """Dependency for protected endpoints."""
     return session.user

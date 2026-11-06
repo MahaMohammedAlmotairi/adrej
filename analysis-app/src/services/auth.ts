@@ -1,7 +1,8 @@
 /** Real /auth endpoints. snake_case stays inside this file; callers get camelCase types. */
 
-import type { Account, Challenge, Company, ResendResult, ResetToken, Session, User } from '../types/auth'
+import type { Account, Challenge, ResendResult, ResetToken, Session, User } from '../types/auth'
 import { setCurrentAccount } from './accountCache'
+import { toCompany, type CompanyDto } from './companyDto'
 import { apiRequest } from './http'
 import { clearToken, getToken, setToken } from './tokenStore'
 
@@ -9,14 +10,6 @@ interface UserDto {
   id: number | string
   email: string
   is_active: boolean
-  created_at: string
-}
-
-interface CompanyDto {
-  id: number | string
-  name: string
-  legal_form: string
-  market: string
   created_at: string
 }
 
@@ -53,14 +46,6 @@ const toUser = (dto: UserDto): User => ({
   id: String(dto.id),
   email: dto.email,
   isActive: dto.is_active,
-  createdAt: dto.created_at,
-})
-
-const toCompany = (dto: CompanyDto): Company => ({
-  id: String(dto.id),
-  name: dto.name,
-  legalForm: dto.legal_form,
-  market: dto.market,
   createdAt: dto.created_at,
 })
 

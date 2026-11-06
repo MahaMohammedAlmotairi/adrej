@@ -12,6 +12,7 @@ import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCompanyProfile } from '../../services'
 import { errorMessage } from '../../utils/errors'
+import { ProfileQuestionsForm } from './ProfileQuestionsForm'
 
 export function ProfilePage() {
   const { account, signOut } = useAuth()
@@ -48,6 +49,8 @@ export function ProfilePage() {
             </div>
           )}
         </Card>
+
+        {company.status === 'success' && <ProfileQuestionsForm key={company.data.companyId} initial={company.data} />}
 
         <Card title={strings.profile.accountTitle}>
           <div className="flex flex-col gap-4">

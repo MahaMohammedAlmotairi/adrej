@@ -1,8 +1,10 @@
 """SQLAlchemy ORM models for Adrej."""
 
-from datetime import datetime, timezone
+import enum
+from datetime import date, datetime, timezone
+from decimal import Decimal
 
-from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import BigInteger, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
@@ -36,17 +38,66 @@ class UTCDateTime(TypeDecorator):
         return value.replace(tzinfo=timezone.utc)
 
 
+class LegalForm(str, enum.Enum):
+    LLC = "LLC"
+    JSC = "JSC"
+
+
+class Market(str, enum.Enum):
+    # Only the Main Market is in scope for this phase (Nomu is excluded).
+    MAIN = "Main"
+
+
+def _enum_column(enum_class: type[enum.Enum]) -> Enum:
+    """Stores the enum's value (e.g. "LLC") as plain text, not a native DB enum."""
+    return Enum(
+        enum_class,
+        native_enum=False,
+        length=10,
+        values_callable=lambda members: [member.value for member in members],
+        validate_strings=True,
+    )
+
+
 class Company(Base):
     __tablename__ = "companies"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(255))
-    legal_form: Mapped[str] = mapped_column(String(50), default="LLC")
-    market: Mapped[str] = mapped_column(String(50), default="Main")
+    # The IPO readiness questions. None means "not answered yet".
+    legal_form: Mapped[LegalForm | None] = mapped_column(_enum_column(LegalForm))
+    market: Mapped[Market | None] = mapped_column(_enum_column(Market))
+    expected_market_value: Mapped[int | None] = mapped_column(BigInteger)
+    public_ownership_percentage: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
+    has_employee_share_plan: Mapped[bool | None] = mapped_column(Boolean)
+    has_material_restructuring: Mapped[bool | None] = mapped_column(Boolean)
+    material_restructuring_completed_on: Mapped[date | None] = mapped_column(Date)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     documents: Mapped[list["Document"]] = relationship(back_populates="company")
     assessments: Mapped[list["Assessment"]] = relationship(back_populates="company")
+
+    @property
+    def missing_profile_fields(self) -> list[str]:
+        """Profile fields that must be answered before an analysis can start.
+
+        This is the only place the completeness rule lives; the API exposes it as
+        profile_complete / missing_fields so the frontend never re-implements it.
+        expected_market_value and public_ownership_percentage are optional.
+        """
+        missing = [] if (self.name or "").strip() else ["name"]
+        missing += [
+            field
+            for field in ("legal_form", "market", "has_employee_share_plan", "has_material_restructuring")
+            if getattr(self, field) is None
+        ]
+        if self.has_material_restructuring is True and self.material_restructuring_completed_on is None:
+            missing.append("material_restructuring_completed_on")
+        return missing
+
+    @property
+    def profile_complete(self) -> bool:
+        return not self.missing_profile_fields
 
 
 class Requirement(Base):
