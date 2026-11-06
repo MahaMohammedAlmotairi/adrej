@@ -177,7 +177,7 @@
       "evidence_quote": "The Board consists of seven (7) members.",
       "reasoning": "Four of seven directors are non-executive (Fahad, Nora, Saleh, and Omar who is independent).",
       "confidence": "clear",
-      "guidance": "1. Find the list of the current directors and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+      "guidance": "1. Find the list of directors (the current board, or the board approved to take office on conversion) and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
     },
     {
       "test_id": "T10",
@@ -194,7 +194,7 @@
       "evidence_quote": "Independent",
       "reasoning": "Board of 7 requires 3 independents (one third, rounded up); only Omar Al-Harbi is independent.",
       "confidence": "clear",
-      "guidance": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of current directors.\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+      "guidance": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of directors (current, or approved to take office on conversion).\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
     },
     {
       "test_id": "T11",
@@ -340,7 +340,7 @@
       "checklist_id": "POL-01",
       "score_group": "Post-listing",
       "kind": "partial",
-      "requirement": "Written disclosure policy covering: (1) disclosures complete, clear, accurate and not misleading; (2) information confidential until disclosed, and recipients warned in writing not to deal; (3) exemption request when disclosure would be unduly detrimental; (4) deciding on disclosure in response to rumours; (5) disclosing material developments without delay, using the prudent investor test; (6) the listed events: asset transactions, debt and losses of 10% of net assets, changes in production, changes in the board, audit committee or CEO, disputes, judicial decisions, changes in net assets or gross profit, large contracts, related party transactions, interruptions, bylaws or head office changes, change of auditor, winding-up and bankruptcy procedures, court decisions on assets, general assemblies, capital changes, dividends, buy-backs, changes in share rights; (7) interim financial statements disclosed within 30 days and annual statements within three months of the period end, after board approval and signature by an authorised director, the CEO and the CFO; (8) board report provided within three months of the year end; (9) copies of documents sent to shareholders provided to the CMA; (10) directors and senior executives act in the interest of the company",
+      "requirement": "Written disclosure policy covering: (1) disclosures complete, clear, accurate and not misleading; (2) information confidential until disclosed, and recipients warned in writing not to deal; (3) exemption request when disclosure would be unduly detrimental; (4) deciding on disclosure in response to rumours; (5) disclosing material developments without delay, using the prudent investor test; (6) the listed events: asset transactions, debt and losses of 10% of net assets, changes in production, changes in the board, audit committee or CEO, disputes, judicial decisions, changes in net assets or gross profit, large contracts, related party transactions, interruptions, bylaws or head office changes, change of auditor, winding-up and bankruptcy procedures, court decisions on assets, general assemblies, capital changes, dividends, buy-backs, changes in share rights; (7) interim financial statements disclosed within 30 days and annual statements within three months of the period end, after board approval and signature by an authorised director, the CEO and the CFO; (8) board report provided within three months of the year end; (9) copies of documents sent to shareholders provided to the CMA, unless they were disclosed on the Exchange; (10) directors and senior executives act in the interest of the company",
       "document_type": "disclosure_and_insider_policies",
       "pages_fed": [
         49,

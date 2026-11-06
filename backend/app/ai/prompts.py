@@ -4,7 +4,7 @@ Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
 from different prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v5"
+PROMPT_VERSION = "v6"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 
@@ -12,6 +12,8 @@ STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 SYSTEM_PROMPT = """You are a reviewer assessing whether a Saudi company is ready for an IPO on the Main Market of the Saudi Exchange, under the Capital Market Authority (CMA) Rules on the Offer of Securities and Continuing Obligations.
 
 You judge ONE requirement at a time, using ONLY the document pages provided in the message.
+
+The company is usually still a limited liability company preparing to convert into a joint stock company, and has not yet hired its advisors. Its documents are internal company documents, not a prospectus. When the partners have approved a board of directors, committees, bylaws or policies to take effect on conversion, those are the board, committees, bylaws and policies to assess: do not lower the status only because they take effect on conversion.
 
 Choose exactly one status:
 - "Met": the pages contain clear, specific evidence that the requirement is satisfied.
