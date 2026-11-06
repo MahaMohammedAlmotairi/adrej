@@ -1,0 +1,177 @@
+"""Build data/tests/munjid_test_set.json: the answer key for the synthetic Munjid documents.
+
+The expected status of every case was fixed when the documents were written (see make_munjid_docs.py).
+Every evidence quote is checked against the generated PDF with the evaluator's own quote matcher.
+
+Run from backend/ after make_munjid_docs:  python -m scripts.make_munjid_test_set
+"""
+import json
+import unicodedata
+from pathlib import Path
+
+import pymupdf
+
+from app.ai.evaluator import normalize
+
+BACKEND = Path(__file__).resolve().parents[1]
+PDF = BACKEND / "data" / "tests" / "munjid" / "Munjid_data_room.pdf"
+OUT = BACKEND / "data" / "tests" / "munjid_test_set.json"
+
+G = {
+    "CHK-047": "1. Find the year the company started its current main activity.\n2. Check the pages describe the same main activity today.\n3. If that activity started before the three most recent financial years and nothing shows a change of main activity or a long stop, the status is Met.\n4. Lower the status only if the pages show a change of main activity, a long interruption, or a start date inside the last three financial years.",
+    "CHK-048": "1. Find the auditor's reports and the financial years they cover.\n2. Check there is an audit opinion for each of the three most recent financial years.\n3. Check the statements are prepared under IFRS as endorsed in Saudi Arabia / SOCPA standards.\n4. Met if all three years are audited under those standards. Not Met if a year is missing or unaudited.",
+    "CHK-049": "1. Find the end date of the most recent audited financial year.\n2. Find the expected date of approval of the application.\n3. If the gap is more than six months, reviewed interim financial statements are required.\n4. Met if reviewed interim statements are provided. Not Met if the interim figures provided are stated to be unaudited and not reviewed, or there are none.",
+    "CHK-052": "1. Find a working capital statement or cash flow forecast.\n2. Check it covers at least twelve months from the expected prospectus date.\n3. Met if it shows enough cash or facilities for the whole period. Not Met if it shows a shortfall or covers less than twelve months.",
+    "CHK-051": "1. Find the list of senior executives and their CVs.\n2. Check each CV shows experience relevant to the executive's role.\n3. Met if every senior executive has relevant expertise and experience. Partially Met if some CVs are missing or show no relevant experience.",
+    "CHK-020": "1. Find the resolution of the competent body (partners, general assembly or board).\n2. Check whether it approves the public offering of the shares itself.\n3. Met if the offering is approved. Partially Met if related approvals are given (for example the conversion) but the offering decision is still pending. Not Met if no approval is shown.",
+    "CHK-106": "1. Look for each of: conflict of interest policy, standards and procedures for board membership, audit committee charter, nomination and remuneration committee charter.\n2. Met if all four exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
+    "LR-04": "1. Find the article on transfer of shares.\n2. Met if shares are freely transferable, with no restriction other than those required by law.\n3. Not Met if a transfer requires pre-emption rights, board approval or any other restriction.",
+    "CG-01": "1. Find the list of the current directors and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence.",
+    "CG-02": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of current directors.\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence.",
+    "CG-03": "1. Find the article that sets the number of directors.\n2. Met if the number is three or more. Not Met if fewer than three.",
+    "CG-04": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence.",
+    "CG-05": "1. Find the members of the audit committee.\n2. Check: three to five members; no executive director; at least one independent director; at least one member specialised in finance or accounting.\n3. Met if all four hold. Not Met if any executive director is a member or the size is outside three to five. Partially Met if only the independent or specialist condition is missing.",
+    "CG-06": "1. Find the members of the nomination and remuneration committee(s).\n2. Met if no executive director is a member and each committee has at least one independent director. Not Met otherwise.",
+    "CG-07": "1. Look for a written remuneration policy.\n2. Met if it covers both the board and executive management. Partially Met if it covers only one of them.",
+    "CG-08": "1. Look for a board-approved internal control system, a risk management unit and an internal audit unit with at least one internal auditor.\n2. Met if all three exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
+    "CG-09": "1. Look for a policy or procedure that lets stakeholders report violations or submit complaints (whistleblowing).\n2. Met if it exists. If the pages contain the company's complete governance manual or list of policies and no such procedure appears, the status is Not Met.",
+    "CG-10": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Met if it exists and applies to directors, executives and employees.",
+    "CHK-021": "1. Find the resolution appointing the company's representatives before the CMA.\n2. Check there are two representatives: one a director and one a senior executive.\n3. Met if both are appointed. Not Met if fewer than two, or both are directors, or neither is a senior executive.",
+    "POL-01": "1. Go through each numbered item of the requirement and check whether the policy covers it.\n2. Met if every item is covered. Partially Met if most items are covered and some are missing; name the missing items in the gap. Not Met if the policy covers almost none.",
+    "POL-02": "1. Check the blackout periods: 15 calendar days before each quarter end until the reviewed interim statements are disclosed, and 30 calendar days before the year end until the audited annual statements are disclosed.\n2. Check the rights-issue exception and the rule for persons who leave office.\n3. Met if all are covered with the right periods. Partially Met if the policy exists but a period is shorter or an item is missing.",
+    "POL-03": "1. Check the procedures cover: notifying the Exchange of holdings of 5% or more and changes to them, the content of the notice, counting holdings of relatives, controlled companies and persons acting in concert, and the six-month lock-up of substantial shareholders including beneficial owners and bonus shares.\n2. Met if all are covered. Partially Met if some are missing.",
+}
+REQ = {
+    "CHK-047": "Same main activity for at least the previous three years",
+    "CHK-048": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
+    "CHK-049": "Reviewed interim financial statements if the latest audited period ended more than six months before the expected approval date",
+    "CHK-052": "Sufficient working capital for at least the twelve months after the prospectus is published",
+    "CHK-051": "Senior executives have appropriate expertise and experience to manage the business",
+    "CHK-020": "All approvals required by the bylaws and the Companies Law for the public offering have been obtained",
+    "CHK-106": "Internal governance regulations including conflict of interest policy, board membership standards and procedures, and the charters of the audit committee and the nomination and remuneration committee",
+    "LR-04": "Shares are freely transferable; any transfer restriction needs CMA approval",
+    "CG-01": "Majority of board members are non-executive directors",
+    "CG-02": "Independent directors: at least two or one third of the board, whichever is greater",
+    "CG-03": "Bylaws set the board size at no fewer than three members",
+    "CG-04": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+    "CG-05": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director",
+    "CG-06": "Remuneration and nomination committees: no executive directors, at least one independent director each",
+    "CG-07": "Written remuneration policy for the board and executive management",
+    "CG-08": "Board-approved internal control system, risk and internal audit units, at least one internal auditor",
+    "CG-09": "Whistleblowing policy: procedures for stakeholders to report violations",
+    "CG-10": "Professional conduct and ethics policy",
+    "CHK-021": "Two representatives before the CMA: one director and one senior executive",
+    "POL-01": ("Written disclosure policy covering: (1) disclosures complete, clear, accurate and not misleading; (2) information "
+               "confidential until disclosed, and recipients warned in writing not to deal; (3) exemption request when disclosure "
+               "would be unduly detrimental; (4) deciding on disclosure in response to rumours; (5) disclosing material "
+               "developments without delay, using the prudent investor test; (6) the listed events: asset transactions, debt and "
+               "losses of 10% of net assets, changes in production, changes in the board, audit committee or CEO, disputes, "
+               "judicial decisions, changes in net assets or gross profit, large contracts, related party transactions, "
+               "interruptions, bylaws or head office changes, change of auditor, winding-up and bankruptcy procedures, court "
+               "decisions on assets, general assemblies, capital changes, dividends, buy-backs, changes in share rights; "
+               "(7) interim financial statements disclosed within 30 days and annual statements within three months of the "
+               "period end, after board approval and signature by an authorised director, the CEO and the CFO; (8) board "
+               "report provided within three months of the year end; (9) copies of documents sent to shareholders provided to "
+               "the CMA; (10) directors and senior executives act in the interest of the company"),
+    "POL-02": ("Insider dealing / blackout policy for directors, senior executives, audit committee members and their associates: "
+               "(1) no dealing in the 15 calendar days before each quarter end until the reviewed interim statements are disclosed; "
+               "(2) no dealing in the 30 calendar days before the year end until the audited annual statements are disclosed; "
+               "(3) exception for subscription rights in rights issues; (4) obligations when a director, audit committee member "
+               "or senior executive leaves office"),
+    "POL-03": ("Procedures for substantial-shareholder notifications and lock-up: (1) notify the Exchange of holdings of 5% or more "
+               "and of changes; (2) the notice states the owners, ownership details and any financing; (3) holdings of relatives, "
+               "controlled companies and persons acting in concert are counted; (4) substantial shareholders named in the "
+               "prospectus are locked up for six months, including beneficial owners and bonus shares received in that period"),
+}
+GROUP = {"CHK-047": "Eligibility", "CHK-048": "Eligibility", "CHK-049": "Eligibility", "CHK-052": "Eligibility",
+         "CHK-051": "Eligibility", "CHK-021": "Submission", "POL-01": "Post-listing", "POL-02": "Post-listing",
+         "POL-03": "Post-listing"}
+DOCTYPE = {"CHK-047": "financial_statements", "CHK-048": "financial_statements", "CHK-049": "financial_statements",
+           "CHK-052": "financial_statements", "CHK-051": "board_information", "CHK-020": "corporate_approvals",
+           "CHK-106": "governance_documents", "LR-04": "articles_of_association", "CG-01": "board_information",
+           "CG-02": "board_information", "CG-03": "articles_of_association", "CG-04": "board_information",
+           "CG-05": "governance_documents", "CG-06": "governance_documents", "CG-07": "governance_documents",
+           "CG-08": "governance_documents", "CG-09": "governance_documents", "CG-10": "governance_documents", "CHK-021": "corporate_approvals",
+           "POL-01": "disclosure_and_insider_policies", "POL-02": "disclosure_and_insider_policies", "POL-03": "ownership_records"}
+
+# (test id, checklist id, kind, pages fed, expected, evidence page, quote, why)
+CASES = [
+    ("T01", "CHK-047", "positive", [3, 7], "Met", 7, "Since its establishment in 2012 the Company has been engaged in the manufacture of upholstered furniture",
+     "Same activity since 2012; note 1 says no change in principal activity."),
+    ("T02", "CHK-048", "positive", [3, 4, 5, 7], "Met", 3, "endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)",
+     "Audit opinions for FY2023, FY2024 and FY2025 under IFRS as endorsed in KSA / SOCPA."),
+    ("T03", "CHK-049", "negative", [3, 8, 15], "Not Met", 8, "These management accounts have not been audited or reviewed by the Company's external auditor.",
+     "Latest audited year ends 31/12/2025; expected approval Q2 2027 (more than six months later). The H1 2026 figures are not reviewed."),
+    ("T04", "CHK-052", "positive", [9], "Met", 9, "the Company has sufficient working capital for at least the twelve months following the date of publication of the prospectus",
+     "Board-approved 12-month forecast; closing cash above SAR 100m each quarter plus an SAR 80m undrawn facility."),
+    ("T05", "CHK-051", "positive", [10, 11, 12], "Met", 11, "Over 16 years of experience in finance.",
+     "All four senior executives have CVs with relevant experience (14 to 22 years)."),
+    ("T06", "CHK-020", "partial", [15], "Partially Met", 15, "The decision to offer the shares to the public will be presented to the first Extraordinary General Assembly",
+     "Partners approved the conversion and the bylaws, but the decision to offer the shares is still pending."),
+    ("T07", "CHK-106", "partial", [13, 14], "Partially Met", 14, "The charter of the Nomination and Remuneration Committee, setting out its duties, rules and procedures, has not yet been prepared.",
+     "Conflict of interest policy, board membership standards and audit committee charter exist; the NRC charter is missing."),
+    ("T08", "LR-04", "negative", [2], "Not Met", 2, "The other shareholders shall have a right of pre-emption over the offered shares",
+     "Draft bylaws keep LLC-style pre-emption rights and board approval for transfers to outsiders."),
+    ("T09", "CG-01", "positive", [10], "Met", 10, "The Board consists of seven (7) members.",
+     "Four of seven directors are non-executive (Fahad, Nora, Saleh, and Omar who is independent)."),
+    ("T10", "CG-02", "negative", [10], "Not Met", 10, "Independent",
+     "Board of 7 requires 3 independents (one third, rounded up); only Omar Al-Harbi is independent."),
+    ("T11", "CG-03", "positive", [2], "Met", 2, "a Board of Directors consisting of seven (7) members",
+     "Draft bylaws set the board at seven members."),
+    ("T12", "CG-04", "negative", [10], "Not Met", 10, "Chairman of the Board and Chief Executive Officer",
+     "Khalid Al-Munjid is both Chairman and CEO."),
+    ("T13", "CG-05", "negative", [13], "Not Met", 13, "Majed Turki Al-Otaibi (director and Chief Operating Officer)",
+     "Three members, one independent chartered accountant, but the COO (an executive director) is a member."),
+    ("T14", "CG-06", "positive", [14], "Met", 14, "No executive director is a member of the Committee.",
+     "Combined NRC of three non-executive directors chaired by the independent director."),
+    ("T15", "CG-07", "positive", [14], "Met", 14, "Senior executives receive a fixed salary and an annual bonus",
+     "The policy covers directors' fees and executive pay."),
+    ("T16", "CG-08", "partial", [14], "Partially Met", 14, "The company does not yet have an internal audit unit.",
+     "Board-approved internal control framework and a risk unit exist; no internal audit unit yet."),
+    ("T22", "CG-09", "negative", [13, 14], "Not Met", 13, "1. Conflict of interest policy. 2. Standards and procedures for Board membership.",
+     "The complete governance manual (contents list: 7 sections) has no whistleblowing or complaints procedure."),
+    ("T17", "CG-10", "positive", [14], "Met", 14, "All directors, executives and employees shall act honestly and in good faith",
+     "Code of professional conduct applies to everyone."),
+    ("T18", "CHK-021", "positive", [16], "Met", 16, "Vice Chairman (director)",
+     "Vice Chairman (director) and CFO (senior executive) appointed, with contact details."),
+    ("T19", "POL-01", "partial", [17, 18], "Partially Met", 18, "Interim and annual financial statements are disclosed after they are approved by the Board.",
+     "Items 1-6, 9 and 10 are covered. Missing: the 30-day and three-month deadlines and signatures for financial statements (7) and the three-month deadline for the board report (8)."),
+    ("T20", "POL-02", "partial", [19], "Partially Met", 19, "during the fifteen (15) calendar days before the end of the financial year",
+     "Quarterly blackout is correct, but the annual blackout is 15 days instead of the required 30."),
+    ("T21", "POL-03", "positive", [20], "Met", 20, "shall not dispose of any of their shares for six months from the start of trading",
+     "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares."),
+    ("N01", "CHK-048", "wrong_pages", [13], "Insufficient Evidence", None, None,
+     "Governance manual page only: no financial statements or audit reports."),
+    ("N02", "CG-04", "wrong_pages", [11], "Insufficient Evidence", None, None,
+     "CV page only: it does not say who the Chairman of the Board is."),
+    ("N03", "POL-02", "wrong_pages", [17], "Insufficient Evidence", None, None,
+     "Disclosure policy page: mentions confidentiality but no blackout periods."),
+]
+
+
+def main():
+    with pymupdf.open(PDF) as doc:
+        pages = [unicodedata.normalize("NFKC", p.get_text("text")) for p in doc]
+    cases = []
+    CASES.sort(key=lambda c: (c[0][0] != "T", int(c[0][1:])))
+    for tid, cid, kind, fed, status, page, quote, why in CASES:
+        if quote:
+            assert page in fed, (tid, "evidence page not fed")
+            assert normalize(quote) in normalize(pages[page - 1]), (tid, "quote not on page", quote)
+        cases.append({"test_id": tid, "checklist_id": cid, "score_group": GROUP.get(cid, "Governance"), "kind": kind,
+                      "requirement": REQ[cid], "document_type": DOCTYPE[cid], "pages_fed": fed, "expected_status": status,
+                      "evidence_page": page, "evidence_quote": quote, "reasoning": why, "confidence": "clear",
+                      "guidance": G[cid]})
+    data = {"source": "Munjid_data_room.pdf (SYNTHETIC: fictional Munjid Furnishing Company, LLC planning a Main Market IPO)",
+            "note": ("Synthetic documents written with a known answer key. Use alongside the real prospectus sets, not instead "
+                     "of them: synthetic text is cleaner than real filings, so results here overstate real accuracy."),
+            "checklist_version": "v8",
+            "statuses": ["Met", "Partially Met", "Not Met", "Insufficient Evidence"],
+            "cases": cases, "removed": {}}
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    from collections import Counter
+    print(len(cases), "cases", dict(Counter(c["expected_status"] for c in cases)))
+
+
+if __name__ == "__main__":
+    main()

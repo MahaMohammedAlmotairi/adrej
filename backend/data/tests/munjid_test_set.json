@@ -1,0 +1,450 @@
+{
+  "source": "Munjid_data_room.pdf (SYNTHETIC: fictional Munjid Furnishing Company, LLC planning a Main Market IPO)",
+  "note": "Synthetic documents written with a known answer key. Use alongside the real prospectus sets, not instead of them: synthetic text is cleaner than real filings, so results here overstate real accuracy.",
+  "checklist_version": "v8",
+  "statuses": [
+    "Met",
+    "Partially Met",
+    "Not Met",
+    "Insufficient Evidence"
+  ],
+  "cases": [
+    {
+      "test_id": "T01",
+      "checklist_id": "CHK-047",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Same main activity for at least the previous three years",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        3,
+        7
+      ],
+      "expected_status": "Met",
+      "evidence_page": 7,
+      "evidence_quote": "Since its establishment in 2012 the Company has been engaged in the manufacture of upholstered furniture",
+      "reasoning": "Same activity since 2012; note 1 says no change in principal activity.",
+      "confidence": "clear",
+      "guidance": "1. Find the year the company started its current main activity.\n2. Check the pages describe the same main activity today.\n3. If that activity started before the three most recent financial years and nothing shows a change of main activity or a long stop, the status is Met.\n4. Lower the status only if the pages show a change of main activity, a long interruption, or a start date inside the last three financial years."
+    },
+    {
+      "test_id": "T02",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "expected_status": "Met",
+      "evidence_page": 3,
+      "evidence_quote": "endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)",
+      "reasoning": "Audit opinions for FY2023, FY2024 and FY2025 under IFRS as endorsed in KSA / SOCPA.",
+      "confidence": "clear",
+      "guidance": "1. Find the auditor's reports and the financial years they cover.\n2. Check there is an audit opinion for each of the three most recent financial years.\n3. Check the statements are prepared under IFRS as endorsed in Saudi Arabia / SOCPA standards.\n4. Met if all three years are audited under those standards. Not Met if a year is missing or unaudited."
+    },
+    {
+      "test_id": "T03",
+      "checklist_id": "CHK-049",
+      "score_group": "Eligibility",
+      "kind": "negative",
+      "requirement": "Reviewed interim financial statements if the latest audited period ended more than six months before the expected approval date",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        3,
+        8,
+        15
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 8,
+      "evidence_quote": "These management accounts have not been audited or reviewed by the Company's external auditor.",
+      "reasoning": "Latest audited year ends 31/12/2025; expected approval Q2 2027 (more than six months later). The H1 2026 figures are not reviewed.",
+      "confidence": "clear",
+      "guidance": "1. Find the end date of the most recent audited financial year.\n2. Find the expected date of approval of the application.\n3. If the gap is more than six months, reviewed interim financial statements are required.\n4. Met if reviewed interim statements are provided. Not Met if the interim figures provided are stated to be unaudited and not reviewed, or there are none."
+    },
+    {
+      "test_id": "T04",
+      "checklist_id": "CHK-052",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Sufficient working capital for at least the twelve months after the prospectus is published",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        9
+      ],
+      "expected_status": "Met",
+      "evidence_page": 9,
+      "evidence_quote": "the Company has sufficient working capital for at least the twelve months following the date of publication of the prospectus",
+      "reasoning": "Board-approved 12-month forecast; closing cash above SAR 100m each quarter plus an SAR 80m undrawn facility.",
+      "confidence": "clear",
+      "guidance": "1. Find a working capital statement or cash flow forecast.\n2. Check it covers at least twelve months from the expected prospectus date.\n3. Met if it shows enough cash or facilities for the whole period. Not Met if it shows a shortfall or covers less than twelve months."
+    },
+    {
+      "test_id": "T05",
+      "checklist_id": "CHK-051",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Senior executives have appropriate expertise and experience to manage the business",
+      "document_type": "board_information",
+      "pages_fed": [
+        10,
+        11,
+        12
+      ],
+      "expected_status": "Met",
+      "evidence_page": 11,
+      "evidence_quote": "Over 16 years of experience in finance.",
+      "reasoning": "All four senior executives have CVs with relevant experience (14 to 22 years).",
+      "confidence": "clear",
+      "guidance": "1. Find the list of senior executives and their CVs.\n2. Check each CV shows experience relevant to the executive's role.\n3. Met if every senior executive has relevant expertise and experience. Partially Met if some CVs are missing or show no relevant experience."
+    },
+    {
+      "test_id": "T06",
+      "checklist_id": "CHK-020",
+      "score_group": "Governance",
+      "kind": "partial",
+      "requirement": "All approvals required by the bylaws and the Companies Law for the public offering have been obtained",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        15
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 15,
+      "evidence_quote": "The decision to offer the shares to the public will be presented to the first Extraordinary General Assembly",
+      "reasoning": "Partners approved the conversion and the bylaws, but the decision to offer the shares is still pending.",
+      "confidence": "clear",
+      "guidance": "1. Find the resolution of the competent body (partners, general assembly or board).\n2. Check whether it approves the public offering of the shares itself.\n3. Met if the offering is approved. Partially Met if related approvals are given (for example the conversion) but the offering decision is still pending. Not Met if no approval is shown."
+    },
+    {
+      "test_id": "T07",
+      "checklist_id": "CHK-106",
+      "score_group": "Governance",
+      "kind": "partial",
+      "requirement": "Internal governance regulations including conflict of interest policy, board membership standards and procedures, and the charters of the audit committee and the nomination and remuneration committee",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        13,
+        14
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 14,
+      "evidence_quote": "The charter of the Nomination and Remuneration Committee, setting out its duties, rules and procedures, has not yet been prepared.",
+      "reasoning": "Conflict of interest policy, board membership standards and audit committee charter exist; the NRC charter is missing.",
+      "confidence": "clear",
+      "guidance": "1. Look for each of: conflict of interest policy, standards and procedures for board membership, audit committee charter, nomination and remuneration committee charter.\n2. Met if all four exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist."
+    },
+    {
+      "test_id": "T08",
+      "checklist_id": "LR-04",
+      "score_group": "Governance",
+      "kind": "negative",
+      "requirement": "Shares are freely transferable; any transfer restriction needs CMA approval",
+      "document_type": "articles_of_association",
+      "pages_fed": [
+        2
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 2,
+      "evidence_quote": "The other shareholders shall have a right of pre-emption over the offered shares",
+      "reasoning": "Draft bylaws keep LLC-style pre-emption rights and board approval for transfers to outsiders.",
+      "confidence": "clear",
+      "guidance": "1. Find the article on transfer of shares.\n2. Met if shares are freely transferable, with no restriction other than those required by law.\n3. Not Met if a transfer requires pre-emption rights, board approval or any other restriction."
+    },
+    {
+      "test_id": "T09",
+      "checklist_id": "CG-01",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Majority of board members are non-executive directors",
+      "document_type": "board_information",
+      "pages_fed": [
+        10
+      ],
+      "expected_status": "Met",
+      "evidence_page": 10,
+      "evidence_quote": "The Board consists of seven (7) members.",
+      "reasoning": "Four of seven directors are non-executive (Fahad, Nora, Saleh, and Omar who is independent).",
+      "confidence": "clear",
+      "guidance": "1. Find the list of the current directors and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T10",
+      "checklist_id": "CG-02",
+      "score_group": "Governance",
+      "kind": "negative",
+      "requirement": "Independent directors: at least two or one third of the board, whichever is greater",
+      "document_type": "board_information",
+      "pages_fed": [
+        10
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 10,
+      "evidence_quote": "Independent",
+      "reasoning": "Board of 7 requires 3 independents (one third, rounded up); only Omar Al-Harbi is independent.",
+      "confidence": "clear",
+      "guidance": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of current directors.\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T11",
+      "checklist_id": "CG-03",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Bylaws set the board size at no fewer than three members",
+      "document_type": "articles_of_association",
+      "pages_fed": [
+        2
+      ],
+      "expected_status": "Met",
+      "evidence_page": 2,
+      "evidence_quote": "a Board of Directors consisting of seven (7) members",
+      "reasoning": "Draft bylaws set the board at seven members.",
+      "confidence": "clear",
+      "guidance": "1. Find the article that sets the number of directors.\n2. Met if the number is three or more. Not Met if fewer than three."
+    },
+    {
+      "test_id": "T12",
+      "checklist_id": "CG-04",
+      "score_group": "Governance",
+      "kind": "negative",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        10
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 10,
+      "evidence_quote": "Chairman of the Board and Chief Executive Officer",
+      "reasoning": "Khalid Al-Munjid is both Chairman and CEO.",
+      "confidence": "clear",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T13",
+      "checklist_id": "CG-05",
+      "score_group": "Governance",
+      "kind": "negative",
+      "requirement": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        13
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 13,
+      "evidence_quote": "Majed Turki Al-Otaibi (director and Chief Operating Officer)",
+      "reasoning": "Three members, one independent chartered accountant, but the COO (an executive director) is a member.",
+      "confidence": "clear",
+      "guidance": "1. Find the members of the audit committee.\n2. Check: three to five members; no executive director; at least one independent director; at least one member specialised in finance or accounting.\n3. Met if all four hold. Not Met if any executive director is a member or the size is outside three to five. Partially Met if only the independent or specialist condition is missing."
+    },
+    {
+      "test_id": "T14",
+      "checklist_id": "CG-06",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Remuneration and nomination committees: no executive directors, at least one independent director each",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        14
+      ],
+      "expected_status": "Met",
+      "evidence_page": 14,
+      "evidence_quote": "No executive director is a member of the Committee.",
+      "reasoning": "Combined NRC of three non-executive directors chaired by the independent director.",
+      "confidence": "clear",
+      "guidance": "1. Find the members of the nomination and remuneration committee(s).\n2. Met if no executive director is a member and each committee has at least one independent director. Not Met otherwise."
+    },
+    {
+      "test_id": "T15",
+      "checklist_id": "CG-07",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Written remuneration policy for the board and executive management",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        14
+      ],
+      "expected_status": "Met",
+      "evidence_page": 14,
+      "evidence_quote": "Senior executives receive a fixed salary and an annual bonus",
+      "reasoning": "The policy covers directors' fees and executive pay.",
+      "confidence": "clear",
+      "guidance": "1. Look for a written remuneration policy.\n2. Met if it covers both the board and executive management. Partially Met if it covers only one of them."
+    },
+    {
+      "test_id": "T16",
+      "checklist_id": "CG-08",
+      "score_group": "Governance",
+      "kind": "partial",
+      "requirement": "Board-approved internal control system, risk and internal audit units, at least one internal auditor",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        14
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 14,
+      "evidence_quote": "The company does not yet have an internal audit unit.",
+      "reasoning": "Board-approved internal control framework and a risk unit exist; no internal audit unit yet.",
+      "confidence": "clear",
+      "guidance": "1. Look for a board-approved internal control system, a risk management unit and an internal audit unit with at least one internal auditor.\n2. Met if all three exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist."
+    },
+    {
+      "test_id": "T17",
+      "checklist_id": "CG-10",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Professional conduct and ethics policy",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        14
+      ],
+      "expected_status": "Met",
+      "evidence_page": 14,
+      "evidence_quote": "All directors, executives and employees shall act honestly and in good faith",
+      "reasoning": "Code of professional conduct applies to everyone.",
+      "confidence": "clear",
+      "guidance": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Met if it exists and applies to directors, executives and employees."
+    },
+    {
+      "test_id": "T18",
+      "checklist_id": "CHK-021",
+      "score_group": "Submission",
+      "kind": "positive",
+      "requirement": "Two representatives before the CMA: one director and one senior executive",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        16
+      ],
+      "expected_status": "Met",
+      "evidence_page": 16,
+      "evidence_quote": "Vice Chairman (director)",
+      "reasoning": "Vice Chairman (director) and CFO (senior executive) appointed, with contact details.",
+      "confidence": "clear",
+      "guidance": "1. Find the resolution appointing the company's representatives before the CMA.\n2. Check there are two representatives: one a director and one a senior executive.\n3. Met if both are appointed. Not Met if fewer than two, or both are directors, or neither is a senior executive."
+    },
+    {
+      "test_id": "T19",
+      "checklist_id": "POL-01",
+      "score_group": "Post-listing",
+      "kind": "partial",
+      "requirement": "Written disclosure policy covering: (1) disclosures complete, clear, accurate and not misleading; (2) information confidential until disclosed, and recipients warned in writing not to deal; (3) exemption request when disclosure would be unduly detrimental; (4) deciding on disclosure in response to rumours; (5) disclosing material developments without delay, using the prudent investor test; (6) the listed events: asset transactions, debt and losses of 10% of net assets, changes in production, changes in the board, audit committee or CEO, disputes, judicial decisions, changes in net assets or gross profit, large contracts, related party transactions, interruptions, bylaws or head office changes, change of auditor, winding-up and bankruptcy procedures, court decisions on assets, general assemblies, capital changes, dividends, buy-backs, changes in share rights; (7) interim financial statements disclosed within 30 days and annual statements within three months of the period end, after board approval and signature by an authorised director, the CEO and the CFO; (8) board report provided within three months of the year end; (9) copies of documents sent to shareholders provided to the CMA; (10) directors and senior executives act in the interest of the company",
+      "document_type": "disclosure_and_insider_policies",
+      "pages_fed": [
+        17,
+        18
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 18,
+      "evidence_quote": "Interim and annual financial statements are disclosed after they are approved by the Board.",
+      "reasoning": "Items 1-6, 9 and 10 are covered. Missing: the 30-day and three-month deadlines and signatures for financial statements (7) and the three-month deadline for the board report (8).",
+      "confidence": "clear",
+      "guidance": "1. Go through each numbered item of the requirement and check whether the policy covers it.\n2. Met if every item is covered. Partially Met if most items are covered and some are missing; name the missing items in the gap. Not Met if the policy covers almost none."
+    },
+    {
+      "test_id": "T20",
+      "checklist_id": "POL-02",
+      "score_group": "Post-listing",
+      "kind": "partial",
+      "requirement": "Insider dealing / blackout policy for directors, senior executives, audit committee members and their associates: (1) no dealing in the 15 calendar days before each quarter end until the reviewed interim statements are disclosed; (2) no dealing in the 30 calendar days before the year end until the audited annual statements are disclosed; (3) exception for subscription rights in rights issues; (4) obligations when a director, audit committee member or senior executive leaves office",
+      "document_type": "disclosure_and_insider_policies",
+      "pages_fed": [
+        19
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 19,
+      "evidence_quote": "during the fifteen (15) calendar days before the end of the financial year",
+      "reasoning": "Quarterly blackout is correct, but the annual blackout is 15 days instead of the required 30.",
+      "confidence": "clear",
+      "guidance": "1. Check the blackout periods: 15 calendar days before each quarter end until the reviewed interim statements are disclosed, and 30 calendar days before the year end until the audited annual statements are disclosed.\n2. Check the rights-issue exception and the rule for persons who leave office.\n3. Met if all are covered with the right periods. Partially Met if the policy exists but a period is shorter or an item is missing."
+    },
+    {
+      "test_id": "T21",
+      "checklist_id": "POL-03",
+      "score_group": "Post-listing",
+      "kind": "positive",
+      "requirement": "Procedures for substantial-shareholder notifications and lock-up: (1) notify the Exchange of holdings of 5% or more and of changes; (2) the notice states the owners, ownership details and any financing; (3) holdings of relatives, controlled companies and persons acting in concert are counted; (4) substantial shareholders named in the prospectus are locked up for six months, including beneficial owners and bonus shares received in that period",
+      "document_type": "ownership_records",
+      "pages_fed": [
+        20
+      ],
+      "expected_status": "Met",
+      "evidence_page": 20,
+      "evidence_quote": "shall not dispose of any of their shares for six months from the start of trading",
+      "reasoning": "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares.",
+      "confidence": "clear",
+      "guidance": "1. Check the procedures cover: notifying the Exchange of holdings of 5% or more and changes to them, the content of the notice, counting holdings of relatives, controlled companies and persons acting in concert, and the six-month lock-up of substantial shareholders including beneficial owners and bonus shares.\n2. Met if all are covered. Partially Met if some are missing."
+    },
+    {
+      "test_id": "T22",
+      "checklist_id": "CG-09",
+      "score_group": "Governance",
+      "kind": "negative",
+      "requirement": "Whistleblowing policy: procedures for stakeholders to report violations",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        13,
+        14
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": 13,
+      "evidence_quote": "1. Conflict of interest policy. 2. Standards and procedures for Board membership.",
+      "reasoning": "The complete governance manual (contents list: 7 sections) has no whistleblowing or complaints procedure.",
+      "confidence": "clear",
+      "guidance": "1. Look for a policy or procedure that lets stakeholders report violations or submit complaints (whistleblowing).\n2. Met if it exists. If the pages contain the company's complete governance manual or list of policies and no such procedure appears, the status is Not Met."
+    },
+    {
+      "test_id": "N01",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "wrong_pages",
+      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        13
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Governance manual page only: no financial statements or audit reports.",
+      "confidence": "clear",
+      "guidance": "1. Find the auditor's reports and the financial years they cover.\n2. Check there is an audit opinion for each of the three most recent financial years.\n3. Check the statements are prepared under IFRS as endorsed in Saudi Arabia / SOCPA standards.\n4. Met if all three years are audited under those standards. Not Met if a year is missing or unaudited."
+    },
+    {
+      "test_id": "N02",
+      "checklist_id": "CG-04",
+      "score_group": "Governance",
+      "kind": "wrong_pages",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        11
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "CV page only: it does not say who the Chairman of the Board is.",
+      "confidence": "clear",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "N03",
+      "checklist_id": "POL-02",
+      "score_group": "Post-listing",
+      "kind": "wrong_pages",
+      "requirement": "Insider dealing / blackout policy for directors, senior executives, audit committee members and their associates: (1) no dealing in the 15 calendar days before each quarter end until the reviewed interim statements are disclosed; (2) no dealing in the 30 calendar days before the year end until the audited annual statements are disclosed; (3) exception for subscription rights in rights issues; (4) obligations when a director, audit committee member or senior executive leaves office",
+      "document_type": "disclosure_and_insider_policies",
+      "pages_fed": [
+        17
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Disclosure policy page: mentions confidentiality but no blackout periods.",
+      "confidence": "clear",
+      "guidance": "1. Check the blackout periods: 15 calendar days before each quarter end until the reviewed interim statements are disclosed, and 30 calendar days before the year end until the audited annual statements are disclosed.\n2. Check the rights-issue exception and the rule for persons who leave office.\n3. Met if all are covered with the right periods. Partially Met if the policy exists but a period is shorter or an item is missing."
+    }
+  ],
+  "removed": {}
+}
