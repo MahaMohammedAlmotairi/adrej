@@ -5,7 +5,7 @@ Its documents were written to test the Adrej evaluator with a known answer key: 
 are met, some are partially met, some are not met. Every page carries a "synthetic test document" footer.
 
 Output (backend/data/tests/munjid/):
-  01_commercial_registration.pdf ... 12_related_persons_list.pdf   one PDF per document type, for upload tests
+  01_commercial_registration.pdf ... 13_related_persons_list.pdf  one PDF per document, named by its type below
   Munjid_data_room.pdf                                               all documents in one PDF, for evaluate_test_set
 
 Run from backend/:  python -m scripts.make_munjid_docs
@@ -407,7 +407,8 @@ DOCS = [
     ("09_disclosure_policy", "disclosure_and_insider_policies", disclosure_policy),
     ("10_insider_dealing_policy", "disclosure_and_insider_policies", insider_policy),
     ("11_ownership_records", "ownership_records", ownership_records),
-    ("12_group_structure_and_related_persons", "filing_documents", lambda: structure() + [PageBreak()] + related_persons()),
+    ("12_group_structure", "filing_documents", structure),
+    ("13_related_persons_list", "board_information", related_persons),
 ]
 
 
