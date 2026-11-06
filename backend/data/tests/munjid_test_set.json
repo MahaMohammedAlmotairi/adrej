@@ -1,6 +1,6 @@
 {
   "source": "Munjid_data_room.pdf (SYNTHETIC: fictional Munjid Furnishing Company, LLC planning a Main Market IPO)",
-  "note": "Synthetic documents written with a known answer key. Use alongside the real prospectus sets, not instead of them: synthetic text is cleaner than real filings, so results here overstate real accuracy.",
+  "note": "Synthetic documents written with a known answer key, decided against the verbatim regulation text that each requirement carries. Use alongside the real prospectus sets, not instead of them: synthetic text is cleaner than real filings, so results here overstate real accuracy.",
   "checklist_version": "v8",
   "statuses": [
     "Met",
@@ -14,7 +14,7 @@
       "checklist_id": "CHK-047",
       "score_group": "Eligibility",
       "kind": "positive",
-      "requirement": "Same main activity for at least the previous three years",
+      "requirement": "Same main activity for at least the previous three years\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(3): When submitting an application for registration and offer of securities, the issuer must have been carrying on, either by itself or through one or more of its subsidiaries, the same main activity for at least the previous three years before submitting the application for registration and offer of securities.",
       "document_type": "financial_statements",
       "pages_fed": [
         8,
@@ -33,7 +33,7 @@
       "checklist_id": "CHK-048",
       "score_group": "Eligibility",
       "kind": "positive",
-      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
+      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(4): When submitting an application for registration and offer of securities, the issuer must have audited financial statements that cover at least the previous three financial years and that were prepared in accordance with the accounting standards adopted by SOCPA.",
       "document_type": "financial_statements",
       "pages_fed": [
         8,
@@ -55,7 +55,7 @@
       "checklist_id": "CHK-049",
       "score_group": "Eligibility",
       "kind": "negative",
-      "requirement": "Reviewed interim financial statements if the latest audited period ended more than six months before the expected approval date",
+      "requirement": "Reviewed interim financial statements if the latest audited period ended more than six months before the expected approval date\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(5): If the period covered by the most recent audited financial statements has ended more than six months prior to the expected date of approval of the application for registration and offer of securities, it shall submit to the Authority a reviewed interim financial statements covering any period from the date of the end of the period covered by the latest audited financial statements until the expected date of approval of the application for registration and offer of securities, or submit audited annual financial statements (as applicable).In all cases, the period covered by the latest audited interim financial statements submitted to the Authority shall not have ended more than (6) months before the date of approval of the application for registration and offer of securities.",
       "document_type": "financial_statements",
       "pages_fed": [
         8,
@@ -75,7 +75,7 @@
       "checklist_id": "CHK-052",
       "score_group": "Eligibility",
       "kind": "positive",
-      "requirement": "Sufficient working capital for at least the twelve months after the prospectus is published",
+      "requirement": "Sufficient working capital for at least the twelve months after the prospectus is published\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(8): An issuer must, on its own or with its subsidiaries (if any) hold sufficient working capital to continue operating for at least the twelve months immediately following the date of publication of the prospectus.",
       "document_type": "financial_statements",
       "pages_fed": [
         40
@@ -92,7 +92,7 @@
       "checklist_id": "CHK-051",
       "score_group": "Eligibility",
       "kind": "positive",
-      "requirement": "Senior executives have appropriate expertise and experience to manage the business",
+      "requirement": "Senior executives have appropriate expertise and experience to manage the business\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(7): The senior executives of the issuer must have an appropriate expertise and experience for the management of the issuer’s business.",
       "document_type": "board_information",
       "pages_fed": [
         41,
@@ -111,7 +111,7 @@
       "checklist_id": "CHK-020",
       "score_group": "Governance",
       "kind": "partial",
-      "requirement": "All approvals required by the bylaws and the Companies Law for the public offering have been obtained",
+      "requirement": "All approvals required by the bylaws and the Companies Law for the public offering have been obtained\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 17: An offeror may not offer securities to the public without obtaining all approvals required pursuant to the issuer's bylaws, the Companies Law and its implementing regulations. In case where securities are publicly offered by a special purposes entity, such securities may not be offered unless the approval of the special purposes entity's and the sponsor’s boards' approvals are obtained.",
       "document_type": "corporate_approvals",
       "pages_fed": [
         47
@@ -128,7 +128,7 @@
       "checklist_id": "CHK-106",
       "score_group": "Governance",
       "kind": "partial",
-      "requirement": "Internal governance regulations including conflict of interest policy, board membership standards and procedures, and the charters of the audit committee and the nomination and remuneration committee",
+      "requirement": "Internal governance regulations including conflict of interest policy, board membership standards and procedures, and the charters of the audit committee and the nomination and remuneration committee\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 26(24): the issuer's internal governance regulations including the policies for conflict of interests, standards and procedures for board membership and the charters for the audit committee and the nomination and remuneration committee;",
       "document_type": "governance_documents",
       "pages_fed": [
         44,
@@ -147,7 +147,7 @@
       "checklist_id": "LR-04",
       "score_group": "Governance",
       "kind": "negative",
-      "requirement": "Shares are freely transferable; any transfer restriction needs CMA approval",
+      "requirement": "Shares are freely transferable; any transfer restriction needs CMA approval\n\nRegulation text:\nListing Rules, Article 6(a)(3): without prejudice to paragraph (b) of this Article, be freely transferable and tradable.\nListing Rules, Article 6(b): Any restriction on transferability of securities must be approved by the Authority at the time of listing and all investors must be provided with appropriate information to enable dealings in such securities to take place on an open and fair basis.",
       "document_type": "articles_of_association",
       "pages_fed": [
         2,
@@ -167,7 +167,7 @@
       "checklist_id": "CG-01",
       "score_group": "Governance",
       "kind": "positive",
-      "requirement": "Majority of board members are non-executive directors",
+      "requirement": "Majority of board members are non-executive directors\n\nRegulation text:\nCorporate Governance Regulations, Article 16(2): the majority of the Board members shall be of Non-Executive Directors.",
       "document_type": "board_information",
       "pages_fed": [
         41
@@ -184,7 +184,7 @@
       "checklist_id": "CG-02",
       "score_group": "Governance",
       "kind": "negative",
-      "requirement": "Independent directors: at least two or one third of the board, whichever is greater",
+      "requirement": "Independent directors: at least two or one third of the board, whichever is greater\n\nRegulation text:\nCorporate Governance Regulations, Article 16(3): the number of Independent Directors shall not be less than two members or one-third of the Board members, whichever is greater.",
       "document_type": "board_information",
       "pages_fed": [
         41
@@ -201,7 +201,7 @@
       "checklist_id": "CG-03",
       "score_group": "Governance",
       "kind": "positive",
-      "requirement": "Bylaws set the board size at no fewer than three members",
+      "requirement": "Bylaws set the board size at no fewer than three members\n\nRegulation text:\nCorporate Governance Regulations, Article 17(a): The Company’s bylaws shall specify the number of the Board members, provided that such number shall not be less than three.",
       "document_type": "articles_of_association",
       "pages_fed": [
         2,
@@ -221,7 +221,7 @@
       "checklist_id": "CG-04",
       "score_group": "Governance",
       "kind": "negative",
-      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)\n\nRegulation text:\nCorporate Governance Regulations, Article 23(b): it is prohibited to hold, at the same time, the position of chairman of the Board and any other executive position in the Company, including the positions of the managing director, the Chief Executive Officer, or the general manager, even if the Company's bylaws provided for otherwise.",
       "document_type": "board_information",
       "pages_fed": [
         41
@@ -238,7 +238,7 @@
       "checklist_id": "CG-05",
       "score_group": "Governance",
       "kind": "negative",
-      "requirement": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director",
+      "requirement": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director\n\nRegulation text:\nCorporate Governance Regulations, Article 51(a): An audit committee shall be formed by a resolution of the Company’s Board, and the members of the audit committee shall be from the shareholders or others, provided that no Executive Director is among its members. The number of the members of the audit committee shall not be less than three or more than five, provided that one of its members is specialised in finance and accounting.\nCorporate Governance Regulations, Article 51(b): The audit committee shall have at least one Independent Director among its members.",
       "document_type": "governance_documents",
       "pages_fed": [
         45
@@ -255,7 +255,7 @@
       "checklist_id": "CG-06",
       "score_group": "Governance",
       "kind": "positive",
-      "requirement": "Remuneration and nomination committees: no executive directors, at least one independent director each",
+      "requirement": "Remuneration and nomination committees: no executive directors, at least one independent director each\n\nRegulation text:\nCorporate Governance Regulations, Article 57(a): The Company's Board shall, by resolution thereof, set up a committee to be named the “remuneration committee.” Members of the committee shall not be Executive Directors, provided that there shall be at least one Independent Director among them.\nCorporate Governance Regulations, Article 61(a): The Company's Board shall, by resolution thereof, form a committee to be named the “nomination committee,”. Members of the committee shall not be Executive Directors, provided that there shall be at least one Independent Director among them.",
       "document_type": "governance_documents",
       "pages_fed": [
         45
@@ -271,25 +271,25 @@
       "test_id": "T15",
       "checklist_id": "CG-07",
       "score_group": "Governance",
-      "kind": "positive",
-      "requirement": "Written remuneration policy for the board and executive management",
+      "kind": "partial",
+      "requirement": "Written remuneration policy for the board and executive management\n\nRegulation text:\nCorporate Governance Regulations, Article 58(1): preparing a clear policy for the remunerations of the Board members and its committees and the Executive Management, and presenting such policy to the Board in preparation for approval by the General Assembly, provided that such policy follows standards that linked to performance, and disclosing and ensuring the implementation of such policy;\nCorporate Governance Regulations, Article 59: Without prejudice to the provisions of the Companies Law and the Capital Market Law and their implementing regulations, the remuneration policy shall:\nCorporate Governance Regulations, Article 59(1): be consistent with the Company's strategy and objectives;\nCorporate Governance Regulations, Article 59(2): provide remunerations with the aim of encouraging the Board members and Executive Management to achieve the success of the Company and its long-term development, by for example making the variable part of the remuneration linked to the long-term performance;\nCorporate Governance Regulations, Article 59(3): determine remuneration based on job level, duties and responsibilities, educational qualifications, practical experience, skills and level of performance;\nCorporate Governance Regulations, Article 59(4): be consistent with the magnitude, nature and level of risks faced by the Company;\nCorporate Governance Regulations, Article 59(5): take into consideration the practices of other companies in respect of the determination of remunerations, and avoid the disadvantages of such comparisons in leading to unjustifiable increases in remunerations and compensations;\nCorporate Governance Regulations, Article 59(6): attract talented professionals and retain and motivate them without exaggeration;\nCorporate Governance Regulations, Article 59(7): be prepared in coordination with the nomination committee in respect of new appointments;\nCorporate Governance Regulations, Article 59(8): take into consideration situations where remunerations should be suspended or reclaimed if it is determined that such remunerations were set based on inaccurate information provided by a member of the Board or the executive management, in order to prevent abuse of power to obtain unmerited remunerations; and\nCorporate Governance Regulations, Article 59(9): regulating the grant of Company's shares to the Board members and the Executive Management, whether newly issued or purchased by the Company.",
       "document_type": "governance_documents",
       "pages_fed": [
         45
       ],
-      "expected_status": "Met",
+      "expected_status": "Partially Met",
       "evidence_page": 45,
       "evidence_quote": "Senior executives receive a fixed salary and an annual bonus",
-      "reasoning": "The policy covers directors' fees and executive pay.",
+      "reasoning": "A policy covers directors and executives and links the bonus to performance (Art 58(1), partly). Missing Art 59 elements: consistency with strategy (1), long-term performance (2), risk level (4), suspending or reclaiming remuneration (8), share grants (9); and it does not say the remuneration committee prepared it.",
       "confidence": "clear",
-      "guidance": "1. Look for a written remuneration policy.\n2. Met if it covers both the board and executive management. Partially Met if it covers only one of them."
+      "guidance": "1. Look for a written remuneration policy for the board, its committees and executive management.\n2. Check it against each element of the regulation text (Article 58(1) and Article 59 (1) to (9)).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy."
     },
     {
       "test_id": "T16",
       "checklist_id": "CG-08",
       "score_group": "Governance",
       "kind": "partial",
-      "requirement": "Board-approved internal control system, risk and internal audit units, at least one internal auditor",
+      "requirement": "Board-approved internal control system, risk and internal audit units, at least one internal auditor\n\nRegulation text:\nCorporate Governance Regulations, Article 70: The Board shall approve an internal control system for the Company in order to assess the policies and procedures relating to risk management, implementation of the provisions of the Company's governance rules approved by the Company and compliance with the relevant laws and regulations. Such system shall ensure compliance with clear accountability standards at all executive levels in the Company, and that Related Party transactions are implemented in accordance with the relevant provisions and controls.\nCorporate Governance Regulations, Article 71(a): For purposes of implementing the approved internal control system, the Company shall establish units or departments for the assessment and management of risks and for internal auditing.\nCorporate Governance Regulations, Article 73: The internal audit unit or department shall be composed of at least one internal auditor whose appointment is recommended by the audit committee. Such internal auditor shall be responsible before the audit committee. The formation and operation of the internal audit unit or department shall take into consideration the following:",
       "document_type": "governance_documents",
       "pages_fed": [
         46
@@ -305,25 +305,25 @@
       "test_id": "T17",
       "checklist_id": "CG-10",
       "score_group": "Governance",
-      "kind": "positive",
-      "requirement": "Professional conduct and ethics policy",
+      "kind": "partial",
+      "requirement": "Professional conduct and ethics policy\n\nRegulation text:\nCorporate Governance Regulations, Article 83: The Board shall establish a policy for professional conduct and ethical values at the Company, which shall particularly take the following into consideration:\nCorporate Governance Regulations, Article 83(1): ensuring that each member of the Board or the Executive Management and employees perform his/her duties of loyalty and care to the Company, and undertake the measures that may protect the Company's interests and contribute to its development and increase its value, and shall not, at all times, prioritise his/her own interests over the interests of the Company;\nCorporate Governance Regulations, Article 83(2): a Board member shall represent all shareholders of the Company and take all actions to achieve the best interests of the Company and its shareholders, while protecting the rights of the other Stakeholders rather than only the interests of the group that elected him;\nCorporate Governance Regulations, Article 83(3): entrench among the Board members and Senior Executives the principle of compliance with all relevant laws, regulations and instructions;\nCorporate Governance Regulations, Article 83(4): preventing the Board members or the Executive Management from abusing their positions with the aim of achieving benefits for himself/herself or a third party;\nCorporate Governance Regulations, Article 83(5): ensuring that the Company's assets and resources are only used to achieve the Company’s purposes and objectives, and not to achieve personal interests; and\nCorporate Governance Regulations, Article 83(6): establishing accurate, well-formed, and clear rules regulating the authority to access the Company's internal information and timing to access it, in a way that prevents the Board members, the Executive Management and others from making personal use or disclosing the same to any person, except within the prescribed limits or as permitted by law.",
       "document_type": "governance_documents",
       "pages_fed": [
         46
       ],
-      "expected_status": "Met",
+      "expected_status": "Partially Met",
       "evidence_page": 46,
       "evidence_quote": "All directors, executives and employees shall act honestly and in good faith",
-      "reasoning": "Code of professional conduct applies to everyone.",
+      "reasoning": "The code covers Art 83(1) loyalty and conflicts, (3) compliance with laws and (4) abuse of position (gifts). Missing: (2) a director represents all shareholders, (5) company assets used only for company purposes, (6) rules on access to internal information.",
       "confidence": "clear",
-      "guidance": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Met if it exists and applies to directors, executives and employees."
+      "guidance": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Check it against each element of Article 83 (1) to (6).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy."
     },
     {
       "test_id": "T18",
       "checklist_id": "CHK-021",
       "score_group": "Submission",
       "kind": "positive",
-      "requirement": "Two representatives before the CMA: one director and one senior executive",
+      "requirement": "Two representatives before the CMA: one director and one senior executive\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 18(a): The issuer must appoint two representatives, one of whom must be a director and the other must be a senior executive, to act as its representatives before the Authority for all relevant purposes relating to the Capital Market Law, the Companies Law, their Implementing Regulations, other relevant laws and these Rules. In case where the offer is made by a special purposes entity, such entity and the sponsor shall appoint representatives for each of them, to attend before the authority in matters related to these Rules, provided that the entity's representatives shall be from the board members, while the sponsor's representatives are a board member and a senior executive.",
       "document_type": "corporate_approvals",
       "pages_fed": [
         48
@@ -393,7 +393,7 @@
       "checklist_id": "CG-09",
       "score_group": "Governance",
       "kind": "negative",
-      "requirement": "Whistleblowing policy: procedures for stakeholders to report violations",
+      "requirement": "Whistleblowing policy: procedures for stakeholders to report violations\n\nRegulation text:\nCorporate Governance Regulations, Article 81: The Board shall, based upon a proposal from the audit committee, develop the necessary policies and procedures to be followed by Stakeholders when submitting complaints or reporting any violations, taking the following into consideration:\nCorporate Governance Regulations, Article 81(1): facilitating the method by which Stakeholders (including Company employees) report to the Board conducts and practices of the Executive Management's that violate applicable laws, regulations and rules or raising doubts as to the financial statements or the internal audit controls or others, whether such conducts or practices are against them or not, and conducting the necessary investigation in that regard;\nCorporate Governance Regulations, Article 81(2): maintaining the confidentiality of reporting procedures through facilitating direct contact with an independent member of the audit committee or other specialised committees;\nCorporate Governance Regulations, Article 81(3): appointing an employee to receive and address complaints or reports sent by Stakeholders;\nCorporate Governance Regulations, Article 81(4): dedicating a telephone number or an email address for receiving complaints; and\nCorporate Governance Regulations, Article 81(5): providing the necessary protection to the Stakeholders.",
       "document_type": "governance_documents",
       "pages_fed": [
         44,
@@ -403,16 +403,16 @@
       "expected_status": "Not Met",
       "evidence_page": 44,
       "evidence_quote": "Conflict of Interest Policy",
-      "reasoning": "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure and no reporting channel for violations.",
+      "reasoning": "The complete manual has no procedure for stakeholders to report to the Board. Its only line on breaches (7.3: reported to the CEO, i.e. executive management) meets none of Art 81's elements: reporting to the Board (1), confidential contact with an independent audit committee member (2), a designated employee (3), a phone or e-mail (4), protection (5).",
       "confidence": "clear",
-      "guidance": "1. Look for a policy or procedure that lets stakeholders report violations or submit complaints (whistleblowing).\n2. Met if it exists. If the pages contain the company's complete governance manual or list of policies and no such procedure appears, the status is Not Met."
+      "guidance": "1. Look for a policy or procedure for stakeholders (including employees) to report violations or submit complaints to the Board.\n2. Check it against each element of Article 81 (1) to (5).\n3. Met if all elements are covered. Partially Met if such a procedure exists but some elements are missing. Not Met if there is no procedure for reporting to the Board: a rule that breaches are reported to executive management does not meet any element of Article 81."
     },
     {
       "test_id": "N01",
       "checklist_id": "CHK-048",
       "score_group": "Eligibility",
       "kind": "wrong_pages",
-      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
+      "requirement": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards\n\nRegulation text:\nRules on the Offer of Securities and Continuing Obligations, Article 23(4): When submitting an application for registration and offer of securities, the issuer must have audited financial statements that cover at least the previous three financial years and that were prepared in accordance with the accounting standards adopted by SOCPA.",
       "document_type": "financial_statements",
       "pages_fed": [
         45
@@ -429,7 +429,7 @@
       "checklist_id": "CG-04",
       "score_group": "Governance",
       "kind": "wrong_pages",
-      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)\n\nRegulation text:\nCorporate Governance Regulations, Article 23(b): it is prohibited to hold, at the same time, the position of chairman of the Board and any other executive position in the Company, including the positions of the managing director, the Chief Executive Officer, or the general manager, even if the Company's bylaws provided for otherwise.",
       "document_type": "board_information",
       "pages_fed": [
         42

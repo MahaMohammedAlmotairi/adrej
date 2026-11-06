@@ -55,7 +55,7 @@ Store these fields, one row per (evaluation, requirement):
 | `gap` | `str` | What is missing (empty when `Met`) |
 | `recommendation` | `str` | What the company should do (empty when `Met`) |
 | `model` | `str` | Model used |
-| `prompt_version` | `str` | Prompt version (currently `v6`); keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Prompt version (currently `v7`); keep it so results from different versions are never mixed |
 | `input_tokens`, `cached_tokens`, `output_tokens` | `int` | Token usage |
 | `cost_usd` | `float` | Estimated cost of the call |
 | `notes` | `list[str]` | Code notes, e.g. "Page corrected from 453 to 454." (store as text) |

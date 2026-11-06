@@ -14,6 +14,9 @@ import pymupdf
 from app.ai.evaluator import normalize
 
 BACKEND = Path(__file__).resolve().parents[1]
+# Verbatim CMA text for each row (ROSCO 2026, Listing Rules, Corporate Governance Regulations). The expected
+# status of every case is decided against this text, not against the short requirement label.
+REGULATION = json.loads((BACKEND / "data" / "tests" / "munjid" / "regulation_text.json").read_text(encoding="utf-8"))
 PDF = BACKEND / "data" / "tests" / "munjid" / "Munjid_data_room.pdf"
 OUT = BACKEND / "data" / "tests" / "munjid_test_set.json"
 
@@ -32,10 +35,10 @@ G = {
     "CG-04": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence.",
     "CG-05": "1. Find the members of the audit committee.\n2. Check: three to five members; no executive director; at least one independent director; at least one member specialised in finance or accounting.\n3. Met if all four hold. Not Met if any executive director is a member or the size is outside three to five. Partially Met if only the independent or specialist condition is missing.",
     "CG-06": "1. Find the members of the nomination and remuneration committee(s).\n2. Met if no executive director is a member and each committee has at least one independent director. Not Met otherwise.",
-    "CG-07": "1. Look for a written remuneration policy.\n2. Met if it covers both the board and executive management. Partially Met if it covers only one of them.",
+    "CG-07": "1. Look for a written remuneration policy for the board, its committees and executive management.\n2. Check it against each element of the regulation text (Article 58(1) and Article 59 (1) to (9)).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
     "CG-08": "1. Look for a board-approved internal control system, a risk management unit and an internal audit unit with at least one internal auditor.\n2. Met if all three exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
-    "CG-09": "1. Look for a policy or procedure that lets stakeholders report violations or submit complaints (whistleblowing).\n2. Met if it exists. If the pages contain the company's complete governance manual or list of policies and no such procedure appears, the status is Not Met.",
-    "CG-10": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Met if it exists and applies to directors, executives and employees.",
+    "CG-09": "1. Look for a policy or procedure for stakeholders (including employees) to report violations or submit complaints to the Board.\n2. Check it against each element of Article 81 (1) to (5).\n3. Met if all elements are covered. Partially Met if such a procedure exists but some elements are missing. Not Met if there is no procedure for reporting to the Board: a rule that breaches are reported to executive management does not meet any element of Article 81.",
+    "CG-10": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Check it against each element of Article 83 (1) to (6).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
     "CHK-021": "1. Find the resolution appointing the company's representatives before the CMA.\n2. Check there are two representatives: one a director and one a senior executive.\n3. Met if both are appointed. Not Met if fewer than two, or both are directors, or neither is a senior executive.",
     "POL-01": "1. Go through each numbered item of the requirement and check whether the policy covers it.\n2. Met if every item is covered. Partially Met if most items are covered and some are missing; name the missing items in the gap. Not Met if the policy covers almost none.",
     "POL-02": "1. Check the blackout periods: 15 calendar days before each quarter end until the reviewed interim statements are disclosed, and 30 calendar days before the year end until the audited annual statements are disclosed.\n2. Check the rights-issue exception and the rule for persons who leave office.\n3. Met if all are covered with the right periods. Partially Met if the policy exists but a period is shorter or an item is missing.",
@@ -145,15 +148,19 @@ CASES = [
     ("T14", "CG-06", "positive", [("07_corporate_governance_manual", ["4. Nomination and Remuneration Committee"])], "Met",
      "No executive director is a member of the Committee.",
      "Combined NRC of three non-executive directors chaired by the independent director."),
-    ("T15", "CG-07", "positive", [("07_corporate_governance_manual", ["5. Remuneration Policy"])], "Met",
+    ("T15", "CG-07", "partial", [("07_corporate_governance_manual", ["5. Remuneration Policy"])], "Partially Met",
      "Senior executives receive a fixed salary and an annual bonus",
-     "The policy covers directors' fees and executive pay."),
+     "A policy covers directors and executives and links the bonus to performance (Art 58(1), partly). Missing Art 59 elements: "
+     "consistency with strategy (1), long-term performance (2), risk level (4), suspending or reclaiming remuneration (8), "
+     "share grants (9); and it does not say the remuneration committee prepared it."),
     ("T16", "CG-08", "partial", [("07_corporate_governance_manual", ["6. Internal Control and Risk Management"])], "Partially Met",
      "The company does not yet have an internal audit unit.",
      "Board-approved internal control framework and a risk unit exist; no internal audit unit yet."),
-    ("T17", "CG-10", "positive", [("07_corporate_governance_manual", ["7. Code of Professional Conduct"])], "Met",
+    ("T17", "CG-10", "partial", [("07_corporate_governance_manual", ["7. Code of Professional Conduct"])], "Partially Met",
      "All directors, executives and employees shall act honestly and in good faith",
-     "Code of professional conduct applies to everyone."),
+     "The code covers Art 83(1) loyalty and conflicts, (3) compliance with laws and (4) abuse of position (gifts). Missing: "
+     "(2) a director represents all shareholders, (5) company assets used only for company purposes, (6) rules on access "
+     "to internal information."),
     ("T18", "CHK-021", "positive", [("08_partners_and_board_resolutions", ["Resolution No. (3/2026)"])], "Met",
      "Vice Chairman (director)",
      "Vice Chairman (director) and CFO (senior executive) appointed, with contact details."),
@@ -169,7 +176,9 @@ CASES = [
      "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares."),
     ("T22", "CG-09", "negative", [("07_corporate_governance_manual", None)], "Not Met",
      "Conflict of Interest Policy",
-     "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure and no reporting channel for violations."),
+     "The complete manual has no procedure for stakeholders to report to the Board. Its only line on breaches (7.3: reported to "
+     "the CEO, i.e. executive management) meets none of Art 81's elements: reporting to the Board (1), confidential contact "
+     "with an independent audit committee member (2), a designated employee (3), a phone or e-mail (4), protection (5)."),
     ("N01", "CHK-048", "wrong_pages", [("07_corporate_governance_manual", ["3. Audit Committee Charter"])], "Insufficient Evidence", None,
      "Governance manual page only: it mentions financial statements but contains no audit report."),
     ("N02", "CG-04", "wrong_pages", [("06_board_and_senior_management", ["3. Summary of the Curriculum Vitae"])], "Insufficient Evidence", None,
@@ -205,12 +214,15 @@ def main():
             page = hits[0]
         types = {index[name]["document_type"] for name, _ in spec}
         assert DOCTYPE[cid] in types or kind == "wrong_pages", (tid, types)
+        reg = REGULATION.get(cid, "")
+        requirement = REQ[cid] + (f"\n\nRegulation text:\n{reg}" if reg else "")
         cases.append({"test_id": tid, "checklist_id": cid, "score_group": GROUP.get(cid, "Governance"), "kind": kind,
-                      "requirement": REQ[cid], "document_type": DOCTYPE[cid], "pages_fed": fed, "expected_status": status,
+                      "requirement": requirement, "document_type": DOCTYPE[cid], "pages_fed": fed, "expected_status": status,
                       "evidence_page": page, "evidence_quote": quote, "reasoning": why, "confidence": "clear",
                       "guidance": G[cid]})
     data = {"source": "Munjid_data_room.pdf (SYNTHETIC: fictional Munjid Furnishing Company, LLC planning a Main Market IPO)",
-            "note": ("Synthetic documents written with a known answer key. Use alongside the real prospectus sets, not instead "
+            "note": ("Synthetic documents written with a known answer key, decided against the verbatim regulation text that each "
+                     "requirement carries. Use alongside the real prospectus sets, not instead "
                      "of them: synthetic text is cleaner than real filings, so results here overstate real accuracy."),
             "checklist_version": "v8",
             "statuses": ["Met", "Partially Met", "Not Met", "Insufficient Evidence"],
