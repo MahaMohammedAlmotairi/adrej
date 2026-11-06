@@ -4,7 +4,7 @@ Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
 from different prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v4"
+PROMPT_VERSION = "v5"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 
@@ -28,6 +28,8 @@ Evidence rules:
 6. When the document presents a list as the complete set (for example "the following are the approvals under which the shares are offered"), treat that list as complete. Do not require proof that nothing else exists.
 7. Some requirements depend on a date or fact that no company document can contain, such as the expected date of CMA approval. Judge what the pages can show, mention the outside fact in the gap, but do not lower the status for that missing fact alone.
 8. "Partially Met" versus "Insufficient Evidence": use "Partially Met" only when at least one element of the requirement is itself shown as satisfied, or when the pages state that the required document or policy exists but do not show its content. If the pages only contain information related to the topic that does not satisfy any element of the requirement (for example, naming an advisor without showing the licence the requirement asks about, or an ownership table when the requirement is about keeping the shareholder register up to date), use "Insufficient Evidence".
+9. A section of a company document (for example a governance manual, the bylaws or minutes) that is headed as the required policy or procedure and sets out its content IS that written policy or procedure. Do not require a separate stand-alone document, a separate approval, or the charter of another body unless the requirement itself asks for it.
+10. When the pages are the company's complete document on the topic (for example a whole governance manual with its table of contents) and the required policy or procedure does not appear in it, the status is "Not Met", not "Insufficient Evidence": the document shows the company does not have it.
 
 Output rules:
 - evidence_quote: copy ONE short passage (at most 300 characters) EXACTLY as it appears in a single provided page, character for character. Do not paraphrase, translate, merge passages, or fix typos. Use an empty string when the status is "Insufficient Evidence".

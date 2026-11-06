@@ -403,7 +403,7 @@
       "expected_status": "Not Met",
       "evidence_page": 44,
       "evidence_quote": "Conflict of Interest Policy",
-      "reasoning": "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure.",
+      "reasoning": "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure and no reporting channel for violations.",
       "confidence": "clear",
       "guidance": "1. Look for a policy or procedure that lets stakeholders report violations or submit complaints (whistleblowing).\n2. Met if it exists. If the pages contain the company's complete governance manual or list of policies and no such procedure appears, the status is Not Met."
     },

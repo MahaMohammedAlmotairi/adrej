@@ -169,7 +169,7 @@ CASES = [
      "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares."),
     ("T22", "CG-09", "negative", [("07_corporate_governance_manual", None)], "Not Met",
      "Conflict of Interest Policy",
-     "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure."),
+     "The complete governance manual (table of contents: 7 sections) has no whistleblowing or complaints procedure and no reporting channel for violations."),
     ("N01", "CHK-048", "wrong_pages", [("07_corporate_governance_manual", ["3. Audit Committee Charter"])], "Insufficient Evidence", None,
      "Governance manual page only: it mentions financial statements but contains no audit report."),
     ("N02", "CG-04", "wrong_pages", [("06_board_and_senior_management", ["3. Summary of the Curriculum Vitae"])], "Insufficient Evidence", None,

@@ -606,7 +606,7 @@ def governance_manual():
                 "information, and comply with the laws of the Kingdom.",
                 "7.2 They shall avoid situations where their personal interests conflict with those of the company, and refuse "
                 "gifts that could influence their decisions.",
-                "7.3 Breaches of this code are reported to the Chief Executive Officer and may lead to disciplinary action."),
+                "7.3 Breaches of this code may lead to disciplinary action."),
             Spacer(1, 10), *ps("End of manual.", style=SMALL)]
 
 
