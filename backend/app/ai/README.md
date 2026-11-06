@@ -81,6 +81,8 @@ Raw JSON the model returns (for reference only; the backend receives `ItemResult
 - Levels: High >= 80%, Medium 50-79%, Low < 50%.
 - If CHK-047, CHK-048 or CHK-052 is `Not Met`, the level is capped at Low.
 - Not scored: rows with `evaluated_by = INFO`, conditional rows (`applies_if`) that do not apply, CHK-045.
+- The requirement sent to the evaluator is the row's `Condition Text`, then a blank line, `Regulation text:` and the
+  row's `regulation_text` column (the verbatim CMA paragraphs). Prompt v7 tells the model that this text is the standard.
 - Rows with `required_at = WITH_ADVISORS` are INFO too, but the report lists them as the company's next steps
   after it hires advisors (roadmap), not as gaps. Only MODEL rows are sent to the evaluator.
 

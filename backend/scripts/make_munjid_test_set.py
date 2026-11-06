@@ -9,14 +9,28 @@ import json
 import unicodedata
 from pathlib import Path
 
+import openpyxl
 import pymupdf
 
 from app.ai.evaluator import normalize
 
 BACKEND = Path(__file__).resolve().parents[1]
-# Verbatim CMA text for each row (ROSCO 2026, Listing Rules, Corporate Governance Regulations). The expected
-# status of every case is decided against this text, not against the short requirement label.
-REGULATION = json.loads((BACKEND / "data" / "tests" / "munjid" / "regulation_text.json").read_text(encoding="utf-8"))
+CHECKLIST = BACKEND / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
+
+
+def load_regulation_text():
+    """Verbatim CMA text of every scored row, from the checklist's regulation_text column.
+
+    The expected status of every case is decided against this text, not against the short requirement label,
+    and the model receives the same text (as the backend will send it in real use)."""
+    ws = openpyxl.load_workbook(CHECKLIST, read_only=True)["Readiness Checklist"]
+    rows = ws.iter_rows(values_only=True)
+    head = next(rows)
+    i, t = head.index("Checklist ID"), head.index("regulation_text")
+    return {r[i]: r[t] for r in rows if r[i] and r[t]}
+
+
+REGULATION = load_regulation_text()
 PDF = BACKEND / "data" / "tests" / "munjid" / "Munjid_data_room.pdf"
 OUT = BACKEND / "data" / "tests" / "munjid_test_set.json"
 
@@ -35,7 +49,7 @@ G = {
     "CG-04": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence.",
     "CG-05": "1. Find the members of the audit committee.\n2. Check: three to five members; no executive director; at least one independent director; at least one member specialised in finance or accounting.\n3. Met if all four hold. Not Met if any executive director is a member or the size is outside three to five. Partially Met if only the independent or specialist condition is missing.",
     "CG-06": "1. Find the members of the nomination and remuneration committee(s).\n2. Met if no executive director is a member and each committee has at least one independent director. Not Met otherwise.",
-    "CG-07": "1. Look for a written remuneration policy for the board, its committees and executive management.\n2. Check it against each element of the regulation text (Article 58(1) and Article 59 (1) to (9)).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
+    "CG-07": "1. Look for a written remuneration policy for the board, its committees and executive management.\n2. Check it against each element of the regulation text (Article 59 (1) to (9)).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
     "CG-08": "1. Look for a board-approved internal control system, a risk management unit and an internal audit unit with at least one internal auditor.\n2. Met if all three exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
     "CG-09": "1. Look for a policy or procedure for stakeholders (including employees) to report violations or submit complaints to the Board.\n2. Check it against each element of Article 81 (1) to (5).\n3. Met if all elements are covered. Partially Met if such a procedure exists but some elements are missing. Not Met if there is no procedure for reporting to the Board: a rule that breaches are reported to executive management does not meet any element of Article 81.",
     "CG-10": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Check it against each element of Article 83 (1) to (6).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
@@ -150,9 +164,9 @@ CASES = [
      "Combined NRC of three non-executive directors chaired by the independent director."),
     ("T15", "CG-07", "partial", [("07_corporate_governance_manual", ["5. Remuneration Policy"])], "Partially Met",
      "Senior executives receive a fixed salary and an annual bonus",
-     "A policy covers directors and executives and links the bonus to performance (Art 58(1), partly). Missing Art 59 elements: "
-     "consistency with strategy (1), long-term performance (2), risk level (4), suspending or reclaiming remuneration (8), "
-     "share grants (9); and it does not say the remuneration committee prepared it."),
+     "A policy covers directors and executives, with pay based on role and a performance bonus (Art 59(3), partly). Missing "
+     "Art 59 elements: consistency with strategy (1), long-term performance (2), risk level (4), comparison with other "
+     "companies (5), suspending or reclaiming remuneration (8), share grants (9)."),
     ("T16", "CG-08", "partial", [("07_corporate_governance_manual", ["6. Internal Control and Risk Management"])], "Partially Met",
      "The company does not yet have an internal audit unit.",
      "Board-approved internal control framework and a risk unit exist; no internal audit unit yet."),
