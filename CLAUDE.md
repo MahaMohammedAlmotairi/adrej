@@ -86,3 +86,40 @@ This directory **is the Adrej codebase**. The report and project reference docum
 ## Next step
 
 - Plan the technical architecture (backend, frontend, database, LLM integration, folder structure) before writing any code.
+
+## Git workflow (team rules)
+
+Several people work on this repo at the same time. The goal is that nobody's work is lost and every change reaches `main` through a reviewed Pull Request.
+
+### Starting a task
+1. Run `git fetch origin` and `git status`.
+2. If there are uncommitted changes you didn't make in this session, stop and ask what to do with them. Never discard them.
+3. Create a new branch for the task from the latest `origin/main`. If the task depends on another branch that isn't merged yet, branch from that one and say so.
+4. Branch names are short and descriptive, e.g. `profile-questions`, `document-checklist`.
+
+### Committing
+- Only commit when the user asks.
+- Before committing, run the backend tests, the frontend build, and lint. Don't commit if any fail.
+- Show the list of files before committing. Only include files changed for this task.
+- Never commit: `.env`, `*.db`, `*.db.bak`, `backend/uploads/`. If a file you didn't touch shows as modified, leave it out and tell the user.
+
+### Syncing with other people's work (before every push)
+1. `git fetch origin`.
+2. If `origin/<current-branch>` has commits you don't have, merge it: `git merge origin/<current-branch>`.
+3. If `origin/main` has commits your branch doesn't have, merge it: `git merge origin/main`.
+4. If either merge brought in new commits, run the tests, build, and lint again before pushing. If dependencies changed, run `pip install -r requirements.txt` in `backend/` and `npm install` in `analysis-app/` first.
+5. Use merge, not rebase, on any branch that has already been pushed.
+
+### Conflicts
+- Never resolve a conflict by just keeping one side. Both sides are someone's work.
+- Read both versions and combine them so both changes still work. If you can't tell what one side meant, stop, run `git merge --abort`, and explain the conflict to the user in simple words: which file, what each side changed, and what you suggest.
+- After resolving, run the tests, build, and lint before committing the merge.
+
+### Pushing and merging
+- Only push when the user asks. Push to a branch with the same name: `git push -u origin <branch>`.
+- Never push to `main` directly. Changes reach `main` only through a Pull Request.
+- Never merge a Pull Request, force push, `git reset --hard`, or delete a branch unless the user asks for that exact action.
+- After pushing, report: the branch name, the commit hash, and any files left uncommitted. If the branch is built on another unmerged branch, say which PR must be merged first.
+
+### Local servers
+- Don't stop or restart anything already running on ports 8000 or 5173; those are the developer's own servers. Use other ports for your own tests.
