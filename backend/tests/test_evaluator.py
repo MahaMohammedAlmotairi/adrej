@@ -112,3 +112,23 @@ def test_out_of_scope_clause_is_removed():
            "entity, any changes in the composition of the directors of the sponsor;")
     (e,) = split_elements("POL-01", reg)
     assert "special purposes" not in e.text and e.text.endswith("of the issuer;") and not e.scope_terms
+
+
+def test_missing_in_a_document_on_another_topic_is_not_shown():
+    client = FakeClient({"document_title": "Disclosure Policy", "topic_document": False,
+                         "elements": [el("16(2)", "missing"), el("16(3)", "missing")]},
+                        {"elements": [{"id": "16(2)", "found": False, "page": None, "quote": "", "note": "no"},
+                                      {"id": "16(3)", "found": False, "page": None, "quote": "", "note": "no"}]})
+    r = evaluate_requirement(client, "CG-01", "t", split_elements("CG-01", TWO), "board_information", PAGES)
+    assert {e.id: (e.verdict, e.changed_by) for e in r.elements} == {"16(2)": ("not_shown", "topic check"),
+                                                                     "16(3)": ("not_shown", "topic check")}
+    assert r.status == "Insufficient Evidence"
+
+
+def test_recheck_receives_the_first_notes():
+    client = FakeClient({"document_title": "Board", "topic_document": True,
+                         "elements": [el("16(2)", "partly", "The Board consists of seven (7) members.", 10, note="no resolution"),
+                                      el("16(3)", "covered", "Omar Abdulaziz Al-Harbi is independent.", 10)]},
+                        {"elements": [{"id": "16(2)", "found": False, "page": None, "quote": "", "note": "no"}]})
+    evaluate_requirement(client, "CG-01", "t", split_elements("CG-01", TWO), "board_information", PAGES)
+    assert "Reviewer's note: no resolution" in client.calls[1]["input"]

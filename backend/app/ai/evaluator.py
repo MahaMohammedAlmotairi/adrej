@@ -3,7 +3,9 @@
 1. The model judges each element of the regulation text (app/ai/elements.py) with a verbatim quote.
 2. Every quote is searched for, word for word, in the pages it was given. A verdict whose quote is
    not found is not trusted: the element counts as "not_shown". This is the guard against invented evidence.
-3. "not_applicable" is accepted only where the element's own text allows it (outside-scope instruments,
+3. "missing" is accepted only when the model says the pages are the company's document on the topic; otherwise
+   silence proves nothing and the element counts as "not_shown" (topic check).
+3b. "not_applicable" is accepted only where the element's own text allows it (outside-scope instruments,
    or a condition), and never for a policy's events unless the element is about out-of-scope instruments.
 4. Every element reported as missing, not shown or partly covered is searched for again by a second call.
    If that call finds it with a verified quote, the element counts as covered. This is the guard against
@@ -48,7 +50,7 @@ class ElementResult:
     quote: str
     quote_verified: bool
     note: str
-    changed_by: str = ""     # "quote check", "scope check" or "re-check" when the verdict was changed
+    changed_by: str = ""     # "quote check", "scope check", "topic check" or "re-check" when the verdict was changed
 
 
 @dataclass
@@ -168,6 +170,10 @@ def evaluate_requirement(
         if a_id in by_id and a_id not in answered:
             answered[a_id] = a
     notes = []
+    topic_document = data.get("topic_document", True)
+    if not topic_document:
+        notes.append(f"Pages are not the company's document on this topic ({data.get('document_title', '')!r}); "
+                     "'missing' is read as 'not shown'.")
     if len(answered) < len(judged):
         notes.append(f"Model skipped {len(judged) - len(answered)} element(s); counted as not shown.")
 
@@ -185,6 +191,9 @@ def evaluate_requirement(
             allowed = e.scope_terms if checklist_id.startswith("POL-") else (e.scope_terms or e.conditional)
             if not allowed:
                 r.verdict, r.changed_by = "not_shown", "scope check"
+        elif r.verdict == "missing" and not topic_document:
+            # silence in a document about something else proves nothing about the company
+            r.verdict, r.changed_by = "not_shown", "topic check"
         results.append(r)
     model_status = derive_status([r.model_verdict for r in results if r.model_verdict != "not_applicable"])
 
@@ -192,7 +201,8 @@ def evaluate_requirement(
     to_recheck = [r for r in results if r.verdict in RECHECK]
     if to_recheck:
         data, i, c, o = _call(client, model, reasoning_effort, RECHECK_PROMPT,
-                              build_recheck_message([by_id[r.id] for r in to_recheck], pages),
+                              build_recheck_message([by_id[r.id] for r in to_recheck], pages,
+                                                    {r.id: r.note for r in to_recheck}),
                               "element_recheck", RECHECK_SCHEMA)
         tokens = [tokens[0] + i, tokens[1] + c, tokens[2] + o]
         found = {_clean_id(a["id"]): a for a in data["elements"] if a["found"]}

@@ -48,7 +48,10 @@ result = evaluate_requirement(
 ```
 
 Always call `evaluate_requirement()`. Do not call the OpenAI API directly from the backend: the quote check,
-the scope check and the re-check happen inside it.
+the scope check, the topic check and the re-check happen inside it. The topic check (v10): the model says whether
+the pages are the company's document on the requirement's topic; if not, "missing" becomes "not_shown", so a wrong
+upload gives Insufficient Evidence instead of Not Met. The re-check (v10) sees the first call's note and does not
+keep a gap that is only a detail fixed by the regulation, a power of the Authority or the Exchange, or resolution wording.
 
 Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
 
@@ -58,13 +61,13 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 | --- | --- | --- |
 | `status` | `str` | Derived by code from the elements. **Use this one for scoring.** |
 | `model_status` | `str` | The status the model's first answers alone would have given (for monitoring) |
-| `elements` | `list[ElementResult]` | One per element: `id`, `text`, `model_verdict`, `verdict`, `page`, `quote`, `quote_verified`, `note`, `changed_by` (`quote check`, `scope check`, `re-check` or empty). Store one row per element: this is what the report shows. |
+| `elements` | `list[ElementResult]` | One per element: `id`, `text`, `model_verdict`, `verdict`, `page`, `quote`, `quote_verified`, `note`, `changed_by` (`quote check`, `scope check`, `topic check`, `re-check` or empty). Store one row per element: this is what the report shows. |
 | `evidence_page`, `evidence_quote`, `quote_verified` | | The first verified quote, for a one-line summary |
 | `downgraded` | `bool` | `True` when a quote check changed at least one element |
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v9`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v10`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.

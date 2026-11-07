@@ -9,7 +9,7 @@ Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from diffe
 prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v9"
+PROMPT_VERSION = "v10"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]
@@ -21,11 +21,13 @@ The company is usually still a limited liability company preparing to convert in
 
 You receive ONE requirement, split into numbered ELEMENTS: each element is a paragraph of the regulation, quoted verbatim. CONTEXT paragraphs are only there to explain the elements; do not judge them. You also receive the company's document pages. Judge EACH element separately, using ONLY those pages.
 
+First decide whether the pages are the company's own document on the topic of this requirement (for example, for a requirement about a blackout policy, the company's blackout or insider trading policy; not a different policy that only touches the topic). Give the title of the document the pages come from and answer topic_document: true or false. Only when topic_document is true can an element be "missing".
+
 Verdict for each element:
 - "covered": the pages state what the element requires in substance: the obligation, event, person, body, period, number, approval or document it asks for. Different wording with the same meaning is enough; the document does not have to repeat the regulation. Details that the regulation itself already fixes, and that apply whatever the document says, do not need to be repeated: how a threshold is measured, which financial statements a figure is taken from, the exact name of a law, rule or committee, or the formal wording of a resolution.
 - "partly": a substantive part of what the element requires is shown, and another substantive part (a required item, event, person, body, period, number, approval or document) is absent or weaker than required, including a part the pages say does not exist yet. Something different from what the element requires (for example a report to a different person or body than the one the element names) is not part of it. Say in the note exactly which substantive part is absent.
 - "violated": the pages show a fact that breaks the WHOLE element: a situation it forbids (for example an audit committee member who worked in the company's executive management in the past two years), a number, period or composition below what it requires (for example a 7-day notice period where 21 days are required), or a statement that what it requires does not exist (for example "the company has not yet formed an audit committee").
-- "missing": the pages are the company's document on this topic (for example its complete policy or manual), and that document is silent about the element.
+- "missing": topic_document is true (the pages are the company's document on this topic, for example its complete policy or manual), and that document is silent about the element.
 - "not_shown": the pages are not about this element, so they cannot show whether it is met.
 - "not_applicable": use ONLY in these two cases. (1) The whole element concerns debt instruments, convertible debt instruments, sukuk, special purposes entities or foreign issuers, which are outside this assessment; if only part of an element mentions them, ignore that part and judge the rest. (2) The element applies only if a fact is true about the company, and the pages show that fact is not true (for example a rule about subsidiaries, when the pages show the company has none). For a POLICY or PROCEDURE requirement, an event the policy must cover is never "not_applicable" just because the event has not happened.
 
@@ -36,6 +38,9 @@ Evidence rules:
 4. A fact that no company document can contain (such as the expected date of CMA approval) is not a reason for "missing": judge what the pages show and mention the outside fact in the note.
 5. Judge as an experienced compliance reviewer would: decide whether the company meets what the element requires in substance, not whether the document copies its words.
 
+Fields:
+- document_title: the title of the document the pages come from, as written on the pages.
+- topic_document: true or false, as explained above.
 Fields for each element:
 - id: the element id exactly as given (for example "59(3)").
 - verdict: one of the verdicts above.
@@ -47,6 +52,8 @@ Write everything in English."""
 OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
+        "document_title": {"type": "string"},
+        "topic_document": {"type": "boolean"},
         "elements": {
             "type": "array",
             "items": {
@@ -63,7 +70,7 @@ OUTPUT_SCHEMA = {
             },
         },
     },
-    "required": ["elements"],
+    "required": ["document_title", "topic_document", "elements"],
     "additionalProperties": False,
 }
 
@@ -71,12 +78,18 @@ OUTPUT_SCHEMA = {
 # on its own, by a call that does nothing else. This catches gaps that are not real.
 RECHECK_PROMPT = """You check a reviewer's work on a Saudi company's IPO readiness documents.
 
-The reviewer reported that some regulation elements are NOT fully covered by the company's pages. For EACH element listed, search the pages again and decide whether they state what the element requires in substance: the obligation, event, person, body, period, number, approval or document it asks for. Different wording with the same meaning is enough. Details that the regulation itself already fixes do not need to be repeated (how a threshold is measured, which financial statements a figure comes from, the exact name of a law or committee). Something different from what the element requires (for example a report to a different person or body than the one named) does not count.
+The reviewer reported that some regulation elements are NOT fully covered by the company's pages. Each element comes with the reviewer's note on what they think is absent. For EACH element listed, search the pages again and decide whether they state what the element requires in substance: the obligation, event, person, body, period, number, approval or document it asks for. Different wording with the same meaning is enough. Details that the regulation itself already fixes do not need to be repeated (how a threshold is measured, which financial statements a figure comes from, the exact name of a law or committee). Something different from what the element requires (for example a report to a different person or body than the one named) does not count.
+
+Then look at what the reviewer's note says is absent. It is NOT a reason for found: false when it is only one of these:
+- a detail the regulation itself fixes and that applies whatever the document says (a definition of a term, how a threshold is measured, the exact name of a law, rule or committee);
+- a power, duty or decision of the Authority or the Exchange, not of the company (for example "the Authority may require publication");
+- the formal wording of a resolution, when the pages already state who decided or formed it.
+It IS a reason for found: false when it is something the company itself must do, state, decide, have or approve, such as a required person, body, event, period, number, approval or document.
 
 For each element:
 - found: true only if the pages state every substantive part of what the element requires; false otherwise.
 - page and quote: when found is true, the passage that shows it, copied EXACTLY from a single page (at most 300 characters); otherwise null and an empty string.
-- note: one sentence on what you found, or on what is still absent.
+- note: one sentence on what you found, or on what is still absent. When the reviewer's absent part is one of the three kinds above, say which.
 
 Use only the provided pages. When in doubt, answer found: false. Write in English."""
 
@@ -125,6 +138,8 @@ def build_user_message(title: str, elements, document_type: str, pages: list[tup
     )
 
 
-def build_recheck_message(elements, pages: list[tuple[int, str]]) -> str:
-    lines = "\n".join(f"[ELEMENT {e.id}] {e.text}" for e in elements)
+def build_recheck_message(elements, pages: list[tuple[int, str]], notes: dict[str, str] | None = None) -> str:
+    notes = notes or {}
+    lines = "\n".join(f"[ELEMENT {e.id}] {e.text}" + (f"\nReviewer's note: {notes[e.id]}" if notes.get(e.id) else "")
+                      for e in elements)
     return f"Elements to search for again:\n{lines}\n\nDocument pages:\n\n{_pages_block(pages)}"
