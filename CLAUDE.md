@@ -107,6 +107,15 @@ Adrej is high-stakes (a wrong result misleads a company about its IPO readiness)
    if the prompt changes anyway, that set becomes development data and a new hold-out is needed.
    The hold-out result is the number reported in the graduation report.
 
+Pass criteria (decided 2026-11-07, before the v11 run). The video gives the principle (decide in advance,
+stop when good enough, high-stakes systems need a hold-out); the numbers are Adrej's own choice:
+- Missed gaps = 0 (a missed gap tells a company it is ready when it is not).
+- Status accuracy, majority answer of 3 runs, >= 85%.
+- Then fewer invented gaps, then more stable cases.
+- With 25 cases one case is 4 points, so a difference of one case between two versions is noise, not proof
+  (the video: telling 91% from 93% needs a larger set). Between versions within one case, keep the simpler one.
+- Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
+
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
 - One change at a time, each tied to an error class confirmed against the regulation (not to one case).
