@@ -132,6 +132,8 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   them 'partly' in H12 POL-01 (literal scope: subsidiaries, special assemblies, other distributions). Cost $1.03.
   Caveat: Barqan is not fully held out for sol (luna's errors on it motivated the model test); a clean hold-out
   for sol is still needed.
+- DECIDED 2026-11-07 (Maha): the system model is gpt-6.1-sol at effort medium (DEFAULT_MODEL / DEFAULT_EFFORT in
+  app/ai/evaluator.py; the test runner uses them by default). Next: clean hold-outs for sol (holdout2-4).
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is

@@ -25,7 +25,10 @@ from app.ai.elements import Element
 from app.ai.prompts import (OUTPUT_SCHEMA, PROMPT_VERSION, RECHECK_PROMPT, RECHECK_SCHEMA, SYSTEM_PROMPT,
                             build_recheck_message, build_user_message)
 
-DEFAULT_MODEL = "gpt-6-luna"
+# Decided 2026-11-07 (CLAUDE.md): gpt-6.1-sol at effort medium passed the Munjid criteria and scored 25/25 on Barqan;
+# gpt-6-luna scored 88% there. Change only together with a new test run.
+DEFAULT_MODEL = "gpt-6.1-sol"
+DEFAULT_EFFORT = "medium"
 
 # USD per 1M tokens: (input, cached input, output). Standard tier, short context.
 # Source: OpenAI API pricing page, October 2026. Update if prices change.
@@ -153,7 +156,7 @@ def evaluate_requirement(
     document_type: str,
     pages: list[tuple[int, str]],
     model: str = DEFAULT_MODEL,
-    reasoning_effort: str = "low",
+    reasoning_effort: str = DEFAULT_EFFORT,
     guidance: str = "",
 ) -> ItemResult:
     judged = [e for e in elements if e.role == "element"]

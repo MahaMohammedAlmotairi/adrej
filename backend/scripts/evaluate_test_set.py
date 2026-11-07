@@ -35,7 +35,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from app.ai.elements import split_elements
-from app.ai.evaluator import DEFAULT_MODEL, evaluate_requirement
+from app.ai.evaluator import DEFAULT_EFFORT, DEFAULT_MODEL, evaluate_requirement
 from app.ai.prompts import PROMPT_VERSION, STATUSES
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -105,7 +105,7 @@ def parse_args() -> argparse.Namespace:
                         help="Test set JSON (default: data/tests/flynas_test_set.json)")
     parser.add_argument("--verdicts", type=Path, help="Reviewed test set spreadsheet (optional)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--effort", default="low", help="Reasoning effort: none, low, medium, high")
+    parser.add_argument("--effort", default=DEFAULT_EFFORT, help="Reasoning effort: none, low, medium, high")
     parser.add_argument("--only", help="Comma-separated test IDs to run")
     parser.add_argument("--workers", type=int, default=8,
                         help="Cases evaluated at the same time (default 8). Use 1 to run one by one.")

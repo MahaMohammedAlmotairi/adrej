@@ -13,7 +13,7 @@ import openai
 from openai import OpenAI
 
 ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
-MODEL = "gpt-6-luna"
+MODEL = "gpt-6.1-sol"
 
 # Price per 1M tokens for MODEL (standard tier), used only for the cost printout.
 INPUT_PRICE = 0.10

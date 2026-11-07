@@ -4,6 +4,9 @@ This module judges **one requirement against the pages of one uploaded document*
 The backend calls it once per requirement, stores the result, and computes the score itself.
 The model never computes the score.
 
+Model: `gpt-6.1-sol`, reasoning effort `medium` (`DEFAULT_MODEL`, `DEFAULT_EFFORT` in `evaluator.py`). Pass them as they are;
+they are what was tested (CLAUDE.md, "Evaluation workflow").
+
 ## How it works (prompt v8 and later)
 
 The model does **not** choose the status and does **not** write the gap.
