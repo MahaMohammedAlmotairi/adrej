@@ -123,6 +123,10 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   320/348 = 92%, gap/no-gap right 94%, invented gaps 22; stable 21/25. Majority errors: H02 CHK-021 (Met ->
   Partially Met, same row and pattern as Munjid T18), H05 CHK-049 (Not Met -> Insufficient Evidence), H15 LR-04
   (Met -> Partially Met). Cost $0.079 for 75 evaluations. Frozen: no prompt change based on this result.
+- Model comparison on Munjid (dev set, 2026-11-07, v11 unchanged, effort medium, 3 runs). Criteria set before the run:
+  0 missed gaps, majority >= 92%, invented gaps <= 20. gpt-6.1-sol: PASS - 25/25 majority and 75/75 all answers, stable
+  25/25, invented gaps 15, missed gaps 0 after the T19 66(a)(2) key fix (both arbiters: covered; partly also accepted).
+  Cost $0.75 per 75 evaluations (luna $0.06). The re-check changed 5 verdicts with sol (0 with luna).
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
