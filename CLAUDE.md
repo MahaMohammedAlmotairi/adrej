@@ -134,6 +134,10 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   for sol is still needed.
 - DECIDED 2026-11-07 (Maha): the system model is gpt-6.1-sol at effort medium (DEFAULT_MODEL / DEFAULT_EFFORT in
   app/ai/evaluator.py; the test runner uses them by default). Next: clean hold-outs for sol (holdout2-4).
+- HOLD-OUT 3 RESULT (Rimaal, group with subsidiaries + 2024 acquisition; run once 2026-11-07, v11, gpt-6.1-sol,
+  effort medium, 3 runs): PASS. Status 23/23 majority, 69/69 all answers, stable 23/23, missed gaps 0, elements
+  exact 330/339 = 97%, invented gaps 9 (all 'partly' in H10 POL-01, literal scope). One element skipped by the model
+  (counted not_shown).
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
