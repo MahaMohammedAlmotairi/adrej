@@ -1,4 +1,4 @@
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Clock } from 'lucide-react'
 import { useRef, useState, type ClipboardEvent, type FormEvent } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { destinationFrom, readAuthState } from '../../auth/redirect'
@@ -46,10 +46,22 @@ export function VerifyPage() {
 
   // The challenge only lives in memory: a reload or direct visit starts over.
   if (!challenge) {
-    return <Navigate to={exitTarget} replace state={{ from: authState.from, notice: exitNotice }} />
+    return <Navigate to={exitTarget} replace state={{ from: authState.from, notice: exitNotice, email: authState.email }} />
   }
 
   const secondsUntilResend = Math.max(0, Math.ceil((Date.parse(challenge.resendAvailableAt) - now) / 1000))
+  // From the backend's expires_at, so the shown validity always matches the server.
+  const secondsUntilExpiry = Math.max(0, Math.ceil((Date.parse(challenge.expiresAt) - now) / 1000))
+
+  /** The step that created this challenge: where "change email" goes back to. */
+  const previousStep = { register: ROUTES.register, login: ROUTES.login, reset: ROUTES.forgotPassword }[challenge.purpose]
+
+  /** Ends this challenge and returns to `target`; the redirect above carries the email back. */
+  function leaveTo(target: string) {
+    setExitNotice(undefined)
+    setExitTarget(target)
+    clearChallenge()
+  }
 
   function handleError(error: unknown) {
     if (error instanceof ApiError) {
@@ -140,6 +152,28 @@ export function VerifyPage() {
     <AuthLayout
       title={challenge.purpose === 'reset' ? strings.forgotPassword.title : strings.verify.title}
       subtitle={<bdi>{sentText}</bdi>}
+      footer={
+        <span className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+          <button
+            type="button"
+            onClick={() => leaveTo(previousStep)}
+            disabled={verifying}
+            className="font-medium text-primary hover:underline disabled:opacity-50"
+          >
+            {strings.verify.changeEmail}
+          </button>
+          {challenge.purpose !== 'login' && (
+            <button
+              type="button"
+              onClick={() => leaveTo(ROUTES.login)}
+              disabled={verifying}
+              className="font-medium text-primary hover:underline disabled:opacity-50"
+            >
+              {strings.verify.backToLogin}
+            </button>
+          )}
+        </span>
+      }
     >
       {challenge.purpose === 'reset' && (
         // Shown whether or not the email exists, so the screen doesn't reveal registered emails.
@@ -170,6 +204,10 @@ export function VerifyPage() {
           disabled={verifying}
           className="[&_input]:text-center [&_input]:text-lg [&_input]:tracking-[0.5em]"
         />
+        <p className="-mt-2 flex items-center gap-1.5 text-xs text-muted">
+          <Clock aria-hidden className="size-3.5" />
+          {secondsUntilExpiry > 0 ? strings.verify.validFor(Math.ceil(secondsUntilExpiry / 60)) : strings.verify.expired}
+        </p>
         {feedback && (
           <p
             role={feedback.tone === 'error' ? 'alert' : 'status'}

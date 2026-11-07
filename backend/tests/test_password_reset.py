@@ -63,8 +63,8 @@ def test_full_reset_flow_signs_the_user_in(client, inbox):
     challenge = response.json()
     assert challenge["purpose"] == "reset"
     assert challenge["masked_email"] == "s***@example.com"
-    assert "إعادة تعيين كلمة المرور - أدرِج" in inbox.messages()[-1]
-    assert "كلمة مرورك الحالية لم تتغير" in inbox.messages()[-1]
+    assert "إعادة تعيين كلمة المرور – أدرِج" in inbox.messages()[-1]
+    assert "لن تتغير كلمة مرورك الحالية" in inbox.messages()[-1]
 
     verified = verify_reset(client, challenge["challenge_id"], inbox.last_code())
     assert verified.status_code == 200
@@ -183,7 +183,7 @@ def test_resend_works_for_reset_challenges(client, inbox, db_factory):
     response = client.post("/auth/resend-otp", json={"challenge_id": challenge["challenge_id"]})
 
     assert response.status_code == 200
-    assert "إعادة تعيين كلمة المرور - أدرِج" in inbox.messages()[-1]
+    assert "إعادة تعيين كلمة المرور – أدرِج" in inbox.messages()[-1]
     assert verify_reset(client, challenge["challenge_id"], inbox.last_code()).status_code == 200
 
 

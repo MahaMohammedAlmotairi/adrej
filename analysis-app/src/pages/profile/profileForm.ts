@@ -1,5 +1,5 @@
 import { strings } from '../../config/strings'
-import type { CompanyProfile, LegalForm, Market, ProfileAnswers } from '../../types/company'
+import type { CompanyProfile, LegalForm, Market, ProfileAnswers, ProfileField } from '../../types/company'
 
 /** What the inputs hold while editing. Numbers stay as typed text until saved. */
 export interface ProfileFormState {
@@ -91,3 +91,6 @@ export function validateProfileForm(form: ProfileFormState): { answers?: Profile
     },
   }
 }
+
+/** DOM id of a field's wrapper, used by the "jump to" links in the progress panel. */
+export const profileFieldId = (field: ProfileField) => `profile-field-${field}`

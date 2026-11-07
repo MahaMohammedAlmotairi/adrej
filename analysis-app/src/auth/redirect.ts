@@ -6,6 +6,8 @@ export interface AuthRedirectState {
   from?: Location
   /** A message to show on /login, e.g. why the verification was cancelled. */
   notice?: string
+  /** The email typed before /verify, so going back can prefill it. Kept in router state only. */
+  email?: string
 }
 
 export function readAuthState(state: unknown): AuthRedirectState {

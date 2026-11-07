@@ -263,7 +263,7 @@ def test_challenge_ids_are_random_and_unguessable(client):
 
 def test_failed_email_send_leaves_nothing_usable(client, db_factory):
     class FailingBackend:
-        def send(self, to, subject, body):
+        def send(self, to, email):
             raise EmailSendError
 
     app.dependency_overrides[get_email_backend] = FailingBackend

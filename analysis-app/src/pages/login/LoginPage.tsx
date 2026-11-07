@@ -20,7 +20,7 @@ export function LoginPage() {
   const navigate = useNavigate()
   const location = useLocation()
   const authState = readAuthState(location.state)
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(authState.email ?? '')
   const [password, setPassword] = useState('')
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
@@ -42,7 +42,7 @@ export function LoginPage() {
     setSubmitting(true)
     try {
       await startLogin(email, password)
-      navigate(ROUTES.verify, { state: { from: authState.from } })
+      navigate(ROUTES.verify, { state: { from: authState.from, email: email.trim() } })
     } catch (error) {
       setFormError(errorMessage(error))
       setSubmitting(false)

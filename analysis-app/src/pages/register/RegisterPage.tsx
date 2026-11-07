@@ -44,7 +44,12 @@ export function RegisterPage() {
   const { account, status, startRegister } = useAuth()
   const navigate = useNavigate()
   const authState = readAuthState(useLocation().state)
-  const [fields, setFields] = useState<Fields>({ email: '', companyName: '', password: '', confirmPassword: '' })
+  const [fields, setFields] = useState<Fields>({
+    email: authState.email ?? '',
+    companyName: '',
+    password: '',
+    confirmPassword: '',
+  })
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [emailTaken, setEmailTaken] = useState(false)
@@ -67,7 +72,7 @@ export function RegisterPage() {
     setSubmitting(true)
     try {
       await startRegister(fields.email.trim(), fields.password, fields.companyName.trim())
-      navigate(ROUTES.verify, { state: { from: authState.from } })
+      navigate(ROUTES.verify, { state: { from: authState.from, email: fields.email.trim() } })
     } catch (error) {
       if (error instanceof ApiError && error.code === 'email_taken') setEmailTaken(true)
       else if (error instanceof ApiError && error.extra.fieldErrors) setFieldErrors(error.extra.fieldErrors)

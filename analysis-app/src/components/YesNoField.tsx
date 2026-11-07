@@ -3,6 +3,8 @@ import { strings } from '../config/strings'
 import { cn } from '../utils/cn'
 
 interface YesNoFieldProps {
+  /** Id for the fieldset, e.g. to scroll to it. */
+  id?: string
   label: string
   /** null = not answered; neither option is selected. */
   value: boolean | null
@@ -13,7 +15,7 @@ interface YesNoFieldProps {
 }
 
 /** A yes/no question as two radio buttons, with no default selection. */
-export function YesNoField({ label, value, onChange, description, error, disabled }: YesNoFieldProps) {
+export function YesNoField({ id: fieldsetId, label, value, onChange, description, error, disabled }: YesNoFieldProps) {
   const id = useId()
   const descriptionId = `${id}-description`
   const errorId = `${id}-error`
@@ -24,7 +26,7 @@ export function YesNoField({ label, value, onChange, description, error, disable
   ]
 
   return (
-    <fieldset className="flex flex-col gap-1.5" aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
+    <fieldset id={fieldsetId} className="flex min-w-0 flex-col gap-1.5" aria-describedby={describedBy} aria-invalid={error ? true : undefined}>
       <legend className="mb-1.5 text-sm font-medium text-text">{label}</legend>
       {description && (
         <div id={descriptionId} className="text-xs leading-relaxed text-muted">
