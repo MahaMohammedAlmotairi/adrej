@@ -118,6 +118,11 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   documents written by an agent that never saw the prompt; 25 cases = every MODEL row that applies, all pages of the
   evidence type; element key labelled blind by two reviewers, 113/116 agreed, 3 arbitrated). Run it ONCE with v11:
   `python -m scripts.evaluate_test_set --pdf data/tests/holdout/Holdout_data_room.pdf --test-set data/tests/holdout_test_set.json --repeat 3 --effort medium`
+- HOLD-OUT RESULT (run once, 2026-11-07, v11, gpt-6-luna, effort medium, 3 runs) - the number for the report:
+  PASS. Status accuracy 22/25 = 88% (majority of 3), 68/75 = 91% of all answers; missed gaps 0; elements exact
+  320/348 = 92%, gap/no-gap right 94%, invented gaps 22; stable 21/25. Majority errors: H02 CHK-021 (Met ->
+  Partially Met, same row and pattern as Munjid T18), H05 CHK-049 (Not Met -> Insufficient Evidence), H15 LR-04
+  (Met -> Partially Met). Cost $0.079 for 75 evaluations. Frozen: no prompt change based on this result.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
