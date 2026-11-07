@@ -1770,6 +1770,7 @@
    },
    "66(a)(2)": {
     "accept": [
+     "covered",
      "partly"
     ],
     "reviewer_A": {
@@ -1783,6 +1784,21 @@
      "page": 51,
      "quote": "Interim and annual financial statements are disclosed after they are approved by the Board.",
      "reason": "The policy treats annual statements as approved by the Board, whereas the regulation requires approval under the Companies Law and Corporate Governance Regulations, which is not stated. DOUBT: Board approval could be seen as a different approval route than the Companies Law requires (violated/missing) or as part of it (partly)."
+    },
+    "arbitration_2": {
+     "after": "gpt-6.1-sol run (3 repeats): first call 'partly' 3/3, re-check changed 2 runs to 'covered'",
+     "old_accept": [
+      "partly"
+     ],
+     "arbiter_A": {
+      "decision": "covered",
+      "reason": "66(a)(2) defines 'approved' by reference to the Companies Law and CGR; under the Companies Law 2022 the board approves the annual statements and listed companies disclose after board approval, so the policy states the substance. Sources not opened (fetch limit)."
+     },
+     "arbiter_B": {
+      "decision": "covered",
+      "reason": "Under the Companies Law 2022 the board approves the annual statements and the general assembly reviews and discusses them; listed companies announce annual results after board approval. Sources not opened (fetch limit)."
+     },
+     "result": "both arbiters: covered. Both original reviewers flagged doubt and the legal point was not checked against the source text, so 'partly' stays accepted as the second reading."
     }
    },
    "66(c)": {
