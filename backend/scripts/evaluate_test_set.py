@@ -10,6 +10,7 @@ Useful options:
     --model gpt-6.1-sol                                     compare another model
     --only T01,T04,N01                                      run a few cases only
     --repeat 3                                              run each case 3 times to check stability
+    --workers 8                                             cases evaluated at the same time (default 8)
     --test-set data/tests/tanmiah_test_set.json             use another prospectus (default: Flynas)
 
 Results are printed and saved as a CSV in backend/results/.
@@ -22,6 +23,7 @@ import os
 import sys
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
@@ -105,6 +107,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--effort", default="low", help="Reasoning effort: none, low, medium, high")
     parser.add_argument("--only", help="Comma-separated test IDs to run")
+    parser.add_argument("--workers", type=int, default=8,
+                        help="Cases evaluated at the same time (default 8). Use 1 to run one by one.")
     parser.add_argument("--repeat", type=int, default=1,
                         help="Run each case this many times to see whether the answer is stable")
     return parser.parse_args()
@@ -137,19 +141,26 @@ def main() -> None:
     print(f"Test set: {set_name} | Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
           f"{len(cases)} cases x {repeat} run(s) | reviewed answers used for {len(verdicts)}\n")
 
+    def run_case(case):
+        title, regulation = checklist[case["checklist_id"]]
+        fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
+        return evaluate_requirement(client, case["checklist_id"], title, split_elements(case["checklist_id"], regulation),
+                                    case["document_type"], fed, model=args.model, reasoning_effort=args.effort,
+                                    guidance=case.get("guidance", ""))
+
+    # Every (case, run) is independent, so they run in parallel; each call and its checks are unchanged.
+    # Results are then reported in the test set's order, as before.
+    with ThreadPoolExecutor(max_workers=max(args.workers, 1)) as pool:
+        futures = {(c["test_id"], run): pool.submit(run_case, c) for c in cases for run in range(1, repeat + 1)}
+
     rows, element_rows = [], []
     for case in cases:
-        title, regulation = checklist[case["checklist_id"]]
-        elements = split_elements(case["checklist_id"], regulation)
         key = case.get("expected_elements", {})
         expected = verdicts.get(case["test_id"], case["expected_status"])
-        fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
         answers = []
         for run in range(1, repeat + 1):
             try:
-                result = evaluate_requirement(client, case["checklist_id"], title, elements, case["document_type"],
-                                              fed, model=args.model, reasoning_effort=args.effort,
-                                              guidance=case.get("guidance", ""))
+                result = futures[(case["test_id"], run)].result()
             except openai.OpenAIError as exc:
                 answers.append("ERROR")
                 rows.append({"test_id": case["test_id"], "run": run, "kind": case["kind"],
