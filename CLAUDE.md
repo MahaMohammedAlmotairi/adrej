@@ -147,6 +147,14 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   order, so the quote is not found character for character. The model's own reading was right in those cases.
   Fix (not applied; it is a system change): match quotes on the letters of each run between brackets, digits and
   punctuation; validate it on Nibras (then development data) and a NEW Arabic hold-out.
+- HOLD-OUT 4 RESULT (Rafeef, early-stage family LLC, many gaps; run once 2026-11-07, v11, gpt-6.1-sol, effort
+  medium, 3 runs): PASS. Status majority 20/23 = 87% (22/23 counting accepted second readings), 60/69 all answers,
+  stable 21/23, missed gaps 0, elements exact 173/186 = 93%, invented gaps 12. Errors, all stricter than the key:
+  H14 CG-01 (model judged the current executive managers, the proposed board being unapproved), H16 CG-03 (draft
+  bylaws unapproved; partly is an accepted reading), H23 CG-10 83(5) (code allows personal use of company vehicles
+  with approval). H14 and H23 are arguable readings; not re-arbitrated.
+- CLEAN HOLD-OUTS TOTAL for gpt-6.1-sol (Rimaal + Nibras + Rafeef): 60/68 = 88% majority (95% CI about 78-94%),
+  English 43/46 = 93%, Arabic 17/22 = 77%; missed gaps 0 in every run. With Barqan: 85/93 = 91%.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
