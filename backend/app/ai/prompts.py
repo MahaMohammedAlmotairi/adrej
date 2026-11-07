@@ -1,70 +1,130 @@
-"""Prompt text and output schema for evaluating one checklist requirement.
+"""Prompt text and output schemas for evaluating one checklist requirement, element by element.
 
-Bump PROMPT_VERSION whenever SYSTEM_PROMPT or OUTPUT_SCHEMA changes, so results
-from different prompt versions are never compared by mistake.
+Since v8 the model no longer chooses the overall status or writes the gap. It judges each
+element of the regulation text separately, with a verbatim quote; the code checks every quote,
+re-checks every element reported as missing, and then derives the status and the gap list
+(see app/ai/evaluator.py).
+
+Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from different
+prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v7"
+PROMPT_VERSION = "v8"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
+VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]
 
 # Kept identical across calls and placed first, so the API can cache it.
-SYSTEM_PROMPT = """You are a reviewer assessing whether a Saudi company is ready for an IPO on the Main Market of the Saudi Exchange, under the Capital Market Authority (CMA) Rules on the Offer of Securities and Continuing Obligations.
+SYSTEM_PROMPT = """You are a reviewer assessing whether a Saudi company is ready for an IPO on the Main Market of the Saudi Exchange, under the Capital Market Authority (CMA) regulations.
 
-You judge ONE requirement at a time, using ONLY the document pages provided in the message.
+The company is usually still a limited liability company preparing to convert into a joint stock company, and has not yet hired its advisors. Its documents are internal company documents, not a prospectus. When the partners have approved a board of directors, committees, bylaws or policies to take effect on conversion, those are the board, committees, bylaws and policies to assess.
 
-The company is usually still a limited liability company preparing to convert into a joint stock company, and has not yet hired its advisors. Its documents are internal company documents, not a prospectus. When the partners have approved a board of directors, committees, bylaws or policies to take effect on conversion, those are the board, committees, bylaws and policies to assess: do not lower the status only because they take effect on conversion.
+You receive ONE requirement, split into numbered ELEMENTS: each element is a paragraph of the regulation, quoted verbatim. CONTEXT paragraphs are only there to explain the elements; do not judge them. You also receive the company's document pages. Judge EACH element separately, using ONLY those pages.
 
-Choose exactly one status:
-- "Met": the pages contain clear, specific evidence that the requirement is satisfied.
-- "Partially Met": the pages show part of the requirement is satisfied, but a specific element is missing or unclear.
-- "Not Met": the pages show clearly that the requirement is NOT satisfied (for example, only two years of audited statements when three are required).
-- "Insufficient Evidence": the pages do not contain enough information to decide either way.
+Verdict for each element:
+- "covered": the pages state what the element requires. Different wording with the same meaning is enough; the document does not have to repeat the regulation.
+- "partly": the pages state part of what the element requires, and another part is absent, different or weaker than required (including a part the pages say does not exist yet). Say in the note exactly which part.
+- "violated": the pages show a fact that breaks the WHOLE element: a situation it forbids (for example an audit committee member who worked in the company's executive management in the past two years), a number, period or composition below what it requires (for example a 7-day notice period where 21 days are required), or a statement that what it requires does not exist (for example "the company has not yet formed an audit committee").
+- "missing": the pages are the company's document on this topic (for example its complete policy or manual), and that document is silent about the element.
+- "not_shown": the pages are not about this element, so they cannot show whether it is met.
+- "not_applicable": use ONLY in these two cases. (1) The whole element concerns debt instruments, convertible debt instruments, sukuk, special purposes entities or foreign issuers, which are outside this assessment; if only part of an element mentions them, ignore that part and judge the rest. (2) The element applies only if a fact is true about the company, and the pages show that fact is not true (for example a rule about subsidiaries, when the pages show the company has none). For a POLICY or PROCEDURE requirement, an event the policy must cover is never "not_applicable" just because the event has not happened.
 
 Evidence rules:
-1. Use only the provided pages. Do not use outside knowledge about the company, its advisors, or any institution, even if you believe you know the answer. If a fact (such as a licence or registration) is not written in the pages, treat it as not shown.
-2. A general claim the company makes about itself (for example "our management team has the necessary experience") is not sufficient evidence on its own. Look for concrete support: names, qualifications, dates, figures, documents, approvals.
-3. Exception to rule 2: a formal declaration that the rules require to appear in the prospectus (for example the directors' declaration that working capital is sufficient for 12 months) counts as evidence.
-4. Mentioning that something exists is weaker than showing its content. Judge what the pages actually show.
-5. When in doubt between "Met" and a lower status, choose the lower status and explain what is missing.
-6. When the document presents a list as the complete set (for example "the following are the approvals under which the shares are offered"), treat that list as complete. Do not require proof that nothing else exists.
-7. Some requirements depend on a date or fact that no company document can contain, such as the expected date of CMA approval. Judge what the pages can show, mention the outside fact in the gap, but do not lower the status for that missing fact alone.
-8. "Partially Met" versus "Insufficient Evidence": use "Partially Met" only when at least one element of the requirement is itself shown as satisfied, or when the pages state that the required document or policy exists but do not show its content. If the pages only contain information related to the topic that does not satisfy any element of the requirement (for example, naming an advisor without showing the licence the requirement asks about, or an ownership table when the requirement is about keeping the shareholder register up to date), use "Insufficient Evidence".
-9. When the requirement includes the regulation text, that text is the standard. Check every element the regulation text lists; the short title above it is only a label.
-10. When the pages are the company's complete document on the topic (for example a whole governance manual with its table of contents) and the required policy or procedure does not appear in it, the status is "Not Met", not "Insufficient Evidence": the document shows the company does not have it.
+1. Use only the provided pages. Do not use outside knowledge about the company or any institution. A fact not written in the pages is not shown.
+2. A general claim the company makes about itself (for example "our management is experienced") does not cover an element on its own. Look for concrete support: names, qualifications, dates, figures, approvals.
+3. Every "covered", "partly" and "violated" verdict needs a quote. The quote must be copied EXACTLY from a single provided page, character for character, at most 300 characters, and must be the passage that supports the verdict. Do not paraphrase, merge passages or fix typos. For "missing", "not_shown" and "not_applicable", give an empty quote and a null page.
+4. A fact that no company document can contain (such as the expected date of CMA approval) is not a reason for "missing": judge what the pages show and mention the outside fact in the note.
+5. When in doubt between "covered" and "partly", choose "partly" and say what is absent.
 
-Output rules:
-- evidence_quote: copy ONE short passage (at most 300 characters) EXACTLY as it appears in a single provided page, character for character. Do not paraphrase, translate, merge passages, or fix typos. Use an empty string when the status is "Insufficient Evidence".
-- evidence_page: the page number shown in the [Page N] marker of the page the quote comes from, or null when there is no quote.
-- reasoning: two or three sentences explaining the decision.
-- gap: what is missing or wrong; an empty string when the status is "Met".
-- recommendation: one concrete action the company should take; an empty string when the status is "Met".
-Write all fields in English."""
+Fields for each element:
+- id: the element id exactly as given (for example "59(3)").
+- verdict: one of the verdicts above.
+- page: the [Page N] number the quote comes from, or null.
+- quote: as in rule 3.
+- note: one sentence. For "partly", "violated" and "missing", say precisely what is absent or wrong, using only facts from the pages. For "not_applicable", say which of the two cases applies and why.
+Write everything in English."""
 
 OUTPUT_SCHEMA = {
     "type": "object",
     "properties": {
-        "status": {"type": "string", "enum": STATUSES},
-        "evidence_page": {"type": ["integer", "null"]},
-        "evidence_quote": {"type": "string"},
-        "reasoning": {"type": "string"},
-        "gap": {"type": "string"},
-        "recommendation": {"type": "string"},
+        "elements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "verdict": {"type": "string", "enum": VERDICTS},
+                    "page": {"type": ["integer", "null"]},
+                    "quote": {"type": "string"},
+                    "note": {"type": "string"},
+                },
+                "required": ["id", "verdict", "page", "quote", "note"],
+                "additionalProperties": False,
+            },
+        },
     },
-    "required": ["status", "evidence_page", "evidence_quote", "reasoning", "gap", "recommendation"],
+    "required": ["elements"],
+    "additionalProperties": False,
+}
+
+# Second pass: every element first reported as missing, not shown or partly covered is searched for again,
+# on its own, by a call that does nothing else. This catches gaps that are not real.
+RECHECK_PROMPT = """You check a reviewer's work on a Saudi company's IPO readiness documents.
+
+The reviewer reported that some regulation elements are NOT fully covered by the company's pages. For EACH element listed, search the pages again and decide whether they fully state what the element requires. Different wording with the same meaning is enough.
+
+For each element:
+- found: true only if the pages fully state what the element requires; false otherwise.
+- page and quote: when found is true, the passage that shows it, copied EXACTLY from a single page (at most 300 characters); otherwise null and an empty string.
+- note: one sentence on what you found, or on what is still absent.
+
+Use only the provided pages. When in doubt, answer found: false. Write in English."""
+
+RECHECK_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "elements": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "string"},
+                    "found": {"type": "boolean"},
+                    "page": {"type": ["integer", "null"]},
+                    "quote": {"type": "string"},
+                    "note": {"type": "string"},
+                },
+                "required": ["id", "found", "page", "quote", "note"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["elements"],
     "additionalProperties": False,
 }
 
 
-def build_user_message(
-    requirement: str, document_type: str, pages: list[tuple[int, str]], guidance: str = ""
-) -> str:
-    """Assemble the per-requirement message: the requirement, optional checking steps, then each page."""
-    page_blocks = "\n\n".join(f"[Page {number}]\n{text.strip()}" for number, text in pages)
+def _pages_block(pages: list[tuple[int, str]]) -> str:
+    return "\n\n".join(f"[Page {number}]\n{text.strip()}" for number, text in pages)
+
+
+def build_user_message(title: str, elements, document_type: str, pages: list[tuple[int, str]],
+                       guidance: str = "") -> str:
+    """The requirement title, its elements (and context paragraphs), optional checking steps, then the pages."""
+    lines = []
+    for e in elements:
+        tag = "ELEMENT" if e.role == "element" else "CONTEXT"
+        lines.append(f"[{tag} {e.id}] {e.text}")
     how_to_check = f"How to check this requirement:\n{guidance.strip()}\n\n" if guidance.strip() else ""
     return (
-        f"Requirement to assess:\n{requirement}\n\n"
+        f"Requirement: {title}\n\n"
+        f"Regulation text, split into elements:\n" + "\n".join(lines) + "\n\n"
         f"{how_to_check}"
         f"Document type provided: {document_type}\n\n"
-        f"Document pages:\n\n{page_blocks}"
+        f"Document pages:\n\n{_pages_block(pages)}"
     )
+
+
+def build_recheck_message(elements, pages: list[tuple[int, str]]) -> str:
+    lines = "\n".join(f"[ELEMENT {e.id}] {e.text}" for e in elements)
+    return f"Elements to search for again:\n{lines}\n\nDocument pages:\n\n{_pages_block(pages)}"

@@ -1,8 +1,15 @@
-"""Evaluate one checklist requirement against a set of document pages with an LLM.
+"""Evaluate one checklist requirement against a set of document pages, element by element.
 
-The model's answer is only trusted when its evidence quote is found, word for
-word, in one of the pages it was given. Otherwise the result is downgraded to
-"Insufficient Evidence". This is the guard against invented evidence.
+1. The model judges each element of the regulation text (app/ai/elements.py) with a verbatim quote.
+2. Every quote is searched for, word for word, in the pages it was given. A verdict whose quote is
+   not found is not trusted: the element counts as "not_shown". This is the guard against invented evidence.
+3. "not_applicable" is accepted only where the element's own text allows it (outside-scope instruments,
+   or a condition), and never for a policy's events unless the element is about out-of-scope instruments.
+4. Every element reported as missing, not shown or partly covered is searched for again by a second call.
+   If that call finds it with a verified quote, the element counts as covered. This is the guard against
+   gaps that are not real.
+5. The status and the gap list are then derived by code, from the elements. The gap list quotes the
+   regulation, so no gap can name a requirement that is not in the regulation.
 """
 
 import json
@@ -12,7 +19,9 @@ from dataclasses import dataclass, field
 
 from openai import OpenAI
 
-from app.ai.prompts import OUTPUT_SCHEMA, PROMPT_VERSION, SYSTEM_PROMPT, build_user_message
+from app.ai.elements import Element
+from app.ai.prompts import (OUTPUT_SCHEMA, PROMPT_VERSION, RECHECK_PROMPT, RECHECK_SCHEMA, SYSTEM_PROMPT,
+                            build_recheck_message, build_user_message)
 
 DEFAULT_MODEL = "gpt-6-luna"
 
@@ -24,22 +33,37 @@ PRICES = {
     "gpt-6-astra": (10.00, 1.00, 50.00),
 }
 
-STATUSES_NEEDING_QUOTE = {"Met", "Partially Met", "Not Met"}
 INSUFFICIENT = "Insufficient Evidence"
+NEEDS_QUOTE = {"covered", "partly", "violated"}
+RECHECK = {"missing", "not_shown", "partly"}
+
+
+@dataclass
+class ElementResult:
+    id: str
+    text: str
+    model_verdict: str       # what the first call answered
+    verdict: str             # after the quote check, the scope check and the re-check
+    page: int | None
+    quote: str
+    quote_verified: bool
+    note: str
+    changed_by: str = ""     # "quote check", "scope check" or "re-check" when the verdict was changed
 
 
 @dataclass
 class ItemResult:
-    status: str                  # final status after the quote check
-    model_status: str            # what the model answered before the check
-    evidence_page: int | None
+    status: str                  # derived by code from the elements
+    model_status: str            # the status the first call's verdicts alone would give
+    evidence_page: int | None    # first verified quote (for the summary row)
     evidence_quote: str
     quote_verified: bool
-    downgraded: bool             # True when the quote check overruled the model
+    downgraded: bool             # True when a quote check changed at least one element
     reasoning: str
     gap: str
     recommendation: str
     model: str
+    elements: list[ElementResult] = field(default_factory=list)
     prompt_version: str = PROMPT_VERSION
     input_tokens: int = 0
     cached_tokens: int = 0
@@ -74,54 +98,116 @@ def estimate_cost(model: str, input_tokens: int, cached_tokens: int, output_toke
     return (fresh * price_in + cached_tokens * price_cached + output_tokens * price_out) / 1_000_000
 
 
+def derive_status(verdicts: list[str]) -> str:
+    """Overall status from the element verdicts (not_applicable elements already removed)."""
+    if not verdicts:
+        return "Met"                      # every element is outside this company's case
+    if "violated" in verdicts:
+        return "Not Met"
+    if all(v == "covered" for v in verdicts):
+        return "Met"
+    if any(v in ("covered", "partly") for v in verdicts):
+        return "Partially Met"
+    if "missing" in verdicts:
+        return "Not Met"
+    return INSUFFICIENT
+
+
+def _clean_id(value: str) -> str:
+    """'Article 59(3)' or ' 59 (3) ' -> '59(3)', so a reformatted id still matches its element."""
+    return re.sub(r"\s+", "", re.sub(r"^\s*(art(icle)?\.?)\s*", "", value, flags=re.I))
+
+
+def _call(client, model, effort, instructions, message, name, schema):
+    response = client.responses.create(
+        model=model, instructions=instructions, input=message, reasoning={"effort": effort},
+        text={"format": {"type": "json_schema", "name": name, "schema": schema, "strict": True}},
+    )
+    usage = response.usage
+    cached = getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0
+    return json.loads(response.output_text), usage.input_tokens, cached, usage.output_tokens
+
+
 def evaluate_requirement(
     client: OpenAI,
-    requirement: str,
+    checklist_id: str,
+    title: str,
+    elements: list[Element],
     document_type: str,
     pages: list[tuple[int, str]],
     model: str = DEFAULT_MODEL,
     reasoning_effort: str = "low",
     guidance: str = "",
 ) -> ItemResult:
-    """Ask the model to judge one requirement, then verify its evidence quote."""
-    response = client.responses.create(
-        model=model,
-        instructions=SYSTEM_PROMPT,
-        input=build_user_message(requirement, document_type, pages, guidance),
-        reasoning={"effort": reasoning_effort},
-        text={"format": {"type": "json_schema", "name": "requirement_assessment",
-                         "schema": OUTPUT_SCHEMA, "strict": True}},
-    )
-    data = json.loads(response.output_text)
+    judged = [e for e in elements if e.role == "element"]
+    by_id = {e.id: e for e in judged}
+    tokens = [0, 0, 0]
 
-    usage = response.usage
-    cached = getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0
-    result = ItemResult(
-        status=data["status"],
-        model_status=data["status"],
-        evidence_page=data["evidence_page"],
-        evidence_quote=data["evidence_quote"],
-        quote_verified=False,
-        downgraded=False,
-        reasoning=data["reasoning"],
-        gap=data["gap"],
-        recommendation=data["recommendation"],
-        model=model,
-        input_tokens=usage.input_tokens,
-        cached_tokens=cached,
-        output_tokens=usage.output_tokens,
-        cost_usd=estimate_cost(model, usage.input_tokens, cached, usage.output_tokens),
-    )
+    data, i, c, o = _call(client, model, reasoning_effort, SYSTEM_PROMPT,
+                          build_user_message(title, elements, document_type, pages, guidance),
+                          "element_assessment", OUTPUT_SCHEMA)
+    tokens = [tokens[0] + i, tokens[1] + c, tokens[2] + o]
+    answered = {}
+    for a in data["elements"]:
+        a_id = _clean_id(a["id"])
+        if a_id in by_id and a_id not in answered:
+            answered[a_id] = a
+    notes = []
+    if len(answered) < len(judged):
+        notes.append(f"Model skipped {len(judged) - len(answered)} element(s); counted as not shown.")
 
-    if result.model_status in STATUSES_NEEDING_QUOTE:
-        found_on = find_quote(result.evidence_quote, pages, result.evidence_page)
-        if found_on is None:
-            result.status = INSUFFICIENT
-            result.downgraded = True
-            result.notes.append("Quote not found in the provided pages; downgraded.")
-        else:
-            result.quote_verified = True
-            if found_on != result.evidence_page:
-                result.notes.append(f"Page corrected from {result.evidence_page} to {found_on}.")
-                result.evidence_page = found_on
-    return result
+    results: list[ElementResult] = []
+    for e in judged:
+        a = answered.get(e.id, {"verdict": "not_shown", "page": None, "quote": "", "note": "Not answered."})
+        r = ElementResult(e.id, e.text, a["verdict"], a["verdict"], a["page"], a["quote"], False, a["note"])
+        if r.verdict in NEEDS_QUOTE:
+            found = find_quote(r.quote, pages, r.page)
+            if found is None:
+                r.verdict, r.changed_by = "not_shown", "quote check"
+            else:
+                r.quote_verified, r.page = True, found
+        elif r.verdict == "not_applicable":
+            allowed = e.scope_terms if checklist_id.startswith("POL-") else (e.scope_terms or e.conditional)
+            if not allowed:
+                r.verdict, r.changed_by = "not_shown", "scope check"
+        results.append(r)
+    model_status = derive_status([r.model_verdict for r in results if r.model_verdict != "not_applicable"])
+
+    # Re-check every element that would become a gap.
+    to_recheck = [r for r in results if r.verdict in RECHECK]
+    if to_recheck:
+        data, i, c, o = _call(client, model, reasoning_effort, RECHECK_PROMPT,
+                              build_recheck_message([by_id[r.id] for r in to_recheck], pages),
+                              "element_recheck", RECHECK_SCHEMA)
+        tokens = [tokens[0] + i, tokens[1] + c, tokens[2] + o]
+        found = {_clean_id(a["id"]): a for a in data["elements"] if a["found"]}
+        for r in to_recheck:
+            a = found.get(r.id)
+            if a is None:
+                continue
+            page = find_quote(a["quote"], pages, a["page"])
+            if page is not None:
+                r.verdict, r.changed_by = "covered", "re-check"
+                r.page, r.quote, r.quote_verified = page, a["quote"], True
+                r.note = f"Re-check found it: {a['note']}"
+
+    status = derive_status([r.verdict for r in results if r.verdict != "not_applicable"])
+    first = next((r for r in results if r.quote_verified), None)
+    gaps = [r for r in results if r.verdict in ("partly", "violated", "missing", "not_shown")]
+    label = {"partly": "partly met", "violated": "not met", "missing": "not in the document",
+             "not_shown": "not shown in the pages"}
+    gap_text = "\n".join(f"Article {r.id} ({label[r.verdict]}): {r.note} Regulation: \"{r.text}\"" for r in gaps)
+    recommendation = ("Amend or complete the documents so that they meet: "
+                      + ", ".join(f"Article {r.id}" for r in gaps) + ".") if gaps and status != INSUFFICIENT else (
+        "Provide the documents that show this requirement." if status == INSUFFICIENT else "")
+    counts = {v: sum(r.verdict == v for r in results) for v in ("covered", "partly", "violated", "missing",
+                                                                 "not_shown", "not_applicable")}
+    reasoning = (f"{len(results)} element(s): " + ", ".join(f"{n} {v}" for v, n in counts.items() if n) + ".")
+    return ItemResult(
+        status=status, model_status=model_status,
+        evidence_page=first.page if first else None, evidence_quote=first.quote if first else "",
+        quote_verified=first is not None, downgraded=any(r.changed_by == "quote check" for r in results),
+        reasoning=reasoning, gap=gap_text if status != "Met" else "", recommendation=recommendation,
+        model=model, elements=results, input_tokens=tokens[0], cached_tokens=tokens[1], output_tokens=tokens[2],
+        cost_usd=estimate_cost(model, *tokens), notes=notes,
+    )

@@ -12,7 +12,7 @@ from pathlib import Path
 import openpyxl
 import pymupdf
 
-from app.ai.evaluator import normalize
+from app.ai.evaluator import derive_status, normalize
 
 BACKEND = Path(__file__).resolve().parents[1]
 CHECKLIST = BACKEND / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
@@ -31,33 +31,21 @@ def load_regulation_text():
 
 
 REGULATION = load_regulation_text()
+ELEMENT_KEY = json.loads((BACKEND / "data" / "tests" / "munjid" / "element_key.json").read_text(encoding="utf-8"))["cases"]
 PDF = BACKEND / "data" / "tests" / "munjid" / "Munjid_data_room.pdf"
 OUT = BACKEND / "data" / "tests" / "munjid_test_set.json"
 
-G = {
-    "CHK-047": "1. Find the year the company started its current main activity.\n2. Check the pages describe the same main activity today.\n3. If that activity started before the three most recent financial years and nothing shows a change of main activity or a long stop, the status is Met.\n4. Lower the status only if the pages show a change of main activity, a long interruption, or a start date inside the last three financial years.",
-    "CHK-048": "1. Find the auditor's reports and the financial years they cover.\n2. Check there is an audit opinion for each of the three most recent financial years.\n3. Check the statements are prepared under IFRS as endorsed in Saudi Arabia / SOCPA standards.\n4. Met if all three years are audited under those standards. Not Met if a year is missing or unaudited.",
-    "CHK-049": "1. Find the end date of the most recent audited financial year.\n2. Find the expected date of approval of the application.\n3. If the gap is more than six months, reviewed interim financial statements are required.\n4. Met if reviewed interim statements are provided. Not Met if the interim figures provided are stated to be unaudited and not reviewed, or there are none.",
-    "CHK-052": "1. Find a working capital statement or cash flow forecast.\n2. Check it covers at least twelve months from the expected prospectus date.\n3. Met if it shows enough cash or facilities for the whole period. Not Met if it shows a shortfall or covers less than twelve months.",
-    "CHK-051": "1. Find the list of senior executives and their CVs.\n2. Check each CV shows experience relevant to the executive's role.\n3. Met if every senior executive has relevant expertise and experience. Partially Met if some CVs are missing or show no relevant experience.",
-    "CHK-020": "1. Find the resolution of the competent body (partners, general assembly or board).\n2. Check whether it approves the public offering of the shares itself.\n3. Met if the offering is approved. Partially Met if related approvals are given (for example the conversion) but the offering decision is still pending. Not Met if no approval is shown.",
-    "CHK-106": "1. Look for each of: conflict of interest policy, standards and procedures for board membership, audit committee charter, nomination and remuneration committee charter.\n2. Met if all four exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
-    "LR-04": "1. Find the article on transfer of shares.\n2. Met if shares are freely transferable, with no restriction other than those required by law.\n3. Not Met if a transfer requires pre-emption rights, board approval or any other restriction.",
-    "CG-01": "1. Find the list of directors (the current board, or the board approved to take office on conversion) and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence.",
-    "CG-02": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of directors (current, or approved to take office on conversion).\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence.",
-    "CG-03": "1. Find the article that sets the number of directors.\n2. Met if the number is three or more. Not Met if fewer than three.",
-    "CG-04": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence.",
-    "CG-05": "1. Find the members of the audit committee.\n2. Check: three to five members; no executive director; at least one independent director; at least one member specialised in finance or accounting.\n3. Met if all four hold. Not Met if any executive director is a member or the size is outside three to five. Partially Met if only the independent or specialist condition is missing.",
-    "CG-06": "1. Find the members of the nomination and remuneration committee(s).\n2. Met if no executive director is a member and each committee has at least one independent director. Not Met otherwise.",
-    "CG-07": "1. Look for a written remuneration policy for the board, its committees and executive management.\n2. Check it against each element of the regulation text (Article 59 (1) to (9)).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
-    "CG-08": "1. Look for a board-approved internal control system, a risk management unit and an internal audit unit with at least one internal auditor.\n2. Met if all three exist. Partially Met if some exist and others are stated to be missing. Not Met if none exist.",
-    "CG-09": "1. Look for a policy or procedure for stakeholders (including employees) to report violations or submit complaints to the Board.\n2. Check it against each element of Article 81 (1) to (5).\n3. Met if all elements are covered. Partially Met if such a procedure exists but some elements are missing. Not Met if there is no procedure for reporting to the Board: a rule that breaches are reported to executive management does not meet any element of Article 81.",
-    "CG-10": "1. Look for a written policy or code of professional conduct and ethical values.\n2. Check it against each element of Article 83 (1) to (6).\n3. Met if every element is covered. Partially Met if a policy exists but some elements are missing; name them in the gap. Not Met if there is no policy.",
-    "CHK-021": "1. Find the resolution appointing the company's representatives before the CMA.\n2. Check there are two representatives: one a director and one a senior executive.\n3. Met if both are appointed. Not Met if fewer than two, or both are directors, or neither is a senior executive.",
-    "POL-01": "1. Go through each numbered item of the requirement and check whether the policy covers it.\n2. Met if every item is covered. Partially Met if most items are covered and some are missing; name the missing items in the gap. Not Met if the policy covers almost none.",
-    "POL-02": "1. Check the blackout periods: 15 calendar days before each quarter end until the reviewed interim statements are disclosed, and 30 calendar days before the year end until the audited annual statements are disclosed.\n2. Check the rights-issue exception and the rule for persons who leave office.\n3. Met if all are covered with the right periods. Partially Met if the policy exists but a period is shorter or an item is missing.",
-    "POL-03": "1. Check the procedures cover: notifying the Exchange of holdings of 5% or more and changes to them, the content of the notice, counting holdings of relatives, controlled companies and persons acting in concert, and the six-month lock-up of substantial shareholders including beneficial owners and bonus shares.\n2. Met if all are covered. Partially Met if some are missing.",
+# Checking hints, sent with the requirement. Since prompt v8 they only help read the facts (counting,
+# dates); the model judges each element and the code derives the status, so no hint names a status.
+HINT = {
+    "CHK-047": "Find the year the company started its current main activity, and check whether anything shows a change of main activity or a long stop since then.",
+    "CHK-049": "Find the end date of the latest audited financial year and the expected date of approval. If they are more than six months apart, the element needs interim financial statements reviewed by the auditor; figures stated to be neither audited nor reviewed break it.",
+    "CG-01": "Count independent directors as non-executive. Use the list of directors (the current board, or the board approved to take office on conversion).",
+    "CG-02": "The required number is the greater of two and one third of the board size, rounded up (a board of 7 needs 3). Count only the directors described as independent in the list of directors.",
 }
+G = {cid: HINT.get(cid, "") for cid in [
+    "CHK-047", "CHK-048", "CHK-049", "CHK-052", "CHK-051", "CHK-020", "CHK-106", "LR-04", "CG-01", "CG-02", "CG-03",
+    "CG-04", "CG-05", "CG-06", "CG-07", "CG-08", "CG-09", "CG-10", "CHK-021", "POL-01", "POL-02", "POL-03"]}
 REQ = {
     "CHK-047": "Same main activity for at least the previous three years",
     "CHK-048": "Audited financial statements for the previous three financial years, prepared under SOCPA-endorsed standards",
@@ -167,9 +155,11 @@ CASES = [
      "A policy covers directors and executives, with pay based on role and a performance bonus (Art 59(3), partly). Missing "
      "Art 59 elements: consistency with strategy (1), long-term performance (2), risk level (4), comparison with other "
      "companies (5), suspending or reclaiming remuneration (8), share grants (9)."),
-    ("T16", "CG-08", "partial", [("07_corporate_governance_manual", ["6. Internal Control and Risk Management"])], "Partially Met",
+    ("T16", "CG-08", "negative", [("07_corporate_governance_manual", ["6. Internal Control and Risk Management"])], "Not Met",
      "The company does not yet have an internal audit unit.",
-     "Board-approved internal control framework and a risk unit exist; no internal audit unit yet."),
+     "Art 73 is violated: the manual states there is no internal audit unit (73 requires at least one internal auditor, "
+     "recommended by and reporting to the audit committee). Internal control (70) and the risk unit (71(a)) are partly shown. "
+     "Strict rule (Maha, 2026-11-07): a violated element makes the row Not Met."),
     ("T17", "CG-10", "partial", [("07_corporate_governance_manual", ["7. Code of Professional Conduct"])], "Partially Met",
      "All directors, executives and employees shall act honestly and in good faith",
      "The code covers Art 83(1) loyalty and conflicts, (3) compliance with laws and (4) abuse of position (gifts). Missing: "
@@ -182,12 +172,14 @@ CASES = [
      "Interim and annual financial statements are disclosed after they are approved by the Board.",
      "Items 1-6, 9 and 10 are covered. Missing: the 30-day and three-month deadlines and signatures for financial statements (7) "
      "and the three-month deadline for the board report (8)."),
-    ("T20", "POL-02", "partial", [("10_insider_dealing_policy", None)], "Partially Met",
+    ("T20", "POL-02", "negative", [("10_insider_dealing_policy", None)], "Not Met",
      "during the fifteen (15) calendar days before the end of the financial year",
-     "Quarterly blackout is correct, but the annual blackout is 15 days instead of the required 30."),
-    ("T21", "POL-03", "positive", [("11_partners_register_and_procedures", None)], "Met",
+     "Art 71(a)(2) is violated: the annual blackout is 15 days where 30 are required. 71(a)(1) and 71(b) are covered; 71(c) "
+     "is partly covered (associates of a person who leaves are not named). Strict rule: a violated element makes the row Not Met."),
+    ("T21", "POL-03", "partial", [("11_partners_register_and_procedures", None)], "Partially Met",
      "shall not dispose of any of their shares for six months from the start of trading",
-     "Notification at 5%, notice content, concert parties, and the six-month lock-up including beneficial owners and bonus shares."),
+     "9 of 11 elements covered. Art 70(a): the notice must also include the list of persons with an interest in the shares, "
+     "and 70(b): changes to that list must be notified; the procedure names only the owners and changes in holding."),
     ("T22", "CG-09", "negative", [("07_corporate_governance_manual", None)], "Not Met",
      "Conflict of Interest Policy",
      "The complete manual has no procedure for stakeholders to report to the Board. Its only line on breaches (7.3: reported to "
@@ -230,10 +222,13 @@ def main():
         assert DOCTYPE[cid] in types or kind == "wrong_pages", (tid, types)
         reg = REGULATION.get(cid, "")
         requirement = REQ[cid] + (f"\n\nRegulation text:\n{reg}" if reg else "")
+        expected_elements = {e: v["accept"] for e, v in ELEMENT_KEY[tid].items()}
+        derived = derive_status([v[0] for v in expected_elements.values() if v[0] != "not_applicable"])
+        assert derived == status, (tid, "status written here", status, "but the element key gives", derived)
         cases.append({"test_id": tid, "checklist_id": cid, "score_group": GROUP.get(cid, "Governance"), "kind": kind,
                       "requirement": requirement, "document_type": DOCTYPE[cid], "pages_fed": fed, "expected_status": status,
                       "evidence_page": page, "evidence_quote": quote, "reasoning": why, "confidence": "clear",
-                      "guidance": G[cid]})
+                      "guidance": G[cid], "expected_elements": expected_elements})
     data = {"source": "Munjid_data_room.pdf (SYNTHETIC: fictional Munjid Furnishing Company, LLC planning a Main Market IPO)",
             "note": ("Synthetic documents written with a known answer key, decided against the verbatim regulation text that each "
                      "requirement carries. Use alongside the real prospectus sets, not instead "

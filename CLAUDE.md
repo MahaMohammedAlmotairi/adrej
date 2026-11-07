@@ -71,6 +71,10 @@ This directory **is the Adrej codebase**. The report and project reference docum
 ### Scoring
 
 - Item points: Met = 1, Partially Met = 0.5, Not Met / Insufficient Evidence = 0.
+- Each row's status is derived by code from element verdicts (prompt v8, `backend/app/ai/README.md`). Strict rule
+  (decided 2026-11-07): any violated element -> Not Met; all covered -> Met; some covered or partly -> Partially Met;
+  otherwise any missing -> Not Met; otherwise Insufficient Evidence. The CMA itself has no partial compliance:
+  Partially Met only shows progress in the readiness score.
 - Score groups and weights:
   - ELIGIBILITY (financial statements, operating history, working capital, senior executives' expertise, market value, public float): 35%
   - DOCS_GOVERNANCE (CR, articles of association, governance documents, board composition, committees, corporate approvals): 25%

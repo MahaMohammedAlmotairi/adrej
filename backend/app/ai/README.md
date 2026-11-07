@@ -4,74 +4,67 @@ This module judges **one requirement against the pages of one uploaded document*
 The backend calls it once per requirement, stores the result, and computes the score itself.
 The model never computes the score.
 
+## How it works (prompt v8)
+
+The model does **not** choose the status and does **not** write the gap.
+
+1. `app/ai/elements.py` splits the row's `regulation_text` (verbatim CMA paragraphs) into **elements**: one per
+   paragraph. A paragraph that only introduces a list is shown as context. The few exceptions are listed in that
+   file with their reasons.
+2. The model gives each element a verdict (`covered`, `partly`, `violated`, `missing`, `not_shown`,
+   `not_applicable`) with a verbatim quote.
+3. The code checks every quote word for word in the pages. A verdict whose quote is not found becomes `not_shown`.
+4. `not_applicable` is accepted only when the element's own text allows it: instruments outside the scope (debt
+   instruments, convertible debt, sukuk, special purposes entities, foreign issuers) or a condition. For policy rows
+   (POL-*) only the scope words count, because a policy must cover events even if they have not happened.
+5. Every element that would become a gap (`missing`, `not_shown`, `partly`) is searched for again by a second
+   call. If it is found with a verified quote, the element counts as `covered`. This removes invented gaps.
+6. The code derives the status: any `violated` -> Not Met; all `covered` -> Met; some `covered`/`partly` ->
+   Partially Met; otherwise any `missing` -> Not Met; otherwise Insufficient Evidence.
+7. The gap is the list of elements that are not covered, each with its article number and the regulation's own
+   words, so a gap can never name something that is not in the regulation.
+
 ## How to call it
 
 ```python
 from openai import OpenAI
+from app.ai.elements import split_elements
 from app.ai.evaluator import evaluate_requirement
 
 client = OpenAI()  # reads OPENAI_API_KEY from the environment (.env)
+elements = split_elements(row.checklist_id, row.regulation_text)   # regulation_text column of the checklist
 
 result = evaluate_requirement(
     client,
-    requirement="Audited financial statements for at least the previous three financial years, under SOCPA-adopted standards",
-    document_type="financial_statements",
+    checklist_id=row.checklist_id,
+    title=row.condition_text,
+    elements=elements,
+    document_type=row.evidence_document,
     pages=[(461, "page text ..."), (464, "page text ...")],
-    guidance="",  # optional: the requirement's checking steps, empty for most requirements
 )
 ```
 
-Always call `evaluate_requirement()`. Do not call the OpenAI API directly from the backend:
-the quote check below happens inside this function, and skipping it removes the protection
-against invented evidence.
+Always call `evaluate_requirement()`. Do not call the OpenAI API directly from the backend: the quote check,
+the scope check and the re-check happen inside it.
 
-## Inputs
-
-| Argument | Type | Where it comes from |
-| --- | --- | --- |
-| `requirement` | `str` | Requirement text from the requirements table |
-| `document_type` | `str` | The `evidence_document` value of the requirement (same values as the upload dropdown) |
-| `pages` | `list[tuple[int, str]]` | `(page_number, page_text)` for the pages to check. Text extracted with PyMuPDF and normalised with `unicodedata.normalize("NFKC", ...)` |
-| `guidance` | `str` | Optional checking steps for complex requirements (proposed new column in the requirements table) |
-| `model` | `str` | Default `gpt-6-luna` |
-| `reasoning_effort` | `str` | Default `low` |
-
-Page numbers must be the real page numbers in the uploaded file, because the evidence page is
-shown to the user.
+Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
 
 ## Output: `ItemResult`
 
-Store these fields, one row per (evaluation, requirement):
-
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `status` | `str` | Final status after the quote check. One of `Met`, `Partially Met`, `Not Met`, `Insufficient Evidence`. **Use this one for scoring.** |
-| `model_status` | `str` | What the model answered before the quote check |
-| `evidence_page` | `int \| None` | Page the quote was found on (corrected by code if the model gave the wrong page) |
-| `evidence_quote` | `str` | Exact quote from the document (empty when there is no evidence) |
-| `quote_verified` | `bool` | `True` when the quote was found in the pages |
-| `downgraded` | `bool` | `True` when the quote was not found and the status was forced to `Insufficient Evidence` |
-| `reasoning` | `str` | Why the model chose the status (2-3 sentences, English) |
-| `gap` | `str` | What is missing (empty when `Met`) |
-| `recommendation` | `str` | What the company should do (empty when `Met`) |
-| `model` | `str` | Model used |
-| `prompt_version` | `str` | Prompt version (currently `v7`); keep it so results from different versions are never mixed |
-| `input_tokens`, `cached_tokens`, `output_tokens` | `int` | Token usage |
-| `cost_usd` | `float` | Estimated cost of the call |
-| `notes` | `list[str]` | Code notes, e.g. "Page corrected from 453 to 454." (store as text) |
+| `status` | `str` | Derived by code from the elements. **Use this one for scoring.** |
+| `model_status` | `str` | The status the model's first answers alone would have given (for monitoring) |
+| `elements` | `list[ElementResult]` | One per element: `id`, `text`, `model_verdict`, `verdict`, `page`, `quote`, `quote_verified`, `note`, `changed_by` (`quote check`, `scope check`, `re-check` or empty). Store one row per element: this is what the report shows. |
+| `evidence_page`, `evidence_quote`, `quote_verified` | | The first verified quote, for a one-line summary |
+| `downgraded` | `bool` | `True` when a quote check changed at least one element |
+| `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
+| `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
+| `recommendation` | `str` | The articles to meet (empty when `Met`) |
+| `prompt_version` | `str` | Currently `v8`; keep it so results from different versions are never mixed |
+| tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
-Raw JSON the model returns (for reference only; the backend receives `ItemResult`, not this):
-
-```json
-{
-  "status": "Met",
-  "evidence_page": 461,
-  "evidence_quote": "In our opinion, the financial statements present fairly, in all material respects, ...",
-  "reasoning": "...",
-  "gap": "",
-  "recommendation": ""
-}
-```
+Offline tests (no API key): `python -m pytest -q tests`.
 
 ## Scoring (backend, from `status` only)
 
@@ -81,8 +74,6 @@ Raw JSON the model returns (for reference only; the backend receives `ItemResult
 - Levels: High >= 80%, Medium 50-79%, Low < 50%.
 - If CHK-047, CHK-048 or CHK-052 is `Not Met`, the level is capped at Low.
 - Not scored: rows with `evaluated_by = INFO`, conditional rows (`applies_if`) that do not apply, CHK-045.
-- The requirement sent to the evaluator is the row's `Condition Text`, then a blank line, `Regulation text:` and the
-  row's `regulation_text` column (the verbatim CMA paragraphs). Prompt v7 tells the model that this text is the standard.
 - Rows with `required_at = WITH_ADVISORS` are INFO too, but the report lists them as the company's next steps
   after it hires advisors (roadmap), not as gaps. Only MODEL rows are sent to the evaluator.
 

@@ -1,4 +1,5 @@
-"""Run the AI evaluator on the Flynas test set and measure how often it is right.
+"""Run the AI evaluator on a test set and measure how often it is right: the status and, where the test set
+has an element answer key, every element verdict (so wrong and invented gaps are counted too).
 
 Run from the backend/ folder with the venv active:
 
@@ -25,11 +26,13 @@ from datetime import datetime
 from pathlib import Path
 
 import openai
+import openpyxl
 import pandas as pd
 import pymupdf
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from app.ai.elements import split_elements
 from app.ai.evaluator import DEFAULT_MODEL, evaluate_requirement
 from app.ai.prompts import PROMPT_VERSION, STATUSES
 
@@ -38,6 +41,17 @@ TEST_SET_PATH = BACKEND_DIR / "data" / "tests" / "flynas_test_set.json"
 RESULTS_DIR = BACKEND_DIR / "results"
 VERDICT_SHEET = "Test cases"
 VERDICT_COLUMN = "Maha's verdict"
+CHECKLIST = BACKEND_DIR / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
+GAP = {"partly", "violated", "missing", "not_shown"}
+
+
+def load_checklist() -> dict[str, tuple[str, str]]:
+    """checklist_id -> (Condition Text, regulation_text) from the checklist."""
+    ws = openpyxl.load_workbook(CHECKLIST, read_only=True)["Readiness Checklist"]
+    rows = ws.iter_rows(values_only=True)
+    head = next(rows)
+    i, t, r = head.index("Checklist ID"), head.index("Condition Text"), head.index("regulation_text")
+    return {row[i]: (row[t], row[r]) for row in rows if row[i]}
 
 
 def load_pages(pdf_path: Path) -> list[str]:
@@ -116,21 +130,25 @@ def main() -> None:
 
     verdicts = load_verdicts(args.verdicts) if args.verdicts else {}
     pages = load_pages(args.pdf)
+    checklist = load_checklist()
     client = OpenAI()
 
     repeat = max(args.repeat, 1)
     print(f"Test set: {set_name} | Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
           f"{len(cases)} cases x {repeat} run(s) | reviewed answers used for {len(verdicts)}\n")
 
-    rows = []
+    rows, element_rows = [], []
     for case in cases:
+        title, regulation = checklist[case["checklist_id"]]
+        elements = split_elements(case["checklist_id"], regulation)
+        key = case.get("expected_elements", {})
         expected = verdicts.get(case["test_id"], case["expected_status"])
         fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
         answers = []
         for run in range(1, repeat + 1):
             try:
-                result = evaluate_requirement(client, case["requirement"], case["document_type"], fed,
-                                              model=args.model, reasoning_effort=args.effort,
+                result = evaluate_requirement(client, case["checklist_id"], title, elements, case["document_type"],
+                                              fed, model=args.model, reasoning_effort=args.effort,
                                               guidance=case.get("guidance", ""))
             except openai.OpenAIError as exc:
                 answers.append("ERROR")
@@ -138,6 +156,19 @@ def main() -> None:
                              "expected": expected, "final": "ERROR", "correct": False, "error": str(exc)})
                 continue
             answers.append(result.status)
+            for e in result.elements:
+                want = key.get(e.id)          # list of verdicts the answer key accepts
+                want_gap = bool(want) and want[0] in GAP
+                element_rows.append({
+                    "test_id": case["test_id"], "run": run, "checklist_id": case["checklist_id"], "element": e.id,
+                    "expected": "/".join(want) if want else "", "model_verdict": e.model_verdict, "final": e.verdict,
+                    "exact": e.verdict in want if want else "",
+                    "gap_right": (want_gap == (e.verdict in GAP)) if want else "",
+                    "false_gap": (not want_gap and e.verdict in GAP) if want else "",
+                    "missed_gap": (want_gap and e.verdict not in GAP) if want else "",
+                    "changed_by": e.changed_by, "page": e.page, "quote_verified": e.quote_verified,
+                    "quote": e.quote, "note": e.note,
+                })
             rows.append({
                 "test_id": case["test_id"], "run": run, "checklist_id": case["checklist_id"],
                 "kind": case["kind"], "expected": expected,
@@ -172,8 +203,21 @@ def main() -> None:
         print(f"  {kind:12} {sum(r['correct'] for r in group)}/{len(group)}")
     if repeat > 1:
         print_stability(done, repeat)
+    keyed = [e for e in element_rows if e["expected"]]
+    if keyed:
+        n = len(keyed)
+        print(f"\nElements with an answer key: {n}")
+        print(f"  exact verdict right:          {sum(e['exact'] for e in keyed)}/{n} = "
+              f"{sum(e['exact'] for e in keyed) / n:.0%}")
+        print(f"  gap / no gap right:           {sum(e['gap_right'] for e in keyed)}/{n} = "
+              f"{sum(e['gap_right'] for e in keyed) / n:.0%}")
+        fg = [e for e in keyed if e["false_gap"]]
+        mg = [e for e in keyed if e["missed_gap"]]
+        print(f"  invented gaps (false gap):    {len(fg)}" + (f"  {sorted({e['test_id'] + ' ' + e['element'] for e in fg})}" if fg else ""))
+        print(f"  missed gaps:                  {len(mg)}" + (f"  {sorted({e['test_id'] + ' ' + e['element'] for e in mg})}" if mg else ""))
+        print("  verdicts changed by the code: " + str(dict(Counter(e["changed_by"] for e in element_rows if e["changed_by"]))))
     downgraded = sum(r["downgraded"] for r in done)
-    print(f"Quotes not found (model answer overruled): {downgraded}")
+    print(f"Cases where a quote check overruled the model: {downgraded}")
     print("Mistakes (expected -> got):",
           dict(Counter(f"{r['expected']} -> {r['final']}" for r in done if not r["correct"])) or "none")
     print(f"Tokens: {sum(r['input_tokens'] for r in done)} in "
@@ -189,6 +233,13 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(rows)
     print(f"\nSaved: {out}")
+    if element_rows:
+        out_e = out.with_name(out.stem + "_elements.csv")
+        with out_e.open("w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=list(element_rows[0]))
+            writer.writeheader()
+            writer.writerows(element_rows)
+        print(f"Saved: {out_e}")
 
 
 if __name__ == "__main__":
