@@ -1,0 +1,860 @@
+{
+  "source": "Holdout_data_room.pdf (SYNTHETIC: fictional Rafeef Al-Sharq Packaging Industries Company, LLC planning a Main Market IPO)",
+  "note": "Hold-out test: documents written by an agent that never saw the prompt, element key labelled blind. One case per MODEL row, all pages of the evidence type. Run once with the frozen prompt.",
+  "checklist_version": "v8",
+  "statuses": [
+    "Met",
+    "Partially Met",
+    "Not Met",
+    "Insufficient Evidence"
+  ],
+  "cases": [
+    {
+      "test_id": "H01",
+      "checklist_id": "CHK-020",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "An offeror may not offer securities to the public without obtaining all approvals required pursuant to the issuer's bylaws, the Companies Law and its implementing regulations. In case where securities are publicly offered by a special purposes entity, such securities may not be offered unless the approval of the special purposes entity's and the sponsor’s boards' approvals are obtained.",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "17": [
+          "partly",
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H02",
+      "checklist_id": "CHK-021",
+      "score_group": "SUBMISSION",
+      "kind": "full_company",
+      "requirement": "The issuer must appoint two representatives, one of whom must be a director and the other must be a senior executive, to act as its representatives before the Authority for all relevant purposes relating to the Capital Market Law, the Companies Law, their Implementing Regulations, other relevant laws and these Rules. In case where the offer is made by a special purposes entity, such entity and the sponsor shall appoint representatives for each of them, to attend before the authority in matters related to these Rules, provided that the entity's representatives shall be from the board members, while the sponsor's representatives are a board member and a senior executive.",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "18(a)": [
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H03",
+      "checklist_id": "CHK-047",
+      "score_group": "ELIGIBILITY",
+      "kind": "full_company",
+      "requirement": "When submitting an application for registration and offer of securities, the issuer must have been carrying on, either by itself or through one or more of its subsidiaries, the same main activity for at least the previous three years before submitting the application for registration and offer of securities.",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "Find the year the company started its current main activity, and check whether anything shows a change of main activity or a long stop since then.",
+      "expected_elements": {
+        "23(3)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H04",
+      "checklist_id": "CHK-048",
+      "score_group": "ELIGIBILITY",
+      "kind": "full_company",
+      "requirement": "When submitting an application for registration and offer of securities, the issuer must have audited financial statements that cover at least the previous three financial years and that were prepared in accordance with the accounting standards adopted by SOCPA.",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "23(4)": [
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H05",
+      "checklist_id": "CHK-049",
+      "score_group": "ELIGIBILITY",
+      "kind": "full_company",
+      "requirement": "If the period covered by the most recent audited financial statements has ended more than six months prior to the expected date of approval of the application for registration and offer of securities, it shall submit to the Authority a reviewed interim financial statements covering any period from the date of the end of the period covered by the latest audited financial statements until the expected date of approval of the application for registration and offer of securities, or submit audited annual financial statements (as applicable).In all cases, the period covered by the latest audited interim financial statements submitted to the Authority shall not have ended more than (6) months before the date of approval of the application for registration and offer of securities.",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "Find the end date of the latest audited financial year and the expected date of approval. If they are more than six months apart, the element needs interim financial statements reviewed by the auditor; figures stated to be neither audited nor reviewed break it.",
+      "expected_elements": {
+        "23(5)": [
+          "violated",
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H06",
+      "checklist_id": "CHK-051",
+      "score_group": "ELIGIBILITY",
+      "kind": "full_company",
+      "requirement": "The senior executives of the issuer must have an appropriate expertise and experience for the management of the issuer’s business.",
+      "document_type": "board_information",
+      "pages_fed": [
+        34,
+        35,
+        36
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "23(7)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H07",
+      "checklist_id": "CHK-052",
+      "score_group": "ELIGIBILITY",
+      "kind": "full_company",
+      "requirement": "An issuer must, on its own or with its subsidiaries (if any) hold sufficient working capital to continue operating for at least the twelve months immediately following the date of publication of the prospectus.",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "23(8)": [
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H08",
+      "checklist_id": "CHK-106",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "the issuer's internal governance regulations including the policies for conflict of interests, standards and procedures for board membership and the charters for the audit committee and the nomination and remuneration committee;",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "26(a)(24)": [
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H09",
+      "checklist_id": "CHK-205",
+      "score_group": "SUBMISSION",
+      "kind": "full_company",
+      "requirement": "Where an application for registration and offer of securities includes a distribution of shares which are not already listed to employees through an employee share scheme, the following requirements must be fulfilled:",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "33(a)(1)": [
+          "violated",
+          "partly"
+        ],
+        "33(a)(2)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H10",
+      "checklist_id": "CHK-206",
+      "score_group": "SUBMISSION",
+      "kind": "full_company",
+      "requirement": "subscription to such shares is to be restricted to directors and employees of the issuer or its subsidiaries; and",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "33(a)(1)": [
+          "violated",
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H11",
+      "checklist_id": "CHK-207",
+      "score_group": "SUBMISSION",
+      "kind": "full_company",
+      "requirement": "the issuer must ensure that the total number of shares to be issued under the scheme does not exceed (15%) of the paid-up capital of the issuer at any time.",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "33(a)(2)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H12",
+      "checklist_id": "POL-03",
+      "score_group": "POST_LISTING",
+      "kind": "full_company",
+      "requirement": "The company has procedures for substantial-shareholder notifications and lock-up of substantial shareholders' shares covering the items under parent_check = POL-03.",
+      "document_type": "ownership_records",
+      "pages_fed": [
+        53,
+        54
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "70(a)": [
+          "violated"
+        ],
+        "70(b)": [
+          "violated"
+        ],
+        "70(d)(1)": [
+          "violated"
+        ],
+        "70(d)(2)": [
+          "violated"
+        ],
+        "70(d)(3)": [
+          "violated"
+        ],
+        "70(e)(1)": [
+          "violated"
+        ],
+        "70(e)(2)": [
+          "violated"
+        ],
+        "70(e)(3)": [
+          "violated"
+        ],
+        "72(a)": [
+          "violated"
+        ],
+        "72(b)": [
+          "not_applicable",
+          "violated"
+        ],
+        "72(c)": [
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H13",
+      "checklist_id": "LR-04",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Shares are freely transferable; any transfer restriction needs CMA approval",
+      "document_type": "articles_of_association",
+      "pages_fed": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "6(a)(3)": [
+          "violated"
+        ],
+        "6(b)": [
+          "violated",
+          "missing"
+        ]
+      }
+    },
+    {
+      "test_id": "H14",
+      "checklist_id": "CG-01",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Majority of board members are non-executive directors",
+      "document_type": "board_information",
+      "pages_fed": [
+        34,
+        35,
+        36
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "Count independent directors as non-executive. Use the list of directors (the current board, or the board approved to take office on conversion).",
+      "expected_elements": {
+        "16(2)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H15",
+      "checklist_id": "CG-02",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Independent directors: at least two or one third of the board, whichever is greater",
+      "document_type": "board_information",
+      "pages_fed": [
+        34,
+        35,
+        36
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "The required number is the greater of two and one third of the board size, rounded up (a board of 7 needs 3). Count only the directors described as independent in the list of directors.",
+      "expected_elements": {
+        "16(3)": [
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H16",
+      "checklist_id": "CG-03",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Bylaws set the board size at no fewer than three members",
+      "document_type": "articles_of_association",
+      "pages_fed": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "17(a)": [
+          "covered",
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H17",
+      "checklist_id": "CG-04",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        34,
+        35,
+        36
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "23(b)": [
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H18",
+      "checklist_id": "CG-05",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "51(a)": [
+          "violated",
+          "partly"
+        ],
+        "51(b)": [
+          "covered"
+        ]
+      }
+    },
+    {
+      "test_id": "H19",
+      "checklist_id": "CG-06",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Remuneration and nomination committees: no executive directors, at least one independent director each",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "57(a)": [
+          "violated"
+        ],
+        "61(a)": [
+          "violated"
+        ]
+      }
+    },
+    {
+      "test_id": "H20",
+      "checklist_id": "CG-07",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Written remuneration policy for the board and executive management",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "59(1)": [
+          "violated",
+          "missing"
+        ],
+        "59(2)": [
+          "violated",
+          "missing"
+        ],
+        "59(3)": [
+          "violated",
+          "missing"
+        ],
+        "59(4)": [
+          "violated",
+          "missing"
+        ],
+        "59(5)": [
+          "violated",
+          "missing"
+        ],
+        "59(6)": [
+          "violated",
+          "missing"
+        ],
+        "59(7)": [
+          "violated",
+          "missing"
+        ],
+        "59(8)": [
+          "violated",
+          "missing"
+        ],
+        "59(9)": [
+          "violated",
+          "missing"
+        ]
+      }
+    },
+    {
+      "test_id": "H21",
+      "checklist_id": "CG-08",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Board-approved internal control system, risk and internal audit units, at least one internal auditor",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "70": [
+          "partly"
+        ],
+        "71(a)": [
+          "violated"
+        ],
+        "73": [
+          "violated"
+        ],
+        "73(1)": [
+          "violated",
+          "missing"
+        ],
+        "73(2)": [
+          "violated"
+        ],
+        "73(3)": [
+          "violated",
+          "missing"
+        ],
+        "73(4)": [
+          "violated",
+          "missing"
+        ]
+      }
+    },
+    {
+      "test_id": "H22",
+      "checklist_id": "CG-09",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Whistleblowing policy: procedures for stakeholders to report violations",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Not Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "81": [
+          "partly"
+        ],
+        "81(1)": [
+          "partly"
+        ],
+        "81(2)": [
+          "partly",
+          "violated"
+        ],
+        "81(3)": [
+          "covered"
+        ],
+        "81(4)": [
+          "violated"
+        ],
+        "81(5)": [
+          "covered",
+          "partly"
+        ]
+      }
+    },
+    {
+      "test_id": "H23",
+      "checklist_id": "CG-10",
+      "score_group": "DOCS_GOVERNANCE",
+      "kind": "full_company",
+      "requirement": "Professional conduct and ethics policy",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ],
+      "expected_status": "Met",
+      "evidence_page": null,
+      "evidence_quote": "",
+      "reasoning": "Derived from the blind element key.",
+      "confidence": "clear",
+      "guidance": "",
+      "expected_elements": {
+        "83": [
+          "covered",
+          "partly"
+        ],
+        "83(1)": [
+          "covered"
+        ],
+        "83(2)": [
+          "covered"
+        ],
+        "83(3)": [
+          "covered"
+        ],
+        "83(4)": [
+          "covered"
+        ],
+        "83(5)": [
+          "covered"
+        ],
+        "83(6)": [
+          "covered"
+        ]
+      }
+    }
+  ],
+  "removed": {
+    "POL-01": "no disclosure_and_insider_policies document: Insufficient Evidence by code, the model is not called",
+    "POL-02": "no disclosure_and_insider_policies document: Insufficient Evidence by code, the model is not called"
+  }
+}
