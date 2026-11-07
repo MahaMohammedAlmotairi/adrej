@@ -1,6 +1,7 @@
 import { Building2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { Badge } from '../../components/Badge'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { EmptyState } from '../../components/EmptyState'
@@ -191,10 +192,7 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
       >
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-base font-semibold text-text">
-              <span aria-hidden className="me-2">
-                {type.icon}
-              </span>
+            <h3 className="text-base font-semibold text-heading">
               {type.nameAr}
               {type.required && (
                 <span className="ms-1 text-danger" aria-label={strings.common.required}>
@@ -202,9 +200,9 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
                 </span>
               )}
             </h3>
-            <span className={cn('text-xs font-medium', uploaded ? 'text-success' : 'text-muted')}>
+            <Badge tone={uploaded ? 'success' : 'warning'}>
               {uploaded ? strings.upload.statusUploaded : strings.upload.statusMissing}
-            </span>
+            </Badge>
           </div>
           <p className="text-sm leading-relaxed text-muted">{type.descriptionAr}</p>
           <p className={cn('text-xs', type.criticalCount > 0 ? 'font-medium text-danger' : 'text-muted')}>
@@ -240,7 +238,7 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
 
         {afterAdvisorsTypes.length > 0 && (
           <section className="mt-6 border-t border-border pt-6">
-            <h2 className="mb-2 text-base font-semibold text-text">{strings.upload.afterAdvisorsTitle}</h2>
+            <h2 className="mb-2 text-base font-semibold text-heading">{strings.upload.afterAdvisorsTitle}</h2>
             <ul aria-label={strings.upload.afterAdvisorsTitle} className="flex flex-col divide-y divide-border">
               {afterAdvisorsTypes.map(renderItem)}
             </ul>

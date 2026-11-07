@@ -4,7 +4,7 @@ export interface DocumentType {
   code: string
   nameAr: string
   descriptionAr: string
-  /** Emoji shown next to the name. */
+  /** Emoji from the API. Not shown: titles are plain text. */
   icon: string
   /** Checklist conditions that depend on this document. */
   conditionCount: number

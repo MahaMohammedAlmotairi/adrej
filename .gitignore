@@ -6,6 +6,7 @@ __pycache__/
 
 # Local data
 backend/uploads/
+backend/email_previews/
 *.db
 
 # Secrets

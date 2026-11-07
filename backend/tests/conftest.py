@@ -54,7 +54,8 @@ def inbox(caplog):
 
         def codes(self) -> list[str]:
             return [
-                re.search(r"\b(\d{6})\b", record.getMessage()).group(1)
+                # Emails show the code as two groups ("482 913").
+                "".join(re.search(r"\b(\d{3}) ?(\d{3})\b", record.getMessage()).groups())
                 for record in caplog.records
                 if "[console email]" in record.getMessage()
             ]

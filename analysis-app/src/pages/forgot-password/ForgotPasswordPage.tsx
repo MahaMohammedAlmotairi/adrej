@@ -17,8 +17,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export function ForgotPasswordPage() {
   const { account, status, startPasswordReset } = useAuth()
   const navigate = useNavigate()
-  const { notice } = readAuthState(useLocation().state)
-  const [email, setEmail] = useState('')
+  const { notice, email: previousEmail } = readAuthState(useLocation().state)
+  const [email, setEmail] = useState(previousEmail ?? '')
   const [emailError, setEmailError] = useState<string>()
   const [formError, setFormError] = useState<string | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -41,7 +41,7 @@ export function ForgotPasswordPage() {
     setSubmitting(true)
     try {
       await startPasswordReset(trimmed)
-      navigate(ROUTES.verify)
+      navigate(ROUTES.verify, { state: { email: trimmed } })
     } catch (err) {
       if (err instanceof ApiError && err.extra.fieldErrors?.email) setEmailError(err.extra.fieldErrors.email)
       else setFormError(errorMessage(err))

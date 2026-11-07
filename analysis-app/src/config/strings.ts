@@ -116,6 +116,16 @@ export const strings = {
     resetResendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. ابدأ من جديد.',
     emailSendFailed: 'تعذر إرسال البريد، حاول مرة أخرى',
     backToLogin: 'العودة لتسجيل الدخول',
+    changeEmail: 'تغيير البريد الإلكتروني',
+    // Minutes left before the code expires, rounded up. Arabic number agreement for 1, 2, 3-10, 11+.
+    validFor: (minutes: number) =>
+      minutes === 1
+        ? 'الرمز صالح لمدة دقيقة واحدة تقريبًا.'
+        : minutes === 2
+          ? 'الرمز صالح لمدة دقيقتين.'
+          : minutes <= 10
+            ? `الرمز صالح لمدة ${minutes} دقائق.`
+            : `الرمز صالح لمدة ${minutes} دقيقة.`,
   },
 
   validation: {
@@ -135,8 +145,8 @@ export const strings = {
     decimal_max_places: 'يُسمح بخانتين عشريتين كحد أقصى',
     decimal_max_digits: 'القيمة أكبر من المسموح',
     date_from_datetime_parsing: 'التاريخ غير صحيح',
-    restructuring_date_required: 'حدد تاريخ انتهاء إعادة الهيكلة',
-    date_in_future: 'التاريخ لا يمكن أن يكون في المستقبل',
+    restructuring_date_required: 'حدّد تاريخ اكتمال إعادة الهيكلة',
+    date_in_future: 'لا يمكن أن يكون التاريخ في المستقبل',
   },
 
   landing: {
@@ -192,8 +202,8 @@ export const strings = {
     // `name` is the document type's Arabic name, e.g. "القوائم المالية".
     requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
     documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
-    statusUploaded: '✅ مرفوع',
-    statusMissing: '⬜ ناقص',
+    statusUploaded: 'مرفوع',
+    statusMissing: 'ناقص',
     // Arabic number agreement: 1 and 2 have their own forms, 3-10 take a plural, 11+ a singular accusative.
     conditionCount: (count: number) =>
       count === 1 ? 'شرط واحد' : count === 2 ? 'شرطان' : count <= 10 ? `${count} شروط` : `${count} شرطًا`,
@@ -301,9 +311,10 @@ export const strings = {
 
   profile: {
     title: 'الملف الشخصي',
+    subtitle: 'بيانات الشركة وإجابات أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
     companyTitle: 'بيانات الشركة',
-    companyId: 'رقم الشركة',
     companyName: 'اسم الشركة',
+    companyId: 'رقم الشركة',
     loadError: 'تعذّر تحميل بيانات الشركة.',
     accountTitle: 'الحساب',
     email: 'البريد الإلكتروني',
@@ -313,53 +324,74 @@ export const strings = {
     optional: '(اختياري)',
     choose: 'اختر',
     save: 'حفظ البيانات',
-    saved: 'تم حفظ البيانات',
+    saved: 'تم حفظ البيانات.',
     saveError: 'تعذّر حفظ البيانات.',
     fixErrors: 'صحّح الحقول المظللة ثم احفظ مرة أخرى.',
-    complete: 'الملف الشخصي مكتمل، ويمكنك بدء التحليل.',
-    incomplete: (fields: string) => `الملف الشخصي غير مكتمل. الحقول الناقصة: ${fields}`,
-    fieldSeparator: '، ',
+
+    progressLabel: 'اكتمال الملف الشخصي',
+    progress: (done: number, total: number) => `أكملت ${done} من ${total}`,
+    complete: 'اكتمل الملف الشخصي، ويمكنك بدء التحليل.',
+    missingTitle: 'أسئلة تحتاج إلى إجابة:',
+    // Shown on a field the backend reports as missing (from the last save).
+    missingField: 'مطلوب لإكمال الملف الشخصي',
+
+    sections: {
+      company: {
+        title: 'الشركة والسوق',
+        description: 'الشكل القانوني للشركة والسوق المستهدف للطرح.',
+      },
+      offering: {
+        title: 'تفاصيل الطرح المتوقع',
+        description: 'تقديرات أولية، ويمكن تعديلها لاحقًا.',
+      },
+      events: {
+        title: 'برامج وأحداث مؤثرة',
+        description: 'إجابات تحدد الشروط الإضافية التي تنطبق على الشركة.',
+      },
+    },
 
     legalForm: {
       label: 'الشكل القانوني',
-      description: 'نوع الشركة حسب نظام الشركات.',
+      description: 'نوع الشركة وفق نظام الشركات.',
       options: { LLC: 'ذات مسؤولية محدودة (LLC)', JSC: 'مساهمة (JSC)' },
     },
     market: {
       label: 'السوق',
-      description: 'السوق اللي تبي تطرح فيه الشركة.',
+      description: 'السوق الذي تعتزم الشركة طرح أسهمها فيه.',
       options: { Main: 'السوق الرئيسية (Main)' },
     },
     marketCap: {
       label: 'القيمة السوقية المتوقعة (بالريال)',
       description:
-        'كم تساوي كل أسهم الشركة يوم الإدراج، حسب التقييم اللي تسويه مع المستشار المالي. مثال: 450000000 (يعني 450 مليون).',
-      invalid: 'أدخل رقمًا صحيحًا موجبًا بدون فواصل عشرية',
-      tooLarge: 'الرقم أكبر من المسموح',
+        'القيمة الإجمالية لجميع أسهم الشركة يوم الإدراج، وفق التقييم الذي تُعدّه الشركة مع المستشار المالي. مثال: 450000000 (أي 450 مليون ريال).',
+      invalid: 'أدخل رقمًا صحيحًا موجبًا دون كسور عشرية',
+      tooLarge: 'الرقم أكبر من الحد المسموح',
     },
     publicFloat: {
-      label: 'نسبة الأسهم المطروحة للعامة (%)',
-      description: 'كم بالمية من الأسهم بتصير عند عامة الناس بعد الطرح (مو عند الملاك الكبار). مثال: 35 (يعني 35%).',
+      label: 'نسبة الأسهم المطروحة للجمهور (%)',
+      description:
+        'النسبة المئوية من أسهم الشركة التي ستصبح مملوكة للجمهور بعد الطرح، ولا تشمل حصص كبار الملاك. مثال: 35 (أي 35%).',
       invalid: 'أدخل رقمًا من 0 إلى 100',
       tooPrecise: 'يُسمح بخانتين عشريتين كحد أقصى',
     },
     employeeShares: {
-      label: 'هل فيه برنامج أسهم للموظفين ضمن الطرح؟',
-      description: 'الشركة تخصص جزء من الأسهم لموظفيها.',
+      label: 'هل يتضمن الطرح برنامج أسهم للموظفين؟',
+      description: 'تخصّص الشركة جزءًا من أسهمها لموظفيها.',
     },
     restructuring: {
-      label: 'هل مرت الشركة بإعادة هيكلة جوهرية؟',
-      description: 'حسب النظام، أي وحدة من الثلاث:',
+      label: 'هل مرّت الشركة بإعادة هيكلة جوهرية؟',
+      description: 'وفق النظام، تُعدّ إعادة الهيكلة جوهرية إذا تحقّق أيٌّ مما يلي:',
       cases: [
-        'باعت أصل يجيب 30% أو أكثر من إيراداتها أو أرباحها',
-        'اشترت أصول قيمتها أكثر من 30% من صافي أصولها',
-        'استحوذت على شركة حقوق ملكيتها 30% أو أكثر من حقوق ملكية الشركة',
+        'بيع أصل يُسهم بنسبة 30% أو أكثر من إيرادات الشركة أو صافي دخلها',
+        'شراء أصول تتجاوز قيمتها 30% من صافي أصول الشركة',
+        'الاستحواذ على شركة تبلغ حقوق ملكيتها 30% أو أكثر من حقوق ملكية الشركة',
       ],
     },
     restructuringDate: {
-      label: 'متى انتهت إعادة الهيكلة؟',
-      required: 'حدد تاريخ انتهاء إعادة الهيكلة',
-      future: 'التاريخ لا يمكن أن يكون في المستقبل',
+      label: 'تاريخ اكتمال إعادة الهيكلة',
+      description: 'التاريخ الذي اكتملت فيه إعادة الهيكلة الجوهرية.',
+      required: 'حدّد تاريخ اكتمال إعادة الهيكلة',
+      future: 'لا يمكن أن يكون التاريخ في المستقبل',
     },
     nameField: 'اسم الشركة',
   },

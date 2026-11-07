@@ -10,20 +10,12 @@ import ssl
 from email.message import EmailMessage
 from typing import Protocol
 
+from app.services.email_templates import OutgoingEmail, render_otp_email
 from app.settings import Settings, get_settings
 
 logger = logging.getLogger(__name__)
 
 SMTP_TIMEOUT_SECONDS = 15
-
-OTP_SUBJECT = "رمز التحقق - أدرِج"
-OTP_BODY = "رمز التحقق الخاص بك هو: {code} — صالح لمدة {minutes} دقائق. إذا لم تطلب هذا الرمز فتجاهل الرسالة."
-
-RESET_SUBJECT = "إعادة تعيين كلمة المرور - أدرِج"
-RESET_BODY = (
-    "رمز إعادة تعيين كلمة المرور هو: {code} — صالح لمدة {minutes} دقائق. "
-    "إذا لم تطلب ذلك فتجاهل الرسالة، وكلمة مرورك الحالية لم تتغير."
-)
 
 
 class EmailSendError(Exception):
@@ -31,15 +23,30 @@ class EmailSendError(Exception):
 
 
 class EmailBackend(Protocol):
-    def send(self, to: str, subject: str, body: str) -> None: ...
+    def send(self, to: str, email: OutgoingEmail) -> None: ...
 
 
 class ConsoleEmailBackend:
-    """Local development only: writes the message to the server log instead of sending it."""
+    """Local development only: writes the message to the server log instead of sending it.
 
-    def send(self, to: str, subject: str, body: str) -> None:
+    Only the plain-text part is logged; run scripts/preview_email.py to see the HTML.
+    """
+
+    def send(self, to: str, email: OutgoingEmail) -> None:
+        text = " | ".join(line for line in email.text.splitlines() if line)
         # WARNING level so it shows up under uvicorn's default logging.
-        logger.warning("[console email] To: %s | Subject: %s | %s", to, subject, body)
+        logger.warning("[console email] To: %s | Subject: %s | %s", to, email.subject, text)
+
+
+def build_message(sender: str, to: str, email: OutgoingEmail) -> EmailMessage:
+    """multipart/alternative: plain text first, HTML second (clients show the last part they support)."""
+    message = EmailMessage()
+    message["From"] = sender
+    message["To"] = to
+    message["Subject"] = email.subject
+    message.set_content(email.text)
+    message.add_alternative(email.html, subtype="html")
+    return message
 
 
 class SmtpEmailBackend:
@@ -48,12 +55,8 @@ class SmtpEmailBackend:
     def __init__(self, settings: Settings):
         self.settings = settings
 
-    def send(self, to: str, subject: str, body: str) -> None:
-        message = EmailMessage()
-        message["From"] = self.settings.smtp_from
-        message["To"] = to
-        message["Subject"] = subject
-        message.set_content(body)
+    def send(self, to: str, email: OutgoingEmail) -> None:
+        message = build_message(self.settings.smtp_from, to, email)
 
         try:
             with smtplib.SMTP(self.settings.smtp_host, self.settings.smtp_port, timeout=SMTP_TIMEOUT_SECONDS) as smtp:
@@ -77,6 +80,5 @@ def get_email_backend() -> EmailBackend:
 
 
 def send_otp_email(backend: EmailBackend, to: str, code: str, valid_minutes: int, purpose: str) -> None:
-    """Sends the code with the wording for its challenge purpose ("reset" or register/login)."""
-    subject, body = (RESET_SUBJECT, RESET_BODY) if purpose == "reset" else (OTP_SUBJECT, OTP_BODY)
-    backend.send(to, subject, body.format(code=code, minutes=valid_minutes))
+    """Sends the code with the wording for its challenge purpose ("register", "login" or "reset")."""
+    backend.send(to, render_otp_email(code, valid_minutes, purpose))
