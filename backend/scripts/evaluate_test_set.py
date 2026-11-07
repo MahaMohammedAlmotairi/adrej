@@ -169,14 +169,16 @@ def main() -> None:
             answers.append(result.status)
             for e in result.elements:
                 want = key.get(e.id)          # list of verdicts the answer key accepts
-                want_gap = bool(want) and want[0] in GAP
+                # With two accepted readings (a judgment call), a gap is false or missed only if no accepted reading agrees.
+                false_gap = bool(want) and e.verdict in GAP and not any(v in GAP for v in want)
+                missed_gap = bool(want) and e.verdict not in GAP and all(v in GAP for v in want)
                 element_rows.append({
                     "test_id": case["test_id"], "run": run, "checklist_id": case["checklist_id"], "element": e.id,
                     "expected": "/".join(want) if want else "", "model_verdict": e.model_verdict, "final": e.verdict,
                     "exact": e.verdict in want if want else "",
-                    "gap_right": (want_gap == (e.verdict in GAP)) if want else "",
-                    "false_gap": (not want_gap and e.verdict in GAP) if want else "",
-                    "missed_gap": (want_gap and e.verdict not in GAP) if want else "",
+                    "gap_right": (not false_gap and not missed_gap) if want else "",
+                    "false_gap": false_gap if want else "",
+                    "missed_gap": missed_gap if want else "",
                     "changed_by": e.changed_by, "page": e.page, "quote_verified": e.quote_verified,
                     "quote": e.quote, "note": e.note,
                 })

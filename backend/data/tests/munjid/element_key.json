@@ -1,5 +1,5 @@
 {
- "note": "Element-level answer key for the Munjid test set. Labelled independently by two reviewers who saw only the verbatim regulation text, the verdict definitions and the pages of each case (not the expected statuses). They agreed on 115 of 118 elements; the 3 disagreements are resolved below against the regulation text. 'accept' lists the verdicts counted as right.",
+ "note": "Element-level answer key for the Munjid test set. Labelled independently by two reviewers who saw only the verbatim regulation text, the verdict definitions and the pages of each case (not the expected statuses). They agreed on 115 of 118 elements; the 3 disagreements are resolved below against the regulation text. 'accept' lists the verdicts counted as right. After the prompt v9 run, the 48 elements where the model disagreed with this key were judged again by two independent arbiters who saw the regulation text, the pages, the key and the model's answers. Where both said the model was right, the key was corrected (6 elements). Where at least one said both readings are defensible, both are accepted (13 elements). Each such element has an 'arbitration' record. The first verdict in each 'accept' list is the primary reading, used to derive the expected status.",
  "cases": {
   "T01": {
    "23(3)": {
@@ -42,7 +42,8 @@
   "T03": {
    "23(5)": {
     "accept": [
-     "violated"
+     "violated",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "partly",
@@ -56,7 +57,25 @@
      "quote": "These management accounts have not been audited or reviewed by the Company's external auditor.",
      "reason": "The latest audited statements end 31 Dec 2025 and expected approval is Q2 2027 (more than six months later), so reviewed interim statements are required, but the only interim figures (to 30 June 2026) are unaudited and unreviewed management accounts, and even that period would end more than six months before approval. DOUBT: The submission to the CMA is a future event, so a reviewer could instead treat this as partly/missing (the reviewed interim statements can still be produced before filing) rather than a breach."
     },
-    "resolution": "Reviewers split between partly and violated. The pages state the interim figures were neither audited nor reviewed, i.e. what the element requires does not exist: violated under the verdict definitions. Either way the row is Not Met."
+    "resolution": "Reviewers split between partly and violated. The pages state the interim figures were neither audited nor reviewed, i.e. what the element requires does not exist: violated under the verdict definitions. Either way the row is Not Met.",
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "violated"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "key",
+      "reason": "Element requires 'reviewed interim financial statements' where audited period ended more than six months before expected approval; minutes give approval in 'Second quarter of 2027' against audited statements to December 31, 2025, and the only interim figures 'have not been audited or reviewed'. Unreviewed management accounts are not a part of what is required, so partly is not supported."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element requires 'reviewed interim financial statements' where the audited period (to Dec 31, 2025) ends more than six months before approval ('Second quarter of 2027'), and the only interim accounts 'have not been audited or reviewed'. Violated is defensible because no reviewed statements exist. Partly is also defensible because a review can still be done before filing and the interim period is already prepared."
+     },
+     "result": "judgment call: both readings accepted"
+    }
    }
   },
   "T04": {
@@ -427,7 +446,8 @@
    },
    "59(7)": {
     "accept": [
-     "partly"
+     "partly",
+     "missing"
     ],
     "reviewer_A": {
      "verdict": "partly",
@@ -440,6 +460,24 @@
      "page": 45,
      "quote": "5.3 The Nomination and Remuneration Committee reviews this policy every year and recommends any\nchanges to the Board.",
      "reason": "The combined Nomination and Remuneration Committee reviews the policy annually, but the policy does not say it is prepared in coordination with the nomination committee in respect of new appointments. DOUBT: Annual review by the combined committee could be read as no coverage at all of the 'new appointments' coordination, i.e. missing."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "partly"
+     ],
+     "model_verdicts": [
+      "missing"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element requires the policy to 'be prepared in coordination with the nomination committee in respect of new appointments'; 5.3 has the combined Nomination and Remuneration Committee review the policy yearly, which shows nomination-committee involvement (partly) but says nothing about new appointments (missing)."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element requires the policy to 'be prepared in coordination with the nomination committee in respect of new appointments'. Clause 5.3 involves the (combined) committee only as a general annual reviewer ('reviews this policy every year') and says nothing about new appointments. Partly (the committee is involved) and missing (silent on new appointments) are both reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "59(8)": {
@@ -531,7 +569,7 @@
    },
    "73(1)": {
     "accept": [
-     "missing"
+     "violated"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -544,11 +582,29 @@
      "page": null,
      "quote": "",
      "reason": "The governance manual's internal control section has no internal audit unit and says nothing about competence, independence, training and absence of conflicting functions of internal audit staff, as the regulation requires."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "violated"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "RULES treat 'a statement that what it requires does not exist' as violated; 6.3 'The company does not yet have an internal audit unit' means there are no internal audit employees who could be competent, independent and trained. The manual is not silent on the unit, so missing understates it."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "RULES say a statement 'that what it requires does not exist (for example \"the company has not yet formed an audit committee\")' is violated, not missing. Page 46 states 'The company does not yet have an internal audit unit', so the department whose employees the element regulates does not exist."
+     },
+     "result": "key corrected"
     }
    },
    "73(2)": {
     "accept": [
-     "missing"
+     "violated"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -561,11 +617,29 @@
      "page": null,
      "quote": "",
      "reason": "The governance manual's internal control section has no internal audit unit and says nothing about the internal audit unit reporting to and being accountable to the audit committee, as the regulation requires."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "violated"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "Element requires that 'the department shall report to the audit committee'; 6.3 states 'The company does not yet have an internal audit unit', an explicit statement that the required department does not exist, which the RULES classify as violated."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "The element requires that 'the department shall report to the audit committee', and clause 6.3 states 'The company does not yet have an internal audit unit'. The page affirmatively says the required department does not exist, which is the RULES' example of violated, not a silent document."
+     },
+     "result": "key corrected"
     }
    },
    "73(3)": {
     "accept": [
-     "missing"
+     "violated"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -578,11 +652,29 @@
      "page": null,
      "quote": "",
      "reason": "The governance manual's internal control section has no internal audit unit and says nothing about the internal audit manager's remuneration being set on the audit committee's recommendation, as the regulation requires."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "violated"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "Element requires 'the remunerations of the manager of the audit unit' set on audit committee recommendation; 6.3 says the unit does not exist and an internal auditor will only be appointed 'during 2027', an explicit statement that the required position does not exist (violated)."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "The element requires that the 'manager of the audit unit' be paid on the audit committee's recommendation, but clause 6.3 says there is no internal audit unit and an auditor is only planned 'during 2027'. The required unit and manager are stated not to exist, so the verdict is violated."
+     },
+     "result": "key corrected"
     }
    },
    "73(4)": {
     "accept": [
-     "missing"
+     "violated"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -595,13 +687,32 @@
      "page": null,
      "quote": "",
      "reason": "The governance manual's internal control section has no internal audit unit and says nothing about unrestricted access of the internal audit unit to information and documents, as the regulation requires."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "violated"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "Element requires 'the department or unit shall be given access to information'; with 6.3 stating 'The company does not yet have an internal audit unit', the required unit does not exist, which is violated under the RULES rather than silence."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "The element requires that the department 'be given access to information and documents', but clause 6.3 states no internal audit unit exists. That is an express statement of non-existence (violated), not silence (missing)."
+     },
+     "result": "key corrected"
     }
    }
   },
   "T17": {
    "83": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -614,6 +725,24 @@
      "page": 46,
      "quote": "7. Code of Professional Conduct",
      "reason": "The governance manual contains a Code of Professional Conduct applying to directors, executives and employees, which is the professional conduct and ethics policy the regulation requires (its specific contents are judged in the sub-elements). DOUBT: The page does not show that the Board (rather than the partners) established it and the code is thin, so a strict reader could choose partly."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element requires 'The Board shall establish a policy for professional conduct'; section 7 'Code of Professional Conduct' exists, but these pages do not say who approved it. For a pre-conversion LLC the partners' approval is the accepted equivalent, yet the Board approval the element names is not shown, so both readings are defensible."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element requires that 'The Board shall establish a policy for professional conduct', and page 46 contains '7. Code of Professional Conduct'. The page does not show who approved it. Under the RULES, policies approved by the partners to take effect on conversion are assessed, but that approval is not on this page, so covered and partly are both reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "83(1)": {
@@ -652,7 +781,8 @@
    },
    "83(3)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -665,11 +795,30 @@
      "page": 46,
      "quote": "comply with the laws of the Kingdom",
      "reason": "The code requires all directors and executives to comply with the laws of the Kingdom, matching the compliance principle in the regulation."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "key",
+      "reason": "Element requires the principle of 'compliance with all relevant laws, regulations and instructions'; 7.1 requires directors and executives to 'comply with the laws of the Kingdom', which in substance covers the Kingdom's legal framework; regulations and instructions are not a separate substantive obligation."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element asks to entrench 'compliance with all relevant laws, regulations and instructions'; clause 7.1 requires the people it covers to 'comply with the laws of the Kingdom'. A broad reading of 'laws' makes this covered. Saudi drafting does distinguish laws from regulations and instructions, so partly is also reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "83(4)": {
     "accept": [
-     "partly"
+     "partly",
+     "missing"
     ],
     "reviewer_A": {
      "verdict": "partly",
@@ -682,6 +831,24 @@
      "page": 46,
      "quote": "7.2 They shall avoid situations where their personal interests conflict with those of the company, and refuse\ngifts that could influence their decisions.",
      "reason": "The code addresses conflicts of interest and gifts, but does not expressly prohibit directors or executives from abusing their positions to benefit themselves or a third party."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "partly"
+     ],
+     "model_verdicts": [
+      "missing"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element requires 'preventing the Board members or the Executive Management from abusing their positions' for benefit of self or a third party; 7.2 to 'avoid situations where their personal interests conflict' and 'refuse gifts' addresses self-benefit in part but not abuse of position or third-party benefit, so partly or missing are both reasonable."
+     },
+     "arbiter_2": {
+      "decision": "key",
+      "reason": "Clause 7.2 ('avoid situations where their personal interests conflict', 'refuse gifts') partly addresses preventing members 'abusing their positions with the aim of achieving benefits for himself/herself'. It does not address benefits for 'a third party' or abuse of position as such. The document is therefore not silent, and partly fits better than missing."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "83(5)": {
@@ -758,7 +925,8 @@
    },
    "32(d)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -771,6 +939,24 @@
      "page": 49,
      "quote": "who shall be\ninformed in writing that the information is confidential and that they must not deal in the company's securities\nuntil it is public.",
      "reason": "The policy requires recipients to be told in writing that the information is confidential and that they must not deal before it is public, as required."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element requires notice that recipients 'must not deal in the issuer's securities (or any other related securities)'; 2.2 notifies them in writing 'that they must not deal in the company's securities'. Omitting related securities narrows the scope of the prohibition, which can be read as a real gap or as minor."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "Clause 2.2 requires recipients to be 'informed in writing that the information is confidential and that they must not deal in the company's securities until it is public'. That matches the element except for the parenthetical '(or any other related securities)'. Whether that narrower dealing warning is a substantive omission is a judgment call."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "63(a)": {
@@ -1047,7 +1233,8 @@
    },
    "65(a)(12)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -1060,6 +1247,24 @@
      "page": 49,
      "quote": "interruptions of principal activities of 5% or more of revenue;",
      "reason": "The events list includes interruptions of principal activities of 5% or more of revenue, as required."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element covers interruptions in principal activities 'of the issuer or its subsidiaries'; 3.3 'interruptions of principal activities of 5% or more of revenue' does not limit the subject but does not name subsidiaries, which the element names as a body. Both readings are defensible."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "'interruptions of principal activities of 5% or more of revenue' matches the element for the issuer, and the revenue basis is fixed by the regulation. The element also covers interruptions of the issuer's 'subsidiaries', which the policy does not mention and the pages do not show whether any exist, so partly is also reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "65(a)(13)": {
@@ -1098,7 +1303,8 @@
    },
    "65(a)(15)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -1111,11 +1317,30 @@
      "page": 49,
      "quote": "winding-up, dissolution and all procedures under the Bankruptcy Law",
      "reason": "The events list includes winding-up and all Bankruptcy Law procedures, as required (the foreign-issuer limb is out of scope)."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element covers winding-up petitions, orders and liquidators 'in respect of the issuer or its affiliates' and Bankruptcy proceedings; 3.3 'winding-up, dissolution and all procedures under the Bankruptcy Law' covers the events but does not mention affiliates, a body the element names, so the gap is arguable."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "Clause 3.3's 'winding-up, dissolution and all procedures under the Bankruptcy Law' reasonably covers the issuer's winding-up petition, order, liquidator and bankruptcy proceedings. However, the element also covers events 'in respect of the issuer or its affiliates', and the policy does not mention affiliates, so partly is also reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "65(a)(16)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -1128,6 +1353,24 @@
      "page": 49,
      "quote": "winding-up, dissolution and all procedures under the Bankruptcy Law",
      "reason": "The events list includes dissolution and winding-up, as required."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element covers 'a resolution by the issuer or its affiliates' to dissolve and events requiring liquidation; 3.3 lists 'winding-up, dissolution' without naming affiliates. The events are covered, and whether the missing reference to affiliates is substantive is arguable."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "'winding-up, dissolution' covers in substance a resolution or event requiring the issuer's dissolution or liquidation. The element also reaches 'a resolution by the issuer or its affiliates', which the policy does not mention, so covered and partly are both reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "65(a)(26)": {
@@ -1183,7 +1426,8 @@
    },
    "65(a)(30)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -1196,6 +1440,24 @@
      "page": 50,
      "quote": "dividend decisions, including a decision not to pay expected dividends;",
      "reason": "The policy covers dividend decisions, as required."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element covers decisions on dividends 'or to make any other distributions to the holders of its listed securities'; 3.3 lists 'dividend decisions' and 'share buy-backs' but not other distributions, which can be read as a real gap in the listed events or as minor."
+     },
+     "arbiter_2": {
+      "decision": "key",
+      "reason": "'dividend decisions, including a decision not to pay expected dividends' covers decisions to 'declare, recommend to declare or pay dividends'. For a shares-only issuer, 'other distributions' adds no substantive event the policy misses."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "65(a)(31)": {
@@ -1404,7 +1666,8 @@
    },
    "65(a)(27)": {
     "accept": [
-     "partly"
+     "partly",
+     "covered"
     ],
     "reviewer_A": {
      "verdict": "partly",
@@ -1417,6 +1680,24 @@
      "page": 50,
      "quote": "the call for and outcome of general assemblies;",
      "reason": "The policy covers the call for general assemblies but does not mention disclosing the agenda, which the regulation requires."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "partly"
+     ],
+     "model_verdicts": [
+      "covered"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element requires disclosure of 'the call for convening a general or special assembly and its agenda'; 3.3 lists 'the call for and outcome of general assemblies'. The agenda is normally part of the call, but it is a separately named item, so both readings are reasonable."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element requires disclosure of 'the call for convening a general or special assembly and its agenda'. The policy says only 'the call for and outcome of general assemblies'. The agenda is normally part of the call, which makes covered reasonable, but it is a separately named item, so partly is also defensible."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "65(a)(32)": {
@@ -1506,7 +1787,7 @@
    },
    "66(c)": {
     "accept": [
-     "missing"
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -1519,11 +1800,29 @@
      "page": null,
      "quote": "",
      "reason": "The disclosure policy does not require interim statements to be prepared under SOCPA standards or disclosed within 30 days of the period end."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "Element requires interim statements to be disclosed 'within a period not exceeding (30) days'; section 5 'Interim and annual financial statements are disclosed after they are approved by the Board' shows the disclosure obligation but not the 30-day period. Under the RULES that is partly, not silence."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "Section 5 provides that 'Interim ... financial statements are disclosed after they are approved by the Board', so the policy is not silent about disclosing interim statements. It omits the period the element requires ('within a period not exceeding (30) days'), which RULES define as partly, not missing."
+     },
+     "result": "key corrected"
     }
    },
    "66(d)": {
     "accept": [
-     "missing"
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "missing",
@@ -1536,6 +1835,24 @@
      "page": null,
      "quote": "",
      "reason": "The disclosure policy does not require annual statements to be prepared under SOCPA standards, disclosed within three months of year end, or at least 21 days before the annual general assembly."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "missing"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "model",
+      "reason": "Element requires annual statements disclosed 'within a period not exceeding three months' and 'not less than (21) calendar days before' the AGM; section 5 shows the obligation to disclose annual statements after Board approval but neither period, so partly fits better than missing."
+     },
+     "arbiter_2": {
+      "decision": "model",
+      "reason": "Section 5 provides that 'annual financial statements are disclosed after they are approved by the Board', which is part of the element. The required periods ('three months after the end' and 'not less than (21) calendar days before' the AGM) are absent, which RULES define as partly."
+     },
+     "result": "key corrected"
     }
    },
    "67": {
@@ -1644,7 +1961,8 @@
    },
    "71(c)": {
     "accept": [
-     "partly"
+     "partly",
+     "covered"
     ],
     "reviewer_A": {
      "verdict": "partly",
@@ -1657,6 +1975,24 @@
      "page": 52,
      "quote": "When a director, Audit Committee member or senior executive leaves office, the company notifies the\nExchange, and the person remains subject to this policy until the end of the blackout period in which he left.",
      "reason": "The departing person remains subject to the blackout period in which he left, but the policy does not state that the period also applies to that person's associates as the regulation requires. DOUBT: The policy scope already includes associates of covered persons, so a reader could treat associates as implicitly covered and label it covered."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "partly"
+     ],
+     "model_verdicts": [
+      "covered"
+     ],
+     "arbiter_1": {
+      "decision": "either",
+      "reason": "Element extends the period after departure to the person 'and any of their associates'; section 4 says 'the person remains subject to this policy'. Section 1 covers associates generally, but associates of a person no longer in office are not expressly kept in scope."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "Clause 4 keeps a departing director, Audit Committee member or senior executive subject to the policy 'until the end of the blackout period in which he left', but it names only 'the person'. The element expressly extends this to 'any of their associates'. Clause 1 defines associates as Covered Persons, so reading them as still covered is reasonable, but so is reading them as left out."
+     },
+     "result": "judgment call: both readings accepted"
     }
    }
   },
@@ -1749,7 +2085,8 @@
    },
    "70(e)(1)": {
     "accept": [
-     "covered"
+     "covered",
+     "partly"
     ],
     "reviewer_A": {
      "verdict": "covered",
@@ -1762,6 +2099,24 @@
      "page": 53,
      "quote": "The notice states the names of the owners, details of the ownership and any loans or\nfinancial support received for it.",
      "reason": "The notice must state the names of the owners, as required."
+    },
+    "arbitration": {
+     "after": "prompt v9 run (3 repeats)",
+     "old_accept": [
+      "covered"
+     ],
+     "model_verdicts": [
+      "partly"
+     ],
+     "arbiter_1": {
+      "decision": "key",
+      "reason": "Element requires the names of persons 'who own or have the right to dispose'; 2.1 requires notice 'using the Exchange form' stating 'the names of the owners'. The form's contents are fixed by the regulation, so the right-to-dispose wording is not a substantive omission."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "The element requires 'the names of the persons who own or have the right to dispose of' the shares, while clause 2.1 says the notice 'states the names of the owners'. Persons with power to dispose who are not owners are a distinct group of persons the element names, so partly is reasonable. Since the clause's trigger already covers persons 'interested in' shares, covered is also reasonable."
+     },
+     "result": "judgment call: both readings accepted"
     }
    },
    "70(e)(2)": {

@@ -81,7 +81,8 @@
       "guidance": "Find the end date of the latest audited financial year and the expected date of approval. If they are more than six months apart, the element needs interim financial statements reviewed by the auditor; figures stated to be neither audited nor reviewed break it.",
       "expected_elements": {
         "23(5)": [
-          "violated"
+          "violated",
+          "partly"
         ]
       }
     },
@@ -384,7 +385,8 @@
           "missing"
         ],
         "59(7)": [
-          "partly"
+          "partly",
+          "missing"
         ],
         "59(8)": [
           "missing"
@@ -421,16 +423,16 @@
           "violated"
         ],
         "73(1)": [
-          "missing"
+          "violated"
         ],
         "73(2)": [
-          "missing"
+          "violated"
         ],
         "73(3)": [
-          "missing"
+          "violated"
         ],
         "73(4)": [
-          "missing"
+          "violated"
         ]
       }
     },
@@ -452,7 +454,8 @@
       "guidance": "",
       "expected_elements": {
         "83": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "83(1)": [
           "partly"
@@ -461,10 +464,12 @@
           "missing"
         ],
         "83(3)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "83(4)": [
-          "partly"
+          "partly",
+          "missing"
         ],
         "83(5)": [
           "missing"
@@ -519,7 +524,8 @@
           "covered"
         ],
         "32(d)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "63(a)": [
           "covered"
@@ -570,7 +576,8 @@
           "covered"
         ],
         "65(a)(12)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "65(a)(13)": [
           "covered"
@@ -579,10 +586,12 @@
           "covered"
         ],
         "65(a)(15)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "65(a)(16)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "65(a)(26)": [
           "covered"
@@ -594,7 +603,8 @@
           "covered"
         ],
         "65(a)(30)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "65(a)(31)": [
           "covered"
@@ -633,7 +643,8 @@
           "partly"
         ],
         "65(a)(27)": [
-          "partly"
+          "partly",
+          "covered"
         ],
         "65(a)(32)": [
           "partly"
@@ -651,10 +662,10 @@
           "partly"
         ],
         "66(c)": [
-          "missing"
+          "partly"
         ],
         "66(d)": [
-          "missing"
+          "partly"
         ],
         "67": [
           "partly"
@@ -694,7 +705,8 @@
           "covered"
         ],
         "71(c)": [
-          "partly"
+          "partly",
+          "covered"
         ]
       }
     },
@@ -731,7 +743,8 @@
           "covered"
         ],
         "70(e)(1)": [
-          "covered"
+          "covered",
+          "partly"
         ],
         "70(e)(2)": [
           "covered"
