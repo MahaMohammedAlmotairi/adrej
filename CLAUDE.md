@@ -115,6 +115,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
 - With 25 cases one case is 4 points, so a difference of one case between two versions is noise, not proof
   (the video: telling 91% from 93% needs a larger set). Between versions within one case, keep the simpler one.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
+- Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
+  invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
+  systematic (a complete governance manual read as off-topic, which would hit most companies), while v11's
+  (T06, 1/3 right) is run-to-run noise in a case the change did not touch. Use --effort medium.
+- Open finding: in v11 the re-check searched 217 elements, reported 2 found and accepted 0. At effort medium it
+  adds a call per item and changes nothing; decide whether to keep it on the step 4 run, not by more tuning.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
