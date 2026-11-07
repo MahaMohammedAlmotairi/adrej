@@ -138,6 +138,15 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   effort medium, 3 runs): PASS. Status 23/23 majority, 69/69 all answers, stable 23/23, missed gaps 0, elements
   exact 330/339 = 97%, invented gaps 9 (all 'partly' in H10 POL-01, literal scope). One element skipped by the model
   (counted not_shown).
+- HOLD-OUT 2 RESULT (Nibras, documents in ARABIC; run once 2026-11-07 after a first run stopped at H07 when the
+  OpenAI credit ran out; v11, gpt-6.1-sol, effort medium, 3 runs): FAIL on the 85% criterion. Status majority 17/22
+  = 77% (19/22 counting accepted second readings), 50/66 all answers, stable 21/22, missed gaps 0, elements exact
+  308/336 = 92%, invented gaps 25 (15 in H09 POL-01, literal scope). Main cause: the QUOTE CHECK rejected 10 correct
+  'covered'/'violated' verdicts (H05, H06, H15, H17, H21): Arabic PDF text extraction scrambles brackets, digits
+  and word order on lines that mix right-to-left and left-to-right text, and the model quotes the text in reading
+  order, so the quote is not found character for character. The model's own reading was right in those cases.
+  Fix (not applied; it is a system change): match quotes on the letters of each run between brackets, digits and
+  punctuation; validate it on Nibras (then development data) and a NEW Arabic hold-out.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
