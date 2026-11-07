@@ -127,6 +127,11 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   0 missed gaps, majority >= 92%, invented gaps <= 20. gpt-6.1-sol: PASS - 25/25 majority and 75/75 all answers, stable
   25/25, invented gaps 15, missed gaps 0 after the T19 66(a)(2) key fix (both arbiters: covered; partly also accepted).
   Cost $0.75 per 75 evaluations (luna $0.06). The re-check changed 5 verdicts with sol (0 with luna).
+- gpt-6.1-sol on the Barqan hold-out (2026-11-07, v11, effort medium, 3 runs): status 25/25 = 100% (majority and
+  all 75 answers), stable 25/25, missed gaps 0, elements exact 320/348 = 92%, invented gaps 28 (luna: 22), 26 of
+  them 'partly' in H12 POL-01 (literal scope: subsidiaries, special assemblies, other distributions). Cost $1.03.
+  Caveat: Barqan is not fully held out for sol (luna's errors on it motivated the model test); a clean hold-out
+  for sol is still needed.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
