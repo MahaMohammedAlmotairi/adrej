@@ -114,6 +114,10 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
 - Then fewer invented gaps, then more stable cases.
 - With 25 cases one case is 4 points, so a difference of one case between two versions is noise, not proof
   (the video: telling 91% from 93% needs a larger set). Between versions within one case, keep the simpler one.
+- Hold-out (step 5) is ready: `data/tests/holdout_test_set.json`, synthetic Barqan Cold Chain Logistics (75 pages,
+  documents written by an agent that never saw the prompt; 25 cases = every MODEL row that applies, all pages of the
+  evidence type; element key labelled blind by two reviewers, 113/116 agreed, 3 arbitrated). Run it ONCE with v11:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout/Holdout_data_room.pdf --test-set data/tests/holdout_test_set.json --repeat 3 --effort medium`
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
