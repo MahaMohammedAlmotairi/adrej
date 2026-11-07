@@ -1,0 +1,5410 @@
+{
+ "company": {
+  "name": "Rafeef Al-Sharq Packaging Industries Company",
+  "short_name": "Rafeef",
+  "language": "en",
+  "profile": {
+   "has_employee_share_plan": true,
+   "has_material_restructuring": false
+  },
+  "letterhead": [
+   "Limited Liability Company - Unified No. 7099990518 - Capital SAR 40,000,000 (fully paid)",
+   "Second Industrial City, Street 62, Dammam, Kingdom of Saudi Arabia - www.rafeef-packaging.example"
+  ]
+ },
+ "documents": [
+  {
+   "file": "01_commercial_registration",
+   "document_type": "commercial_registration",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Commercial Registration Extract"
+    },
+    {
+     "t": "center",
+     "text": "Ministry of Commerce - Kingdom of Saudi Arabia - Unified Commercial Register"
+    },
+    {
+     "t": "small",
+     "text": "Extract printed from the unified commercial register on {{D:02/11/2026}} for internal reference. Electronic extract - no signature required."
+    },
+    {
+     "t": "h2",
+     "text": "Establishment data"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Field",
+       "Value"
+      ],
+      [
+       "Unified national number",
+       "7099990518"
+      ],
+      [
+       "Trade name",
+       "Rafeef Al-Sharq Packaging Industries Company"
+      ],
+      [
+       "Legal form",
+       "Limited Liability Company (multi-partner)"
+      ],
+      [
+       "Registration status",
+       "Active"
+      ],
+      [
+       "Date of first registration",
+       "{{D:18/05/2009}}"
+      ],
+      [
+       "Date of annual confirmation",
+       "{{D:18/05/2026}}"
+      ],
+      [
+       "Next confirmation due",
+       "{{D:18/05/2027}}"
+      ],
+      [
+       "Capital",
+       "SAR 40,000,000 (forty million Saudi riyals), fully paid"
+      ],
+      [
+       "Number of shares (quotas)",
+       "4,000,000 shares of SAR 10 each"
+      ],
+      [
+       "Head office",
+       "Second Industrial City, Street 62, Dammam, Eastern Province"
+      ],
+      [
+       "Phone / e-mail",
+       "+966 13 000 0518 / info@rafeef-packaging.example"
+      ],
+      [
+       "Website",
+       "www.rafeef-packaging.example"
+      ]
+     ],
+     "widths": [
+      6,
+      11
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Activities (ISIC4)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Code",
+       "Activity"
+      ],
+      [
+       "222011",
+       "Manufacture of plastic packaging products (bags, films, laminated rolls)"
+      ],
+      [
+       "222019",
+       "Manufacture of other plastic containers for food products"
+      ],
+      [
+       "170219",
+       "Manufacture of paper and paperboard containers"
+      ],
+      [
+       "181101",
+       "Printing on packaging materials"
+      ],
+      [
+       "464921",
+       "Wholesale of packaging materials"
+      ]
+     ],
+     "widths": [
+      3,
+      14
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Partners"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Partner",
+       "Nationality",
+       "Shares",
+       "Value (SAR)",
+       "Percentage"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "Saudi",
+       "1,600,000",
+       "16,000,000",
+       "40%"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Saudi",
+       "800,000",
+       "8,000,000",
+       "20%"
+      ],
+      [
+       "Faisal Saleh Al-Wudaihi",
+       "Saudi",
+       "600,000",
+       "6,000,000",
+       "15%"
+      ],
+      [
+       "Hessa Abdullah Al-Rumaih",
+       "Saudi",
+       "600,000",
+       "6,000,000",
+       "15%"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "Saudi",
+       "400,000",
+       "4,000,000",
+       "10%"
+      ],
+      [
+       "Total",
+       "",
+       "4,000,000",
+       "40,000,000",
+       "100%"
+      ]
+     ],
+     "widths": [
+      5.5,
+      2.5,
+      3,
+      3.5,
+      2.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Managers"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Position",
+       "Powers"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "Chairman of the Board of Managers",
+       "As set out in the articles of association"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Manager (General Manager)",
+       "As set out in the articles of association"
+      ]
+     ],
+     "widths": [
+      5.5,
+      5.5,
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Branches"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Branch",
+       "City",
+       "Activity",
+       "Branch registration date"
+      ],
+      [
+       "Riyadh sales branch",
+       "Riyadh",
+       "Wholesale of packaging materials",
+       "{{D:03/02/2015}}"
+      ],
+      [
+       "Jeddah sales branch",
+       "Jeddah",
+       "Wholesale of packaging materials",
+       "{{D:11/09/2018}}"
+      ]
+     ],
+     "widths": [
+      4,
+      3,
+      6,
+      4
+     ]
+    },
+    {
+     "t": "small",
+     "text": "Branches are registered under the main unified number and have no separate legal personality. The company has no subsidiaries registered in the commercial register."
+    }
+   ]
+  },
+  {
+   "file": "02a_articles_of_association_current",
+   "document_type": "articles_of_association",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Articles of Association"
+    },
+    {
+     "t": "center",
+     "text": "Rafeef Al-Sharq Packaging Industries Company<br/>A Limited Liability Company"
+    },
+    {
+     "t": "small",
+     "text": "Amended and restated text as approved by the partners on {{D:12/03/2024}} to conform with the Companies Law issued by Royal Decree No. (M/132) dated 1/12/1443H. Registered with the Ministry of Commerce."
+    },
+    {
+     "t": "h2",
+     "text": "Article 1 - Formation"
+    },
+    {
+     "t": "p",
+     "text": "A limited liability company is formed between the partners named in Article 6 under the provisions of the Companies Law and these articles of association. The company was first registered in Dammam on {{D:18/05/2009}} under unified number 7099990518."
+    },
+    {
+     "t": "h2",
+     "text": "Article 2 - Name"
+    },
+    {
+     "t": "p",
+     "text": "The name of the company is \"Rafeef Al-Sharq Packaging Industries Company\", a limited liability company."
+    },
+    {
+     "t": "h2",
+     "text": "Article 3 - Objects"
+    },
+    {
+     "t": "p",
+     "text": "The company carries on the following activities after obtaining the necessary licences: manufacture of flexible plastic packaging (films, bags and laminated rolls); manufacture of rigid plastic containers for food products; manufacture of paper and paperboard food containers; printing on packaging materials; and wholesale and export of packaging materials."
+    },
+    {
+     "t": "h2",
+     "text": "Article 4 - Head office"
+    },
+    {
+     "t": "p",
+     "text": "The head office of the company is in the city of Dammam. The managers may open branches, offices or agencies inside or outside the Kingdom."
+    },
+    {
+     "t": "h2",
+     "text": "Article 5 - Duration"
+    },
+    {
+     "t": "p",
+     "text": "The duration of the company is ninety-nine (99) years starting from the date of its registration in the commercial register, renewable by a resolution of the partners."
+    },
+    {
+     "t": "h2",
+     "text": "Article 6 - Capital"
+    },
+    {
+     "t": "p",
+     "text": "The capital of the company is SAR 40,000,000 (forty million Saudi riyals), divided into 4,000,000 equal shares of SAR 10 each, fully paid and distributed among the partners as follows:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Partner",
+       "Shares",
+       "Value (SAR)",
+       "%"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "1,600,000",
+       "16,000,000",
+       "40"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "800,000",
+       "8,000,000",
+       "20"
+      ],
+      [
+       "Faisal Saleh Al-Wudaihi",
+       "600,000",
+       "6,000,000",
+       "15"
+      ],
+      [
+       "Hessa Abdullah Al-Rumaih",
+       "600,000",
+       "6,000,000",
+       "15"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "400,000",
+       "4,000,000",
+       "10"
+      ],
+      [
+       "Total",
+       "4,000,000",
+       "40,000,000",
+       "100"
+      ]
+     ],
+     "widths": [
+      7,
+      3.5,
+      4,
+      2.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Article 7 - Transfer of shares"
+    },
+    {
+     "t": "p",
+     "text": "A partner may transfer his shares to another partner. A partner who wishes to transfer all or part of his shares to a non-partner shall notify the other partners through the managers of the proposed transfer, the price and the transferee. Each of the other partners has the right to buy the shares offered, in proportion to his shareholding, at the price offered or at a fair value determined by an expert if the price is disputed, within thirty (30) days of notification. If the right is not exercised within that period, the partner may transfer the shares to the proposed transferee. Shares may not be pledged except with the approval of partners holding at least three quarters of the capital."
+    },
+    {
+     "t": "h2",
+     "text": "Article 8 - Management"
+    },
+    {
+     "t": "p",
+     "text": "The company is managed by a board of managers of two (2) to five (5) managers, partners or non-partners, appointed by the partners for an unlimited term. The partners have appointed:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Saleh Ibrahim Al-Wudaihi - Chairman of the board of managers",
+      "Ibrahim Saleh Al-Wudaihi - Manager and General Manager"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The board of managers has the widest powers to manage the company, including signing contracts, opening bank accounts, borrowing, mortgaging company assets, buying and selling real estate, and representing the company before courts, government bodies and third parties. The chairman of the board of managers and the general manager may each act individually, and may delegate any of their powers to others."
+    },
+    {
+     "t": "h2",
+     "text": "Article 9 - Partners' resolutions"
+    },
+    {
+     "t": "p",
+     "text": "Partners' resolutions are passed in a meeting of the partners or by written circulation. Ordinary resolutions are passed by partners holding more than half of the capital. Resolutions amending these articles, increasing or decreasing the capital, converting the company into another legal form or dissolving it require the approval of partners holding at least three quarters of the capital. The partners meet at least once a year within six months after the end of the financial year."
+    },
+    {
+     "t": "h2",
+     "text": "Article 10 - Financial year"
+    },
+    {
+     "t": "p",
+     "text": "The financial year of the company begins on 1 January and ends on 31 December of each year."
+    },
+    {
+     "t": "h2",
+     "text": "Article 11 - Auditor"
+    },
+    {
+     "t": "p",
+     "text": "The partners shall appoint one or more auditors licensed to practise in the Kingdom, and determine their fees and term."
+    },
+    {
+     "t": "h2",
+     "text": "Article 12 - Accounts and profits"
+    },
+    {
+     "t": "p",
+     "text": "The managers shall prepare the financial statements and a report on the company's activity and financial position within four months after the end of the financial year and submit them to the partners with the auditor's report. Net profits are distributed to the partners in proportion to their shares after any reserves the partners decide to set aside."
+    },
+    {
+     "t": "h2",
+     "text": "Article 13 - Losses"
+    },
+    {
+     "t": "p",
+     "text": "If the company's losses reach half of its capital, the managers shall disclose this and call the partners to decide within the period set by the Companies Law whether to continue the company or dissolve it."
+    },
+    {
+     "t": "h2",
+     "text": "Article 14 - Dissolution and liquidation"
+    },
+    {
+     "t": "p",
+     "text": "The company is dissolved for any of the reasons stated in the Companies Law, and is liquidated in accordance with that law."
+    },
+    {
+     "t": "h2",
+     "text": "Article 15 - Final provisions"
+    },
+    {
+     "t": "p",
+     "text": "Any matter not covered by these articles is governed by the Companies Law and its implementing regulations."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "02b_draft_bylaws_joint_stock_company",
+   "document_type": "articles_of_association",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Draft Bylaws of a Joint Stock Company"
+    },
+    {
+     "t": "center",
+     "text": "Rafeef Al-Sharq Packaging Industries Company (A Saudi Joint Stock Company)"
+    },
+    {
+     "t": "center",
+     "text": "ROUGH DRAFT v0.3 - prepared by the governance consultant for the partners' discussion"
+    },
+    {
+     "t": "small",
+     "text": "Status: working draft circulated to the partners on {{D:12/10/2026}} and discussed at the partners' meeting of {{D:20/10/2026}}. The partners have NOT approved this draft. It follows the chapter order of the Ministry of Commerce model bylaws and is to be reviewed by the legal advisor once appointed. Consultant comments are shown in square brackets."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter One: Incorporation of the Company"
+    },
+    {
+     "t": "h3",
+     "text": "Article 1 - Conversion"
+    },
+    {
+     "t": "p",
+     "text": "Rafeef Al-Sharq Packaging Industries Company, a limited liability company registered under unified number 7099990518, shall be converted into a Saudi joint stock company in accordance with the Companies Law and these bylaws."
+    },
+    {
+     "t": "h3",
+     "text": "Article 2 - Name"
+    },
+    {
+     "t": "p",
+     "text": "The name of the company is \"Rafeef Al-Sharq Packaging Industries Company\" (a Saudi joint stock company)."
+    },
+    {
+     "t": "h3",
+     "text": "Article 3 - Objects"
+    },
+    {
+     "t": "p",
+     "text": "The objects of the company are the manufacture of flexible and rigid plastic packaging and paper-based food containers, printing on packaging materials, and the wholesale and export of packaging materials. The company carries on its activities after obtaining the required licences."
+    },
+    {
+     "t": "h3",
+     "text": "Article 4 - Participation and ownership in companies"
+    },
+    {
+     "t": "p",
+     "text": "The company may establish limited liability or closed joint stock companies on its own or with others, and may own shares in other companies, provided this does not include brokerage in trading."
+    },
+    {
+     "t": "h3",
+     "text": "Article 5 - Head office"
+    },
+    {
+     "t": "p",
+     "text": "The head office is in Dammam. The board of directors may open branches, offices or agencies inside or outside the Kingdom."
+    },
+    {
+     "t": "h3",
+     "text": "Article 6 - Duration"
+    },
+    {
+     "t": "p",
+     "text": "The duration of the company is unlimited. [Consultant: to confirm with legal advisor whether to keep a fixed term.]"
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Two: Capital and Shares"
+    },
+    {
+     "t": "h3",
+     "text": "Article 7 - Capital"
+    },
+    {
+     "t": "p",
+     "text": "The capital of the company is SAR 40,000,000 divided into 4,000,000 ordinary nominal shares of equal value of SAR 10 each, all of them cash shares, fully paid."
+    },
+    {
+     "t": "h3",
+     "text": "Article 8 - Subscription"
+    },
+    {
+     "t": "p",
+     "text": "The partners of the converted company have subscribed for the entire capital through their shares in the limited liability company, as shown in the valuation report of the net assets of the company. [Consultant: the valuation of in-kind net assets on conversion has not yet been commissioned.]"
+    },
+    {
+     "t": "h3",
+     "text": "Article 9 - Preferred shares"
+    },
+    {
+     "t": "p",
+     "text": "The extraordinary general assembly may issue preferred shares in accordance with the Companies Law. [Partners asked to delete; pending.]"
+    },
+    {
+     "t": "h3",
+     "text": "Article 10 - Issuance of shares"
+    },
+    {
+     "t": "p",
+     "text": "Shares are nominal and indivisible. If a share is owned by several persons they must choose one person to exercise the rights attached to it."
+    },
+    {
+     "t": "h3",
+     "text": "Article 11 - Trading and transfer of shares"
+    },
+    {
+     "t": "p",
+     "text": "Shares are transferable in accordance with the Companies Law, subject to the following:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "a) A shareholder who wishes to sell shares to a person who is not a shareholder shall first offer them to the other shareholders through the board of directors, and the other shareholders shall have a right of first refusal for thirty (30) days at the offered price.",
+      "b) Shares may not be sold or transferred to a competitor of the company, or to a non-Saudi person, without the prior approval of the board of directors.",
+      "c) The founding shareholders (the Al-Wudaihi family) may not dispose of their shares for three (3) years after conversion except to each other."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "[Consultant: clauses (a) to (c) were included at the request of the founder to keep control within the family. They will need to be revisited before a public listing; the legal advisor will advise on what the Exchange and the Authority accept.]"
+    },
+    {
+     "t": "h3",
+     "text": "Article 12 - Capital increase"
+    },
+    {
+     "t": "p",
+     "text": "The extraordinary general assembly may increase the capital after verifying the economic need, provided the capital has been paid in full. Shareholders have a pre-emptive right to subscribe for new cash shares, which the extraordinary general assembly may suspend. The assembly may allocate shares to employees of the company under an employee share scheme."
+    },
+    {
+     "t": "h3",
+     "text": "Article 13 - Capital decrease"
+    },
+    {
+     "t": "p",
+     "text": "The extraordinary general assembly may decrease the capital if it exceeds the company's needs or if the company suffers losses, in accordance with the Companies Law."
+    },
+    {
+     "t": "h3",
+     "text": "Article 14 - Purchase, sale and pledge of own shares"
+    },
+    {
+     "t": "p",
+     "text": "The company may purchase, sell or pledge its own shares in accordance with the controls set by the competent authority."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Three: Board of Directors"
+    },
+    {
+     "t": "h3",
+     "text": "Article 15 - Management of the company"
+    },
+    {
+     "t": "p",
+     "text": "The company shall be managed by a board of directors of five (5) members elected by the ordinary general assembly for a term not exceeding four (4) years. Members may be re-elected. The board shall include independent members in the number required by the applicable regulations. [Consultant: the partners' current proposal for the first board is in the board information pack; it has one independent member.]"
+    },
+    {
+     "t": "h3",
+     "text": "Article 16 - Termination of membership and vacancy"
+    },
+    {
+     "t": "p",
+     "text": "Membership ends at the end of the term, by resignation, death, or as provided in the Companies Law. If a seat becomes vacant the board may appoint a temporary member, provided the appointment is submitted to the next ordinary general assembly."
+    },
+    {
+     "t": "h3",
+     "text": "Article 17 - Powers of the board"
+    },
+    {
+     "t": "p",
+     "text": "Subject to the powers reserved to the general assembly, the board has the widest powers to manage the company, including borrowing, mortgaging assets, selling real estate, entering into contracts and representing the company."
+    },
+    {
+     "t": "h3",
+     "text": "Article 18 - Remuneration of directors"
+    },
+    {
+     "t": "p",
+     "text": "Directors' remuneration consists of a specific amount, attendance allowances, in-kind benefits or a percentage of net profits, within the limits of the Companies Law and its implementing regulations."
+    },
+    {
+     "t": "h3",
+     "text": "Article 19 - Chairman, vice-chairman, managing director and secretary"
+    },
+    {
+     "t": "p",
+     "text": "The board appoints from among its members a chairman and a vice-chairman, and may appoint a managing director. The chairman may also hold the position of managing director. [Consultant: the founder intends to remain chairman and managing director after conversion. This is noted for the partners; see governance guide.] The board also appoints a secretary."
+    },
+    {
+     "t": "h3",
+     "text": "Article 20 - Board meetings"
+    },
+    {
+     "t": "p",
+     "text": "The board meets at least four (4) times a year upon the invitation of the chairman. Meetings may be held by electronic means."
+    },
+    {
+     "t": "h3",
+     "text": "Article 21 - Quorum and resolutions"
+    },
+    {
+     "t": "p",
+     "text": "A board meeting is valid if attended by at least half of the members in person or by proxy. Resolutions are passed by a majority of members present or represented; in case of a tie the chairman has the casting vote."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Four: Shareholders' Assemblies"
+    },
+    {
+     "t": "h3",
+     "text": "Article 22 - Attendance"
+    },
+    {
+     "t": "p",
+     "text": "Every shareholder has the right to attend the general assemblies and may appoint a proxy who is not a director."
+    },
+    {
+     "t": "h3",
+     "text": "Article 23 - Ordinary and extraordinary assemblies"
+    },
+    {
+     "t": "p",
+     "text": "The ordinary general assembly is held at least once a year within six months after the end of the financial year. The extraordinary general assembly is competent to amend the bylaws, increase or decrease capital and other matters reserved to it by law. Quorum and majority are as provided in the Companies Law."
+    },
+    {
+     "t": "h3",
+     "text": "Article 24 - Invitation and agenda"
+    },
+    {
+     "t": "p",
+     "text": "General assemblies are convened by the board, at least twenty-one (21) days before the meeting, by an announcement in accordance with the applicable regulations."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Five: Audit Committee"
+    },
+    {
+     "t": "h3",
+     "text": "Article 25 - Formation"
+    },
+    {
+     "t": "p",
+     "text": "An audit committee shall be formed by a resolution of the board, of not fewer than three (3) and not more than five (5) members, from shareholders or others, with at least one independent director and one member specialised in finance and accounting. [Consultant: the draft committee charter in the governance guide must be aligned with this article.]"
+    },
+    {
+     "t": "h3",
+     "text": "Article 26 - Powers of the committee"
+    },
+    {
+     "t": "p",
+     "text": "The committee monitors the company's business and reviews its financial statements, internal control systems and the work of the external auditor."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Six: Auditor"
+    },
+    {
+     "t": "h3",
+     "text": "Article 27 - Appointment"
+    },
+    {
+     "t": "p",
+     "text": "The ordinary general assembly appoints one or more auditors licensed in the Kingdom upon the nomination of the board, determines their fees and term, and may replace them."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Seven: Company Accounts and Distribution of Profits"
+    },
+    {
+     "t": "h3",
+     "text": "Article 28 - Financial year"
+    },
+    {
+     "t": "p",
+     "text": "The financial year begins on 1 January and ends on 31 December. The first financial year after conversion begins on the date of conversion and ends on 31 December of the following year."
+    },
+    {
+     "t": "h3",
+     "text": "Article 29 - Financial documents and distribution of profits"
+    },
+    {
+     "t": "p",
+     "text": "The board prepares the financial statements and its report at the end of each financial year. The ordinary general assembly may set aside reserves and decide the distribution of profits. The company may distribute interim dividends in accordance with the controls set by the competent authority."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Eight: Dissolution and Liquidation"
+    },
+    {
+     "t": "h3",
+     "text": "Article 30 - Dissolution"
+    },
+    {
+     "t": "p",
+     "text": "The company is dissolved for any of the reasons stated in the Companies Law and is liquidated in accordance with that law."
+    },
+    {
+     "t": "h1",
+     "text": "Chapter Nine: Final Provisions"
+    },
+    {
+     "t": "h3",
+     "text": "Article 31"
+    },
+    {
+     "t": "p",
+     "text": "The Companies Law and its implementing regulations apply to any matter not covered by these bylaws. These bylaws are deposited and published in accordance with the Companies Law."
+    },
+    {
+     "t": "small",
+     "text": "End of rough draft v0.3. Not for signature."
+    }
+   ]
+  },
+  {
+   "file": "03a_financial_statements_2024",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Financial Statements for the Year Ended 31 December 2024"
+    },
+    {
+     "t": "center",
+     "text": "Rafeef Al-Sharq Packaging Industries Company<br/>(A Limited Liability Company)<br/>together with the Independent Auditor's Report"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "To the Partners of Rafeef Al-Sharq Packaging Industries Company (A Limited Liability Company)"
+    },
+    {
+     "t": "h2",
+     "text": "Qualified Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We have audited the financial statements of Rafeef Al-Sharq Packaging Industries Company (the \"Company\"), which comprise the statement of financial position as at 31 December 2024, and the statement of profit or loss and other comprehensive income, the statement of changes in equity and the statement of cash flows for the year then ended, and notes to the financial statements, including material accounting policy information."
+    },
+    {
+     "t": "p",
+     "text": "In our opinion, except for the possible effects of the matter described in the Basis for Qualified Opinion section of our report, the accompanying financial statements present fairly, in all material respects, the financial position of the Company as at 31 December 2024, and its financial performance and its cash flows for the year then ended in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)."
+    },
+    {
+     "t": "h2",
+     "text": "Basis for Qualified Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We were appointed as auditors of the Company on {{D:14/08/2024}} and therefore did not observe the counting of physical inventories at 31 December 2023. We were unable to satisfy ourselves by alternative means concerning inventory quantities held at 31 December 2023, which are stated in the statement of financial position at SAR 38,500,000. Since opening inventories enter into the determination of the financial performance and cash flows, we were unable to determine whether adjustments might have been necessary in respect of the profit for the year reported in the statement of profit or loss and the net cash flows from operating activities reported in the statement of cash flows."
+    },
+    {
+     "t": "p",
+     "text": "We conducted our audit in accordance with International Standards on Auditing (ISA) that are endorsed in the Kingdom of Saudi Arabia. We are independent of the Company in accordance with the International Code of Ethics for Professional Accountants that is endorsed in the Kingdom of Saudi Arabia, and we have fulfilled our other ethical responsibilities. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our qualified opinion."
+    },
+    {
+     "t": "h2",
+     "text": "Other Matter"
+    },
+    {
+     "t": "p",
+     "text": "The financial statements of the Company for the year ended 31 December 2023 were prepared by management and were not audited. Accordingly, the corresponding figures for 2023 presented in these financial statements are unaudited."
+    },
+    {
+     "t": "h2",
+     "text": "Responsibilities of Management and Those Charged with Governance"
+    },
+    {
+     "t": "p",
+     "text": "Management is responsible for the preparation and fair presentation of the financial statements in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA, the applicable requirements of the Companies Law and the Company's articles of association, and for such internal control as management determines is necessary. The partners are responsible for overseeing the Company's financial reporting process."
+    },
+    {
+     "t": "h2",
+     "text": "Auditor's Responsibilities for the Audit of the Financial Statements"
+    },
+    {
+     "t": "p",
+     "text": "Our objectives are to obtain reasonable assurance about whether the financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion. Reasonable assurance is a high level of assurance, but is not a guarantee that an audit conducted in accordance with ISA will always detect a material misstatement when it exists."
+    },
+    {
+     "t": "p",
+     "text": "For Al-Mutlaq, Basri &amp; Partners - Certified Public Accountants"
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Hamad Nasser Al-Basri - Certified Public Accountant, Licence No. (9xx) [placeholder]"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Dammam, {{D:20/04/2025}}"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Financial Position as at 31 December 2024"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "31 December 2024",
+       "31 December 2023"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "98,100,000",
+       "96,400,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "6,700,000",
+       "7,800,000"
+      ],
+      [
+       "Intangible assets",
+       "",
+       "1,100,000",
+       "1,200,000"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "105,900,000",
+       "105,400,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "6",
+       "41,300,000",
+       "38,500,000"
+      ],
+      [
+       "Trade receivables",
+       "7",
+       "44,900,000",
+       "41,200,000"
+      ],
+      [
+       "Prepayments and other receivables",
+       "",
+       "5,600,000",
+       "5,100,000"
+      ],
+      [
+       "Amounts due from related parties",
+       "8",
+       "4,600,000",
+       "3,900,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "4,500,000",
+       "6,300,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "100,900,000",
+       "95,000,000"
+      ],
+      [
+       "TOTAL ASSETS",
+       "",
+       "206,800,000",
+       "200,400,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "12",
+       "40,000,000",
+       "40,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "12",
+       "6,000,000",
+       "6,000,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "35,600,000",
+       "33,000,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "81,600,000",
+       "79,000,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term borrowings - non-current portion",
+       "9",
+       "27,000,000",
+       "30,000,000"
+      ],
+      [
+       "Lease liabilities - non-current",
+       "",
+       "5,700,000",
+       "6,900,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "10",
+       "10,900,000",
+       "9,800,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "43,600,000",
+       "46,700,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Short-term borrowings",
+       "9",
+       "31,500,000",
+       "28,000,000"
+      ],
+      [
+       "Long-term borrowings - current portion",
+       "9",
+       "11,000,000",
+       "10,000,000"
+      ],
+      [
+       "Lease liabilities - current",
+       "",
+       "1,200,000",
+       "1,100,000"
+      ],
+      [
+       "Trade payables",
+       "",
+       "26,800,000",
+       "24,600,000"
+      ],
+      [
+       "Accruals and other payables",
+       "",
+       "7,900,000",
+       "7,300,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "8",
+       "1,200,000",
+       "1,400,000"
+      ],
+      [
+       "Zakat payable",
+       "11",
+       "2,000,000",
+       "2,300,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "81,600,000",
+       "74,700,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "125,200,000",
+       "121,400,000"
+      ],
+      [
+       "TOTAL EQUITY AND LIABILITIES",
+       "",
+       "206,800,000",
+       "200,400,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6,
+      13,
+      14,
+      20,
+      25,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Profit or Loss and Other Comprehensive Income for the year ended 31 December 2024"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "2024",
+       "2023"
+      ],
+      [
+       "Revenue",
+       "13",
+       "186,400,000",
+       "171,200,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(148,300,000)",
+       "(137,900,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "38,100,000",
+       "33,300,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(9,700,000)",
+       "(9,000,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(11,900,000)",
+       "(10,800,000)"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "7",
+       "(1,100,000)",
+       "(900,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "600,000",
+       "400,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "16,000,000",
+       "13,000,000"
+      ],
+      [
+       "Finance costs",
+       "9",
+       "(5,100,000)",
+       "(4,600,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "10,900,000",
+       "8,400,000"
+      ],
+      [
+       "Zakat",
+       "11",
+       "(2,000,000)",
+       "(1,800,000)"
+      ],
+      [
+       "Profit for the period",
+       "",
+       "8,900,000",
+       "6,600,000"
+      ],
+      [
+       "Other comprehensive income - items not reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Remeasurement of employees' end-of-service benefits",
+       "10",
+       "(300,000)",
+       "(200,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "",
+       "8,600,000",
+       "6,400,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Changes in Equity for the year ended 31 December 2024"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total"
+      ],
+      [
+       "Balance at 1 January 2023",
+       "40,000,000",
+       "6,000,000",
+       "31,600,000",
+       "77,600,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "6,600,000",
+       "6,600,000"
+      ],
+      [
+       "Other comprehensive income",
+       "-",
+       "-",
+       "(200,000)",
+       "(200,000)"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(5,000,000)",
+       "(5,000,000)"
+      ],
+      [
+       "Balance at 31 December 2023",
+       "40,000,000",
+       "6,000,000",
+       "33,000,000",
+       "79,000,000"
+      ],
+      [
+       "Balance at 1 January 2024",
+       "40,000,000",
+       "6,000,000",
+       "33,000,000",
+       "79,000,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "8,900,000",
+       "8,900,000"
+      ],
+      [
+       "Other comprehensive income",
+       "-",
+       "-",
+       "(300,000)",
+       "(300,000)"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(6,000,000)",
+       "(6,000,000)"
+      ],
+      [
+       "Balance at 31 December 2024",
+       "40,000,000",
+       "6,000,000",
+       "35,600,000",
+       "81,600,000"
+      ]
+     ],
+     "widths": [
+      6,
+      2.6,
+      2.8,
+      2.8,
+      2.8
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      5,
+      6,
+      10
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Cash Flows for the year ended 31 December 2024"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024",
+       "2023"
+      ],
+      [
+       "<b>Operating activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "10,900,000",
+       "8,400,000"
+      ],
+      [
+       "Adjustments for:",
+       "",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "9,600,000",
+       "9,400,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "1,100,000",
+       "1,100,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "400,000",
+       "400,000"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "1,100,000",
+       "900,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "1,700,000",
+       "1,600,000"
+      ],
+      [
+       "Finance costs",
+       "5,100,000",
+       "4,600,000"
+      ],
+      [
+       "Gain on disposal of property, plant and equipment",
+       "(150,000)",
+       "-"
+      ],
+      [
+       "Changes in working capital:",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "(2,800,000)",
+       "(3,300,000)"
+      ],
+      [
+       "Trade receivables",
+       "(4,800,000)",
+       "(4,200,000)"
+      ],
+      [
+       "Prepayments and other receivables",
+       "(500,000)",
+       "(500,000)"
+      ],
+      [
+       "Amounts due from related parties",
+       "(700,000)",
+       "(800,000)"
+      ],
+      [
+       "Trade payables",
+       "2,200,000",
+       "1,700,000"
+      ],
+      [
+       "Accruals and other payables",
+       "600,000",
+       "500,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "(200,000)",
+       "300,000"
+      ],
+      [
+       "Cash generated from operations",
+       "23,550,000",
+       "20,100,000"
+      ],
+      [
+       "End-of-service benefits paid",
+       "(900,000)",
+       "(900,000)"
+      ],
+      [
+       "Zakat paid",
+       "(2,300,000)",
+       "(1,500,000)"
+      ],
+      [
+       "Finance costs paid (borrowings)",
+       "(4,700,000)",
+       "(4,150,000)"
+      ],
+      [
+       "Net cash from operating activities",
+       "15,650,000",
+       "13,550,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(11,500,000)",
+       "(11,800,000)"
+      ],
+      [
+       "Purchase of intangible assets",
+       "(300,000)",
+       "(200,000)"
+      ],
+      [
+       "Proceeds from disposal of property, plant and equipment",
+       "350,000",
+       "-"
+      ],
+      [
+       "Net cash used in investing activities",
+       "(11,450,000)",
+       "(12,000,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Proceeds from long-term borrowings",
+       "8,000,000",
+       "8,000,000"
+      ],
+      [
+       "Repayment of long-term borrowings",
+       "(10,000,000)",
+       "(10,000,000)"
+      ],
+      [
+       "Short-term borrowings, net",
+       "3,500,000",
+       "3,000,000"
+      ],
+      [
+       "Payment of lease liabilities (including interest)",
+       "(1,500,000)",
+       "(1,450,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "(6,000,000)",
+       "(5,000,000)"
+      ],
+      [
+       "Net cash (used in) / from financing activities",
+       "(6,000,000)",
+       "(5,450,000)"
+      ],
+      [
+       "Net change in cash and cash equivalents",
+       "(1,800,000)",
+       "(3,900,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of period",
+       "6,300,000",
+       "10,200,000"
+      ],
+      [
+       "Cash and cash equivalents at end of period",
+       "4,500,000",
+       "6,300,000"
+      ]
+     ],
+     "widths": [
+      9.6,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      19,
+      23,
+      28,
+      35,
+      36,
+      38
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Notes to the Financial Statements for the year ended 31 December 2024"
+    },
+    {
+     "t": "h3",
+     "text": "1. Corporate information"
+    },
+    {
+     "t": "p",
+     "text": "Rafeef Al-Sharq Packaging Industries Company (the \"Company\") is a limited liability company registered in Dammam, Kingdom of Saudi Arabia, under unified number 7099990518 dated {{D:18/05/2009}}. The Company manufactures flexible plastic packaging, rigid plastic food containers and paper-based food containers at its plant in the Second Industrial City, Dammam, and sells through its head office and its sales branches in Riyadh and Jeddah. The Company has carried on this activity since 2009 and has no subsidiaries."
+    },
+    {
+     "t": "h3",
+     "text": "2. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "These financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA). They are prepared under the historical cost convention, except for employees' end-of-service benefits which are measured at the present value of the defined benefit obligation using the projected unit credit method. The financial statements are presented in Saudi Riyals, the Company's functional currency."
+    },
+    {
+     "t": "p",
+     "text": "The corresponding figures for 2023 are unaudited (see the Other Matter paragraph in the auditor's report). These are the first financial statements of the Company audited by the current auditor."
+    },
+    {
+     "t": "h3",
+     "text": "3. Going concern"
+    },
+    {
+     "t": "p",
+     "text": "The financial statements have been prepared on a going concern basis. The Company is profitable and has positive working capital and unused bank facilities."
+    },
+    {
+     "t": "h3",
+     "text": "4. Material accounting policies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue is recognised at a point in time when control of goods passes to the customer, generally on delivery.",
+      "Inventories are measured at the lower of cost (weighted average) and net realisable value.",
+      "Property, plant and equipment are stated at cost less accumulated depreciation; machinery is depreciated over 10 to 15 years and buildings on leased industrial land over 25 years.",
+      "Trade receivables are measured at amortised cost less a loss allowance under the simplified expected credit loss approach.",
+      "Zakat is provided in accordance with the regulations of the Zakat, Tax and Customs Authority and charged to profit or loss."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "5. Property, plant and equipment"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Carrying amount",
+       "SAR"
+      ],
+      [
+       "Opening carrying amount",
+       "96,400,000"
+      ],
+      [
+       "Additions",
+       "11,500,000"
+      ],
+      [
+       "Disposals (net book value)",
+       "(200,000)"
+      ],
+      [
+       "Depreciation charge",
+       "(9,600,000)"
+      ],
+      [
+       "Closing carrying amount",
+       "98,100,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Property, plant and equipment with a carrying amount of SAR 38,000,000 are pledged as security for the long-term Murabaha facility (note 9)."
+    },
+    {
+     "t": "h3",
+     "text": "6. Inventories"
+    },
+    {
+     "t": "p",
+     "text": "Inventories of SAR 41,300,000 comprise raw materials (mainly polyethylene and polypropylene resins and paperboard), work in progress, finished goods and spare parts, net of a provision for slow-moving items."
+    },
+    {
+     "t": "h3",
+     "text": "7. Trade receivables"
+    },
+    {
+     "t": "p",
+     "text": "Trade receivables are shown net of a loss allowance. The impairment charge for the year was SAR 1,100,000. Receivables are generally due within 60 to 90 days."
+    },
+    {
+     "t": "h3",
+     "text": "8. Related parties"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Transaction",
+       "Related party",
+       "2024",
+       "2023"
+      ],
+      [
+       "Sales of packaging products",
+       "Al-Wudaihi Trading Establishment (owned by Saleh Ibrahim Al-Wudaihi)",
+       "8,600,000",
+       "7,400,000"
+      ],
+      [
+       "Warehouse lease payments",
+       "Saleh Ibrahim Al-Wudaihi (lessor)",
+       "1,200,000",
+       "1,200,000"
+      ],
+      [
+       "Salaries and benefits of managers and key management",
+       "Key management personnel",
+       "3,100,000",
+       "2,900,000"
+      ]
+     ],
+     "widths": [
+      6,
+      5.4,
+      2.8,
+      2.8
+     ],
+     "numeric_from": 2
+    },
+    {
+     "t": "p",
+     "text": "Amounts due from related parties of SAR 4,600,000 relate to sales to Al-Wudaihi Trading Establishment. Amounts due to related parties of SAR 1,200,000 relate to amounts payable to partners for expenses paid on behalf of the Company. Related-party transactions are approved by the general manager; prices with Al-Wudaihi Trading Establishment are based on the Company's distributor price list."
+    },
+    {
+     "t": "h3",
+     "text": "9. Borrowings"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Long-term Murabaha facility - opening",
+       "40,000,000"
+      ],
+      [
+       "Drawdowns",
+       "8,000,000"
+      ],
+      [
+       "Repayments",
+       "(10,000,000)"
+      ],
+      [
+       "Long-term Murabaha facility - closing",
+       "38,000,000"
+      ],
+      [
+       "  of which current portion",
+       "11,000,000"
+      ],
+      [
+       "  of which non-current portion",
+       "27,000,000"
+      ],
+      [
+       "Short-term Murabaha / working capital facilities - closing",
+       "31,500,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Borrowings are Shariah-compliant Murabaha facilities with two local banks, secured by a pledge over machinery and the personal guarantee of the founding partner. The working capital facility limit is SAR 60,000,000. The facilities contain covenants on the current ratio (minimum 1.1) and leverage, which were complied with at the reporting date."
+    },
+    {
+     "t": "h3",
+     "text": "10. Employees' end-of-service benefits"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Opening balance",
+       "9,800,000"
+      ],
+      [
+       "Charge for the period (current service and interest cost)",
+       "1,700,000"
+      ],
+      [
+       "Paid during the period",
+       "(900,000)"
+      ],
+      [
+       "Remeasurement loss recognised in OCI",
+       "300,000"
+      ],
+      [
+       "Closing balance",
+       "10,900,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "11. Zakat"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Opening balance",
+       "2,300,000"
+      ],
+      [
+       "Charge for the period",
+       "2,000,000"
+      ],
+      [
+       "Paid during the period",
+       "(2,300,000)"
+      ],
+      [
+       "Closing balance",
+       "2,000,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Company has filed its zakat returns up to the previous year and obtained zakat certificates. Assessments have been finalised up to 2021."
+    },
+    {
+     "t": "h3",
+     "text": "12. Share capital, statutory reserve and dividends"
+    },
+    {
+     "t": "p",
+     "text": "Share capital is SAR 40,000,000 divided into 4,000,000 shares of SAR 10 each. The statutory reserve was built up under the previous Companies Law; following the new Companies Law the partners resolved to keep the existing reserve without further transfers. Dividends of SAR 6,000,000 were approved and paid to the partners during 2024."
+    },
+    {
+     "t": "h3",
+     "text": "13. Revenue"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Revenue by product line",
+       "2024",
+       "2023"
+      ],
+      [
+       "Flexible plastic packaging",
+       "109,500,000",
+       "100,400,000"
+      ],
+      [
+       "Rigid plastic food containers",
+       "48,400,000",
+       "44,700,000"
+      ],
+      [
+       "Paper-based food containers",
+       "28,500,000",
+       "26,100,000"
+      ],
+      [
+       "Total",
+       "186,400,000",
+       "171,200,000"
+      ],
+      [
+       "Revenue by geography",
+       "",
+       ""
+      ],
+      [
+       "Kingdom of Saudi Arabia",
+       "164,100,000",
+       "151,300,000"
+      ],
+      [
+       "Other GCC countries",
+       "22,300,000",
+       "19,900,000"
+      ],
+      [
+       "Total",
+       "186,400,000",
+       "171,200,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4,
+      8
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "14. Commitments and contingencies"
+    },
+    {
+     "t": "p",
+     "text": "Capital commitments for machinery on order were SAR 2,800,000. Letters of guarantee issued by banks on behalf of the Company amounted to SAR 1,900,000. There are no material lawsuits against the Company."
+    },
+    {
+     "t": "h3",
+     "text": "15. Approval of the financial statements"
+    },
+    {
+     "t": "p",
+     "text": "These financial statements were approved by the managers on {{D:15/04/2025}}."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Chairman of the Board of Managers",
+      "Ibrahim Saleh Al-Wudaihi - General Manager",
+      "Yousef Hamad Al-Shehri - Chief Accountant"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "03b_financial_statements_2025",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Financial Statements for the Year Ended 31 December 2025"
+    },
+    {
+     "t": "center",
+     "text": "Rafeef Al-Sharq Packaging Industries Company<br/>(A Limited Liability Company)<br/>together with the Independent Auditor's Report"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "To the Partners of Rafeef Al-Sharq Packaging Industries Company (A Limited Liability Company)"
+    },
+    {
+     "t": "h2",
+     "text": "Qualified Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We have audited the financial statements of Rafeef Al-Sharq Packaging Industries Company (the \"Company\"), which comprise the statement of financial position as at 31 December 2025, and the statement of profit or loss and other comprehensive income, the statement of changes in equity and the statement of cash flows for the year then ended, and notes to the financial statements, including material accounting policy information."
+    },
+    {
+     "t": "p",
+     "text": "In our opinion, except for the possible effects on the corresponding figures of the matter described in the Basis for Qualified Opinion section of our report, the accompanying financial statements present fairly, in all material respects, the financial position of the Company as at 31 December 2025, and its financial performance and its cash flows for the year then ended in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by SOCPA."
+    },
+    {
+     "t": "h2",
+     "text": "Basis for Qualified Opinion"
+    },
+    {
+     "t": "p",
+     "text": "Our audit opinion on the financial statements for the year ended 31 December 2024 was modified because we were unable to obtain sufficient appropriate audit evidence about inventory quantities at 31 December 2023 (SAR 38,500,000), which affect the determination of the 2024 profit and operating cash flows. Our opinion on the current year's financial statements is also modified because of the possible effects of this matter on the comparability of the current year's figures with the corresponding figures. The matter does not affect the statement of financial position as at 31 December 2025."
+    },
+    {
+     "t": "p",
+     "text": "We conducted our audit in accordance with International Standards on Auditing (ISA) that are endorsed in the Kingdom of Saudi Arabia. We are independent of the Company in accordance with the International Code of Ethics for Professional Accountants that is endorsed in the Kingdom of Saudi Arabia. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our qualified opinion."
+    },
+    {
+     "t": "h2",
+     "text": "Responsibilities of Management and Those Charged with Governance"
+    },
+    {
+     "t": "p",
+     "text": "Management is responsible for the preparation and fair presentation of the financial statements in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA, the applicable requirements of the Companies Law and the Company's articles of association, and for such internal control as management determines is necessary. The partners are responsible for overseeing the Company's financial reporting process."
+    },
+    {
+     "t": "h2",
+     "text": "Auditor's Responsibilities for the Audit of the Financial Statements"
+    },
+    {
+     "t": "p",
+     "text": "Our objectives are to obtain reasonable assurance about whether the financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion."
+    },
+    {
+     "t": "p",
+     "text": "For Al-Mutlaq, Basri &amp; Partners - Certified Public Accountants"
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Hamad Nasser Al-Basri - Certified Public Accountant, Licence No. (9xx) [placeholder]"
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Dammam, {{D:14/04/2026}}"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Financial Position as at 31 December 2025"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "31 December 2025",
+       "31 December 2024"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "102,200,000",
+       "98,100,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "7,800,000",
+       "6,700,000"
+      ],
+      [
+       "Intangible assets",
+       "",
+       "1,150,000",
+       "1,100,000"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "111,150,000",
+       "105,900,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "6",
+       "44,600,000",
+       "41,300,000"
+      ],
+      [
+       "Trade receivables",
+       "7",
+       "48,900,000",
+       "44,900,000"
+      ],
+      [
+       "Prepayments and other receivables",
+       "",
+       "6,200,000",
+       "5,600,000"
+      ],
+      [
+       "Amounts due from related parties",
+       "8",
+       "5,300,000",
+       "4,600,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "7,330,000",
+       "4,500,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "112,330,000",
+       "100,900,000"
+      ],
+      [
+       "TOTAL ASSETS",
+       "",
+       "223,480,000",
+       "206,800,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "12",
+       "40,000,000",
+       "40,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "12",
+       "6,000,000",
+       "6,000,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "39,100,000",
+       "35,600,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "85,100,000",
+       "81,600,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term borrowings - non-current portion",
+       "9",
+       "27,000,000",
+       "27,000,000"
+      ],
+      [
+       "Lease liabilities - non-current",
+       "",
+       "6,600,000",
+       "5,700,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "10",
+       "12,100,000",
+       "10,900,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "45,700,000",
+       "43,600,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Short-term borrowings",
+       "9",
+       "36,000,000",
+       "31,500,000"
+      ],
+      [
+       "Long-term borrowings - current portion",
+       "9",
+       "12,000,000",
+       "11,000,000"
+      ],
+      [
+       "Lease liabilities - current",
+       "",
+       "1,380,000",
+       "1,200,000"
+      ],
+      [
+       "Trade payables",
+       "",
+       "30,900,000",
+       "26,800,000"
+      ],
+      [
+       "Accruals and other payables",
+       "",
+       "8,600,000",
+       "7,900,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "8",
+       "1,600,000",
+       "1,200,000"
+      ],
+      [
+       "Zakat payable",
+       "11",
+       "2,200,000",
+       "2,000,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "92,680,000",
+       "81,600,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "138,380,000",
+       "125,200,000"
+      ],
+      [
+       "TOTAL EQUITY AND LIABILITIES",
+       "",
+       "223,480,000",
+       "206,800,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6,
+      13,
+      14,
+      20,
+      25,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Profit or Loss and Other Comprehensive Income for the year ended 31 December 2025"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "2025",
+       "2024"
+      ],
+      [
+       "Revenue",
+       "13",
+       "203,700,000",
+       "186,400,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(160,200,000)",
+       "(148,300,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "43,500,000",
+       "38,100,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(10,600,000)",
+       "(9,700,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(13,400,000)",
+       "(11,900,000)"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "7",
+       "(1,500,000)",
+       "(1,100,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "500,000",
+       "600,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "18,500,000",
+       "16,000,000"
+      ],
+      [
+       "Finance costs",
+       "9",
+       "(5,400,000)",
+       "(5,100,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "13,100,000",
+       "10,900,000"
+      ],
+      [
+       "Zakat",
+       "11",
+       "(2,200,000)",
+       "(2,000,000)"
+      ],
+      [
+       "Profit for the period",
+       "",
+       "10,900,000",
+       "8,900,000"
+      ],
+      [
+       "Other comprehensive income - items not reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Remeasurement of employees' end-of-service benefits",
+       "10",
+       "(400,000)",
+       "(300,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "",
+       "10,500,000",
+       "8,600,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Changes in Equity for the year ended 31 December 2025"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total"
+      ],
+      [
+       "Balance at 1 January 2024",
+       "40,000,000",
+       "6,000,000",
+       "33,000,000",
+       "79,000,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "8,900,000",
+       "8,900,000"
+      ],
+      [
+       "Other comprehensive income",
+       "-",
+       "-",
+       "(300,000)",
+       "(300,000)"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(6,000,000)",
+       "(6,000,000)"
+      ],
+      [
+       "Balance at 31 December 2024",
+       "40,000,000",
+       "6,000,000",
+       "35,600,000",
+       "81,600,000"
+      ],
+      [
+       "Balance at 1 January 2025",
+       "40,000,000",
+       "6,000,000",
+       "35,600,000",
+       "81,600,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "10,900,000",
+       "10,900,000"
+      ],
+      [
+       "Other comprehensive income",
+       "-",
+       "-",
+       "(400,000)",
+       "(400,000)"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(7,000,000)",
+       "(7,000,000)"
+      ],
+      [
+       "Balance at 31 December 2025",
+       "40,000,000",
+       "6,000,000",
+       "39,100,000",
+       "85,100,000"
+      ]
+     ],
+     "widths": [
+      6,
+      2.6,
+      2.8,
+      2.8,
+      2.8
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      5,
+      6,
+      10
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Statement of Cash Flows for the year ended 31 December 2025"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025",
+       "2024"
+      ],
+      [
+       "<b>Operating activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "13,100,000",
+       "10,900,000"
+      ],
+      [
+       "Adjustments for:",
+       "",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "10,100,000",
+       "9,600,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "1,300,000",
+       "1,100,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "450,000",
+       "400,000"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "1,500,000",
+       "1,100,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "1,850,000",
+       "1,700,000"
+      ],
+      [
+       "Finance costs",
+       "5,400,000",
+       "5,100,000"
+      ],
+      [
+       "Gain on disposal of property, plant and equipment",
+       "-",
+       "(150,000)"
+      ],
+      [
+       "Changes in working capital:",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "(3,300,000)",
+       "(2,800,000)"
+      ],
+      [
+       "Trade receivables",
+       "(5,500,000)",
+       "(4,800,000)"
+      ],
+      [
+       "Prepayments and other receivables",
+       "(600,000)",
+       "(500,000)"
+      ],
+      [
+       "Amounts due from related parties",
+       "(700,000)",
+       "(700,000)"
+      ],
+      [
+       "Trade payables",
+       "4,100,000",
+       "2,200,000"
+      ],
+      [
+       "Accruals and other payables",
+       "700,000",
+       "600,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "400,000",
+       "(200,000)"
+      ],
+      [
+       "Cash generated from operations",
+       "28,800,000",
+       "23,550,000"
+      ],
+      [
+       "End-of-service benefits paid",
+       "(1,050,000)",
+       "(900,000)"
+      ],
+      [
+       "Zakat paid",
+       "(2,000,000)",
+       "(2,300,000)"
+      ],
+      [
+       "Finance costs paid (borrowings)",
+       "(5,020,000)",
+       "(4,700,000)"
+      ],
+      [
+       "Net cash from operating activities",
+       "20,730,000",
+       "15,650,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(14,200,000)",
+       "(11,500,000)"
+      ],
+      [
+       "Purchase of intangible assets",
+       "(500,000)",
+       "(300,000)"
+      ],
+      [
+       "Proceeds from disposal of property, plant and equipment",
+       "-",
+       "350,000"
+      ],
+      [
+       "Net cash used in investing activities",
+       "(14,700,000)",
+       "(11,450,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Proceeds from long-term borrowings",
+       "12,000,000",
+       "8,000,000"
+      ],
+      [
+       "Repayment of long-term borrowings",
+       "(11,000,000)",
+       "(10,000,000)"
+      ],
+      [
+       "Short-term borrowings, net",
+       "4,500,000",
+       "3,500,000"
+      ],
+      [
+       "Payment of lease liabilities (including interest)",
+       "(1,700,000)",
+       "(1,500,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "(7,000,000)",
+       "(6,000,000)"
+      ],
+      [
+       "Net cash (used in) / from financing activities",
+       "(3,200,000)",
+       "(6,000,000)"
+      ],
+      [
+       "Net change in cash and cash equivalents",
+       "2,830,000",
+       "(1,800,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of period",
+       "4,500,000",
+       "6,300,000"
+      ],
+      [
+       "Cash and cash equivalents at end of period",
+       "7,330,000",
+       "4,500,000"
+      ]
+     ],
+     "widths": [
+      9.6,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      19,
+      23,
+      28,
+      35,
+      36,
+      38
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Notes to the Financial Statements for the year ended 31 December 2025"
+    },
+    {
+     "t": "h3",
+     "text": "1. Corporate information"
+    },
+    {
+     "t": "p",
+     "text": "Rafeef Al-Sharq Packaging Industries Company (the \"Company\") is a limited liability company registered in Dammam, Kingdom of Saudi Arabia, under unified number 7099990518 dated {{D:18/05/2009}}. The Company manufactures flexible plastic packaging, rigid plastic food containers and paper-based food containers at its plant in the Second Industrial City, Dammam, and sells through its head office and its sales branches in Riyadh and Jeddah. The Company has carried on this activity since 2009 and has no subsidiaries."
+    },
+    {
+     "t": "h3",
+     "text": "2. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "These financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA). They are prepared under the historical cost convention, except for employees' end-of-service benefits which are measured at the present value of the defined benefit obligation using the projected unit credit method. The financial statements are presented in Saudi Riyals, the Company's functional currency."
+    },
+    {
+     "t": "p",
+     "text": "The corresponding figures for 2024 were audited by us; our report on them was qualified in respect of opening inventories at 1 January 2024."
+    },
+    {
+     "t": "h3",
+     "text": "3. Going concern"
+    },
+    {
+     "t": "p",
+     "text": "The financial statements have been prepared on a going concern basis. The Company is profitable and has positive working capital and unused bank facilities."
+    },
+    {
+     "t": "h3",
+     "text": "4. Material accounting policies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue is recognised at a point in time when control of goods passes to the customer, generally on delivery.",
+      "Inventories are measured at the lower of cost (weighted average) and net realisable value.",
+      "Property, plant and equipment are stated at cost less accumulated depreciation; machinery is depreciated over 10 to 15 years and buildings on leased industrial land over 25 years.",
+      "Trade receivables are measured at amortised cost less a loss allowance under the simplified expected credit loss approach.",
+      "Zakat is provided in accordance with the regulations of the Zakat, Tax and Customs Authority and charged to profit or loss."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "5. Property, plant and equipment"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Carrying amount",
+       "SAR"
+      ],
+      [
+       "Opening carrying amount",
+       "98,100,000"
+      ],
+      [
+       "Additions",
+       "14,200,000"
+      ],
+      [
+       "Depreciation charge",
+       "(10,100,000)"
+      ],
+      [
+       "Closing carrying amount",
+       "102,200,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Property, plant and equipment with a carrying amount of SAR 38,000,000 are pledged as security for the long-term Murabaha facility (note 9)."
+    },
+    {
+     "t": "h3",
+     "text": "6. Inventories"
+    },
+    {
+     "t": "p",
+     "text": "Inventories of SAR 44,600,000 comprise raw materials (mainly polyethylene and polypropylene resins and paperboard), work in progress, finished goods and spare parts, net of a provision for slow-moving items."
+    },
+    {
+     "t": "h3",
+     "text": "7. Trade receivables"
+    },
+    {
+     "t": "p",
+     "text": "Trade receivables are shown net of a loss allowance. The impairment charge for the year was SAR 1,500,000. Receivables are generally due within 60 to 90 days."
+    },
+    {
+     "t": "h3",
+     "text": "8. Related parties"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Transaction",
+       "Related party",
+       "2025",
+       "2024"
+      ],
+      [
+       "Sales of packaging products",
+       "Al-Wudaihi Trading Establishment (owned by Saleh Ibrahim Al-Wudaihi)",
+       "9,800,000",
+       "8,600,000"
+      ],
+      [
+       "Warehouse lease payments",
+       "Saleh Ibrahim Al-Wudaihi (lessor)",
+       "1,200,000",
+       "1,200,000"
+      ],
+      [
+       "Salaries and benefits of managers and key management",
+       "Key management personnel",
+       "3,400,000",
+       "3,100,000"
+      ]
+     ],
+     "widths": [
+      6,
+      5.4,
+      2.8,
+      2.8
+     ],
+     "numeric_from": 2
+    },
+    {
+     "t": "p",
+     "text": "Amounts due from related parties of SAR 5,300,000 relate to sales to Al-Wudaihi Trading Establishment. Amounts due to related parties of SAR 1,600,000 relate to amounts payable to partners for expenses paid on behalf of the Company. Related-party transactions are approved by the general manager; prices with Al-Wudaihi Trading Establishment are based on the Company's distributor price list."
+    },
+    {
+     "t": "h3",
+     "text": "9. Borrowings"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Long-term Murabaha facility - opening",
+       "38,000,000"
+      ],
+      [
+       "Drawdowns",
+       "12,000,000"
+      ],
+      [
+       "Repayments",
+       "(11,000,000)"
+      ],
+      [
+       "Long-term Murabaha facility - closing",
+       "39,000,000"
+      ],
+      [
+       "  of which current portion",
+       "12,000,000"
+      ],
+      [
+       "  of which non-current portion",
+       "27,000,000"
+      ],
+      [
+       "Short-term Murabaha / working capital facilities - closing",
+       "36,000,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Borrowings are Shariah-compliant Murabaha facilities with two local banks, secured by a pledge over machinery and the personal guarantee of the founding partner. The working capital facility limit is SAR 60,000,000. The facilities contain covenants on the current ratio (minimum 1.1) and leverage, which were complied with at the reporting date."
+    },
+    {
+     "t": "h3",
+     "text": "10. Employees' end-of-service benefits"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Opening balance",
+       "10,900,000"
+      ],
+      [
+       "Charge for the period (current service and interest cost)",
+       "1,850,000"
+      ],
+      [
+       "Paid during the period",
+       "(1,050,000)"
+      ],
+      [
+       "Remeasurement loss recognised in OCI",
+       "400,000"
+      ],
+      [
+       "Closing balance",
+       "12,100,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "11. Zakat"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "SAR"
+      ],
+      [
+       "Opening balance",
+       "2,000,000"
+      ],
+      [
+       "Charge for the period",
+       "2,200,000"
+      ],
+      [
+       "Paid during the period",
+       "(2,000,000)"
+      ],
+      [
+       "Closing balance",
+       "2,200,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Company has filed its zakat returns up to the previous year and obtained zakat certificates. Assessments have been finalised up to 2021."
+    },
+    {
+     "t": "h3",
+     "text": "12. Share capital, statutory reserve and dividends"
+    },
+    {
+     "t": "p",
+     "text": "Share capital is SAR 40,000,000 divided into 4,000,000 shares of SAR 10 each. The statutory reserve was built up under the previous Companies Law; following the new Companies Law the partners resolved to keep the existing reserve without further transfers. Dividends of SAR 7,000,000 were approved and paid to the partners during 2025."
+    },
+    {
+     "t": "h3",
+     "text": "13. Revenue"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Revenue by product line",
+       "2025",
+       "2024"
+      ],
+      [
+       "Flexible plastic packaging",
+       "118,200,000",
+       "109,500,000"
+      ],
+      [
+       "Rigid plastic food containers",
+       "52,600,000",
+       "48,400,000"
+      ],
+      [
+       "Paper-based food containers",
+       "32,900,000",
+       "28,500,000"
+      ],
+      [
+       "Total",
+       "203,700,000",
+       "186,400,000"
+      ],
+      [
+       "Revenue by geography",
+       "",
+       ""
+      ],
+      [
+       "Kingdom of Saudi Arabia",
+       "178,300,000",
+       "164,100,000"
+      ],
+      [
+       "Other GCC countries",
+       "25,400,000",
+       "22,300,000"
+      ],
+      [
+       "Total",
+       "203,700,000",
+       "186,400,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4,
+      8
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "14. Commitments and contingencies"
+    },
+    {
+     "t": "p",
+     "text": "Capital commitments for machinery on order were SAR 4,500,000. Letters of guarantee issued by banks on behalf of the Company amounted to SAR 2,100,000. There are no material lawsuits against the Company."
+    },
+    {
+     "t": "h3",
+     "text": "15. Approval of the financial statements"
+    },
+    {
+     "t": "p",
+     "text": "These financial statements were approved by the managers on {{D:09/04/2026}}."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Chairman of the Board of Managers",
+      "Ibrahim Saleh Al-Wudaihi - General Manager",
+      "Majed Turki Al-Harbi - Finance Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "03c_interim_financial_information_h1_2026",
+   "document_type": "financial_statements",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Interim Condensed Financial Information for the Six-Month Period Ended 30 June 2026"
+    },
+    {
+     "t": "center",
+     "text": "Rafeef Al-Sharq Packaging Industries Company<br/>(A Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "<b>UNAUDITED AND NOT REVIEWED - prepared by management for internal use</b>"
+    },
+    {
+     "t": "small",
+     "text": "This interim financial information has not been audited or reviewed by the Company's external auditor. It was prepared by the finance department from the accounting records and presented to the partners on {{D:28/07/2026}}."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Condensed Statement of Financial Position as at 30 June 2026"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "30 June 2026 (unaudited, not reviewed)",
+       "31 December 2025 (audited)"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "103,700,000",
+       "102,200,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "7,150,000",
+       "7,800,000"
+      ],
+      [
+       "Intangible assets",
+       "",
+       "930,000",
+       "1,150,000"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "111,780,000",
+       "111,150,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "6",
+       "49,700,000",
+       "44,600,000"
+      ],
+      [
+       "Trade receivables",
+       "7",
+       "52,600,000",
+       "48,900,000"
+      ],
+      [
+       "Prepayments and other receivables",
+       "",
+       "6,900,000",
+       "6,200,000"
+      ],
+      [
+       "Amounts due from related parties",
+       "8",
+       "6,100,000",
+       "5,300,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "3,080,000",
+       "7,330,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "118,380,000",
+       "112,330,000"
+      ],
+      [
+       "TOTAL ASSETS",
+       "",
+       "230,160,000",
+       "223,480,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "12",
+       "40,000,000",
+       "40,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "12",
+       "6,000,000",
+       "6,000,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "42,400,000",
+       "39,100,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "88,400,000",
+       "85,100,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term borrowings - non-current portion",
+       "9",
+       "21,000,000",
+       "27,000,000"
+      ],
+      [
+       "Lease liabilities - non-current",
+       "",
+       "5,950,000",
+       "6,600,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "10",
+       "12,550,000",
+       "12,100,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "39,500,000",
+       "45,700,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Short-term borrowings",
+       "9",
+       "45,000,000",
+       "36,000,000"
+      ],
+      [
+       "Long-term borrowings - current portion",
+       "9",
+       "12,000,000",
+       "12,000,000"
+      ],
+      [
+       "Lease liabilities - current",
+       "",
+       "1,360,000",
+       "1,380,000"
+      ],
+      [
+       "Trade payables",
+       "",
+       "32,400,000",
+       "30,900,000"
+      ],
+      [
+       "Accruals and other payables",
+       "",
+       "9,100,000",
+       "8,600,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "8",
+       "1,500,000",
+       "1,600,000"
+      ],
+      [
+       "Zakat payable",
+       "11",
+       "900,000",
+       "2,200,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "102,260,000",
+       "92,680,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "141,760,000",
+       "138,380,000"
+      ],
+      [
+       "TOTAL EQUITY AND LIABILITIES",
+       "",
+       "230,160,000",
+       "223,480,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6,
+      13,
+      14,
+      20,
+      25,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Condensed Statement of Profit or Loss and Other Comprehensive Income"
+    },
+    {
+     "t": "small",
+     "text": "For the six-month periods ended 30 June (Saudi Riyals, unaudited)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "Six months 2026",
+       "Six months 2025"
+      ],
+      [
+       "Revenue",
+       "13",
+       "101,900,000",
+       "97,600,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(81,300,000)",
+       "(76,900,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "20,600,000",
+       "20,700,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(5,400,000)",
+       "(5,100,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(7,600,000)",
+       "(6,300,000)"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "7",
+       "(700,000)",
+       "(600,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "200,000",
+       "300,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "7,100,000",
+       "9,000,000"
+      ],
+      [
+       "Finance costs",
+       "9",
+       "(2,900,000)",
+       "(2,700,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "4,200,000",
+       "6,300,000"
+      ],
+      [
+       "Zakat",
+       "11",
+       "(900,000)",
+       "(1,100,000)"
+      ],
+      [
+       "Profit for the period",
+       "",
+       "3,300,000",
+       "5,200,000"
+      ],
+      [
+       "Other comprehensive income - items not reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Remeasurement of employees' end-of-service benefits",
+       "10",
+       "-",
+       "-"
+      ],
+      [
+       "Total comprehensive income",
+       "",
+       "3,300,000",
+       "5,200,000"
+      ]
+     ],
+     "widths": [
+      8.2,
+      1.4,
+      3.7,
+      3.7
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      8,
+      10,
+      12,
+      15
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Condensed Statement of Changes in Equity for the six months ended 30 June 2026"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals, unaudited)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total"
+      ],
+      [
+       "Balance at 1 January 2026",
+       "40,000,000",
+       "6,000,000",
+       "39,100,000",
+       "85,100,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "3,300,000",
+       "3,300,000"
+      ],
+      [
+       "Other comprehensive income",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Balance at 30 June 2026",
+       "40,000,000",
+       "6,000,000",
+       "42,400,000",
+       "88,400,000"
+      ]
+     ],
+     "widths": [
+      6,
+      2.6,
+      2.8,
+      2.8,
+      2.8
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      5
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Condensed Statement of Cash Flows for the six months ended 30 June 2026"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals, unaudited). Comparative figures for the six months ended 30 June 2025 were not prepared."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Six months 2026"
+      ],
+      [
+       "<b>Operating activities</b>",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "4,200,000"
+      ],
+      [
+       "Adjustments for:",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "5,300,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "650,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "220,000"
+      ],
+      [
+       "Impairment loss on trade receivables",
+       "700,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "950,000"
+      ],
+      [
+       "Finance costs",
+       "2,900,000"
+      ],
+      [
+       "Gain on disposal of property, plant and equipment",
+       "-"
+      ],
+      [
+       "Changes in working capital:",
+       ""
+      ],
+      [
+       "Inventories",
+       "(5,100,000)"
+      ],
+      [
+       "Trade receivables",
+       "(4,400,000)"
+      ],
+      [
+       "Prepayments and other receivables",
+       "(700,000)"
+      ],
+      [
+       "Amounts due from related parties",
+       "(800,000)"
+      ],
+      [
+       "Trade payables",
+       "1,500,000"
+      ],
+      [
+       "Accruals and other payables",
+       "500,000"
+      ],
+      [
+       "Amounts due to related parties",
+       "(100,000)"
+      ],
+      [
+       "Cash generated from operations",
+       "5,820,000"
+      ],
+      [
+       "End-of-service benefits paid",
+       "(500,000)"
+      ],
+      [
+       "Zakat paid",
+       "(2,200,000)"
+      ],
+      [
+       "Finance costs paid (borrowings)",
+       "(2,720,000)"
+      ],
+      [
+       "Net cash from operating activities",
+       "400,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(6,800,000)"
+      ],
+      [
+       "Purchase of intangible assets",
+       "-"
+      ],
+      [
+       "Proceeds from disposal of property, plant and equipment",
+       "-"
+      ],
+      [
+       "Net cash used in investing activities",
+       "(6,800,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       ""
+      ],
+      [
+       "Proceeds from long-term borrowings",
+       "-"
+      ],
+      [
+       "Repayment of long-term borrowings",
+       "(6,000,000)"
+      ],
+      [
+       "Short-term borrowings, net",
+       "9,000,000"
+      ],
+      [
+       "Payment of lease liabilities (including interest)",
+       "(850,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "-"
+      ],
+      [
+       "Net cash (used in) / from financing activities",
+       "2,150,000"
+      ],
+      [
+       "Net change in cash and cash equivalents",
+       "(4,250,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of period",
+       "7,330,000"
+      ],
+      [
+       "Cash and cash equivalents at end of period",
+       "3,080,000"
+      ]
+     ],
+     "widths": [
+      13.3,
+      3.7
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      19,
+      23,
+      28,
+      35,
+      36,
+      38
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Selected explanatory notes"
+    },
+    {
+     "t": "h3",
+     "text": "1. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "This interim financial information has been prepared by management using the same accounting policies as the audited financial statements for the year ended 31 December 2025, which were prepared in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA. It does not include all the disclosures required by IAS 34 \"Interim Financial Reporting\" and should be read with the 2025 annual financial statements. Inventory at 30 June 2026 is based on perpetual records; no physical count was carried out at the period end."
+    },
+    {
+     "t": "h3",
+     "text": "2. Review status"
+    },
+    {
+     "t": "p",
+     "text": "The Company has not engaged its external auditor to review interim financial information. The partners have asked the finance manager to obtain a fee proposal for reviews of quarterly information once the IPO timetable is confirmed."
+    },
+    {
+     "t": "h3",
+     "text": "3. Seasonality"
+    },
+    {
+     "t": "p",
+     "text": "Sales are slightly higher in the months before Ramadan and during the summer because of demand from food and beverage customers."
+    },
+    {
+     "t": "h3",
+     "text": "4. Borrowings"
+    },
+    {
+     "t": "p",
+     "text": "Short-term Murabaha borrowings increased to SAR 45,000,000 (31 December 2025: SAR 36,000,000) mainly to finance higher resin inventories bought ahead of announced supplier price increases. The working capital facility limit is SAR 60,000,000, leaving SAR 15,000,000 unused at 30 June 2026. The long-term facility of SAR 33,000,000 is repayable in semi-annual instalments of SAR 6,000,000."
+    },
+    {
+     "t": "h3",
+     "text": "5. Subsequent events"
+    },
+    {
+     "t": "p",
+     "text": "On {{D:09/09/2026}} the partners resolved in principle to study an initial public offering of the Company's shares (see corporate approvals). No other events requiring disclosure have occurred."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Management note on liquidity and working capital"
+    },
+    {
+     "t": "small",
+     "text": "Prepared by the finance manager for the partners' meeting of {{D:09/09/2026}}. This note has not been approved by the partners or the board of managers and is not a formal working capital statement."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Indicator (SAR)",
+       "30 June 2026",
+       "31 December 2025"
+      ],
+      [
+       "Current assets",
+       "118,380,000",
+       "112,330,000"
+      ],
+      [
+       "Current liabilities",
+       "102,260,000",
+       "92,680,000"
+      ],
+      [
+       "Net working capital",
+       "16,120,000",
+       "19,650,000"
+      ],
+      [
+       "Current ratio",
+       "1.16",
+       "1.21"
+      ],
+      [
+       "Cash and cash equivalents",
+       "3,080,000",
+       "7,330,000"
+      ],
+      [
+       "Unused working capital facility",
+       "15,000,000",
+       "24,000,000"
+      ]
+     ],
+     "widths": [
+      8,
+      4.5,
+      4.5
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "p",
+     "text": "Working capital remains positive, although the current ratio has declined from 1.21 to 1.16 because inventories were built up with short-term borrowings and operating cash flow in the first half was low. The bank covenant requires a current ratio of at least 1.1. The working capital facility is renewed annually; the current approval runs to {{D:31/03/2027}}."
+    },
+    {
+     "t": "p",
+     "text": "Based on the budget for the second half of 2026, management expects the Company to meet its obligations as they fall due for the foreseeable future, supported by operating cash flows and the unused facility. A detailed monthly cash flow forecast covering twelve months has not yet been prepared; the finance manager proposes to prepare one with the financial advisor once appointed. No sensitivity analysis has been carried out."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Majed Turki Al-Harbi - Finance Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "04_board_and_management_information",
+   "document_type": "board_information",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Board of Managers, Proposed Board of Directors and Senior Management"
+    },
+    {
+     "t": "center",
+     "text": "Information pack prepared for the IPO readiness assessment"
+    },
+    {
+     "t": "small",
+     "text": "Prepared by the General Manager's office, status as at {{D:01/11/2026}}. The Company is a limited liability company managed by a board of managers. The proposed board of directors below is the partners' current proposal for the joint stock company after conversion; it has not been elected or formally approved."
+    },
+    {
+     "t": "h1",
+     "text": "1. Current board of managers"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Position",
+       "Since"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "Chairman of the board of managers (founder)",
+       "2009"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Manager and General Manager",
+       "Manager since 2017; General Manager since 2017"
+      ]
+     ],
+     "widths": [
+      5.5,
+      6.5,
+      5
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The board of managers has no committees. Decisions on strategy, financing, remuneration and senior appointments are taken by the founder and the general manager and, where required by the articles of association, by the partners."
+    },
+    {
+     "t": "h1",
+     "text": "2. Proposed board of directors of the joint stock company"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Proposed position",
+       "Classification",
+       "Age",
+       "Shareholding"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "Chairman and Managing Director",
+       "Executive",
+       "68",
+       "40%"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Director and Chief Executive Officer",
+       "Executive",
+       "44",
+       "20%"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "Director",
+       "Non-executive",
+       "36",
+       "10%"
+      ],
+      [
+       "Hessa Abdullah Al-Rumaih",
+       "Director",
+       "Non-executive",
+       "62",
+       "15%"
+      ],
+      [
+       "Dr. Khalid Fahad Al-Sabti",
+       "Director",
+       "Independent",
+       "55",
+       "None"
+      ]
+     ],
+     "widths": [
+      5,
+      4.6,
+      2.8,
+      1.4,
+      3.2
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Total proposed board: five members - two executive, two non-executive and one independent. The founder has asked to continue to lead the Company's management as managing director while serving as chairman during the first board term. Faisal Saleh Al-Wudaihi is not proposed as a director so that he can concentrate on the commercial function."
+    },
+    {
+     "t": "h2",
+     "text": "Biographies of proposed directors"
+    },
+    {
+     "t": "h3",
+     "text": "Saleh Ibrahim Al-Wudaihi"
+    },
+    {
+     "t": "p",
+     "text": "Founder of the Company in 2009 and its chairman since then; acts as managing director in practice, approving major contracts, purchases of machinery and bank facilities. Before 2009 he ran Al-Wudaihi Trading Establishment, a packaging distribution business in Dammam, for over 15 years. Diploma in commerce. Over 40 years of business experience in packaging trade and manufacturing."
+    },
+    {
+     "t": "h3",
+     "text": "Ibrahim Saleh Al-Wudaihi"
+    },
+    {
+     "t": "p",
+     "text": "General manager since 2017. Bachelor of Science in Industrial Engineering (King Fahd University of Petroleum and Minerals, 2004) and MBA (2012). Worked as a production planning engineer and then planning supervisor at a petrochemical company in Jubail (2004-2010), joined the Company in 2010 as plant manager and became general manager in 2017. 22 years of experience, of which 16 in packaging manufacturing."
+    },
+    {
+     "t": "h3",
+     "text": "Nouf Saleh Al-Wudaihi"
+    },
+    {
+     "t": "p",
+     "text": "Senior risk analyst at a commercial bank in Al-Khobar since 2016. Bachelor's degree in Accounting (2011) and Master's in Finance (2015). 14 years of experience in banking credit and risk. She holds no position in the Company."
+    },
+    {
+     "t": "h3",
+     "text": "Hessa Abdullah Al-Rumaih"
+    },
+    {
+     "t": "p",
+     "text": "Partner and wife of the founder. Former school principal (retired 2020), 30 years in education administration. Bachelor's degree in Arabic literature. No prior board experience."
+    },
+    {
+     "t": "h3",
+     "text": "Dr. Khalid Fahad Al-Sabti"
+    },
+    {
+     "t": "p",
+     "text": "Proposed independent director. PhD in Finance (2003). Former chief financial officer of an industrial manufacturing company in Riyadh (2008-2019) and currently an independent financial consultant and part-time university lecturer. He has served on the audit committees of two unlisted companies. He has no family or business relationship with the Company, its partners or managers, and has not worked for the Company or its auditor. 28 years of experience."
+    },
+    {
+     "t": "h1",
+     "text": "3. Senior management"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Position",
+       "Qualifications",
+       "Years exp.",
+       "Joined"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "General Manager / proposed CEO",
+       "BSc Industrial Engineering, MBA",
+       "22",
+       "2010"
+      ],
+      [
+       "Faisal Saleh Al-Wudaihi",
+       "Commercial Director",
+       "BSc Marketing",
+       "14",
+       "2012"
+      ],
+      [
+       "Majed Turki Al-Harbi",
+       "Finance Manager",
+       "BSc Accounting, SOCPA fellowship (CPA)",
+       "16",
+       "2025"
+      ],
+      [
+       "Eng. Anil Kumar Menon",
+       "Plant Manager",
+       "BE Polymer Technology",
+       "26",
+       "2013"
+      ],
+      [
+       "Reem Abdulaziz Al-Qahtani",
+       "HR and Administration Manager",
+       "BA Business Administration, HR certificate",
+       "12",
+       "2019"
+      ],
+      [
+       "Yousef Hamad Al-Shehri",
+       "Chief Accountant",
+       "BSc Accounting",
+       "11",
+       "2016"
+      ]
+     ],
+     "widths": [
+      4.2,
+      4,
+      4.8,
+      1.8,
+      2.2
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Experience of senior executives"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "<b>Faisal Saleh Al-Wudaihi</b> - Commercial Director since 2019. Joined the Company in 2012 as sales manager for the Riyadh branch. Previously two years in sales at a food distribution company. Leads a sales team of 34 and manages key accounts with dairy, bakery and fast-food chains in the Kingdom and the GCC.",
+      "<b>Majed Turki Al-Harbi</b> - Finance Manager since {{D:02/03/2025}}. Previously ten years with an audit firm in Dammam (reaching audit senior manager, mainly manufacturing clients) and six years as finance manager of a building materials manufacturer. Holds the SOCPA fellowship. Responsible for accounting, treasury, bank relationships, zakat and budgeting. The Company does not yet have a chief financial officer position; the partners intend to create it before listing.",
+      "<b>Eng. Anil Kumar Menon</b> - Plant Manager since 2013. 26 years in flexible packaging production in India, the UAE and Saudi Arabia, including extrusion, printing and lamination lines. Responsible for production, maintenance, quality (ISO 9001 and FSSC 22000 certified plant) and HSE.",
+      "<b>Reem Abdulaziz Al-Qahtani</b> - HR and Administration Manager since 2019. 12 years in HR at manufacturing and services companies. Responsible for 640 employees, Saudization, payroll and government relations.",
+      "<b>Yousef Hamad Al-Shehri</b> - Chief Accountant since 2016, reporting to the finance manager. Responsible for the general ledger, month-end closing and preparing the financial statements."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The management team has run the Company's operations for many years with growing sales and profits. There is no formal succession plan for the founder's role."
+    },
+    {
+     "t": "h1",
+     "text": "4. List of directors, senior executives, shareholders and their relatives"
+    },
+    {
+     "t": "small",
+     "text": "Civil registry numbers shown are placeholders for this pack (1000000101 to 1000000199) and are not real identification numbers."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Capacity",
+       "Civil registry no. (placeholder)",
+       "Relationship"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "Partner (40%), chairman of managers, proposed chairman and MD",
+       "1000000101",
+       "Father of Ibrahim, Faisal and Nouf; husband of Hessa"
+      ],
+      [
+       "Hessa Abdullah Al-Rumaih",
+       "Partner (15%), proposed non-executive director",
+       "1000000102",
+       "Wife of Saleh; mother of Ibrahim, Faisal and Nouf"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Partner (20%), manager and general manager, proposed director and CEO",
+       "1000000103",
+       "Son of Saleh and Hessa"
+      ],
+      [
+       "Faisal Saleh Al-Wudaihi",
+       "Partner (15%), Commercial Director",
+       "1000000104",
+       "Son of Saleh and Hessa"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "Partner (10%), proposed non-executive director",
+       "1000000105",
+       "Daughter of Saleh and Hessa"
+      ],
+      [
+       "Dr. Khalid Fahad Al-Sabti",
+       "Proposed independent director",
+       "1000000106",
+       "None"
+      ],
+      [
+       "Majed Turki Al-Harbi",
+       "Finance Manager",
+       "1000000107",
+       "None"
+      ],
+      [
+       "Eng. Anil Kumar Menon",
+       "Plant Manager",
+       "Iqama placeholder 1000000108",
+       "None"
+      ],
+      [
+       "Reem Abdulaziz Al-Qahtani",
+       "HR and Administration Manager",
+       "1000000109",
+       "None"
+      ],
+      [
+       "Yousef Hamad Al-Shehri",
+       "Chief Accountant",
+       "1000000110",
+       "None"
+      ],
+      [
+       "Sarah Mohammed Al-Wudaihi",
+       "Wife of Ibrahim (relative, no position)",
+       "1000000111",
+       "Daughter-in-law of Saleh"
+      ],
+      [
+       "Abdullah Faisal Al-Wudaihi",
+       "Minor son of Faisal (relative, no position)",
+       "1000000112",
+       "Grandson of Saleh"
+      ]
+     ],
+     "widths": [
+      4.4,
+      5.2,
+      3.2,
+      4.2
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Ibrahim Saleh Al-Wudaihi - General Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "05a_internal_governance_guide_draft",
+   "document_type": "governance_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Internal Governance Guide"
+    },
+    {
+     "t": "center",
+     "text": "DRAFT version 1.0 - prepared with the assistance of an external governance consultant"
+    },
+    {
+     "t": "small",
+     "text": "Circulated to the partners on {{D:20/07/2026}}. The partners resolved on {{D:20/10/2026}} to use this draft as a working basis and to complete it before conversion (see corporate approvals). It is not yet approved as the Company's governance regulations and the board of directors that would approve it does not yet exist."
+    },
+    {
+     "t": "h1",
+     "text": "Part 1 - Introduction"
+    },
+    {
+     "t": "p",
+     "text": "This guide sets out how the Company intends to be governed after its conversion into a joint stock company, taking into account the Companies Law and the Corporate Governance Regulations issued by the Capital Market Authority. Some sections are complete; others are marked \"to be developed\". Until conversion, the Company continues to be managed under its articles of association by the board of managers."
+    },
+    {
+     "t": "h2",
+     "text": "Contents and status"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Section",
+       "Status"
+      ],
+      [
+       "Part 2 - Board of directors charter",
+       "Draft"
+      ],
+      [
+       "Part 3 - Conflict of interest and related-party transactions policy",
+       "Draft"
+      ],
+      [
+       "Part 4 - Audit committee charter",
+       "Draft"
+      ],
+      [
+       "Part 5 - Nomination and remuneration",
+       "To be developed"
+      ],
+      [
+       "Part 6 - Standards and procedures for board membership",
+       "To be developed"
+      ],
+      [
+       "Part 7 - Disclosure and insider trading",
+       "To be developed after appointment of advisors"
+      ],
+      [
+       "Code of conduct",
+       "Existing document (approved 2022, updated 2025) - separate"
+      ],
+      [
+       "Internal control framework and delegation of authority",
+       "Existing document (approved 2025) - separate"
+      ],
+      [
+       "Employee grievance and reporting procedure",
+       "Existing HR procedure (2023) - separate"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 2 - Board of directors charter (draft)"
+    },
+    {
+     "t": "h3",
+     "text": "2.1 Composition"
+    },
+    {
+     "t": "p",
+     "text": "The board shall consist of five members elected by the general assembly as provided in the bylaws. The board shall include executive, non-executive and independent members; the majority shall be non-executive. The board intends to have at least one independent member in its first term and to increase the number of independent members at a later stage."
+    },
+    {
+     "t": "h3",
+     "text": "2.2 Chairman"
+    },
+    {
+     "t": "p",
+     "text": "The chairman leads the board and ensures that it discusses all key matters. During the first board term the chairman may also act as managing director to ensure continuity of the founder's leadership. [Consultant note: the Corporate Governance Regulations prohibit the chairman from holding an executive position; the partners have been informed and the point remains open.]"
+    },
+    {
+     "t": "h3",
+     "text": "2.3 Responsibilities of the board"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Approving the strategy, annual budget and major capital expenditure.",
+      "Overseeing executive management and approving the delegation of authority.",
+      "Approving the internal control system and overseeing risk management.",
+      "Approving the financial statements and recommending dividends to the general assembly.",
+      "Forming committees and approving their charters."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "2.4 Meetings"
+    },
+    {
+     "t": "p",
+     "text": "The board meets at least four times a year. The secretary prepares minutes signed by the chairman and the secretary. Directors receive papers at least five days before each meeting."
+    },
+    {
+     "t": "h1",
+     "text": "Part 3 - Conflict of interest and related-party transactions policy (draft)"
+    },
+    {
+     "t": "h3",
+     "text": "3.1 Scope"
+    },
+    {
+     "t": "p",
+     "text": "This policy applies to directors, managers, senior executives and employees of the Company."
+    },
+    {
+     "t": "h3",
+     "text": "3.2 Obligations"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Each director and senior executive shall disclose in writing to the board any direct or indirect interest in any business or contract with the Company, and shall update this disclosure annually and whenever a change occurs.",
+      "A director with an interest in a matter shall not take part in the deliberation or vote on it.",
+      "A director may not take part in a business that competes with the Company without the authorisation of the general assembly, renewed annually.",
+      "Transactions with related parties (including Al-Wudaihi Trading Establishment and the lease of the warehouse from the founder) shall be on arm's-length terms and shall be approved in accordance with the Companies Law.",
+      "The finance department keeps a register of related-party transactions and reports it to the board each quarter."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "3.3 Gifts"
+    },
+    {
+     "t": "p",
+     "text": "Directors and employees shall not accept gifts or hospitality that may influence their decisions. Gifts above SAR 500 must be declared to the HR manager."
+    },
+    {
+     "t": "h1",
+     "text": "Part 4 - Audit committee charter (draft)"
+    },
+    {
+     "t": "h3",
+     "text": "4.1 Formation and composition"
+    },
+    {
+     "t": "p",
+     "text": "The audit committee is formed by a resolution of the board and consists of three members, at least one of whom is an independent director and one specialised in finance and accounting. The proposed members are:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Proposed role",
+       "Classification"
+      ],
+      [
+       "Dr. Khalid Fahad Al-Sabti",
+       "Chairman of the committee (finance and accounting specialist)",
+       "Independent director"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "Member",
+       "Non-executive director"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "Member",
+       "Executive director (CEO)"
+      ]
+     ],
+     "widths": [
+      5.5,
+      7,
+      4.5
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The CEO is proposed as a member because of his detailed knowledge of operations. [Consultant note: the Corporate Governance Regulations do not allow an executive director to be a member of the audit committee; the partners are to reconsider the third member.]"
+    },
+    {
+     "t": "h3",
+     "text": "4.2 Duties"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Reviewing the interim and annual financial statements before they are submitted to the board.",
+      "Recommending the appointment, fees and dismissal of the external auditor and reviewing its plan and independence.",
+      "Overseeing the internal control system and the internal audit function once established.",
+      "Reviewing related-party transactions and reporting to the board.",
+      "Reviewing reports of violations received through the reporting channels."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "4.3 Meetings"
+    },
+    {
+     "t": "p",
+     "text": "The committee meets at least four times a year and meets the external auditor at least once a year without management present."
+    },
+    {
+     "t": "h1",
+     "text": "Part 5 - Nomination and remuneration (to be developed)"
+    },
+    {
+     "t": "p",
+     "text": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared. Until conversion, the remuneration of managers and senior executives is set by the founder and the general manager and approved by the partners. The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed."
+    },
+    {
+     "t": "h1",
+     "text": "Part 6 - Standards and procedures for board membership (to be developed)"
+    },
+    {
+     "t": "p",
+     "text": "The partners will nominate the first board after conversion. Written criteria for board membership, nomination procedures and the assessment of independence will be developed with the nomination and remuneration charter."
+    },
+    {
+     "t": "h1",
+     "text": "Part 7 - Disclosure and insider trading (to be developed)"
+    },
+    {
+     "t": "p",
+     "text": "The Company does not currently have a disclosure policy or an insider trading policy. These will be prepared after the financial and legal advisors are appointed."
+    }
+   ]
+  },
+  {
+   "file": "05b_internal_control_framework",
+   "document_type": "governance_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Internal Control Framework and Delegation of Authority"
+    },
+    {
+     "t": "small",
+     "text": "Approved by resolution of the partners dated {{D:15/06/2025}}. Owner: Finance Manager. Next review: 2027."
+    },
+    {
+     "t": "h1",
+     "text": "1. Purpose"
+    },
+    {
+     "t": "p",
+     "text": "This document describes the main internal controls of the Company and the limits of authority for approving transactions. It was prepared after the external auditor's management letter for 2024 recommended stronger controls over inventory, purchasing and related-party balances."
+    },
+    {
+     "t": "h1",
+     "text": "2. Control environment"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The board of managers is responsible for the Company's internal controls. The general manager is responsible for operating them day to day.",
+      "Policies and procedures are documented for purchasing, sales and credit, inventory, payroll, fixed assets and treasury.",
+      "Segregation of duties is applied between ordering, receiving, recording and paying."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "3. Key controls"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Process",
+       "Main controls"
+      ],
+      [
+       "Purchasing",
+       "Three quotations above SAR 50,000; purchase orders approved in the ERP system according to the authority matrix; goods received notes matched to invoices before payment."
+      ],
+      [
+       "Sales and credit",
+       "Credit limits set by the commercial director and approved by the finance manager; monthly ageing review; customer master data changes approved by the finance manager."
+      ],
+      [
+       "Inventory",
+       "Perpetual records in the ERP; full physical count at each year-end attended by the auditor; cycle counts of raw materials monthly since 2025."
+      ],
+      [
+       "Treasury",
+       "Dual signatures on all bank payments; monthly bank reconciliations reviewed by the finance manager."
+      ],
+      [
+       "Related parties",
+       "Sales to Al-Wudaihi Trading Establishment at the distributor price list; balances reconciled quarterly."
+      ],
+      [
+       "Financial reporting",
+       "Monthly management accounts reviewed by the general manager; annual audit."
+      ]
+     ],
+     "widths": [
+      3.5,
+      13.5
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "4. Delegation of authority (extract)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Transaction",
+       "Finance Manager",
+       "General Manager",
+       "Chairman of managers"
+      ],
+      [
+       "Purchase orders (raw materials)",
+       "Up to 500,000",
+       "Up to 5,000,000",
+       "Above 5,000,000"
+      ],
+      [
+       "Capital expenditure",
+       "-",
+       "Up to 1,000,000",
+       "Above 1,000,000"
+      ],
+      [
+       "New borrowings and facilities",
+       "-",
+       "-",
+       "All (partners informed)"
+      ],
+      [
+       "Hiring of managers",
+       "-",
+       "Department managers",
+       "Senior executives"
+      ],
+      [
+       "Write-off of receivables",
+       "Up to 50,000",
+       "Up to 500,000",
+       "Above 500,000"
+      ]
+     ],
+     "widths": [
+      5.5,
+      3.8,
+      3.8,
+      3.9
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "5. Risk management"
+    },
+    {
+     "t": "p",
+     "text": "The finance manager maintains a risk register listing the main risks (raw material prices, customer concentration, foreign exchange on machinery imports, Saudization, health and safety, and financing). It is reviewed by the general manager once a year. There is no separate risk management function or committee."
+    },
+    {
+     "t": "h1",
+     "text": "6. Internal audit"
+    },
+    {
+     "t": "p",
+     "text": "The Company does not have an internal audit department or an internal auditor. The finance manager and the chief accountant carry out periodic checks of inventory and cash. The partners intend to outsource internal audit to an external firm in 2027; no firm has been engaged yet, and no reporting line to an audit committee exists because the Company has no audit committee at present."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Chairman of the Board of Managers",
+      "Ibrahim Saleh Al-Wudaihi - General Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "05c_code_of_conduct",
+   "document_type": "governance_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Code of Conduct and Business Ethics"
+    },
+    {
+     "t": "small",
+     "text": "First approved by the partners on {{D:10/01/2022}}; updated version approved by the partners on {{D:15/06/2025}} to include the managers and the future board of directors."
+    },
+    {
+     "t": "h1",
+     "text": "1. Who this code applies to"
+    },
+    {
+     "t": "p",
+     "text": "This code applies to the partners when acting for the Company, the managers, the members of the board of directors (once formed) and its committees, senior executives and all employees, whether permanent or temporary. Each of them signs an acknowledgement when joining and each year."
+    },
+    {
+     "t": "h1",
+     "text": "2. Loyalty and care"
+    },
+    {
+     "t": "p",
+     "text": "Every manager, director, executive and employee shall carry out his or her duties honestly, with loyalty and due care, act in the best interests of the Company, take the steps needed to protect its interests and help it grow, and shall never put personal interests ahead of the interests of the Company."
+    },
+    {
+     "t": "h1",
+     "text": "3. Directors represent all shareholders"
+    },
+    {
+     "t": "p",
+     "text": "A member of the board represents all shareholders of the Company, not only the shareholder or family branch that nominated or elected him or her. Directors shall act in the best interests of the Company and all its shareholders while respecting the rights of employees, customers, suppliers, lenders and other stakeholders."
+    },
+    {
+     "t": "h1",
+     "text": "4. Compliance with laws"
+    },
+    {
+     "t": "p",
+     "text": "Directors, managers and employees shall comply with all laws, regulations and instructions that apply to the Company, including labour, zakat, customs, environmental, food-contact safety and competition rules. Senior executives are responsible for promoting compliance in their departments and reporting any breach."
+    },
+    {
+     "t": "h1",
+     "text": "5. No abuse of position"
+    },
+    {
+     "t": "p",
+     "text": "No director, manager or employee may use his or her position, authority or information obtained through work to obtain any benefit for himself or herself or for a relative or any other person. Conflicts of interest must be declared as set out in the conflict of interest policy."
+    },
+    {
+     "t": "h1",
+     "text": "6. Use of company assets"
+    },
+    {
+     "t": "p",
+     "text": "Company assets, including funds, machinery, vehicles, raw materials, information systems and the Company's name, shall be used only for the Company's business and objectives and not for personal purposes. Any personal use of vehicles or equipment requires written approval from the general manager."
+    },
+    {
+     "t": "h1",
+     "text": "7. Confidential and internal information"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Access to the Company's financial results, budgets, pricing, customer data and strategic plans is limited to persons who need it for their work, according to access rights set in the ERP system and approved by the general manager.",
+      "Financial results are made available to managers and partners only after the general manager has approved them and in accordance with the reporting calendar.",
+      "No one may use internal information for personal benefit or disclose it to any person outside the Company except as needed for work under a confidentiality obligation, or as required by law.",
+      "These obligations continue after a person leaves the Company."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "8. Gifts, bribery and fair dealing"
+    },
+    {
+     "t": "p",
+     "text": "Offering or accepting bribes is strictly prohibited. Gifts and hospitality are governed by the conflict of interest policy. The Company deals fairly with customers, suppliers and competitors."
+    },
+    {
+     "t": "h1",
+     "text": "9. Workplace"
+    },
+    {
+     "t": "p",
+     "text": "The Company provides a safe workplace, treats employees with respect and prohibits harassment and discrimination."
+    },
+    {
+     "t": "h1",
+     "text": "10. Breaches"
+    },
+    {
+     "t": "p",
+     "text": "Breaches of this code may lead to disciplinary action in accordance with the Labour Law and the Company's internal work regulations. Concerns can be raised through the employee grievance and reporting procedure."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Chairman of the Board of Managers",
+      "Ibrahim Saleh Al-Wudaihi - General Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "05d_employee_grievance_procedure",
+   "document_type": "governance_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Employee Grievance and Reporting Procedure"
+    },
+    {
+     "t": "small",
+     "text": "HR procedure HR-P-07, issued by the HR and Administration department on {{D:05/03/2023}} and approved by the general manager."
+    },
+    {
+     "t": "h1",
+     "text": "1. Purpose"
+    },
+    {
+     "t": "p",
+     "text": "To give employees a clear way to raise complaints about their work and to report wrongdoing such as theft, fraud, safety violations or breaches of the code of conduct."
+    },
+    {
+     "t": "h1",
+     "text": "2. Who can use it"
+    },
+    {
+     "t": "p",
+     "text": "All employees of the Company. Customers and suppliers who wish to complain may contact the commercial department or the general manager's office."
+    },
+    {
+     "t": "h1",
+     "text": "3. How to report"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "An employee first raises the matter with his or her direct manager, verbally or in writing.",
+      "If the matter is not resolved within ten working days, or concerns the direct manager, the employee may submit a written complaint to the HR and Administration Manager using form HR-F-07.",
+      "Matters concerning fraud, theft or the conduct of a department manager may be reported directly to the general manager."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "4. Handling"
+    },
+    {
+     "t": "p",
+     "text": "The HR and Administration Manager records each complaint, acknowledges it within three working days and investigates it with the relevant department, or refers it to the general manager. The outcome is communicated to the employee in writing."
+    },
+    {
+     "t": "h1",
+     "text": "5. Confidentiality and protection"
+    },
+    {
+     "t": "p",
+     "text": "Complaints are kept confidential as far as possible and are shared only with persons involved in the investigation. No employee will be dismissed, demoted or otherwise penalised for raising a concern in good faith. Anonymous complaints are not accepted because they cannot be investigated."
+    },
+    {
+     "t": "h1",
+     "text": "6. Records"
+    },
+    {
+     "t": "p",
+     "text": "HR keeps a log of complaints and outcomes and gives the general manager a summary every six months. In 2025, 14 complaints were logged (11 about working conditions, 2 about overtime calculations and 1 about a missing stock item, which was investigated by the finance manager)."
+    },
+    {
+     "t": "small",
+     "text": "Note: the procedure does not currently provide a dedicated telephone line or e-mail address, or reporting to an independent director or committee; the governance consultant has recommended updating it after the audit committee is formed."
+    }
+   ]
+  },
+  {
+   "file": "06_partners_resolutions",
+   "document_type": "corporate_approvals",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Partners' Resolutions"
+    },
+    {
+     "t": "center",
+     "text": "Extracts of resolutions of the partners, 2024 - 2026"
+    },
+    {
+     "t": "small",
+     "text": "Compiled by the General Manager's office on {{D:02/11/2026}}. The Company has not yet held any board of directors meeting because it remains a limited liability company."
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 1/2024"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:12/03/2024}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "p",
+     "text": "The partners resolved unanimously:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To amend and restate the articles of association of the Company to conform with the new Companies Law, in the form attached, including the formation of a board of managers of two managers.",
+      "To appoint Saleh Ibrahim Al-Wudaihi as chairman of the board of managers and Ibrahim Saleh Al-Wudaihi as manager and general manager.",
+      "To authorise the general manager to complete the registration of the amended articles with the Ministry of Commerce."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 2/2024"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:14/08/2024}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To appoint Al-Mutlaq, Basri &amp; Partners - Certified Public Accountants as the Company's external auditor for the financial year ending 31 December 2024 for a fee of SAR 185,000.",
+      "To note that the Company's financial statements for 2023 and earlier years were prepared by the accounting department and were not audited, and to instruct the general manager to ensure that the Company's financial statements are audited every year from 2024."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 1/2025"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:28/04/2025}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To approve the audited financial statements for the year ended 31 December 2024 and the auditor's report, noting the qualification relating to opening inventories.",
+      "To distribute dividends of SAR 7,000,000 to the partners in proportion to their shares, payable in May 2025.",
+      "To re-appoint Al-Mutlaq, Basri &amp; Partners - Certified Public Accountants as external auditor for 2025 for a fee of SAR 195,000.",
+      "To approve the appointment of Majed Turki Al-Harbi as finance manager effective {{D:02/03/2025}}."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 2/2025"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:15/06/2025}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To approve the Internal Control Framework and Delegation of Authority.",
+      "To approve the updated Code of Conduct and Business Ethics."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 1/2026"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:22/04/2026}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To approve the audited financial statements for the year ended 31 December 2025 and the auditor's report.",
+      "To retain the profits for 2025 in the Company to finance the expansion of the paper container line; no dividend was declared.",
+      "To re-appoint Al-Mutlaq, Basri &amp; Partners - Certified Public Accountants as external auditor for 2026 for a fee of SAR 205,000."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 2/2026"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:09/09/2026}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "p",
+     "text": "<b>Subject: Study of an initial public offering</b>"
+    },
+    {
+     "t": "p",
+     "text": "The founder presented the family's wish to list the Company on the Main Market of the Saudi Exchange in the coming years to support growth and the long-term continuity of the business. After discussion, the partners resolved unanimously:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "To approve, in principle, the intention to offer part of the Company's shares to the public and list them on the Main Market, subject to the conversion of the Company into a joint stock company and to the approvals of the competent authorities. This resolution is a statement of intention only; the conversion, the capital structure and the offering will be submitted to the partners for formal decision after the advisors are appointed.",
+      "To instruct the general manager to obtain proposals from licensed financial advisors and legal advisors and present them to the partners by the end of the first quarter of 2027.",
+      "To instruct the governance consultant to prepare draft bylaws for a joint stock company and an internal governance guide.",
+      "To adopt the following indicative timetable: appointment of advisors in the first quarter of 2027; partners' resolution on conversion in the second quarter of 2027; submission of the application to the Capital Market Authority in the second quarter of 2027; expected approval of the application by the Authority by {{D:30/09/2027}}; listing in the fourth quarter of 2027.",
+      "To appoint Ibrahim Saleh Al-Wudaihi, the general manager, as the Company's representative and coordinator before the Capital Market Authority, the Saudi Exchange and advisors in all matters relating to the proposed offering. A second representative will be named after the board of directors is formed."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 3/2026"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:09/09/2026}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "p",
+     "text": "<b>Subject: Employee share plan (approval in principle)</b>"
+    },
+    {
+     "t": "p",
+     "text": "The partners discussed rewarding the people who contributed to the Company's growth. They resolved unanimously to approve in principle an employee share plan on the following basis, with the detailed terms to be prepared later with the advisors:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Size: up to 200,000 shares, being 5% of the Company's paid-up capital of 4,000,000 shares, to be issued or allocated after conversion into a joint stock company. The total number of shares under the plan shall not exceed 5% of the paid-up capital at any time.",
+      "Eligible participants: selected senior executives and key employees of the Company; members of the future board of directors; and long-serving managers and staff of Al-Wudaihi Trading Establishment, the founder's establishment that distributes the Company's products, in recognition of their role in building the Company's sales.",
+      "Allocation: individual grants to be approved by the partners (and after conversion by the board) on the recommendation of the general manager.",
+      "Terms still to be decided: vesting period, exercise or purchase price, treatment of leavers, whether shares are held by a custodian or the Company, and the accounting treatment."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Partners' Resolution No. 4/2026"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:20/10/2026}}<br/>Place: the Company's head office in Dammam"
+    },
+    {
+     "t": "p",
+     "text": "Present: all partners - Saleh Ibrahim Al-Wudaihi (40%), Ibrahim Saleh Al-Wudaihi (20%), Faisal Saleh Al-Wudaihi (15%), Hessa Abdullah Al-Rumaih (15%) and Nouf Saleh Al-Wudaihi (10%), representing 100% of the capital. The meeting was chaired by Saleh Ibrahim Al-Wudaihi."
+    },
+    {
+     "t": "p",
+     "text": "<b>Subject: Draft governance documents and bylaws</b>"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The partners reviewed the draft Internal Governance Guide (version 1.0) and resolved to use it as a working basis for the Company's governance, to be completed and adopted by the board of directors after conversion.",
+      "The partners discussed rough draft v0.3 of the bylaws of the joint stock company. The founder asked to keep the right of first refusal and the restrictions on transfers to non-family shareholders. The partners did not approve the draft and asked the consultant to revise it after the legal advisor is appointed.",
+      "The partners noted the consultant's comments on the board composition (number of independent directors and the chairman's executive role) and on the audit committee membership, and decided to revisit them when the advisors are appointed."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Saleh Ibrahim Al-Wudaihi - Partner",
+      "Ibrahim Saleh Al-Wudaihi - Partner",
+      "Faisal Saleh Al-Wudaihi - Partner",
+      "Hessa Abdullah Al-Rumaih - Partner",
+      "Nouf Saleh Al-Wudaihi - Partner"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "07_register_of_partners",
+   "document_type": "ownership_records",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Register of Partners and Ownership Structure"
+    },
+    {
+     "t": "small",
+     "text": "Extract from the register of partners kept at the head office, as at {{D:01/11/2026}}."
+    },
+    {
+     "t": "h1",
+     "text": "1. Register of partners"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Partner",
+       "ID (placeholder)",
+       "Shares",
+       "Value (SAR)",
+       "%",
+       "Date of entry"
+      ],
+      [
+       "Saleh Ibrahim Al-Wudaihi",
+       "1000000101",
+       "1,600,000",
+       "16,000,000",
+       "40",
+       "{{D:18/05/2009}}"
+      ],
+      [
+       "Ibrahim Saleh Al-Wudaihi",
+       "1000000103",
+       "800,000",
+       "8,000,000",
+       "20",
+       "{{D:22/01/2014}}"
+      ],
+      [
+       "Faisal Saleh Al-Wudaihi",
+       "1000000104",
+       "600,000",
+       "6,000,000",
+       "15",
+       "{{D:22/01/2014}}"
+      ],
+      [
+       "Hessa Abdullah Al-Rumaih",
+       "1000000102",
+       "600,000",
+       "6,000,000",
+       "15",
+       "{{D:18/05/2009}}"
+      ],
+      [
+       "Nouf Saleh Al-Wudaihi",
+       "1000000105",
+       "400,000",
+       "4,000,000",
+       "10",
+       "{{D:07/10/2019}}"
+      ],
+      [
+       "Total",
+       "",
+       "4,000,000",
+       "40,000,000",
+       "100",
+       ""
+      ]
+     ],
+     "widths": [
+      4.4,
+      2.5,
+      2.4,
+      2.7,
+      1.2,
+      3.8
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6
+     ]
+    },
+    {
+     "t": "small",
+     "text": "Identification numbers are placeholders and are not real civil registry numbers."
+    },
+    {
+     "t": "h1",
+     "text": "2. Capital history"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Date",
+       "Event",
+       "Capital after (SAR)"
+      ],
+      [
+       "{{D:18/05/2009}}",
+       "Incorporation by Saleh Ibrahim Al-Wudaihi (80%) and Hessa Abdullah Al-Rumaih (20%)",
+       "10,000,000"
+      ],
+      [
+       "{{D:22/01/2014}}",
+       "Increase in cash by the partners; Ibrahim Saleh Al-Wudaihi and Faisal Saleh Al-Wudaihi admitted as partners",
+       "25,000,000"
+      ],
+      [
+       "{{D:07/10/2019}}",
+       "Increase by capitalisation of SAR 15,000,000 of retained earnings; transfer of shares from Saleh Ibrahim Al-Wudaihi to Nouf Saleh Al-Wudaihi; current percentages reached",
+       "40,000,000"
+      ]
+     ],
+     "widths": [
+      3.5,
+      9.5,
+      4
+     ],
+     "numeric_from": 2
+    },
+    {
+     "t": "h1",
+     "text": "3. Nature of ownership"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "All shares are held directly by the registered partners for their own account. There are no nominee arrangements, trusts or holding companies.",
+      "No shares are pledged. Transfers are subject to the partners' right of first refusal under Article 7 of the articles of association.",
+      "The partners are all members of one family (see the list of relatives in the board information pack). There is no written shareholders' agreement."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "4. Notification of changes and post-listing matters"
+    },
+    {
+     "t": "p",
+     "text": "Changes in the register of partners are recorded by the general manager's office after the partners' resolution and the amendment of the articles of association with the Ministry of Commerce. The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing. The partners have not given any lock-up undertakings. These matters will be considered with the financial advisor."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Ibrahim Saleh Al-Wudaihi - General Manager"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "08_company_structure_presentation",
+   "document_type": "filing_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Company Structure"
+    },
+    {
+     "t": "center",
+     "text": "Short presentation of the Company's ownership and organisational structure"
+    },
+    {
+     "t": "small",
+     "text": "Prepared by the General Manager's office, {{D:02/11/2026}}."
+    },
+    {
+     "t": "h1",
+     "text": "1. Ownership"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Level",
+       "Entity",
+       "Notes"
+      ],
+      [
+       "Shareholders",
+       "Saleh Ibrahim Al-Wudaihi 40% | Ibrahim Saleh Al-Wudaihi 20% | Faisal Saleh Al-Wudaihi 15% | Hessa Abdullah Al-Rumaih 15% | Nouf Saleh Al-Wudaihi 10%",
+       "Individuals, one family, direct holdings"
+      ],
+      [
+       "Company",
+       "Rafeef Al-Sharq Packaging Industries Company (LLC, unified no. 7099990518, capital SAR 40,000,000)",
+       "Operating company; no holding company above it"
+      ],
+      [
+       "Branches",
+       "Riyadh sales branch; Jeddah sales branch",
+       "Registered under the main unified number; sales and warehousing only"
+      ],
+      [
+       "Subsidiaries",
+       "None",
+       "The Company has no subsidiaries or associates"
+      ]
+     ],
+     "widths": [
+      3,
+      9,
+      5
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "2. Operations"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Plant in the Second Industrial City, Dammam, on leased industrial land: 6 extrusion lines, 4 printing lines, 3 lamination lines, thermoforming and injection moulding for rigid containers, and a paper cup and container line (expanded in 2025).",
+      "Around 640 employees, of whom about 31% are Saudi nationals.",
+      "Main customers: dairy, bakery, snacks and quick-service restaurant companies in the Kingdom and the GCC. The largest customer represented about 12% of 2025 revenue."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "3. Related businesses outside the Company"
+    },
+    {
+     "t": "p",
+     "text": "Al-Wudaihi Trading Establishment is a sole proprietorship owned by Saleh Ibrahim Al-Wudaihi. It is not owned by the Company and is not a subsidiary. It distributes the Company's products to small customers in the Eastern Province (2025 sales by the Company to it: SAR 9,800,000). The founder also owns the warehouse leased to the Company."
+    },
+    {
+     "t": "h1",
+     "text": "4. Restructuring"
+    },
+    {
+     "t": "p",
+     "text": "The Company has not disposed of or acquired any business, company or significant asset in the last three financial years and no such transaction is planned before the offering. The only planned change is the conversion of the Company from a limited liability company into a joint stock company."
+    }
+   ]
+  }
+ ]
+}
