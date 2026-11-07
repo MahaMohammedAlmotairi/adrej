@@ -67,7 +67,7 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v10`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v11`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.

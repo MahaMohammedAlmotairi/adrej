@@ -206,6 +206,7 @@ def evaluate_requirement(
                               "element_recheck", RECHECK_SCHEMA)
         tokens = [tokens[0] + i, tokens[1] + c, tokens[2] + o]
         found = {_clean_id(a["id"]): a for a in data["elements"] if a["found"]}
+        flipped = 0
         for r in to_recheck:
             a = found.get(r.id)
             if a is None:
@@ -215,6 +216,9 @@ def evaluate_requirement(
                 r.verdict, r.changed_by = "covered", "re-check"
                 r.page, r.quote, r.quote_verified = page, a["quote"], True
                 r.note = f"Re-check found it: {a['note']}"
+                flipped += 1
+        notes.append(f"Re-check: {len(to_recheck)} element(s) searched again, {len(found)} reported found, "
+                     f"{flipped} accepted with a verified quote.")
 
     status = derive_status([r.verdict for r in results if r.verdict != "not_applicable"])
     first = next((r for r in results if r.quote_verified), None)
