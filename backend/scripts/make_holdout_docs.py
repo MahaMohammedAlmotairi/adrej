@@ -8,13 +8,18 @@ the Munjid documents; it does not change any wording, except that every {{D:dd/m
 
 Every page carries a "synthetic test document" footer, and the CR carries no logo, seal or QR code.
 
-Output (backend/data/tests/holdout/):
+Arabic companies (company.language = "ar") are laid out as right-to-left HTML and printed to PDF by Chromium, since
+reportlab cannot shape Arabic; their text is extracted from the PDF exactly as for an uploaded Arabic file.
+
+Output (backend/data/tests/<name>/, default name "holdout"):
   NN_<name>.pdf            one PDF per document
   Holdout_data_room.pdf    all documents in one PDF, for scripts.evaluate_test_set
   index.json               page range and document type of every document inside the data room
 
-Run from backend/:  python -m scripts.make_holdout_docs
+Run from backend/:  python -m scripts.make_holdout_docs [--name holdout2]
 """
+import argparse
+import html
 import json
 import re
 from pathlib import Path
@@ -28,8 +33,10 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-OUT = Path(__file__).resolve().parents[1] / "data" / "tests" / "holdout"
+TESTS = Path(__file__).resolve().parents[1] / "data" / "tests"
+OUT = TESTS / "holdout"
 CONTENT = OUT / "content.json"
+LANG = "en"
 DOC_TYPES = {"commercial_registration", "articles_of_association", "financial_statements", "governance_documents",
              "disclosure_and_insider_policies", "board_information", "ownership_records", "corporate_approvals",
              "filing_documents"}
@@ -55,6 +62,8 @@ DATE = re.compile(r"\{\{D:(\d{2})/(\d{2})/(\d{4})\}\}")
 def hijri(match: re.Match) -> str:
     d, m, y = (int(x) for x in match.groups())
     h = Gregorian(y, m, d).to_hijri()
+    if LANG == "ar":
+        return f"{d:02d}/{m:02d}/{y}م (الموافق {h.day:02d}/{h.month:02d}/{h.year}هـ)"
     return f"{d:02d}/{m:02d}/{y}G (corresponding to {h.day:02d}/{h.month:02d}/{h.year}H)"
 
 
@@ -107,11 +116,93 @@ def flowables(document, company):
     return out
 
 
+HTML_CSS = """
+@page { size: A4; margin: 1.8cm 2cm 2cm 2cm; }
+body { font-family: "DejaVu Sans", sans-serif; font-size: 9.6pt; line-height: 1.55; color: #000; }
+h1.title { font-size: 16pt; color: #1F3864; text-align: center; margin: 4pt 0 10pt; }
+h1 { font-size: 13.5pt; color: #1F3864; margin: 10pt 0 6pt; }
+h2 { font-size: 11.5pt; color: #1F3864; margin: 9pt 0 3pt; }
+h3 { font-size: 10.5pt; margin: 7pt 0 2pt; }
+p { margin: 0 0 5pt; } p.center { text-align: center; } p.small { font-size: 8.4pt; margin: 0; }
+ul { margin: 0 0 5pt; padding-inline-start: 16pt; }
+table { border-collapse: collapse; margin: 2pt 0 7pt; font-size: 8.4pt; }
+td, th { border: 0.4pt solid #A6A6A6; padding: 2pt 4pt; vertical-align: top; text-align: start; }
+th { background: #D9E1F2; } td.num { text-align: left; direction: ltr; } tr.bold td { font-weight: bold; }
+.lh { font-size: 11pt; font-weight: bold; margin: 0; } .lh2 { font-size: 8.4pt; color: #595959; margin: 0; }
+.sig { margin-top: 10pt; } .pb { break-after: page; }
+"""
+
+
+def html_document(document, company, lang):
+    def t(value):  # text() escapes '&' for reportlab's mini-markup, which is valid HTML too
+        return text(value)
+    out = []
+    if document.get("letterhead"):
+        out += [f'<p class="lh">{t(company["name"])}</p>', *[f'<p class="lh2">{t(x)}</p>' for x in company["letterhead"]],
+                '<div style="height:12pt"></div>']
+    for b in document["blocks"]:
+        k = b["t"]
+        if k == "title":
+            out.append(f'<h1 class="title">{t(b["text"])}</h1>')
+        elif k in ("h1", "h2", "h3"):
+            out.append(f"<{k}>{t(b['text'])}</{k}>")
+        elif k in ("p", "small", "center"):
+            out.append(f'<p class="{k}">{t(b["text"])}</p>')
+        elif k == "bullets":
+            out.append("<ul>" + "".join(f"<li>{t(i)}</li>" for i in b["items"]) + "</ul>")
+        elif k == "table":
+            assert sum(b["widths"]) <= 17.01, ("table wider than the page", b["widths"])
+            nf, bold = b.get("numeric_from"), set(b.get("bold_rows", []))
+            rows = []
+            for i, row in enumerate(b["rows"]):
+                assert len(row) == len(b["widths"]), ("row length differs from widths", row)
+                tag = "th" if i == 0 else "td"
+                cells = "".join(f'<{tag} style="width:{w}cm"{" class=num" if nf is not None and j >= nf and i else ""}>'
+                                f"{t(c)}</{tag}>" for j, (c, w) in enumerate(zip(row, b["widths"])))
+                rows.append(f'<tr{" class=bold" if i in bold else ""}>{cells}</tr>')
+            out.append("<table>" + "".join(rows) + "</table>")
+        elif k == "pagebreak":
+            out.append('<div class="pb"></div>')
+        elif k == "signatures":
+            out.append('<div class="sig">' + "".join(f"<p>{t(x)}</p>" for x in b["lines"]) + "</div>")
+        else:
+            raise ValueError(f"unknown block type {k!r} in {document['file']}")
+    direction = "rtl" if lang == "ar" else "ltr"
+    return (f'<!doctype html><html lang="{lang}" dir="{direction}"><head><meta charset="utf-8">'
+            f"<style>{HTML_CSS}</style></head><body>{''.join(out)}</body></html>")
+
+
+def render_html(documents, company, lang, footer_text):
+    from playwright.sync_api import sync_playwright
+    footer = (f'<div style="font-size:7px;color:#8C8C8C;width:100%;padding:0 2cm;display:flex;'
+              f'justify-content:space-between;font-family:DejaVu Sans" dir="{"rtl" if lang == "ar" else "ltr"}">'
+              f'<span>{html.escape(footer_text)}</span><span class="pageNumber"></span></div>')
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        for document in documents:
+            page.set_content(html_document(document, company, lang))
+            page.pdf(path=str(OUT / f"{document['file']}.pdf"), format="A4", display_header_footer=True,
+                     header_template="<span></span>", footer_template=footer,
+                     margin={"top": "1.8cm", "bottom": "2cm", "left": "2cm", "right": "2cm"})
+        browser.close()
+
+
 def main():
+    global OUT, CONTENT, LANG
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--name", default="holdout", help="folder under data/tests holding content.json")
+    OUT = TESTS / parser.parse_args().name
+    CONTENT = OUT / "content.json"
     content = json.loads(CONTENT.read_text(encoding="utf-8"))
     company = content["company"]
-    footer_text = (f"Synthetic test document - {company['name']} is a fictional company created to test Adrej. "
-                   "Not a real record.")
+    LANG = company.get("language", "en")
+    if LANG == "ar":
+        footer_text = (f"وثيقة اختبار مصطنعة - {company['name']} شركة وهمية أُنشئت لاختبار نظام أدرج، "
+                       "وليست سجلاً حقيقياً.")
+    else:
+        footer_text = (f"Synthetic test document - {company['name']} is a fictional company created to test Adrej. "
+                       "Not a real record.")
 
     def footer(canvas, doc):
         canvas.saveState()
@@ -123,11 +214,15 @@ def main():
 
     for old in OUT.glob("*.pdf"):
         old.unlink()
-    room, index = pymupdf.open(), []
     for document in content["documents"]:
         assert document["document_type"] in DOC_TYPES, document["document_type"]
+    if LANG == "ar":
+        render_html(content["documents"], company, LANG, footer_text)
+    room, index = pymupdf.open(), []
+    for document in content["documents"]:
         path = OUT / f"{document['file']}.pdf"
-        SimpleDocTemplate(str(path), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm,
+        if LANG != "ar":
+            SimpleDocTemplate(str(path), pagesize=A4, leftMargin=2 * cm, rightMargin=2 * cm, topMargin=1.8 * cm,
                           bottomMargin=2 * cm, title=document["file"].split("_", 1)[1].replace("_", " "),
                           author="Adrej synthetic test data").build(flowables(document, company),
                                                                     onFirstPage=footer, onLaterPages=footer)

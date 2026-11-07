@@ -12,8 +12,13 @@ verdicts by the same code the evaluator uses.
 Run this test ONCE with the frozen prompt. If the prompt is changed after seeing the result, this set becomes
 development data and a new hold-out is needed.
 
-Run from backend/ after make_holdout_docs:  python -m scripts.make_holdout_test_set
+A checklist row whose evidence type has no document at all is not a test case: the backend gives it Insufficient
+Evidence without calling the model. Such rows are listed under "removed".
+
+Run from backend/ after make_holdout_docs:  python -m scripts.make_holdout_test_set [--name holdout2]
+(writes data/tests/<name>_test_set.json)
 """
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -26,16 +31,23 @@ from scripts.make_munjid_test_set import HINT  # the same checking hints as in t
 
 BACKEND = Path(__file__).resolve().parents[1]
 CHECKLIST = BACKEND / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
-ROOM = BACKEND / "data" / "tests" / "holdout"
-OUT = BACKEND / "data" / "tests" / "holdout_test_set.json"
-# Profile answers for the applies_if conditions, as the company's own documents state them.
-PROFILE = {"has_employee_share_plan": True, "has_material_restructuring": False}
+TESTS = BACKEND / "data" / "tests"
+# Barqan's profile answers for the applies_if conditions, as its documents state them. Later companies carry
+# their own in content.json (company.profile).
+BARQAN_PROFILE = {"has_employee_share_plan": True, "has_material_restructuring": False}
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--name", default="holdout")
+    name = parser.parse_args().name
+    ROOM, OUT = TESTS / name, TESTS / f"{name}_test_set.json"
     index = json.loads((ROOM / "index.json").read_text())
     key = json.loads((ROOM / "element_key.json").read_text(encoding="utf-8"))
-    company = json.loads((ROOM / "content.json").read_text(encoding="utf-8"))["company"]["name"]
+    company_info = json.loads((ROOM / "content.json").read_text(encoding="utf-8"))["company"]
+    company = company_info["name"]
+    PROFILE = company_info.get("profile") or BARQAN_PROFILE
+    removed = {}
     ws = openpyxl.load_workbook(CHECKLIST, read_only=True)["Readiness Checklist"]
     rows = ws.iter_rows(values_only=True)
     head = list(next(rows))
@@ -47,10 +59,12 @@ def main():
         cid, cond = r[ix["Checklist ID"]], r[ix["applies_if"]]
         if cond and not PROFILE[cond]:
             continue
-        tid = f"H{len(cases) + 1:02d}"
         dtype = r[ix["evidence_document"]]
         fed = [n for d in index if d["document_type"] == dtype for n in range(d["first_page"], d["last_page"] + 1)]
-        assert fed, (tid, cid, "no document of type", dtype)
+        if not fed:
+            removed[cid] = f"no {dtype} document: Insufficient Evidence by code, the model is not called"
+            continue
+        tid = f"H{len(cases) + 1:02d}"
         judged = [e.id for e in split_elements(cid, r[ix["regulation_text"]]) if e.role == "element"]
         assert key["checklist_ids"][tid] == cid, (tid, "key was made for", key["checklist_ids"][tid], "not", cid)
         expected = {e: v["accept"] for e, v in key["cases"][tid].items()}
@@ -66,9 +80,9 @@ def main():
                      "blind. One case per MODEL row, all pages of the evidence type. Run once with the frozen prompt."),
             "checklist_version": "v8",
             "statuses": ["Met", "Partially Met", "Not Met", "Insufficient Evidence"],
-            "cases": cases, "removed": {}}
+            "cases": cases, "removed": removed}
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(len(cases), "cases", dict(Counter(c["expected_status"] for c in cases)))
+    print(len(cases), "cases", dict(Counter(c["expected_status"] for c in cases)), "| removed:", removed)
     for c in cases:
         print(f"  {c['test_id']} {c['checklist_id']:8} {c['expected_status']:22} {len(c['pages_fed'])} pages")
 
