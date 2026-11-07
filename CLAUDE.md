@@ -89,6 +89,30 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - On upload, the user selects the document type from a dropdown using the evidence_document values (excluding "none").
 - Automatic document classification by AI is listed as Future Work.
 
+## Evaluation workflow for the AI module (always follow)
+
+Based on DeepLearning.AI, "Building Systems with the ChatGPT API", Evaluation part I (Andrew Ng).
+Adrej is high-stakes (a wrong result misleads a company about its IPO readiness), so all five steps are required.
+
+1. Tune the prompt on a handful of examples. (Done: early cases.)
+2. Add tricky examples as they show up (wrong pages, conflicting documents, partial policies).
+   Each one gets a known answer decided from the regulation text, never from what the model said.
+3. Measure with `scripts/evaluate_test_set.py` and rerun the WHOLE set after every prompt change
+   (regression testing). Bump `PROMPT_VERSION` on every change. Read the metrics in this order:
+   missed gaps (must be 0), status accuracy (majority of 3 runs), invented gaps, stability.
+4. Development set: `data/tests/munjid_test_set.json` (synthetic Munjid). Tuning on it is allowed.
+   Missing so far: a full-company run over all 34 scored items (not hand-picked cases).
+5. Hold-out test set: a second company whose files and answer key are made without looking at the
+   prompt, labelled blind, and run ONCE with the frozen prompt. No prompt change after seeing its result;
+   if the prompt changes anyway, that set becomes development data and a new hold-out is needed.
+   The hold-out result is the number reported in the graduation report.
+
+Rules:
+- Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
+- One change at a time, each tied to an error class confirmed against the regulation (not to one case).
+- When the model and the answer key disagree, judge it against the regulation text (independent reviewers);
+  fix the key when the key is wrong, never the prompt to match one case.
+
 ## Next step
 
 - Plan the technical architecture (backend, frontend, database, LLM integration, folder structure) before writing any code.
