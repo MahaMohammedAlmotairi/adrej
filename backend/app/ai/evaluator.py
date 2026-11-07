@@ -80,8 +80,17 @@ def normalize(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
+def _parts(quote: str) -> list[str]:
+    """A quote split into passages: on line breaks and between sentences."""
+    parts = re.split(r"\n+|(?<=[.;:])\s+(?=[A-Z0-9(])", quote)
+    return [normalize(p) for p in parts if normalize(p)]
+
+
 def find_quote(quote: str, pages: list[tuple[int, str]], claimed_page: int | None) -> int | None:
-    """Return the page number that contains the quote, checking the claimed page first."""
+    """Return the page number that contains the quote, checking the claimed page first.
+
+    The whole quote must be on one page. A quote that joins two passages of the same page is accepted only when
+    every passage is found on that page and each is long enough to prove something (15 characters or more)."""
     needle = normalize(quote)
     if len(needle) < 15:  # too short to prove anything
         return None
@@ -89,6 +98,12 @@ def find_quote(quote: str, pages: list[tuple[int, str]], claimed_page: int | Non
     for number, text in ordered:
         if needle in normalize(text):
             return number
+    parts = _parts(quote)
+    if len(parts) > 1 and all(len(p) >= 15 for p in parts):
+        for number, text in ordered:
+            page = normalize(text)
+            if all(p in page for p in parts):
+                return number
     return None
 
 

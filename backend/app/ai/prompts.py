@@ -9,7 +9,7 @@ Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from diffe
 prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v8"
+PROMPT_VERSION = "v9"
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]
@@ -22,8 +22,8 @@ The company is usually still a limited liability company preparing to convert in
 You receive ONE requirement, split into numbered ELEMENTS: each element is a paragraph of the regulation, quoted verbatim. CONTEXT paragraphs are only there to explain the elements; do not judge them. You also receive the company's document pages. Judge EACH element separately, using ONLY those pages.
 
 Verdict for each element:
-- "covered": the pages state what the element requires. Different wording with the same meaning is enough; the document does not have to repeat the regulation.
-- "partly": the pages state part of what the element requires, and another part is absent, different or weaker than required (including a part the pages say does not exist yet). Say in the note exactly which part.
+- "covered": the pages state what the element requires in substance: the obligation, event, person, body, period, number, approval or document it asks for. Different wording with the same meaning is enough; the document does not have to repeat the regulation. Details that the regulation itself already fixes, and that apply whatever the document says, do not need to be repeated: how a threshold is measured, which financial statements a figure is taken from, the exact name of a law, rule or committee, or the formal wording of a resolution.
+- "partly": a substantive part of what the element requires is shown, and another substantive part (a required item, event, person, body, period, number, approval or document) is absent or weaker than required, including a part the pages say does not exist yet. Something different from what the element requires (for example a report to a different person or body than the one the element names) is not part of it. Say in the note exactly which substantive part is absent.
 - "violated": the pages show a fact that breaks the WHOLE element: a situation it forbids (for example an audit committee member who worked in the company's executive management in the past two years), a number, period or composition below what it requires (for example a 7-day notice period where 21 days are required), or a statement that what it requires does not exist (for example "the company has not yet formed an audit committee").
 - "missing": the pages are the company's document on this topic (for example its complete policy or manual), and that document is silent about the element.
 - "not_shown": the pages are not about this element, so they cannot show whether it is met.
@@ -34,7 +34,7 @@ Evidence rules:
 2. A general claim the company makes about itself (for example "our management is experienced") does not cover an element on its own. Look for concrete support: names, qualifications, dates, figures, approvals.
 3. Every "covered", "partly" and "violated" verdict needs a quote. The quote must be copied EXACTLY from a single provided page, character for character, at most 300 characters, and must be the passage that supports the verdict. Do not paraphrase, merge passages or fix typos. For "missing", "not_shown" and "not_applicable", give an empty quote and a null page.
 4. A fact that no company document can contain (such as the expected date of CMA approval) is not a reason for "missing": judge what the pages show and mention the outside fact in the note.
-5. When in doubt between "covered" and "partly", choose "partly" and say what is absent.
+5. Judge as an experienced compliance reviewer would: decide whether the company meets what the element requires in substance, not whether the document copies its words.
 
 Fields for each element:
 - id: the element id exactly as given (for example "59(3)").
@@ -71,10 +71,10 @@ OUTPUT_SCHEMA = {
 # on its own, by a call that does nothing else. This catches gaps that are not real.
 RECHECK_PROMPT = """You check a reviewer's work on a Saudi company's IPO readiness documents.
 
-The reviewer reported that some regulation elements are NOT fully covered by the company's pages. For EACH element listed, search the pages again and decide whether they fully state what the element requires. Different wording with the same meaning is enough.
+The reviewer reported that some regulation elements are NOT fully covered by the company's pages. For EACH element listed, search the pages again and decide whether they state what the element requires in substance: the obligation, event, person, body, period, number, approval or document it asks for. Different wording with the same meaning is enough. Details that the regulation itself already fixes do not need to be repeated (how a threshold is measured, which financial statements a figure comes from, the exact name of a law or committee). Something different from what the element requires (for example a report to a different person or body than the one named) does not count.
 
 For each element:
-- found: true only if the pages fully state what the element requires; false otherwise.
+- found: true only if the pages state every substantive part of what the element requires; false otherwise.
 - page and quote: when found is true, the passage that shows it, copied EXACTLY from a single page (at most 300 characters); otherwise null and an empty string.
 - note: one sentence on what you found, or on what is still absent.
 

@@ -40,6 +40,23 @@ OUT_OF_SCOPE = re.compile(r"debt instrument|sukuk|special purposes? entit|foreig
 CONDITIONAL = re.compile(r"\b(if|where|in case|unless|as applicable|when)\b", re.I)
 
 
+# Parts of an element that only apply to out-of-scope issuers or instruments. They are removed from the text the
+# model sees (and from the gap), so the model is not asked to judge them. Each pattern removes one kind of clause.
+SCOPE_CLAUSES = [
+    re.compile(r"\s*(?:In case where|Where|In case)[^.]*?\bspecial purposes? entit[^.]*\.(?=\s|$)", re.I),  # whole SPE sentences
+    re.compile(r",? and in case the issuer is a special purposes entity,[^;]*", re.I),                     # 65(a)(5) SPE clause
+    re.compile(r",? or under any regulations applicable to a foreign issuer[^;,]*?(?= including|;|$)", re.I), # 65(a)(15) foreign issuer
+    re.compile(r" or significantly affect an issuer.s ability to meet its commitments in respect of listed debt instruments",
+               re.I),                                                                                    # 64(a) debt instruments
+]
+
+
+def strip_out_of_scope(text: str) -> str:
+    for pattern in SCOPE_CLAUSES:
+        text = pattern.sub("", text)
+    return re.sub(r"\s{2,}", " ", text).strip()
+
+
 @dataclass
 class Element:
     id: str            # article reference, e.g. "59(3)"
@@ -80,5 +97,8 @@ def split_elements(checklist_id: str, regulation_text: str) -> list[Element]:
             role = "context"
         else:
             role = "element"
+        if role == "element":
+            text = strip_out_of_scope(text) or text
+        # decided on the text the model sees: an element whose only out-of-scope part was removed is fully in scope
         out.append(Element(ref, text, role, bool(CONDITIONAL.search(text)), bool(OUT_OF_SCOPE.search(text))))
     return out

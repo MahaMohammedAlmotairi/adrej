@@ -4,16 +4,19 @@ This module judges **one requirement against the pages of one uploaded document*
 The backend calls it once per requirement, stores the result, and computes the score itself.
 The model never computes the score.
 
-## How it works (prompt v8)
+## How it works (prompt v8 and later)
 
 The model does **not** choose the status and does **not** write the gap.
 
 1. `app/ai/elements.py` splits the row's `regulation_text` (verbatim CMA paragraphs) into **elements**: one per
    paragraph. A paragraph that only introduces a list is shown as context. The few exceptions are listed in that
    file with their reasons.
+   Clauses that only apply to out-of-scope issuers or instruments (special purposes entities, foreign issuers,
+   debt instruments) are removed from the element text by fixed patterns in that file.
 2. The model gives each element a verdict (`covered`, `partly`, `violated`, `missing`, `not_shown`,
    `not_applicable`) with a verbatim quote.
 3. The code checks every quote word for word in the pages. A verdict whose quote is not found becomes `not_shown`.
+   A quote that joins passages of one page is accepted only if every passage (15+ characters) is on that page.
 4. `not_applicable` is accepted only when the element's own text allows it: instruments outside the scope (debt
    instruments, convertible debt, sukuk, special purposes entities, foreign issuers) or a condition. For policy rows
    (POL-*) only the scope words count, because a policy must cover events even if they have not happened.
@@ -61,7 +64,7 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v8`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v9`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.

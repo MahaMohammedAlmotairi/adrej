@@ -97,3 +97,18 @@ def test_reformatted_ids_still_match():
                                       el(" 16 (3) ", "covered", "Omar Abdulaziz Al-Harbi is independent.", 10)]})
     r = evaluate_requirement(client, "CG-01", "t", split_elements("CG-01", TWO), "board_information", PAGES)
     assert r.status == "Met" and len(client.calls) == 1
+
+
+def test_quote_joining_two_passages_of_one_page():
+    from app.ai.evaluator import find_quote
+    pages = [(5, "Since 2012 the Company has made furniture in Riyadh. It has 23 showrooms. There has been no change in the principal activity.")]
+    assert find_quote("Since 2012 the Company has made furniture in Riyadh. There has been no change in the principal activity.", pages, 5) == 5
+    assert find_quote("Since 2012 the Company has made furniture in Riyadh. There has been a change in the principal activity.", pages, 5) is None
+
+
+def test_out_of_scope_clause_is_removed():
+    reg = ("Rules on the Offer of Securities and Continuing Obligations, Article 65(a)(5): any changes in the composition of the "
+           "directors, the audit committee or to CEO\u2019s position of the issuer, and in case the issuer is a special purposes "
+           "entity, any changes in the composition of the directors of the sponsor;")
+    (e,) = split_elements("POL-01", reg)
+    assert "special purposes" not in e.text and e.text.endswith("of the issuer;") and not e.scope_terms
