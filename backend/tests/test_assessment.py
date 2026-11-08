@@ -21,12 +21,18 @@ def make_requirements() -> list[Requirement]:
     """One requirement of each kind the assessment handles."""
     return [
         Requirement(
-            checklist_id="LR-01", evaluated_by="CODE", profile_field="expected_market_value",
+            checklist_id="LR-01", evaluated_by="CODE", score_group="ELIGIBILITY", profile_field="expected_market_value",
             operator="greater_than_or_equal", expected_value=300_000_000,
             default_gap="Below SR 300 million.", default_recommendation="Review the valuation.",
         ),
-        Requirement(checklist_id="DOC-CR", evaluated_by="DOC", evidence_document="commercial_registration"),
-        Requirement(checklist_id="DOC-AOA", evaluated_by="DOC", evidence_document="articles_of_association"),
+        Requirement(
+            checklist_id="DOC-CR", evaluated_by="DOC", score_group="DOCS_GOVERNANCE",
+            evidence_document="commercial_registration",
+        ),
+        Requirement(
+            checklist_id="DOC-AOA", evaluated_by="DOC", score_group="DOCS_GOVERNANCE",
+            evidence_document="articles_of_association",
+        ),
         Requirement(checklist_id="MODEL-FS", evaluated_by="MODEL", evidence_document="financial_statements"),
         Requirement(checklist_id="MODEL-ESP", evaluated_by="MODEL", applies_if="has_employee_share_plan"),
         Requirement(checklist_id="INFO-1", evaluated_by="INFO"),
@@ -95,6 +101,21 @@ def test_not_met_result_keeps_gap_and_recommendation(client, auth):
     assert market_value["evidence"] == "Company input: expected market value = 250,000,000"
 
 
+def test_assessment_is_scored(client, auth):
+    body = client.post("/assessments", headers=auth).json()
+
+    # ELIGIBILITY: LR-01 Not Met -> 0. DOCS_GOVERNANCE: DOC-CR Met, DOC-AOA Insufficient -> 50.
+    assert body["overall_score"] == round(50 * 25 / 60, 1)
+    assert body["readiness_level"] == "Low"
+    assert body["capped_by_critical_item"] is False
+    assert {g["group"]: g["score"] for g in body["groups"]} == {
+        "ELIGIBILITY": 0.0,
+        "DOCS_GOVERNANCE": 50.0,
+        "POST_LISTING": None,
+        "SUBMISSION": None,
+    }
+
+
 def test_saved_assessment_can_be_read_again(client, auth):
     created = client.post("/assessments", headers=auth).json()
 
@@ -102,6 +123,7 @@ def test_saved_assessment_can_be_read_again(client, auth):
 
     assert response.status_code == 200
     assert statuses(response.json()) == statuses(created)
+    assert response.json()["groups"] == created["groups"]
 
 
 def test_unknown_assessment_is_not_found(client, auth):

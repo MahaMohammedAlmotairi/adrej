@@ -151,6 +151,16 @@ class AssessmentResultOut(BaseModel):
     recommendation: str | None
 
 
+class GroupScoreOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    group: str
+    weight: int
+    earned: float
+    scoreable: int
+    score: float | None
+
+
 class AssessmentOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -159,4 +169,6 @@ class AssessmentOut(BaseModel):
     created_at: datetime
     overall_score: float | None
     readiness_level: str | None
+    capped_by_critical_item: bool
+    groups: list[GroupScoreOut] = Field(validation_alias="group_scores")
     results: list[AssessmentResultOut]

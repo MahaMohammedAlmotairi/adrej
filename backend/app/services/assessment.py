@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Assessment, AssessmentResult, Company, Document, Requirement
 from app.services.rule_engine import RuleResult, evaluate_rule
+from app.services.scoring import score_results
 
 # MODEL requirements wait for the AI evaluator, which is connected in a later step.
 PENDING_AI = "Pending AI Review"
@@ -17,7 +18,7 @@ class IncompleteProfileError(Exception):
 
 
 def run_assessment(db: Session, company: Company) -> Assessment:
-    """Evaluate every requirement that is not INFO and save one result per requirement.
+    """Evaluate every requirement that is not INFO, save one result per requirement, and score them.
 
     Raises IncompleteProfileError when the profile questions are not all answered.
     """
@@ -39,12 +40,18 @@ def run_assessment(db: Session, company: Company) -> Assessment:
         assessment.results.append(
             AssessmentResult(
                 checklist_id=requirement.checklist_id,
+                requirement=requirement,
                 status=result.status,
                 evidence=result.evidence,
                 gap=result.gap,
                 recommendation=result.recommendation,
             )
         )
+
+    score = score_results(assessment.results)
+    assessment.overall_score = score.overall
+    assessment.readiness_level = score.level
+
     db.add(assessment)
     db.commit()
     return assessment

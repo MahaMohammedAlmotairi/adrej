@@ -180,6 +180,20 @@ class Assessment(Base):
     company: Mapped[Company] = relationship(back_populates="assessments")
     results: Mapped[list["AssessmentResult"]] = relationship(back_populates="assessment")
 
+    @property
+    def capped_by_critical_item(self) -> bool:
+        """True when a critical requirement is Not Met, which caps the level at Low."""
+        from app.services.scoring import score_results
+
+        return score_results(self.results).capped_by_critical_item
+
+    @property
+    def group_scores(self) -> list:
+        """The score of each score group, worked out from the saved results."""
+        from app.services.scoring import score_results
+
+        return score_results(self.results).groups
+
 
 class AssessmentResult(Base):
     """Evaluation outcome for one checklist item within one assessment."""

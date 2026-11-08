@@ -1,0 +1,73 @@
+"""Unit tests for the readiness score (run from backend/: python -m pytest)."""
+
+from app.services.scoring import ScoredItem, calculate_score
+
+
+def item(group, status, critical=False):
+    return ScoredItem(score_group=group, is_critical=critical, status=status)
+
+
+def groups_by_name(score):
+    return {g.group: g for g in score.groups}
+
+
+def test_points_met_1_partially_met_half_others_zero():
+    score = calculate_score([
+        item("ELIGIBILITY", "Met"),
+        item("ELIGIBILITY", "Partially Met"),
+        item("ELIGIBILITY", "Not Met"),
+        item("ELIGIBILITY", "Insufficient Evidence"),
+    ])
+    eligibility = groups_by_name(score)["ELIGIBILITY"]
+    assert eligibility.earned == 1.5
+    assert eligibility.scoreable == 4
+    assert eligibility.score == 37.5
+
+
+def test_overall_is_the_weighted_sum_of_the_groups():
+    score = calculate_score([
+        item("ELIGIBILITY", "Met"),          # 100 x 35
+        item("DOCS_GOVERNANCE", "Not Met"),  #   0 x 25
+        item("POST_LISTING", "Met"),         # 100 x 20
+        item("SUBMISSION", "Partially Met"), #  50 x 20
+    ])
+    assert score.overall == 65.0
+    assert score.level == "Medium"
+
+
+def test_not_applicable_and_pending_items_are_not_scored():
+    score = calculate_score([
+        item("ELIGIBILITY", "Met"),
+        item("ELIGIBILITY", "Not Applicable"),
+        item("ELIGIBILITY", "Pending AI Review"),
+    ])
+    assert groups_by_name(score)["ELIGIBILITY"].scoreable == 1
+    assert score.overall == 100.0
+
+
+def test_empty_group_is_left_out_and_weights_are_scaled():
+    score = calculate_score([item("ELIGIBILITY", "Met"), item("SUBMISSION", "Not Met")])
+
+    assert groups_by_name(score)["POST_LISTING"].score is None
+    assert score.overall == round(100 * 35 / 55, 1)
+
+
+def test_levels_use_80_and_50_thresholds():
+    assert calculate_score([item("ELIGIBILITY", "Met")] * 4 + [item("ELIGIBILITY", "Not Met")]).level == "High"
+    assert calculate_score([item("ELIGIBILITY", "Met"), item("ELIGIBILITY", "Not Met")]).level == "Medium"
+    assert calculate_score([item("ELIGIBILITY", "Met")] + [item("ELIGIBILITY", "Not Met")] * 2).level == "Low"
+
+
+def test_critical_item_not_met_caps_level_at_low():
+    score = calculate_score([item("ELIGIBILITY", "Met")] * 9 + [item("ELIGIBILITY", "Not Met", critical=True)])
+
+    assert score.overall == 90.0
+    assert score.capped_by_critical_item is True
+    assert score.level == "Low"
+
+
+def test_nothing_to_score_gives_no_score():
+    score = calculate_score([item("ELIGIBILITY", "Pending AI Review")])
+
+    assert score.overall is None
+    assert score.level is None
