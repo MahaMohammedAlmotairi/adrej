@@ -139,3 +139,24 @@ class RequirementOut(BaseModel):
     default_recommendation: str | None
     guidance: str | None
     review_status: str | None
+
+
+class AssessmentResultOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    checklist_id: str
+    status: str | None
+    evidence: str | None
+    gap: str | None
+    recommendation: str | None
+
+
+class AssessmentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    company_id: int
+    created_at: datetime
+    overall_score: float | None
+    readiness_level: str | None
+    results: list[AssessmentResultOut]
