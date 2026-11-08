@@ -14,6 +14,7 @@ COMPLETE = {
     "public_ownership_percentage": 35,
     "has_employee_share_plan": False,
     "has_material_restructuring": False,
+    "has_government_approvals": False,
 }
 
 

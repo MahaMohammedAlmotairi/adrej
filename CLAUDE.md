@@ -17,7 +17,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Codebase
 
-- `backend/` — FastAPI backend (`app/`), scripts (`scripts/`), and the checklist used by the code (`data/Adrej_CMA_Readiness_Checklist_v6.xlsx`).
+- `backend/` — FastAPI backend (`app/`), scripts (`scripts/`), and the checklist used by the code (`data/Adrej_CMA_Readiness_Checklist_v8.xlsx`).
 
 ### Backend commands (run from `backend/`)
 

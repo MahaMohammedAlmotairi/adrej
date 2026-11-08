@@ -57,6 +57,7 @@ class CompanyProfileUpdate(BaseModel):
     # Declared after has_material_restructuring so its validator can read that answer;
     # validate_default makes the "required when true" check run when it is omitted.
     material_restructuring_completed_on: date | None = Field(default=None, validate_default=True)
+    has_government_approvals: bool | None = None
 
     @field_validator("material_restructuring_completed_on")
     @classmethod
@@ -85,6 +86,7 @@ class CompanyOut(BaseModel):
     has_employee_share_plan: bool | None
     has_material_restructuring: bool | None
     material_restructuring_completed_on: date | None
+    has_government_approvals: bool | None
     created_at: datetime
     # Computed by Company.missing_profile_fields; analyses may only start when complete.
     profile_complete: bool
@@ -137,6 +139,7 @@ class RequirementOut(BaseModel):
     expected_value: float | None
     default_gap: str | None
     default_recommendation: str | None
+    regulation_text: str | None
     guidance: str | None
     review_status: str | None
 

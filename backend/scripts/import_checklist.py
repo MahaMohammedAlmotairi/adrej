@@ -1,4 +1,4 @@
-"""Load the CMA readiness checklist (v6) into the requirements table.
+"""Load the CMA readiness checklist (v8) into the requirements table.
 
 Run from the backend/ folder:
     python -m scripts.import_checklist
@@ -14,14 +14,15 @@ import pandas as pd
 from app.database import BACKEND_DIR, SessionLocal, init_db
 from app.models import Requirement
 
-CHECKLIST_PATH = BACKEND_DIR / "data" / "Adrej_CMA_Readiness_Checklist_v6.xlsx"
+CHECKLIST_PATH = BACKEND_DIR / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
 SHEET_NAME = "Readiness Checklist"
 EXPECTED_COUNT = 282
 
 EVALUATED_BY_VALUES = {"MODEL", "DOC", "CODE", "INFO"}
 
 # Excel header -> Requirement column. Team-only columns (decision_note,
-# condition_text_2024, change_2026, reference_change_2026) are not imported.
+# condition_text_2024, change_2026, reference_change_2026, external_party,
+# changed_in_v8) are not imported.
 COLUMN_MAP = {
     "Checklist ID": "checklist_id",
     "Source Article": "source_article",
@@ -44,6 +45,7 @@ COLUMN_MAP = {
     "expected_value": "expected_value",
     "default_gap": "default_gap",
     "default_recommendation": "default_recommendation",
+    "regulation_text": "regulation_text",
     "guidance": "guidance",
     "review_status": "review_status",
 }

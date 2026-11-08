@@ -72,6 +72,7 @@ class Company(Base):
     has_employee_share_plan: Mapped[bool | None] = mapped_column(Boolean)
     has_material_restructuring: Mapped[bool | None] = mapped_column(Boolean)
     material_restructuring_completed_on: Mapped[date | None] = mapped_column(Date)
+    has_government_approvals: Mapped[bool | None] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     documents: Mapped[list["Document"]] = relationship(back_populates="company")
@@ -88,7 +89,13 @@ class Company(Base):
         missing = [] if (self.name or "").strip() else ["name"]
         missing += [
             field
-            for field in ("legal_form", "market", "has_employee_share_plan", "has_material_restructuring")
+            for field in (
+                "legal_form",
+                "market",
+                "has_employee_share_plan",
+                "has_material_restructuring",
+                "has_government_approvals",
+            )
             if getattr(self, field) is None
         ]
         if self.has_material_restructuring is True and self.material_restructuring_completed_on is None:
@@ -101,7 +108,7 @@ class Company(Base):
 
 
 class Requirement(Base):
-    """One atomic item from the CMA readiness checklist (v6)."""
+    """One atomic item from the CMA readiness checklist (v8)."""
 
     __tablename__ = "requirements"
 
@@ -131,7 +138,9 @@ class Requirement(Base):
     default_gap: Mapped[str | None] = mapped_column(Text)
     default_recommendation: Mapped[str | None] = mapped_column(Text)
 
-    # MODEL items only: checking steps passed to the AI evaluator.
+    # MODEL items only: the regulation text the AI evaluator splits into elements,
+    # and checking steps passed to it.
+    regulation_text: Mapped[str | None] = mapped_column(Text)
     guidance: Mapped[str | None] = mapped_column(Text)
     review_status: Mapped[str | None] = mapped_column(String(20))
 
