@@ -2,9 +2,11 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # Local data
 backend/uploads/
+backend/email_previews/
 *.db
 
 # Secrets

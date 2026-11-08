@@ -1,0 +1,436 @@
+import { COMPANY_NAME_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './company'
+import { MAX_FILE_SIZE_MB } from './upload'
+
+/** All user-facing text. Components read from here, never hardcode strings. */
+export const strings = {
+  appName: 'أدرِج',
+  appTagline: 'تقييم الجاهزية للطرح العام',
+  devBanner: 'بيانات التحليلات تجريبية — غير مرتبطة بالخادم',
+
+  common: {
+    loading: 'جارٍ التحميل…',
+    retry: 'إعادة المحاولة',
+    backHome: 'العودة للرئيسية',
+    genericError: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
+    required: 'مطلوب',
+    openMenu: 'فتح القائمة',
+    closeMenu: 'إغلاق القائمة',
+    copy: 'نسخ',
+    copied: 'تم النسخ',
+    copyFailed: 'تعذّر النسخ',
+    yes: 'نعم',
+    no: 'لا',
+  },
+
+  nav: {
+    readinessGroup: 'تقييم الجاهزية',
+    newAnalysis: 'تحليل جديد',
+    result: 'النتيجة',
+    gaps: 'الفجوات',
+    recommendations: 'التوصيات',
+    history: 'السجل',
+    profile: 'الملف الشخصي',
+    settings: 'الإعدادات',
+  },
+
+  login: {
+    title: 'تسجيل الدخول',
+    subtitle: 'أدخل بياناتك للمتابعة',
+    email: 'البريد الإلكتروني',
+    password: 'كلمة المرور',
+    submit: 'دخول',
+    emailRequired: 'أدخل البريد الإلكتروني',
+    passwordRequired: 'أدخل كلمة المرور',
+    showPassword: 'إظهار كلمة المرور',
+    hidePassword: 'إخفاء كلمة المرور',
+    invalidCredentials: 'البريد أو كلمة المرور غير صحيحة',
+    noAccount: 'ليس لديك حساب؟',
+    createAccount: 'إنشاء حساب',
+    forgotPassword: 'نسيت كلمة المرور؟',
+  },
+
+  forgotPassword: {
+    title: 'نسيت كلمة المرور',
+    subtitle: 'أدخل بريدك الإلكتروني وسنرسل لك رمزًا لإعادة تعيين كلمة المرور.',
+    email: 'البريد الإلكتروني',
+    submit: 'إرسال الرمز',
+    sentNotice: 'إذا كان البريد مسجّلاً لدينا، سيصلك رمز خلال دقائق.',
+    backToLogin: 'العودة لتسجيل الدخول',
+  },
+
+  resetPassword: {
+    title: 'كلمة مرور جديدة',
+    subtitle: 'اختر كلمة مرور جديدة لحسابك. سيتم تسجيل خروجك من الأجهزة الأخرى.',
+    newPassword: 'كلمة المرور الجديدة',
+    confirmPassword: 'تأكيد كلمة المرور',
+    submit: 'حفظ كلمة المرور',
+    success: 'تم تغيير كلمة المرور بنجاح',
+    invalidToken: 'انتهت صلاحية الطلب، ابدأ من جديد',
+    startOver: 'إعادة تعيين كلمة المرور',
+  },
+
+  register: {
+    title: 'إنشاء حساب',
+    subtitle: 'سجّل شركتك لتبدأ تقييم جاهزيتها للطرح.',
+    email: 'البريد الإلكتروني',
+    companyName: 'اسم الشركة',
+    companyNamePlaceholder: 'مثال: شركة الأفق للتقنية',
+    password: 'كلمة المرور',
+    passwordRules: `${PASSWORD_MIN_LENGTH} أحرف على الأقل`,
+    confirmPassword: 'تأكيد كلمة المرور',
+    submit: 'إنشاء الحساب',
+    emailRequired: 'أدخل البريد الإلكتروني',
+    emailInvalid: 'صيغة البريد الإلكتروني غير صحيحة',
+    companyNameRequired: 'أدخل اسم الشركة',
+    companyNameTooLong: `يجب ألا يتجاوز اسم الشركة ${COMPANY_NAME_MAX_LENGTH} حرفًا`,
+    passwordTooShort: `يجب أن تكون كلمة المرور ${PASSWORD_MIN_LENGTH} أحرف على الأقل`,
+    passwordTooLong: 'كلمة المرور طويلة جدًا',
+    passwordsDontMatch: 'كلمتا المرور غير متطابقتين',
+    emailTaken: 'هذا البريد مسجّل مسبقاً',
+    goToLogin: 'تسجيل الدخول',
+    haveAccount: 'لديك حساب؟',
+  },
+
+  verify: {
+    title: 'التحقق من البريد',
+    sentRegister: (email: string) => `أرسلنا رمز تفعيل الحساب إلى ${email}`,
+    sentLogin: (email: string) => `أرسلنا رمز تسجيل الدخول إلى ${email}`,
+    sentReset: (email: string) => `أرسلنا رمز إعادة تعيين كلمة المرور إلى ${email}`,
+    codeLabel: 'رمز التحقق',
+    codeHint: 'أدخل الرمز المكوّن من 6 أرقام',
+    submit: 'تحقق',
+    resend: 'إعادة إرسال الرمز',
+    resendIn: (seconds: number) => `إعادة الإرسال بعد ${seconds} ث`,
+    resent: 'أرسلنا رمزًا جديدًا.',
+    codeIncomplete: 'أدخل الرمز كاملًا (6 أرقام)',
+    invalidCode: (remaining: number) =>
+      remaining === 1 ? 'الرمز غير صحيح. بقيت محاولة واحدة.' : `الرمز غير صحيح. بقيت ${remaining} محاولات.`,
+    expired: 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.',
+    resendTooSoon: 'انتظر قليلًا قبل طلب رمز جديد.',
+    tooManyAttempts: 'تجاوزت عدد المحاولات المسموح. سجّل الدخول مرة أخرى.',
+    invalidChallenge: 'انتهى طلب التحقق. سجّل الدخول مرة أخرى.',
+    resendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. سجّل الدخول مرة أخرى.',
+    // Password reset challenges send the user back to /forgot-password, not /login.
+    resetTooManyAttempts: 'تجاوزت عدد المحاولات المسموح. ابدأ من جديد.',
+    resetInvalidChallenge: 'انتهى طلب التحقق. ابدأ من جديد.',
+    resetResendLimitReached: 'تجاوزت عدد مرات إعادة الإرسال. ابدأ من جديد.',
+    emailSendFailed: 'تعذر إرسال البريد، حاول مرة أخرى',
+    backToLogin: 'العودة لتسجيل الدخول',
+    changeEmail: 'تغيير البريد الإلكتروني',
+    // Minutes left before the code expires, rounded up. Arabic number agreement for 1, 2, 3-10, 11+.
+    validFor: (minutes: number) =>
+      minutes === 1
+        ? 'الرمز صالح لمدة دقيقة واحدة تقريبًا.'
+        : minutes === 2
+          ? 'الرمز صالح لمدة دقيقتين.'
+          : minutes <= 10
+            ? `الرمز صالح لمدة ${minutes} دقائق.`
+            : `الرمز صالح لمدة ${minutes} دقيقة.`,
+  },
+
+  validation: {
+    default: 'قيمة غير صالحة',
+    missing: 'هذا الحقل مطلوب',
+    string_too_short: 'القيمة قصيرة جدًا',
+    string_too_long: 'القيمة طويلة جدًا',
+    string_pattern_mismatch: 'الصيغة غير صحيحة',
+    value_error: 'الصيغة غير صحيحة',
+    // Backend error types for the profile questions (PUT /profile).
+    enum: 'اختر أحد الخيارات المتاحة',
+    literal_error: 'اختر أحد الخيارات المتاحة',
+    int_parsing: 'أدخل رقمًا صحيحًا بدون كسور',
+    int_from_float: 'أدخل رقمًا صحيحًا بدون كسور',
+    greater_than_equal: 'القيمة أقل من المسموح',
+    less_than_equal: 'القيمة أكبر من المسموح',
+    decimal_max_places: 'يُسمح بخانتين عشريتين كحد أقصى',
+    decimal_max_digits: 'القيمة أكبر من المسموح',
+    date_from_datetime_parsing: 'التاريخ غير صحيح',
+    restructuring_date_required: 'حدّد تاريخ اكتمال إعادة الهيكلة',
+    date_in_future: 'لا يمكن أن يكون التاريخ في المستقبل',
+  },
+
+  landing: {
+    navLabel: 'القائمة الرئيسية',
+    nav: {
+      home: 'الرئيسية',
+      services: 'خدماتنا',
+      about: 'من نحن',
+    },
+    getStarted: 'ابدأ الآن',
+    heroTitle: 'اعرف إن كانت شركتك جاهزة للطرح العام',
+    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك بالضبط ما يجب إصلاحه قبل الإدراج.',
+    servicesTitle: 'خدماتنا',
+    services: [
+      {
+        title: 'تقييم الجاهزية',
+        text: 'ارفع مستندات شركتك ويقيّمها الذكاء الاصطناعي على متطلبات هيئة السوق المالية، مع درجة لكل مجال.',
+      },
+      {
+        title: 'تحليل الفجوات',
+        text: 'اعرف المتطلبات غير المستوفاة مع الدليل من مستنداتك ورقم الصفحة.',
+      },
+      {
+        title: 'خطة عمل',
+        text: 'توصية واضحة لكل فجوة قبل التواصل مع المستشارين.',
+      },
+    ],
+    aboutTitle: 'من نحن',
+    aboutText:
+      'أدرِج مشروع تخرج (CPIT 499) يساعد الشركات على معرفة موقعها قبل الطرح العام الأولي، فيحوّل قائمة طويلة من متطلبات الإدراج إلى درجة واضحة وخطة عملية.',
+    // The footer stays in English, so it has its own brand name instead of appName.
+    footerBrand: 'Adrej',
+    footerCopyright: (year: number, brand: string) => `© ${year} ${brand}`,
+    footerCredits: 'Graduation Project 2027 · Maha - Raghad - Duha - Rifal',
+  },
+
+  home: {
+    welcome: (companyName: string) => `مرحبًا، ${companyName}`,
+    intro: 'ارفع ملفات شركتك واحصل على تقييم لجاهزيتها للطرح وفق متطلبات هيئة السوق المالية.',
+    startAnalysis: 'ابدأ تحليلًا جديدًا',
+    recentTitle: 'آخر التحليلات',
+    viewAll: 'عرض السجل',
+    emptyTitle: 'ابدأ أول تحليل',
+    emptyText: 'لم تُجرِ أي تحليل بعد. ارفع ملفات شركتك لتحصل على أول تقييم.',
+    loadError: 'تعذّر تحميل آخر التحليلات.',
+  },
+
+  upload: {
+    title: 'تحليل جديد',
+    subtitle: 'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير.',
+    checklistLabel: 'مستندات الشركة',
+    afterAdvisorsTitle: 'مستندات مرحلة ما بعد تعيين المستشارين (اختيارية)',
+    // `name` is the document type's Arabic name, e.g. "القوائم المالية".
+    requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
+    documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
+    statusUploaded: 'مرفوع',
+    statusMissing: 'ناقص',
+    // Arabic number agreement: 1 and 2 have their own forms, 3-10 take a plural, 11+ a singular accusative.
+    conditionCount: (count: number) =>
+      count === 1 ? 'شرط واحد' : count === 2 ? 'شرطان' : count <= 10 ? `${count} شروط` : `${count} شرطًا`,
+    criticalCount: (count: number) =>
+      count === 1 ? 'منها واحد حرج' : count === 2 ? 'منها اثنان حرجان' : count <= 10 ? `منها ${count} حرجة` : `منها ${count} حرجًا`,
+    dependsOn: (conditions: string, critical: string | null) =>
+      critical ? `يعتمد عليه ${conditions} (${critical})` : `يعتمد عليه ${conditions}`,
+    helper: `PDF فقط، حتى ${MAX_FILE_SIZE_MB}MB`,
+    dropPrompt: 'اسحب الملفات هنا أو',
+    browse: 'اختر ملفات',
+    addMore: 'إضافة ملفات',
+    remove: 'إزالة',
+    removeFile: (name: string) => `إزالة ${name}`,
+    uploading: 'جارٍ الرفع…',
+    // `name` is the rejected file's name; only that file is skipped, the others are kept.
+    invalidType: (name: string) => `${name}: نوع الملف غير مدعوم. المسموح: PDF فقط.`,
+    tooLarge: (name: string) => `${name}: حجم الملف يتجاوز ${MAX_FILE_SIZE_MB}MB، لذلك لم يُضف.`,
+    submit: 'ابدأ التحليل',
+    submitError: 'تعذّر بدء التحليل. حاول مرة أخرى.',
+    simulateRejection: 'محاكاة الرفض (للتجربة)',
+    companyRequiredTitle: 'يجب إكمال بيانات الشركة قبل بدء التحليل',
+    companyRequiredText: 'لا يوجد اسم لشركتك في بيانات الحساب. راجع الملف الشخصي.',
+    goToProfile: 'الانتقال إلى الملف الشخصي',
+    companyLoadError: 'تعذّر تحميل بيانات الشركة.',
+    profileIncomplete: 'يجب إكمال الملف الشخصي قبل البدء',
+  },
+
+  analysis: {
+    title: 'تحليل الجاهزية',
+    idLabel: 'رقم التحليل',
+    createdAt: (date: string) => `بدأ في ${date}`,
+    filesCount: (count: number) => (count === 1 ? 'ملف واحد' : count === 2 ? 'ملفان' : `${count} ملفات`),
+    inProgressTitle: 'جارٍ تحليل الملفات',
+    inProgressText: 'يمكنك مغادرة هذه الصفحة؛ سيستمر التحليل ويظهر في السجل.',
+    steps: {
+      companyType: 'التحقق من نوع الشركة',
+      fileAnalysis: 'تحليل الملفات',
+    },
+    stepState: {
+      pending: 'بانتظار البدء',
+      active: 'قيد التنفيذ',
+      done: 'مكتمل',
+      failed: 'فشل',
+    },
+    rejectedTitle: 'لا يمكن إكمال التحليل',
+    rejectedText:
+      'يُشترط أن تكون الشركة مساهمة مقفلة لإكمال الإجراءات. يرجى التحقق من الملفات المرفوعة والمحاولة مرة أخرى.',
+    uploadOther: 'رفع ملفات أخرى',
+    failedTitle: 'تعذّر إكمال التحليل',
+    failedText: 'حدث خطأ تقني أثناء التحليل. يمكنك رفع الملفات مرة أخرى.',
+    notFoundTitle: 'التحليل غير موجود',
+    notFoundText: 'ربما حُذف هذا التحليل أو أن الرابط غير صحيح.',
+    overallScore: 'درجة الجاهزية',
+    readinessLevel: 'مستوى الجاهزية',
+    levels: {
+      high: 'مرتفع',
+      medium: 'متوسط',
+      low: 'منخفض',
+    },
+    criticalCap: 'المستوى محدود بـ «منخفض» لعدم استيفاء متطلب أساسي.',
+    groupsTitle: 'الدرجة حسب المجموعة',
+    groupWeight: 'الوزن',
+    summaryTitle: 'الملخص',
+    findingsTitle: 'الفجوات والتوصيات',
+    gapsCount: (count: number) => (count === 0 ? 'لا توجد فجوات' : count === 1 ? 'فجوة واحدة' : `${count} فجوات`),
+    recommendationsCount: (count: number) =>
+      count === 0 ? 'لا توجد توصيات' : count === 1 ? 'توصية واحدة' : `${count} توصيات`,
+    viewGaps: 'عرض الفجوات',
+    viewRecommendations: 'عرض التوصيات',
+    reference: 'المرجع',
+    noGapsTitle: 'لا توجد فجوات',
+    noGapsText: 'لم يُعثر على فجوات في الملفات المرفوعة.',
+    noRecommendationsTitle: 'لا توجد توصيات',
+    noRecommendationsText: 'لا توجد توصيات لهذا التحليل.',
+  },
+
+  results: {
+    subtitle: {
+      result: 'درجة الجاهزية وتفصيلها حسب المجموعة.',
+      gaps: 'فجوات الامتثال التي ظهرت في الملفات، مرتبة حسب الأهمية.',
+      recommendations: 'الخطوات المقترحة لسد الفجوات.',
+    },
+    selectorLabel: 'التحليل',
+    selectorOption: (id: string, date: string) => `${id} — ${date}`,
+    selectorOptionWithStatus: (id: string, date: string, status: string) => `${id} — ${date} (${status})`,
+    emptyTitle: 'لا توجد تحليلات مكتملة بعد',
+    emptyText: 'ستظهر النتائج هنا بعد اكتمال أول تحليل.',
+    inProgressTitle: 'هذا التحليل ما زال قيد التنفيذ',
+    inProgressText: 'ستظهر النتائج هنا عند اكتماله. يمكنك متابعة تقدّمه من صفحة التحليل.',
+    rejectedTitle: 'هذا التحليل مرفوض',
+    rejectedText: 'لم يكتمل التحليل لعدم استيفاء شرط نوع الشركة، لذلك لا توجد نتائج.',
+    failedTitle: 'هذا التحليل لم يكتمل',
+    failedText: 'حدث خطأ تقني أثناء التحليل، لذلك لا توجد نتائج.',
+    openAnalysis: 'فتح صفحة التحليل',
+    loadError: 'تعذّر تحميل التحليلات.',
+  },
+
+  history: {
+    title: 'السجل',
+    subtitle: 'كل التحليلات التي أجرتها شركتك.',
+    emptyTitle: 'لا توجد تحليلات',
+    emptyText: 'ستظهر هنا التحليلات بعد أن تبدأ أول تحليل.',
+    loadError: 'تعذّر تحميل السجل.',
+  },
+
+  profile: {
+    title: 'الملف الشخصي',
+    subtitle: 'بيانات الشركة وإجابات أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
+    companyTitle: 'بيانات الشركة',
+    companyName: 'اسم الشركة',
+    companyId: 'رقم الشركة',
+    loadError: 'تعذّر تحميل بيانات الشركة.',
+    accountTitle: 'الحساب',
+    email: 'البريد الإلكتروني',
+    logout: 'تسجيل الخروج',
+
+    questionsTitle: 'أسئلة الجاهزية للطرح',
+    optional: '(اختياري)',
+    choose: 'اختر',
+    save: 'حفظ البيانات',
+    saved: 'تم حفظ البيانات.',
+    saveError: 'تعذّر حفظ البيانات.',
+    fixErrors: 'صحّح الحقول المظللة ثم احفظ مرة أخرى.',
+
+    progressLabel: 'اكتمال الملف الشخصي',
+    progress: (done: number, total: number) => `أكملت ${done} من ${total}`,
+    complete: 'اكتمل الملف الشخصي، ويمكنك بدء التحليل.',
+    missingTitle: 'أسئلة تحتاج إلى إجابة:',
+    // Shown on a field the backend reports as missing (from the last save).
+    missingField: 'مطلوب لإكمال الملف الشخصي',
+
+    sections: {
+      company: {
+        title: 'الشركة والسوق',
+        description: 'الشكل القانوني للشركة والسوق المستهدف للطرح.',
+      },
+      offering: {
+        title: 'تفاصيل الطرح المتوقع',
+        description: 'تقديرات أولية، ويمكن تعديلها لاحقًا.',
+      },
+      events: {
+        title: 'برامج وأحداث مؤثرة',
+        description: 'إجابات تحدد الشروط الإضافية التي تنطبق على الشركة.',
+      },
+    },
+
+    legalForm: {
+      label: 'الشكل القانوني',
+      description: 'نوع الشركة وفق نظام الشركات.',
+      options: { LLC: 'ذات مسؤولية محدودة (LLC)', JSC: 'مساهمة (JSC)' },
+    },
+    market: {
+      label: 'السوق',
+      description: 'السوق الذي تعتزم الشركة طرح أسهمها فيه.',
+      options: { Main: 'السوق الرئيسية (Main)' },
+    },
+    marketCap: {
+      label: 'القيمة السوقية المتوقعة (بالريال)',
+      description:
+        'القيمة الإجمالية لجميع أسهم الشركة يوم الإدراج، وفق التقييم الذي تُعدّه الشركة مع المستشار المالي. مثال: 450000000 (أي 450 مليون ريال).',
+      invalid: 'أدخل رقمًا صحيحًا موجبًا دون كسور عشرية',
+      tooLarge: 'الرقم أكبر من الحد المسموح',
+    },
+    publicFloat: {
+      label: 'نسبة الأسهم المطروحة للجمهور (%)',
+      description:
+        'النسبة المئوية من أسهم الشركة التي ستصبح مملوكة للجمهور بعد الطرح، ولا تشمل حصص كبار الملاك. مثال: 35 (أي 35%).',
+      invalid: 'أدخل رقمًا من 0 إلى 100',
+      tooPrecise: 'يُسمح بخانتين عشريتين كحد أقصى',
+    },
+    employeeShares: {
+      label: 'هل يتضمن الطرح برنامج أسهم للموظفين؟',
+      description: 'تخصّص الشركة جزءًا من أسهمها لموظفيها.',
+    },
+    restructuring: {
+      label: 'هل مرّت الشركة بإعادة هيكلة جوهرية؟',
+      description: 'وفق النظام، تُعدّ إعادة الهيكلة جوهرية إذا تحقّق أيٌّ مما يلي:',
+      cases: [
+        'بيع أصل يُسهم بنسبة 30% أو أكثر من إيرادات الشركة أو صافي دخلها',
+        'شراء أصول تتجاوز قيمتها 30% من صافي أصول الشركة',
+        'الاستحواذ على شركة تبلغ حقوق ملكيتها 30% أو أكثر من حقوق ملكية الشركة',
+      ],
+    },
+    restructuringDate: {
+      label: 'تاريخ اكتمال إعادة الهيكلة',
+      description: 'التاريخ الذي اكتملت فيه إعادة الهيكلة الجوهرية.',
+      required: 'حدّد تاريخ اكتمال إعادة الهيكلة',
+      future: 'لا يمكن أن يكون التاريخ في المستقبل',
+    },
+    nameField: 'اسم الشركة',
+  },
+
+  settings: {
+    title: 'الإعدادات',
+    emptyTitle: 'لا توجد إعدادات حاليًا',
+    emptyText: 'ستتوفر خيارات الإعدادات في إصدار قادم.',
+  },
+
+  status: {
+    in_progress: 'قيد التحليل',
+    completed: 'مكتمل',
+    rejected: 'مرفوض',
+    failed: 'فشل',
+  },
+
+  severity: {
+    high: 'عالية',
+    medium: 'متوسطة',
+    low: 'منخفضة',
+  },
+
+  errors: {
+    invalid_credentials: 'البريد أو كلمة المرور غير صحيحة',
+    email_taken: 'هذا البريد مسجّل مسبقاً',
+    invalid_code: 'الرمز غير صحيح.',
+    expired: 'انتهت صلاحية الرمز. اطلب رمزًا جديدًا.',
+    too_many_attempts: 'تجاوزت عدد المحاولات المسموح. سجّل الدخول مرة أخرى.',
+    invalid_challenge: 'انتهى طلب التحقق. سجّل الدخول مرة أخرى.',
+    resend_too_soon: 'انتظر قليلًا قبل طلب رمز جديد.',
+    resend_limit_reached: 'تجاوزت عدد مرات إعادة الإرسال. سجّل الدخول مرة أخرى.',
+    email_send_failed: 'تعذر إرسال البريد، حاول مرة أخرى',
+    invalid_reset_token: 'انتهت صلاحية الطلب، ابدأ من جديد',
+    unauthorized: 'انتهت الجلسة. سجّل الدخول مرة أخرى.',
+    validation_error: 'البيانات المدخلة غير صالحة.',
+    network: 'تعذر الاتصال بالخادم',
+    not_found: 'العنصر المطلوب غير موجود.',
+    company_incomplete: 'يجب إكمال بيانات الشركة قبل بدء التحليل.',
+    unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
+  },
+} as const

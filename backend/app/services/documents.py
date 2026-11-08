@@ -11,6 +11,8 @@ from app.services import extractor, storage
 from app.services.document_types import get_allowed_document_types
 
 ORIGINAL_NAME_MAX_LENGTH = 255
+# Files are processed one at a time, so this bounds request size, not memory.
+MAX_FILES_PER_UPLOAD = 20
 SCANNED_PDF_WARNING = (
     "Little or no text could be extracted. This may be a scanned PDF that needs OCR."
 )
@@ -24,57 +26,86 @@ class InvalidFileError(Exception):
     pass
 
 
+class TooManyFilesError(Exception):
+    pass
+
+
 @dataclass
 class UploadResult:
     document: Document
     warning: str | None
 
 
-async def upload_document(
-    db: Session, company_id: int, document_type: str, file: UploadFile
-) -> UploadResult:
-    """Validate the upload, extract its text, save it to disk, and record it in the database.
+async def upload_documents(
+    db: Session, company_id: int, document_type: str, files: list[UploadFile]
+) -> list[UploadResult]:
+    """Validate each upload, extract its text, save it to disk, and record all of them.
 
-    Raises InvalidDocumentTypeError, InvalidFileError, or storage.FileTooLargeError.
+    All or nothing: if any file is rejected, none are kept. Error messages name the file.
+    Raises InvalidDocumentTypeError, TooManyFilesError, InvalidFileError, or
+    storage.FileTooLargeError (with the file name as its argument).
     """
     if document_type not in get_allowed_document_types(db):
         raise InvalidDocumentTypeError(document_type)
+    if len(files) > MAX_FILES_PER_UPLOAD:
+        raise TooManyFilesError(f"At most {MAX_FILES_PER_UPLOAD} files can be uploaded at once.")
 
-    data = await storage.read_upload_limited(file)
+    saved_paths = []
+    documents: list[Document] = []
+    texts: list[str] = []
+    try:
+        # One file at a time, so only one file's bytes are in memory.
+        for file in files:
+            name = (file.filename or "unnamed.pdf")[:ORIGINAL_NAME_MAX_LENGTH]
+            pages, path = await _validate_and_save(company_id, file, name)
+            saved_paths.append(path)
+            text = extractor.join_pages(pages)
+            texts.append(text)
+            documents.append(
+                Document(
+                    company_id=company_id,
+                    document_type=document_type,
+                    original_name=name,
+                    file_path=str(path),
+                    extracted_text=text,
+                    pages=[
+                        DocumentPage(page_number=number, text=page_text)
+                        for number, page_text in enumerate(pages, start=1)
+                    ],
+                )
+            )
+        db.add_all(documents)
+        db.commit()
+    except Exception:
+        # Do not leave orphaned files behind if any file or the database write failed.
+        db.rollback()
+        for path in saved_paths:
+            storage.delete_file(path)
+        raise
+
+    return [
+        UploadResult(document=document, warning=SCANNED_PDF_WARNING if extractor.is_probably_scanned(text) else None)
+        for document, text in zip(documents, texts)
+    ]
+
+
+async def _validate_and_save(company_id: int, file: UploadFile, name: str):
+    """Read, check, and extract one upload, then write it to disk. Returns (pages, path)."""
+    try:
+        data = await storage.read_upload_limited(file)
+    except storage.FileTooLargeError:
+        raise storage.FileTooLargeError(name)
     if not data:
-        raise InvalidFileError("The uploaded file is empty.")
+        raise InvalidFileError(f"'{name}' is empty.")
     if not storage.is_pdf(data):
-        raise InvalidFileError("The uploaded file is not a PDF.")
+        raise InvalidFileError(f"'{name}' is not a PDF.")
 
     try:
         pages = await run_in_threadpool(extractor.extract_pages, data)
     except extractor.ExtractionError as exc:
-        raise InvalidFileError(str(exc)) from exc
-    text = extractor.join_pages(pages)
+        raise InvalidFileError(f"'{name}': {exc}") from exc
 
-    path = storage.save_pdf(company_id, data)
-    document = Document(
-        company_id=company_id,
-        document_type=document_type,
-        original_name=(file.filename or "unnamed.pdf")[:ORIGINAL_NAME_MAX_LENGTH],
-        file_path=str(path),
-        extracted_text=text,
-        pages=[
-            DocumentPage(page_number=number, text=page_text)
-            for number, page_text in enumerate(pages, start=1)
-        ],
-    )
-    try:
-        db.add(document)
-        db.commit()
-    except Exception:
-        # Do not leave an orphaned file behind if the row could not be saved.
-        db.rollback()
-        storage.delete_file(path)
-        raise
-
-    warning = SCANNED_PDF_WARNING if extractor.is_probably_scanned(text) else None
-    return UploadResult(document=document, warning=warning)
+    return pages, storage.save_pdf(company_id, data)
 
 
 def delete_document(db: Session, document: Document) -> None:

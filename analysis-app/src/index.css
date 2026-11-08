@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "./theme/tokens.css";
+
+@layer base {
+  html {
+    @apply bg-page font-sans text-text antialiased;
+    /* Smooth scrolling for in-page links (landing page nav), off for reduced motion. */
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

@@ -1,0 +1,44 @@
+/*
+ * Design tokens. The only place colors and fonts are defined.
+ * Tailwind's default palette is cleared so components can only use these.
+ */
+@theme {
+  --color-*: initial;
+
+  /* Navy palette. Semantic tokens below point at these. */
+  --color-navy-900: #0f1f4b;
+  --color-navy-700: #1e3a8a;
+  --color-navy-600: #24479e;
+  --color-navy-100: #dfe6f5;
+  --color-bg-tint: #e9eef8;
+
+  --color-primary: var(--color-navy-700);
+  --color-primary-hover: var(--color-navy-600);
+  --color-primary-soft: var(--color-navy-100);
+  --color-on-primary: #ffffff;
+  /* Headings. Body text keeps --color-text. */
+  --color-heading: var(--color-navy-900);
+
+  --color-sidebar: #0f1e3d;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-hover: #1a2c52;
+  --color-sidebar-muted: #8a9bb8;
+
+  --color-page: var(--color-bg-tint);
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #5b6b8c;
+  --color-border: var(--color-navy-100);
+  --color-overlay: #0f172a;
+  /* Navy wash over the auth background image. */
+  --color-auth-overlay: rgb(30 58 138 / 0.35);
+
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  /* Soft navy shadow for the frosted auth card. */
+  --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
+
+  --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
