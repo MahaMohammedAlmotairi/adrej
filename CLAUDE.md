@@ -51,30 +51,35 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Checklist file
 
-- The checklist is now "Adrej_CMA_Readiness_Checklist_v6.xlsx" (282 items: 264 ROSCO items + 15 Listing Rules / Governance additions + 3 Part 7 policy checks). It is the single source of truth: edit the Excel, then re-run the import script.
-- Column "evidence_document" maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
-- Column "evaluated_by" decides who evaluates each item: MODEL (AI evaluator), DOC (is the document uploaded?), CODE (rule engine compares a company profile value), INFO (not scored).
+- The final checklist is `backend/data/Adrej_CMA_Readiness_Checklist_v8.xlsx` (282 rows: 34 scored, 21 later steps with advisors, the rest INFO). Earlier versions (`_with_evidence`, v5-v7) are superseded.
+- `evidence_document` maps each item to the document type that proves it. The "Evidence Types" sheet lists all types.
+- `evaluated_by` decides who checks a row: MODEL (LLM reads the pages), DOC (code checks the document type was uploaded), CODE (code compares a profile field), INFO (not scored, not sent to the model).
+- Coverage of ROSCO 2026, the Listing Rules and the Corporate Governance Regulations is recorded article by article in the "Coverage Matrix" and "Coverage - ROSCO paragraphs" sheets.
 
 ### Items excluded from scoring
 
-- Items with evidence_document = "none" (definitions, CMA process, advisor obligations, debt instruments, SPE, already-listed or foreign issuers) are excluded from the score and shown in the report as "Informational / Not applicable".
-- "Reference (Annex Pointer)" items are context only, not scored.
-- Conditional items (Article 49 supplementary prospectus, Article 53 employee share schemes) are excluded unless the company states they apply.
+- Every row with `evaluated_by = INFO`: definitions, CMA process, debt instruments, already-listed or foreign issuers, Annex pointers, permissions, duplicates, and Part 7 items checked inside POL-01/02/03.
+- Rows with `required_at = WITH_ADVISORS` (advisor appointment and licences, due diligence, prospectus, advisor letters, underwriting, filing-stage forms). Adrej is a pre-advisor assessment, so these are not scored; the report shows them as next steps (roadmap).
+- Rows with `applies_if` set are scored only when the company says the condition applies.
 - CHK-045 (must be a joint stock company) is the mandatory first step, not scored.
 
 ### Part 7 (continuing obligations)
 
-- Not scored item by item. Evaluated as 3 documents: disclosure policy, insider trading / blackout policy, and shareholder register.
-- The Part 7 checklist items are used as a coverage list: the LLM checks whether each policy covers the required events and obligations.
+- Not scored item by item. Evaluated as 3 checks: POL-01 disclosure policy, POL-02 insider trading / blackout policy, POL-03 substantial-shareholder procedures.
+- Rows with `parent_check` = POL-0x are the coverage list: the LLM checks whether the policy covers each of them.
 
 ### Scoring
 
 - Item points: Met = 1, Partially Met = 0.5, Not Met / Insufficient Evidence = 0.
+- Each row's status is derived by code from element verdicts (prompt v8, `backend/app/ai/README.md`). Strict rule
+  (decided 2026-11-07): any violated element -> Not Met; all covered -> Met; some covered or partly -> Partially Met;
+  otherwise any missing -> Not Met; otherwise Insufficient Evidence. The CMA itself has no partial compliance:
+  Partially Met only shows progress in the readiness score.
 - Score groups and weights:
-  - Eligibility (financial statements, operating history, working capital, senior executives' expertise): 35%
-  - Corporate documents & governance (CR, articles of association, governance documents, board information, corporate approvals): 25%
-  - Post-listing readiness (Part 7 policies): 20%
-  - Filing preparation (advisors, prospectus, filing documents, underwriting): 20%
+  - ELIGIBILITY (financial statements, operating history, working capital, senior executives' expertise, market value, public float): 35%
+  - DOCS_GOVERNANCE (CR, articles of association, governance documents, board composition, committees, corporate approvals): 25%
+  - POST_LISTING (POL-01/02/03): 20%
+  - SUBMISSION = readiness to engage advisors (issuer representatives, list of directors and shareholders, group structure presentation, employee share scheme if it applies): 20%
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met, the overall level is capped at Low regardless of the percentage.
@@ -83,6 +88,86 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 - On upload, the user selects the document type from a dropdown using the evidence_document values (excluding "none").
 - Automatic document classification by AI is listed as Future Work.
+
+## Evaluation workflow for the AI module (always follow)
+
+Based on DeepLearning.AI, "Building Systems with the ChatGPT API", Evaluation part I (Andrew Ng).
+Adrej is high-stakes (a wrong result misleads a company about its IPO readiness), so all five steps are required.
+
+1. Tune the prompt on a handful of examples. (Done: early cases.)
+2. Add tricky examples as they show up (wrong pages, conflicting documents, partial policies).
+   Each one gets a known answer decided from the regulation text, never from what the model said.
+3. Measure with `scripts/evaluate_test_set.py` and rerun the WHOLE set after every prompt change
+   (regression testing). Bump `PROMPT_VERSION` on every change. Read the metrics in this order:
+   missed gaps (must be 0), status accuracy (majority of 3 runs), invented gaps, stability.
+4. Development set: `data/tests/munjid_test_set.json` (synthetic Munjid). Tuning on it is allowed.
+   Missing so far: a full-company run over all 34 scored items (not hand-picked cases).
+5. Hold-out test set: a second company whose files and answer key are made without looking at the
+   prompt, labelled blind, and run ONCE with the frozen prompt. No prompt change after seeing its result;
+   if the prompt changes anyway, that set becomes development data and a new hold-out is needed.
+   The hold-out result is the number reported in the graduation report.
+
+Pass criteria (decided 2026-11-07, before the v11 run). The video gives the principle (decide in advance,
+stop when good enough, high-stakes systems need a hold-out); the numbers are Adrej's own choice:
+- Missed gaps = 0 (a missed gap tells a company it is ready when it is not).
+- Status accuracy, majority answer of 3 runs, >= 85%.
+- Then fewer invented gaps, then more stable cases.
+- With 25 cases one case is 4 points, so a difference of one case between two versions is noise, not proof
+  (the video: telling 91% from 93% needs a larger set). Between versions within one case, keep the simpler one.
+- Hold-out (step 5) is ready: `data/tests/holdout_test_set.json`, synthetic Barqan Cold Chain Logistics (75 pages,
+  documents written by an agent that never saw the prompt; 25 cases = every MODEL row that applies, all pages of the
+  evidence type; element key labelled blind by two reviewers, 113/116 agreed, 3 arbitrated). Run it ONCE with v11:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout/Holdout_data_room.pdf --test-set data/tests/holdout_test_set.json --repeat 3 --effort medium`
+- HOLD-OUT RESULT (run once, 2026-11-07, v11, gpt-6-luna, effort medium, 3 runs) - the number for the report:
+  PASS. Status accuracy 22/25 = 88% (majority of 3), 68/75 = 91% of all answers; missed gaps 0; elements exact
+  320/348 = 92%, gap/no-gap right 94%, invented gaps 22; stable 21/25. Majority errors: H02 CHK-021 (Met ->
+  Partially Met, same row and pattern as Munjid T18), H05 CHK-049 (Not Met -> Insufficient Evidence), H15 LR-04
+  (Met -> Partially Met). Cost $0.079 for 75 evaluations. Frozen: no prompt change based on this result.
+- Model comparison on Munjid (dev set, 2026-11-07, v11 unchanged, effort medium, 3 runs). Criteria set before the run:
+  0 missed gaps, majority >= 92%, invented gaps <= 20. gpt-6.1-sol: PASS - 25/25 majority and 75/75 all answers, stable
+  25/25, invented gaps 15, missed gaps 0 after the T19 66(a)(2) key fix (both arbiters: covered; partly also accepted).
+  Cost $0.75 per 75 evaluations (luna $0.06). The re-check changed 5 verdicts with sol (0 with luna).
+- gpt-6.1-sol on the Barqan hold-out (2026-11-07, v11, effort medium, 3 runs): status 25/25 = 100% (majority and
+  all 75 answers), stable 25/25, missed gaps 0, elements exact 320/348 = 92%, invented gaps 28 (luna: 22), 26 of
+  them 'partly' in H12 POL-01 (literal scope: subsidiaries, special assemblies, other distributions). Cost $1.03.
+  Caveat: Barqan is not fully held out for sol (luna's errors on it motivated the model test); a clean hold-out
+  for sol is still needed.
+- DECIDED 2026-11-07 (Maha): the system model is gpt-6.1-sol at effort medium (DEFAULT_MODEL / DEFAULT_EFFORT in
+  app/ai/evaluator.py; the test runner uses them by default). Next: clean hold-outs for sol (holdout2-4).
+- HOLD-OUT 3 RESULT (Rimaal, group with subsidiaries + 2024 acquisition; run once 2026-11-07, v11, gpt-6.1-sol,
+  effort medium, 3 runs): PASS. Status 23/23 majority, 69/69 all answers, stable 23/23, missed gaps 0, elements
+  exact 330/339 = 97%, invented gaps 9 (all 'partly' in H10 POL-01, literal scope). One element skipped by the model
+  (counted not_shown).
+- HOLD-OUT 2 RESULT (Nibras, documents in ARABIC; run once 2026-11-07 after a first run stopped at H07 when the
+  OpenAI credit ran out; v11, gpt-6.1-sol, effort medium, 3 runs): FAIL on the 85% criterion. Status majority 17/22
+  = 77% (19/22 counting accepted second readings), 50/66 all answers, stable 21/22, missed gaps 0, elements exact
+  308/336 = 92%, invented gaps 25 (15 in H09 POL-01, literal scope). Main cause: the QUOTE CHECK rejected 10 correct
+  'covered'/'violated' verdicts (H05, H06, H15, H17, H21): Arabic PDF text extraction scrambles brackets, digits
+  and word order on lines that mix right-to-left and left-to-right text, and the model quotes the text in reading
+  order, so the quote is not found character for character. The model's own reading was right in those cases.
+  Fix (not applied; it is a system change): match quotes on the letters of each run between brackets, digits and
+  punctuation; validate it on Nibras (then development data) and a NEW Arabic hold-out.
+- HOLD-OUT 4 RESULT (Rafeef, early-stage family LLC, many gaps; run once 2026-11-07, v11, gpt-6.1-sol, effort
+  medium, 3 runs): PASS. Status majority 20/23 = 87% (22/23 counting accepted second readings), 60/69 all answers,
+  stable 21/23, missed gaps 0, elements exact 173/186 = 93%, invented gaps 12. Errors, all stricter than the key:
+  H14 CG-01 (model judged the current executive managers, the proposed board being unapproved), H16 CG-03 (draft
+  bylaws unapproved; partly is an accepted reading), H23 CG-10 83(5) (code allows personal use of company vehicles
+  with approval). H14 and H23 are arguable readings; not re-arbitrated.
+- CLEAN HOLD-OUTS TOTAL for gpt-6.1-sol (Rimaal + Nibras + Rafeef): 60/68 = 88% majority (95% CI about 78-94%),
+  English 43/46 = 93%, Arabic 17/22 = 77%; missed gaps 0 in every run. With Barqan: 85/93 = 91%.
+- Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
+- Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
+  invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
+  systematic (a complete governance manual read as off-topic, which would hit most companies), while v11's
+  (T06, 1/3 right) is run-to-run noise in a case the change did not touch. Use --effort medium.
+- Open finding: in v11 the re-check searched 217 elements, reported 2 found and accepted 0. At effort medium it
+  adds a call per item and changes nothing; decide whether to keep it on the step 4 run, not by more tuning.
+
+Rules:
+- Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
+- One change at a time, each tied to an error class confirmed against the regulation (not to one case).
+- When the model and the answer key disagree, judge it against the regulation text (independent reviewers);
+  fix the key when the key is wrong, never the prompt to match one case.
 
 ## Next step
 

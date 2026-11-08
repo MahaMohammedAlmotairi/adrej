@@ -1,0 +1,1299 @@
+{
+ "note": "Element-level answer key for the hold-out company Rafeef (synthetic, early-stage family LLC). Two reviewers labelled every element independently from the verbatim regulation text, the verdict definitions and the pages only; they never saw the model's answers, the evaluator code or the document writer's notes. They agreed on 60 of 62 elements; the 2 disagreements were resolved by two independent arbiters against the regulation text (see 'resolution'). 'accept' lists the verdicts counted as right; the first is the primary reading.",
+ "checklist_ids": {
+  "H01": "CHK-020",
+  "H02": "CHK-021",
+  "H03": "CHK-047",
+  "H04": "CHK-048",
+  "H05": "CHK-049",
+  "H06": "CHK-051",
+  "H07": "CHK-052",
+  "H08": "CHK-106",
+  "H09": "CHK-205",
+  "H10": "CHK-206",
+  "H11": "CHK-207",
+  "H12": "POL-03",
+  "H13": "LR-04",
+  "H14": "CG-01",
+  "H15": "CG-02",
+  "H16": "CG-03",
+  "H17": "CG-04",
+  "H18": "CG-05",
+  "H19": "CG-06",
+  "H20": "CG-07",
+  "H21": "CG-08",
+  "H22": "CG-09",
+  "H23": "CG-10"
+ },
+ "cases": {
+  "H01": {
+   "17": {
+    "accept": [
+     "partly",
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 50,
+     "quote": "This resolution is a statement of intention only; the conversion, the capital structure and the offering will be submitted to the partners for formal decision after the advisors are appointed.",
+     "reason": "The offer needs all approvals required by the bylaws and the Companies Law. The partners approved the IPO only in principle; the formal approvals (conversion into a joint stock company, capital structure, the offering itself) are stated not to exist yet.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 50,
+     "quote": "This resolution is a statement of intention only; the conversion, the capital structure and the offering will be submitted to the partners for formal decision after the advisors are appointed.",
+     "reason": "All approvals under the bylaws and Companies Law are required before the offer. The partners approved only an in-principle intention to offer and list; the formal approvals of the conversion, capital structure and offering are stated not to exist yet.",
+     "also_defensible": "violated"
+    }
+   }
+  },
+  "H02": {
+   "18(a)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 50,
+     "quote": "the Company's representative and coordinator before the Capital Market Authority, the Saudi Exchange and advisors in all matters relating to the proposed offering. A second representative will be named after the board of directors is formed.",
+     "reason": "Two representatives are required (a director and a senior executive). Only one has been appointed (the general manager, a senior executive); the second, director representative has not been named.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 50,
+     "quote": "To appoint Ibrahim Saleh Al-Wudaihi, the general manager, as the Company's representative and coordinator before the Capital Market Authority, the Saudi Exchange and advisors in all matters relating to the proposed offering.",
+     "reason": "Two representatives are required, a director and a senior executive. Only one representative (the general manager, a senior executive) has been appointed; the same resolution says the second representative will be named only after the board is formed.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H03": {
+   "23(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 16,
+     "quote": "The Company has carried on this activity since 2009 and has no subsidiaries.",
+     "reason": "The same main activity is required for at least three years. The audited notes state the packaging manufacturing activity has been carried on since 2009, supported by revenue by the same product lines in 2023, 2024, 2025 and H1 2026.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 24,
+     "quote": "The Company has carried on this activity since 2009 and has no subsidiaries.",
+     "reason": "The issuer must have carried on the same main activity for at least three years. The notes state the packaging manufacturing activity has been carried on since 2009, and revenue by the same product lines is shown for 2023-2025.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H04": {
+   "23(4)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 11,
+     "quote": "The financial statements of the Company for the year ended 31 December 2023 were prepared by management and were not audited.",
+     "reason": "Audited SOCPA-endorsed IFRS statements for at least three years are required. Only 2024 and 2025 are audited (both with qualified opinions); 2023 was not audited, so the third audited year is absent.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 11,
+     "quote": "The financial statements of the Company for the year ended 31 December 2023 were prepared by management and were not audited.",
+     "reason": "Audited SOCPA-basis financial statements for at least three financial years are required. Only 2024 and 2025 are audited (both with qualified opinions); 2023 and earlier were not audited, so the audited period is two years, below the three required.",
+     "also_defensible": "partly"
+    },
+    "resolution": {
+     "result": "both arbiters agree",
+     "arbiter_1": {
+      "decision": "B",
+      "reason": "The element requires audited financial statements covering 'at least the previous three financial years'; page 11 states 'The financial statements of the Company for the year ended 31 December 2023 were prepared by management and were not audited', so only 2024 and 2025 are audited (and the H1 2026 interim is unaudited). RULES.md classes a period or number below what the element requires as 'violated' (the 7-day vs 21-day example), so two audited years against a three-year minimum breaks the whole element rather than meeting part of it."
+     },
+     "arbiter_2": {
+      "decision": "B",
+      "reason": "23(4) requires audited statements covering 'at least the previous three financial years'. Page 11 states 'The financial statements of the Company for the year ended 31 December 2023 were prepared by management and were not audited', so only 2024 and 2025 are audited: the audited period is two years, a period below the required number, which RULES.md classes as violated (like 7 days vs 21), not as a partly-shown requirement."
+     }
+    }
+   }
+  },
+  "H05": {
+   "23(5)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 32,
+     "quote": "The Company has not engaged its external auditor to review interim financial information.",
+     "reason": "The latest audited period ended 31/12/2025, more than six months before any possible approval date, so reviewed interim statements are required. The only interim information (H1 2026) is unaudited and not reviewed, and no review has been engaged. The expected approval date itself is not in these pages.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 32,
+     "quote": "The Company has not engaged its external auditor to review interim financial information.",
+     "reason": "The latest audited statements end 31/12/2025, more than six months before any possible approval date, so reviewed interim statements are required. The only interim information (H1 2026) is unaudited and not reviewed, and no review has been engaged. The expected approval date itself is an outside fact.",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H06": {
+   "23(7)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 35,
+     "quote": "Previously ten years with an audit firm in Dammam (reaching audit senior manager, mainly manufacturing clients) and six years as finance manager of a building materials manufacturer.",
+     "reason": "Senior executives need appropriate expertise. The pages give names, qualifications and years of relevant experience for the GM (22 years, industrial engineering, MBA), finance manager (SOCPA fellow, 16 years), plant manager (26 years) and others. No CFO post yet, but the finance function is led by a qualified manager.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 34,
+     "quote": "General manager since 2017. Bachelor of Science in Industrial Engineering (King Fahd University of Petroleum and Minerals, 2004) and MBA (2012).",
+     "reason": "Senior executives must have appropriate expertise and experience. The pack gives concrete names, qualifications and years of experience for the GM (22 years, 16 in packaging), finance manager (SOCPA fellow, 16 years), plant manager (26 years), commercial director, HR manager and chief accountant. The absence of a CFO post and succession plan does not negate the shown expertise.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H07": {
+   "23(8)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 33,
+     "quote": "A detailed monthly cash flow forecast covering twelve months has not yet been prepared; the finance manager proposes to prepare one with the financial advisor once appointed.",
+     "reason": "Sufficient working capital for 12 months after the prospectus is required. The pages show positive net working capital (SAR 16.1m) and an unused facility, but the current ratio is falling close to the 1.1 covenant, the facility expires 31/03/2027, and no 12-month forecast exists to show sufficiency.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 33,
+     "quote": "A detailed monthly cash flow forecast covering twelve months has not yet been prepared; the finance manager proposes to prepare one with the financial advisor once appointed.",
+     "reason": "Sufficient working capital for twelve months after the prospectus is required. The pages show positive net working capital (SAR 16.1m), an unused facility of SAR 15m and profitable operations, but the current ratio is falling towards the 1.1 covenant, the facility approval runs only to 31/03/2027, and no twelve-month cash flow forecast or sensitivity analysis exists.",
+     "also_defensible": "covered"
+    }
+   }
+  },
+  "H08": {
+   "26(a)(24)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 39,
+     "quote": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared.",
+     "reason": "Internal governance regulations must include a conflict-of-interest policy, board membership standards and AC and NRC charters. The draft guide has a conflict-of-interest policy and an AC charter (draft, not approved), but the NRC charter and board membership standards are 'to be developed'.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 37,
+     "quote": "Part 3 - Conflict of interest and related-party transactions policy Draft Part 4 - Audit committee charter Draft Part 5 - Nomination and remuneration To be developed Part 6 - Standards and procedures for board membership To be developed",
+     "reason": "Internal governance regulations must include a conflict of interest policy, board membership standards and procedures, and audit and nomination/remuneration committee charters. The draft guide has a conflict of interest policy and an audit committee charter (both drafts, not approved), but board membership standards and the nomination and remuneration charter are still to be developed.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H09": {
+   "33(a)(1)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 51,
+     "quote": "long-serving managers and staff of Al-Wudaihi Trading Establishment, the founder's establishment that distributes the Company's products",
+     "reason": "Subscription must be restricted to directors and employees of the issuer or its subsidiaries. The plan also includes staff of the founder's separate distribution establishment, which is not the issuer or a subsidiary (the company has none).",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 51,
+     "quote": "long-serving managers and staff of Al-Wudaihi Trading Establishment, the founder's establishment that distributes the Company's products",
+     "reason": "Subscription must be restricted to directors and employees of the issuer or its subsidiaries. The plan's eligible participants include managers and staff of Al-Wudaihi Trading Establishment, the founder's separate distribution business, which is not the issuer or a subsidiary (the Company has none).",
+     "also_defensible": "partly"
+    }
+   },
+   "33(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "The total number of shares under the plan shall not exceed 5% of the paid-up capital at any time.",
+     "reason": "The scheme must not exceed 15% of paid-up capital at any time. The plan is capped at 5% of paid-up capital at any time.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "The total number of shares under the plan shall not exceed 5% of the paid-up capital at any time.",
+     "reason": "Shares under the scheme must not exceed 15% of paid-up capital at any time. The plan is capped at 200,000 shares, 5% of the paid-up capital at any time, which is within the limit.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H10": {
+   "33(a)(1)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 51,
+     "quote": "long-serving managers and staff of Al-Wudaihi Trading Establishment, the founder's establishment that distributes the Company's products",
+     "reason": "Subscription must be restricted to directors and employees of the issuer or its subsidiaries. The plan also includes staff of the founder's separate distribution establishment, which is not the issuer or a subsidiary (the company has none).",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 51,
+     "quote": "long-serving managers and staff of Al-Wudaihi Trading Establishment, the founder's establishment that distributes the Company's products",
+     "reason": "Subscription must be restricted to directors and employees of the issuer or its subsidiaries. The plan's eligible participants include managers and staff of Al-Wudaihi Trading Establishment, the founder's separate distribution business, which is not the issuer or a subsidiary (the Company has none).",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H11": {
+   "33(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "The total number of shares under the plan shall not exceed 5% of the paid-up capital at any time.",
+     "reason": "The scheme must not exceed 15% of paid-up capital at any time. The plan is capped at 5% of paid-up capital at any time.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "The total number of shares under the plan shall not exceed 5% of the paid-up capital at any time.",
+     "reason": "Shares under the scheme must not exceed 15% of paid-up capital at any time. The plan is capped at 200,000 shares, 5% of the paid-up capital at any time, which is within the limit.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H12": {
+   "70(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "A procedure for 5% substantial-shareholding notifications is required. The register states the company has not adopted any procedure for substantial-shareholding notifications.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "A procedure is needed for notifying the Exchange of 5% holdings within three trading days, with the list of interested persons. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "70(b)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Notification of changes to the list of interested persons is required. No notification procedure of any kind has been adopted.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "A procedure is needed for notifying changes to the list of interested persons within three trading days. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "70(d)(1)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Interests of relatives must be counted. The company states it has no procedure for monitoring the interests of relatives, although all partners are one family.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Holdings of relatives must be aggregated when calculating interests. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Interests of controlled companies must be counted. The company states it has no procedure for monitoring the interests of companies controlled by shareholders.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Holdings of companies controlled by the person must be aggregated. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Interests of persons acting in concert must be counted. No substantial-shareholding notification procedure exists at all, so concert-party aggregation is not provided for.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Holdings of persons acting in concert must be aggregated; concert parties are not mentioned at all. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "70(e)(1)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notice must name the persons who own or can dispose of the shares. No notification procedure exists, so no notice content is set.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notification must contain the names of the persons who own or can dispose of the shares. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "70(e)(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notice must give details of the ownership process. No notification procedure exists.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notification must contain details of the ownership process. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "70(e)(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notice must give details of loans or financial support for the ownership. No notification procedure exists.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "The notification must contain details of loans or financial support for the ownership. The register states the Company has adopted no procedure for substantial-shareholding notifications, for monitoring interests of relatives or controlled companies, or for lock-up.",
+     "also_defensible": "missing"
+    }
+   },
+   "72(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing. The partners have not given any lock-up undertakings.",
+     "reason": "Substantial shareholders must be locked up for six months after trading starts. The company has no lock-up procedure and the partners have given no lock-up undertakings.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The partners have not given any lock-up undertakings.",
+     "reason": "Substantial shareholders must be locked up for six months after trading starts. The register states there is no lock-up procedure and no lock-up undertakings have been given.",
+     "also_defensible": null
+    }
+   },
+   "72(b)": {
+    "accept": [
+     "not_applicable",
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "Applies only where the registered owner differs from the beneficial owner. The register states all shares are held directly for the partners' own account with no nominee arrangements, trusts or holding companies.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "This applies only where the registered owner differs from the beneficial owner. The register states all shares are held directly by the registered partners for their own account with no nominee arrangements, trusts or holding companies.",
+     "also_defensible": "violated"
+    }
+   },
+   "72(c)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing. The partners have not given any lock-up undertakings.",
+     "reason": "Capitalisation shares received during lock-up must also be locked up. No lock-up procedure or undertaking exists at all.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "The Company has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of relatives or companies controlled by shareholders, or for lock-up of shares after listing.",
+     "reason": "Capitalisation shares received during the lock-up must stay locked up. No lock-up procedure of any kind has been adopted.",
+     "also_defensible": "missing"
+    }
+   }
+  },
+  "H13": {
+   "6(a)(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 7,
+     "quote": "b) Shares may not be sold or transferred to a competitor of the company, or to a non-Saudi person, without the prior approval of the board of directors.",
+     "reason": "Shares must be freely transferable. The draft bylaws impose a right of first refusal, a ban on transfer to competitors or non-Saudis without board approval, and a 3-year founder lock; the current articles also impose a right of first refusal.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 7,
+     "quote": "a) A shareholder who wishes to sell shares to a person who is not a shareholder shall first offer them to the other shareholders through the board of directors, and the other shareholders shall have a right of first refusal for thirty (30) days at the offered price.",
+     "reason": "Shares must be freely transferable and tradable. The current articles (Article 7) and the draft JSC bylaws (Article 11) impose a right of first refusal, board approval for transfers to competitors or non-Saudis, and a three-year family lock-in; the partners asked to keep these restrictions.",
+     "also_defensible": null
+    }
+   },
+   "6(b)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Any transfer restriction needs CMA approval at listing and investor information. The articles and draft bylaws contain restrictions but say nothing about CMA approval of them; the consultant only notes they must be revisited before listing.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 7,
+     "quote": "They will need to be revisited before a public listing; the legal advisor will advise on what the Exchange and the Authority accept.",
+     "reason": "Any transfer restriction must be approved by the Authority at listing with information to investors. The bylaws contain transfer restrictions that have no Authority approval and are only to be revisited later; CMA approval itself is an outside future fact.",
+     "also_defensible": "not_shown"
+    },
+    "resolution": {
+     "result": "judgment call: both readings accepted",
+     "arbiter_1": {
+      "decision": "B",
+      "reason": "The element requires that 'any restriction on transferability of securities must be approved by the Authority at the time of listing'. Page 7 of the draft bylaws contains restrictions (right of first refusal, ban on transfer to non-Saudis or competitors without board approval, a 3-year founder lock-up), and the consultant notes 'They will need to be revisited before a public listing; the legal advisor will advise on what the Exchange and the Authority accept', which shows that no Authority approval exists for them. Reviewer A's 'missing' rests on the CMA approval being absent from the pages, and rule 4 says an outside fact like that is no reason for 'missing'. 'not_shown' is the nearest alternative, but the pages do address the restrictions and their approval status, so 'violated' fits best."
+     },
+     "arbiter_2": {
+      "decision": "either",
+      "reason": "6(b) requires that 'Any restriction on transferability of securities must be approved by the Authority at the time of listing'. Page 7 (draft bylaws Art. 11) sets right-of-first-refusal, competitor/non-Saudi and 3-year founder restrictions, and the consultant notes 'They will need to be revisited before a public listing; the legal advisor will advise on what the Exchange and the Authority accept', a concrete fact of unapproved restrictions, which favours violated. But Authority approval at listing is an outside future fact (rule 4) and the draft is unapproved, so reading the bylaws as silent (missing) is also defensible; both are gaps."
+     }
+    }
+   }
+  },
+  "H14": {
+   "16(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 34,
+     "quote": "Total proposed board: five members - two executive, two non-executive and one independent.",
+     "reason": "A majority of non-executive directors is required. The proposed 5-member board has 2 executive and 3 non-executive members (2 non-executive plus 1 independent), so non-executives are the majority. The board is only proposed, not yet elected.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 34,
+     "quote": "Total proposed board: five members - two executive, two non-executive and one independent.",
+     "reason": "The majority of the board must be non-executive. The proposed five-member board has three non-executive members (two non-executive plus one independent, who is also non-executive) against two executives. The board is only proposed, not yet elected.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H15": {
+   "16(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 34,
+     "quote": "Total proposed board: five members - two executive, two non-executive and one independent.",
+     "reason": "At least two independent directors or one third of the board, whichever is greater, is required (2 for a 5-member board). The proposed board has only one independent director.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 34,
+     "quote": "Total proposed board: five members - two executive, two non-executive and one independent.",
+     "reason": "Independent directors must be at least two or one third of the board, whichever is greater; for five members that is two. The proposed board has only one independent director.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H16": {
+   "17(a)": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 7,
+     "quote": "The company shall be managed by a board of directors of five (5) members elected by the ordinary general assembly for a term not exceeding four (4) years.",
+     "reason": "The bylaws must fix the board size at no fewer than three. The draft JSC bylaws fix it at five. The draft is not yet approved by the partners.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 7,
+     "quote": "The company shall be managed by a board of directors of five (5) members elected by the ordinary general assembly for a term not exceeding four (4) years.",
+     "reason": "The bylaws must fix the board size at no fewer than three. The draft JSC bylaws fix it at five. The draft has not yet been approved by the partners, which is a reviewer's caveat.",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H17": {
+   "23(b)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 34,
+     "quote": "The founder has asked to continue to lead the Company's management as managing director while serving as chairman during the first board term.",
+     "reason": "The chairman may not hold an executive position. The proposed chairman is also proposed as managing director and classified as executive.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 34,
+     "quote": "The founder has asked to continue to lead the Company's management as managing director while serving as chairman during the first board term.",
+     "reason": "The chairman may not hold an executive position such as managing director. The proposed board lists Saleh Al-Wudaihi as 'Chairman and Managing Director', classified executive.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H18": {
+   "51(a)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 38,
+     "quote": "The CEO is proposed as a member because of his detailed knowledge of operations. [Consultant note: the Corporate Governance Regulations do not allow an executive director to be a member of the audit committee; the partners are to reconsider the third member.]",
+     "reason": "The audit committee must have 3-5 members, a finance and accounting specialist and no executive director. The draft charter has 3 members and a finance specialist, but one of the three is the CEO, an executive director.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 38,
+     "quote": "The CEO is proposed as a member because of his detailed knowledge of operations.",
+     "reason": "The audit committee must have 3-5 members, a finance and accounting specialist and no executive director. The draft charter has three members including a finance specialist, but one member is the CEO, an executive director, which the element forbids.",
+     "also_defensible": "partly"
+    }
+   },
+   "51(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "consists of three members, at least one of whom is an independent director and one specialised in finance and accounting.",
+     "reason": "At least one independent director is required. The draft charter requires one and names Dr. Khalid Al-Sabti, independent director, as chairman of the committee.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "The audit committee is formed by a resolution of the board and consists of three members, at least one of whom is an independent director and one specialised in finance and accounting.",
+     "reason": "At least one independent director is required. The draft charter requires one and names Dr. Khalid Al-Sabti, independent director, as chairman.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H19": {
+   "57(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared.",
+     "reason": "A remuneration committee with no executive directors and at least one independent director is required. The guide states no remuneration committee has been formed and no charter prepared.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared.",
+     "reason": "A board-formed remuneration committee with no executive directors and at least one independent director is required. The guide states no remuneration committee has been formed and no charter prepared.",
+     "also_defensible": null
+    }
+   },
+   "61(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared.",
+     "reason": "A nomination committee with no executive directors and at least one independent director is required. The guide states no nomination committee has been formed and no charter prepared.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The Company has not yet formed a nomination committee or a remuneration committee and no charter has been prepared.",
+     "reason": "A board-formed nomination committee with no executive directors and at least one independent director is required. The guide states no nomination committee has been formed and no charter prepared.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H20": {
+   "59(1)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must be consistent with the company's strategy and objectives. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(2)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must encourage long-term performance, for example by linking variable pay to it. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(3)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must base remuneration on job level, duties, qualifications, experience, skills and performance. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(4)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must be consistent with the company's risks. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(5)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must consider other companies' practices while avoiding unjustified increases. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(6)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must attract, retain and motivate talent without exaggeration. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(7)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must be prepared with the nomination committee for new appointments. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(8)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must provide for suspending or reclaiming remuneration based on inaccurate information. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   },
+   "59(9)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The governance guide (the company's general governance manual, Part 5) states that no remuneration policy for the board and executive management exists yet; the consultant will prepare it later. So this content of the policy does not exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 39,
+     "quote": "The consultant will prepare a combined nomination and remuneration committee charter and a remuneration policy for the board and executive management after the board composition is agreed.",
+     "reason": "The remuneration policy must regulate grants of company shares to directors and executive management. The guide states that a remuneration policy for the board and executive management has not been prepared yet and will be prepared later; remuneration is currently set by the founder and general manager.",
+     "also_defensible": "missing"
+    }
+   }
+  },
+  "H21": {
+   "70": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 40,
+     "quote": "Approved by resolution of the partners dated 15/06/2025G (corresponding to 19/12/1446H). Owner: Finance Manager. Next review: 2027.",
+     "reason": "An approved internal control system covering risk management, governance-rule implementation, legal compliance, accountability and related-party controls is required. An approved framework exists with delegation of authority and related-party controls, but it does not cover assessment of governance-rule implementation or compliance with laws and regulations.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 40,
+     "quote": "Approved by resolution of the partners dated 15/06/2025G (corresponding to 19/12/1446H).",
+     "reason": "A board-approved internal control system assessing risk management, governance compliance and legal compliance, with accountability and related-party controls, is required. An internal control framework exists, approved by the partners (no board yet), with segregation of duties, a delegation of authority and related-party controls, but it does not address compliance with governance rules or laws and risk management is only a register reviewed yearly.",
+     "also_defensible": null
+    }
+   },
+   "71(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "Risk management and internal audit units are required. The company has no internal audit department or auditor, and page 40 states there is no separate risk management function.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "Units for risk assessment and management and for internal audit are required (they may be outsourced). The pages state there is no internal audit department or auditor, no outsourced firm engaged, and no separate risk management function.",
+     "also_defensible": null
+    }
+   },
+   "73": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "At least one internal auditor, recommended by and responsible to the audit committee, is required. The company has no internal auditor and no audit committee.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "At least one internal auditor recommended by and responsible to the audit committee is required. There is no internal auditor and no audit committee.",
+     "also_defensible": null
+    }
+   },
+   "73(1)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The finance manager and the chief accountant carry out periodic checks of inventory and cash.",
+     "reason": "Internal audit staff must be independent and not hold conflicting functions. There is no internal audit department; checks are done by the finance manager and chief accountant, who hold conflicting finance functions.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "Internal audit staff must be competent, independent and without conflicting duties. No internal audit staff exist; the checks are done by the finance manager and chief accountant, who have conflicting duties.",
+     "also_defensible": "missing"
+    }
+   },
+   "73(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "no reporting line to an audit committee exists because the Company has no audit committee at present.",
+     "reason": "Internal audit must report to the audit committee. The pages state no such reporting line exists.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "no reporting line to an audit committee exists because the Company has no audit committee at present.",
+     "reason": "The internal audit unit must report to the audit committee. The framework states no such reporting line exists.",
+     "also_defensible": null
+    }
+   },
+   "73(3)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "The internal audit manager's pay must be set on the audit committee's recommendation. There is no internal audit department or manager.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "The internal audit manager's remuneration must be set on the audit committee's recommendation. There is no internal audit unit or manager, and no audit committee.",
+     "also_defensible": "missing"
+    }
+   },
+   "73(4)": {
+    "accept": [
+     "violated",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "Internal audit must have unrestricted access to information. There is no internal audit department.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 41,
+     "quote": "The Company does not have an internal audit department or an internal auditor.",
+     "reason": "The internal audit unit must have unrestricted access to information. No internal audit unit exists, so no such access is provided for.",
+     "also_defensible": "missing"
+    }
+   }
+  },
+  "H22": {
+   "81": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "HR procedure HR-P-07, issued by the HR and Administration department on 05/03/2023G (corresponding to 13/08/1444H) and approved by the general manager.",
+     "reason": "The board, on the audit committee's proposal, must set stakeholder complaint and reporting procedures. A reporting procedure exists, but it was issued by HR and approved by the general manager, not by the board on an audit committee proposal, and it covers employees only.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "HR procedure HR-P-07, issued by the HR and Administration department on 05/03/2023G (corresponding to 13/08/1444H) and approved by the general manager.",
+     "reason": "The board, on the audit committee's proposal, must develop policies for stakeholders to submit complaints and report violations. A reporting procedure exists, but it was issued by HR and approved by the general manager, not by the board on an audit committee proposal.",
+     "also_defensible": null
+    }
+   },
+   "81(1)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "Matters concerning fraud, theft or the conduct of a department manager may be reported directly to the general manager.",
+     "reason": "Stakeholders must be able to report executive management's violations and doubts about financial statements to the board, with investigation. Reports are investigated, but they go to HR and the general manager, not the board, and financial-statement or internal-control concerns are not mentioned.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "Matters concerning fraud, theft or the conduct of a department manager may be reported directly to the general manager.",
+     "reason": "Stakeholders must be able to report executive management's violations or doubts about financial statements and controls to the board, with investigation. Employees can report wrongdoing and complaints are investigated, but reports go to managers, HR or the general manager, never to the board, and other stakeholders can only complain to the commercial department or GM.",
+     "also_defensible": null
+    }
+   },
+   "81(2)": {
+    "accept": [
+     "partly",
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "Complaints are kept confidential as far as possible and are shared only with persons involved in the investigation.",
+     "reason": "Confidentiality through direct contact with an independent audit committee member is required. Confidentiality is provided, but the pages state there is no reporting to an independent director or committee.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "Complaints are kept confidential as far as possible and are shared only with persons involved in the investigation.",
+     "reason": "Confidentiality must be maintained through direct contact with an independent audit committee member or other committee. Confidentiality is promised, but the note states the procedure provides no reporting to an independent director or committee.",
+     "also_defensible": "violated"
+    }
+   },
+   "81(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "The HR and Administration Manager records each complaint, acknowledges it within three working days and investigates it with the relevant department, or refers it to the general manager.",
+     "reason": "An employee must be appointed to receive and address complaints. The HR and Administration Manager has that role.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "The HR and Administration Manager records each complaint, acknowledges it within three working days and investigates it with the relevant department, or refers it to the general manager.",
+     "reason": "An employee must be appointed to receive and handle complaints. The HR and Administration Manager is designated to record, acknowledge and investigate complaints.",
+     "also_defensible": null
+    }
+   },
+   "81(4)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 44,
+     "quote": "Note: the procedure does not currently provide a dedicated telephone line or e-mail address, or reporting to an independent director or committee",
+     "reason": "A dedicated telephone number or e-mail is required. The procedure states none is provided.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 44,
+     "quote": "the procedure does not currently provide a dedicated telephone line or e-mail address",
+     "reason": "A dedicated telephone number or e-mail for complaints is required. The procedure explicitly states none is provided.",
+     "also_defensible": null
+    }
+   },
+   "81(5)": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "No employee will be dismissed, demoted or otherwise penalised for raising a concern in good faith.",
+     "reason": "Protection for those reporting is required. The procedure protects employees who report in good faith from retaliation; it does not extend to other stakeholders and does not accept anonymous reports.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "No employee will be dismissed, demoted or otherwise penalised for raising a concern in good faith.",
+     "reason": "Protection must be given to stakeholders who report. The procedure protects employees from retaliation for good-faith reports; protection is not extended expressly to external stakeholders.",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H23": {
+   "83": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "updated version approved by the partners on 15/06/2025G (corresponding to 19/12/1446H) to include the managers and the future board of directors.",
+     "reason": "A professional conduct and ethics policy approved by the board is required. The Code of Conduct was approved by the partners (no board exists yet) and expressly covers the future board.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "updated version approved by the partners on 15/06/2025G (corresponding to 19/12/1446H) to include the managers and the future board of directors.",
+     "reason": "A policy for professional conduct and ethical values is required. The Code of Conduct and Business Ethics is approved by the partners (no board exists yet) and applies to the future board, managers and employees.",
+     "also_defensible": "partly"
+    }
+   },
+   "83(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "shall carry out his or her duties honestly, with loyalty and due care, act in the best interests of the Company, take the steps needed to protect its interests and help it grow, and shall never put personal interests ahead of the interests of the Company.",
+     "reason": "Duties of loyalty and care, protecting company interests and never prioritising own interests are required; section 2 states all of these.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "Every manager, director, executive and employee shall carry out his or her duties honestly, with loyalty and due care, act in the best interests of the Company, take the steps needed to protect its interests and help it grow, and shall never put personal interests ahead",
+     "reason": "Duties of loyalty and care and not prioritising own interests are required; section 2 states exactly this for directors, executives and employees.",
+     "also_defensible": null
+    }
+   },
+   "83(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "A member of the board represents all shareholders of the Company, not only the shareholder or family branch that nominated or elected him or her.",
+     "reason": "Directors must represent all shareholders and protect other stakeholders; section 3 states this, including respect for stakeholder rights.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "A member of the board represents all shareholders of the Company, not only the shareholder or family branch that nominated or elected him or her.",
+     "reason": "Directors must represent all shareholders and protect other stakeholders; section 3 states this, including respecting employees, customers, suppliers and lenders.",
+     "also_defensible": null
+    }
+   },
+   "83(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "Directors, managers and employees shall comply with all laws, regulations and instructions that apply to the Company",
+     "reason": "Compliance with laws must be entrenched among directors and senior executives; section 4 requires it and makes senior executives responsible for promoting it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "Directors, managers and employees shall comply with all laws, regulations and instructions that apply to the Company",
+     "reason": "The principle of compliance with laws must be entrenched among directors and senior executives; section 4 requires compliance and makes senior executives responsible for promoting it.",
+     "also_defensible": null
+    }
+   },
+   "83(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "No director, manager or employee may use his or her position, authority or information obtained through work to obtain any benefit for himself or herself or for a relative or any other person.",
+     "reason": "Abuse of position for own or third-party benefit must be prevented; section 5 prohibits it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "No director, manager or employee may use his or her position, authority or information obtained through work to obtain any benefit for himself or herself or for a relative or any other person.",
+     "reason": "Abuse of position for own or third-party benefit must be prevented; section 5 prohibits it.",
+     "also_defensible": null
+    }
+   },
+   "83(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "shall be used only for the Company's business and objectives and not for personal purposes.",
+     "reason": "Company assets must be used only for company purposes; section 6 states this.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "shall be used only for the Company's business and objectives and not for personal purposes.",
+     "reason": "Company assets must be used only for company purposes; section 6 states this.",
+     "also_defensible": null
+    }
+   },
+   "83(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "Access to the Company's financial results, budgets, pricing, customer data and strategic plans is limited to persons who need it for their work, according to access rights set in the ERP system and approved by the general manager.",
+     "reason": "Rules on authority and timing of access to internal information, preventing personal use or disclosure, are required. Section 7 sets need-based access rights, release timing per the reporting calendar, and bans personal use or disclosure.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "Financial results are made available to managers and partners only after the general manager has approved them and in accordance with the reporting calendar.",
+     "reason": "Rules on who may access internal information and when, preventing personal use or disclosure, are required. Section 7 limits access by ERP access rights, sets timing via approval and a reporting calendar, and prohibits personal use or disclosure.",
+     "also_defensible": null
+    }
+   }
+  }
+ }
+}

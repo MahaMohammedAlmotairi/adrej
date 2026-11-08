@@ -1,0 +1,2247 @@
+{
+ "note": "Element-level answer key for the hold-out company Rimaal (synthetic group with three subsidiaries and a 2024 acquisition). Two reviewers labelled every element independently from the verbatim regulation text, the verdict definitions and the pages only; they never saw the model's answers, the evaluator code or the document writer's notes. They agreed on 112 of 113 elements; the 1 disagreements were resolved by two independent arbiters against the regulation text (see 'resolution'). 'accept' lists the verdicts counted as right; the first is the primary reading.",
+ "checklist_ids": {
+  "H01": "CHK-020",
+  "H02": "CHK-021",
+  "H03": "CHK-047",
+  "H04": "CHK-048",
+  "H05": "CHK-049",
+  "H06": "CHK-050",
+  "H07": "CHK-051",
+  "H08": "CHK-052",
+  "H09": "CHK-106",
+  "H10": "POL-01",
+  "H11": "POL-02",
+  "H12": "POL-03",
+  "H13": "LR-04",
+  "H14": "CG-01",
+  "H15": "CG-02",
+  "H16": "CG-03",
+  "H17": "CG-04",
+  "H18": "CG-05",
+  "H19": "CG-06",
+  "H20": "CG-07",
+  "H21": "CG-08",
+  "H22": "CG-09",
+  "H23": "CG-10"
+ },
+ "cases": {
+  "H01": {
+   "17": {
+    "accept": [
+     "partly",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 58,
+     "quote": "The capital increase and the final terms of the offering shall be submitted to the Extraordinary General Assembly of the joint stock company after conversion for approval as required by the Companies Law and the Bylaws.",
+     "reason": "The partners unanimously approved the conversion, the draft bylaws and the offering in principle, but the capital increase and final offering terms still need Extraordinary General Assembly approval after conversion, which the pages say has not happened yet.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 58,
+     "quote": "The capital increase and the final terms of the offering shall be submitted to the Extraordinary General Assembly of the joint stock company after conversion for approval as required by the Companies Law and the Bylaws.",
+     "reason": "All approvals under the bylaws and Companies Law are required before the offer. The Board of Managers recommended and the partners unanimously approved the conversion, the draft bylaws and, in principle, the offering with a waiver of pre-emptive rights, but the Extraordinary General Assembly approval of the capital increase and offering terms required by the Companies Law and Bylaws is still to be obtained after conversion.",
+     "also_defensible": "covered"
+    }
+   }
+  },
+  "H02": {
+   "18(a)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 58,
+     "quote": "To appoint Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of Legal and Company Secretary) as the Company's representatives before the Capital Market Authority",
+     "reason": "Two representatives were appointed and both are senior executives (CFO and Head of Legal); neither is a director on the current or proposed board, so the required director representative is absent.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 58,
+     "quote": "To appoint Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of Legal and Company Secretary) as the Company's representatives before the Capital Market Authority",
+     "reason": "The two representatives must be one director and one senior executive. Both appointed representatives are executives (CFO and Head of Legal/Company Secretary) and neither is a member of the Board of Managers listed on page 57, so the appointed pair does not include a director as required.",
+     "also_defensible": "partly"
+    },
+    "resolution": {
+     "result": "both arbiters agree",
+     "arbiter_1": {
+      "decision": "A",
+      "reason": "Element 18(a) requires two representatives, 'one of whom must be a director and the other must be a senior executive'. Page 58 appoints 'Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of Legal and Company Secretary) as the Company's representatives before the Capital Market Authority', so two representatives, the senior-executive representative and the required scope are shown, while the required director (neither is on the Board of Managers listed on page 57) is absent. RULES.md defines exactly this as 'partly' (a required person is absent); 'violated' needs a fact that breaks the WHOLE element, and half of the required pair is met."
+     },
+     "arbiter_2": {
+      "decision": "A",
+      "reason": "Element 18(a) requires 'two representatives, one of whom must be a director and the other must be a senior executive'. Page 58 (Sixth) appoints 'Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of Legal and Company Secretary)', so two representatives and the senior-executive representative are shown, while the director representative is absent (neither is on the Board of Managers listed on page 57, and the pages only name them by executive title). Under RULES.md 'violated' needs a fact that breaks the WHOLE element; here one required person is met and another is absent, which is the definition of 'partly'."
+     }
+    }
+   }
+  },
+  "H03": {
+   "23(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "The principal activity of the Company since its formation is the manufacture of flexible plastic packaging (printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers.",
+     "reason": "The Company was registered in 2009 and has carried on flexible plastic packaging as its main activity since formation, with the Group in the packaging sector only; revenue by business line for 2022-2025 confirms it, well over three years.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "The principal activity of the Company since its formation is the manufacture of flexible plastic packaging (printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers. The Company and its subsidiaries (the \"Group\") operate in the packaging sector only.",
+     "reason": "The issuer must have carried on the same main activity for at least three years. The audited statements for 2023-2025 state the same principal activity (flexible packaging) since formation in 2009, with flexible packaging revenue in every year; the 2024 Arfaj acquisition stays within packaging.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H04": {
+   "23(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 31,
+     "quote": "In our opinion, the accompanying consolidated financial statements present fairly, in all material respects, the consolidated financial position of the Group as at 31/12/2025G (corresponding to 11/07/1447H)",
+     "reason": "Audited consolidated financial statements for 2023, 2024 and 2025 are provided, each with an unqualified opinion by Wadi Hanifa under IFRS as endorsed in KSA and standards endorsed by SOCPA (same opinion on pages 8, 19, 31).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 31,
+     "quote": "in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA).",
+     "reason": "Audited financial statements for at least three financial years under SOCPA-adopted standards are required. Unqualified audit reports by Wadi Hanifa CPA cover 2023, 2024 and 2025 (pages 8, 19, 31), each prepared under IFRS as endorsed in KSA and other SOCPA-endorsed standards.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H05": {
+   "23(5)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 45,
+     "quote": "The Group has not engaged its external auditor to review interim financial information; no review conclusion under the International Standard on Review Engagements 2410 has been issued for this period.",
+     "reason": "The latest audited statements end 31/12/2025 and the pages are dated well after 30/06/2026, so a reviewed interim is needed; the only interim (H1 2026) is unreviewed management accounts and the pages state no review has been done. The exact expected CMA approval date is an outside fact.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 45,
+     "quote": "The Group has not engaged its external auditor to review interim financial information; no review conclusion under the International Standard on Review Engagements 2410 has been issued for this period.",
+     "reason": "Where the latest audited period ended more than six months before CMA approval, reviewed interim statements are required. The latest audited statements end 31/12/2025, already more than six months ago at the date of these pages (the working capital statement is dated 15/09/2026), and the only interim information (H1 2026) is unreviewed management accounts; no reviewed interim statements exist. The expected CMA approval date is an outside fact not shown in these pages.",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H06": {
+   "23(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 39,
+     "quote": "Goodwill of SAR 21,700,000 arose on the acquisition of Arfaj Corrugated Cartons Company, completed on 01/07/2024G (corresponding to 25/12/1445H) (see the Group's 2024 consolidated financial statements).",
+     "reason": "The Arfaj acquisition (SAR 96m consideration, net assets 74.3m, versus 2023 equity of 188.9m) is a material restructuring under (b)/(c), but it was completed on 01/07/2024 and the full financial year 2025 has since elapsed, so the one-year waiting period is met for any application now.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 39,
+     "quote": "Arfaj's first full financial year within the Group ended on 31/12/2025G (corresponding to 11/07/1447H), with revenue of SAR 88,600,000.",
+     "reason": "After a material restructuring, one financial year must elapse before applying. The acquisition of 100% of Arfaj for SAR 96m (identifiable net assets SAR 74.3m against 2023 total equity of SAR 188.9m, over 30%) is a material restructuring completed on 01/07/2024 (page 27); the full financial year 2025 has since elapsed, so the waiting period is satisfied.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H07": {
+   "23(7)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 50,
+     "quote": "Faisal Nasser Al-Shehri Chief Executive Officer (since 2018) B.Sc. Chemical Engineering, King Fahd University of Petroleum and Minerals; Executive MBA 24 VP Operations, a regional flexible-film manufacturer (2010-2018); plant manager in a petrochemical converter (2002-2010)",
+     "reason": "The senior management table gives named executives with relevant qualifications, years of experience and prior roles in packaging, manufacturing, finance, legal, audit and risk (CEO 24 years, CFO SOCPA fellow 18 years, COO 19 years in packaging), with no vacancies.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 50,
+     "quote": "Faisal Nasser Al-Shehri Chief Executive Officer (since 2018) B.Sc. Chemical Engineering, King Fahd University of Petroleum and Minerals; Executive MBA 24 VP Operations, a regional flexible-film manufacturer (2010-2018); plant manager in a petrochemical converter (2002-2010)",
+     "reason": "Senior executives need appropriate expertise and experience. The senior management table gives concrete qualifications and industry experience for each executive: CEO 24 years in flexible film/petrochemical converting, CFO SOCPA fellow with 18 years, COO 19 years in corrugated packaging, plus legal, internal audit and risk heads.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H08": {
+   "23(8)": {
+    "accept": [
+     "partly",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 47,
+     "quote": "Based on the above, the Board of Managers is of the opinion that the Group has sufficient working capital for its present requirements for the twelve months ending 30/06/2027G (corresponding to 25/01/1449H).",
+     "reason": "A Board working capital statement with a 12-month forecast shows sufficient working capital (SAR 60.7m headroom), but only to 30/06/2027, not for the twelve months after prospectus publication (which can only be later); the Board says it will update it once the timetable is set.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 47,
+     "quote": "the Board of Managers is of the opinion that the Group has sufficient working capital for its present requirements for the twelve months ending 30/06/2027G (corresponding to 25/01/1449H).",
+     "reason": "Working capital must be sufficient for at least twelve months following publication of the prospectus. The board statement and forecast (headroom SAR 60.7m, current ratio 1.88) show sufficiency only to 30/06/2027, which does not cover twelve months after a prospectus that is not yet published; the board says it will update the statement once the timetable is set.",
+     "also_defensible": "covered"
+    }
+   }
+  },
+  "H09": {
+   "26(a)(24)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "The Manual consists of: (1) Board Charter; (2) Board Membership Standards and Procedures; (3) Conflict of Interest Policy; (4) Audit Committee Charter; (5) Nomination and Remuneration Committee Charter;",
+     "reason": "The approved Corporate Governance Manual contains a conflict of interest policy, board membership standards and procedures, an audit committee charter and a nomination and remuneration committee charter, each set out in Parts 3 to 6.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "The Manual consists of: (1) Board Charter; (2) Board Membership Standards and Procedures; (3) Conflict of Interest Policy; (4) Audit Committee Charter; (5) Nomination and Remuneration Committee Charter;",
+     "reason": "The internal governance regulations must include a conflict of interest policy, board membership standards and procedures, and audit and nomination/remuneration committee charters. The approved Corporate Governance Manual contains all of these (Parts 3 to 6).",
+     "also_defensible": null
+    }
+   }
+  },
+  "H10": {
+   "32(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Information that must be disclosed may not be given to any third party (analysts, journalists, banks or investors) before it has been filed with the Authority and published.",
+     "reason": "The policy forbids giving disclosable information to third parties before filing with the Authority and publication.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Information that must be disclosed may not be given to any third party (analysts, journalists, banks or investors) before it has been filed with the Authority and published.",
+     "reason": "Required information must not be given to third parties before filing and publication; the policy states exactly this.",
+     "also_defensible": null
+    }
+   },
+   "32(d)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "the Company must inform them in writing that the information is confidential and that they may not deal in the Company's securities until it is public, and keep a list of these persons.",
+     "reason": "Persons who receive information before publication must be told in writing it is confidential and that they may not deal until it is public.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "the Company must inform them in writing that the information is confidential and that they may not deal in the Company's securities until it is public, and keep a list of these persons.",
+     "reason": "Persons receiving information must be told in writing that it is confidential and that they must not deal; the policy requires this written notice.",
+     "also_defensible": null
+    }
+   },
+   "63(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "All disclosures must be complete, clear, accurate and not misleading, and are published through the Saudi Exchange website (Tadawul) and other means specified by the Exchange in the Listing Rules,",
+     "reason": "Both parts are stated: the quality standard and the means of disclosure specified by the Exchange.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "All disclosures must be complete, clear, accurate and not misleading, and are published through the Saudi Exchange website (Tadawul) and other means specified by the Exchange in the Listing Rules,",
+     "reason": "Disclosures must be complete, clear, accurate, not misleading and use Exchange-specified means; the policy states both.",
+     "also_defensible": null
+    }
+   },
+   "63(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 62,
+     "quote": "the Company may apply to the Authority for a waiver or for a delay of disclosure, providing on a strictly confidential basis a statement of the request and its reasons. The Company will comply with the decision of the Authority, including any later requirement to disclose.",
+     "reason": "The policy sets the unduly detrimental / not misleading test, a confidential application to the Authority with reasons, and compliance with the Authority's decision including later disclosure.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 62,
+     "quote": "Where the Board considers that disclosure of a matter would be unduly detrimental to the Company and that omission is not likely to mislead investors, the Company may apply to the Authority for a waiver or for a delay of disclosure",
+     "reason": "The waiver/delay mechanism, confidential statement with reasons, and compliance with the Authority's decision including later disclosure are all stated.",
+     "also_defensible": null
+    }
+   },
+   "63(c)": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Information on material developments is treated as confidential until disclosed; the Company takes all reasonable steps to prevent leaks, including limiting access, project code names and confidentiality undertakings.",
+     "reason": "Material developments are confidential until disclosed, leaks are prevented, and the preceding bullets forbid giving information to third parties and require written confidentiality for those who receive it.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Information on material developments is treated as confidential until disclosed; the Company takes all reasonable steps to prevent leaks, including limiting access, project code names and confidentiality undertakings.",
+     "reason": "Material information must be confidential until disclosed, not communicated to parties not bound by confidentiality, and leaks prevented. The policy treats it as confidential, bars giving it to third parties and requires confidentiality notices to recipients, and requires steps to prevent leaks ('all reasonable steps' rather than 'all necessary steps').",
+     "also_defensible": "partly"
+    }
+   },
+   "63(d)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 62,
+     "quote": "The Disclosure Committee will however assess whether a rumour relates to a material development and whether an announcement is needed, in particular when the rumour is accurate or causes unusual price movements, and will publish an announcement if required by the Authority.",
+     "reason": "The Company assesses whether rumours about material developments need an announcement and publishes one if the Authority requires it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 62,
+     "quote": "The Disclosure Committee will however assess whether a rumour relates to a material development and whether an announcement is needed, in particular when the rumour is accurate or causes unusual price movements, and will publish an announcement if required by the Authority.",
+     "reason": "The issuer must determine whether to respond to rumours about material developments and publish if the Authority requires; the policy provides both.",
+     "also_defensible": null
+    }
+   },
+   "64(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "The Company will disclose to the Authority and the public without delay any material development in its sphere of activity that is not public knowledge and that may affect its assets and liabilities, financial position or general course of business or that of its subsidiaries,",
+     "reason": "Restates the material development disclosure obligation, including subsidiaries and likely price movement.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "The Company will disclose to the Authority and the public without delay any material development in its sphere of activity that is not public knowledge and that may affect its assets and liabilities, financial position or general course of business or that of its subsidiaries,",
+     "reason": "Material developments must be disclosed without delay to the Authority and public; the policy restates the obligation including subsidiaries and price effect.",
+     "also_defensible": null
+    }
+   },
+   "64(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "To decide whether a development is material, the Committee asks whether a prudent investor would be likely to take the information into account in making an investment decision.",
+     "reason": "The prudent investor test is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "To decide whether a development is material, the Committee asks whether a prudent investor would be likely to take the information into account in making an investment decision.",
+     "reason": "The prudent investor test is required and stated.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Any purchase, sale, lease or mortgage of an asset at a price of 10% or more of net assets.",
+     "reason": "Listed with the 10% of net assets threshold; the lead-in sets the reference statements.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Any purchase, sale, lease or mortgage of an asset at a price of 10% or more of net assets.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any debt outside the ordinary course of business of 10% or more of net assets.",
+     "reason": "Listed with the same threshold.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any debt outside the ordinary course of business of 10% or more of net assets.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any losses of 10% or more of net assets.",
+     "reason": "Listed with the same threshold.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any losses of 10% or more of net assets.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any significant change in the production environment or activity, including the availability of resources and the possibility of obtaining them.",
+     "reason": "Listed in the same terms.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any significant change in the production environment or activity, including the availability of resources and the possibility of obtaining them.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the composition of the Board, the Audit Committee or the position of Chief Executive Officer.",
+     "reason": "Listed in the same terms.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the composition of the Board, the Audit Committee or the position of Chief Executive Officer.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any dispute, litigation, arbitration or mediation where the amount involved is 5% or more of net assets.",
+     "reason": "Listed with the 5% threshold.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any dispute, litigation, arbitration or mediation where the amount involved is 5% or more of net assets.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(7)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The list of events always disclosed has no item on judicial decisions against the board or any director; the policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Judicial decisions against the board or any director relating to their board business must be disclosed. The policy's list of always-disclosed events has no such item (it only covers disputes of 5% or more of net assets).",
+     "also_defensible": null
+    }
+   },
+   "65(a)(8)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any increase or decrease in net assets of 10% or more.",
+     "reason": "Listed with the 10% threshold.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any increase or decrease in net assets of 10% or more.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(9)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any increase or decrease in gross profit of 10% or more according to the latest audited financial statements.",
+     "reason": "Listed in the same terms.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any increase or decrease in gross profit of 10% or more according to the latest audited financial statements.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(10)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Entering into, or unexpected termination of, any contract with revenues of 5% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "Listed in the same terms.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Entering into, or unexpected termination of, any contract with revenues of 5% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(11)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any transaction or joint investment arrangement with a related party of 1% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "Listed with the 1% of revenues threshold.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any transaction or joint investment arrangement with a related party of 1% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "Related party transactions or joint investment arrangements of 1% or more of gross revenues must be disclosed; the policy lists them with the same threshold.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(12)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any interruption in the principal activities of the Company or its subsidiaries of 5% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "Listed in the same terms.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any interruption in the principal activities of the Company or its subsidiaries of 5% or more of the gross revenues in the latest audited annual financial statements.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(13)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the Bylaws or in the location of the head office.",
+     "reason": "Listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the Bylaws or in the location of the head office.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(14)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change of the external auditor.",
+     "reason": "Listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change of the external auditor.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(15)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 61,
+     "quote": "The presentation of a winding-up petition, a winding-up order or the appointment of a liquidator for the Company or its affiliates,",
+     "reason": "Winding-up petitions, orders and liquidator appointments are covered, but the commencement of proceedings under the Bankruptcy Regulations is absent; the policy has no bankruptcy item at all.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 61,
+     "quote": "The presentation of a winding-up petition, a winding-up order or the appointment of a liquidator for the Company or its affiliates,",
+     "reason": "The element covers winding-up petitions/orders, appointment of a liquidator and the commencement of proceedings under the Bankruptcy Regulations. The policy covers the winding-up events but does not mention the commencement of bankruptcy proceedings.",
+     "also_defensible": "covered"
+    }
+   },
+   "65(a)(16)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "and any resolution or event requiring the dissolution or liquidation of the Company or its affiliates.",
+     "reason": "Resolutions or events requiring dissolution or liquidation are listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "and any resolution or event requiring the dissolution or liquidation of the Company or its affiliates.",
+     "reason": "Resolutions or events requiring dissolution or liquidation of the issuer or affiliates must be disclosed; the policy lists them.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(17)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(18)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(19)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(20)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(21)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(22)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(23)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(24)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(25)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy has no item on bankruptcy procedures under the Bankruptcy Law; it is silent on this event.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The element requires disclosure of a specific Bankruptcy Law event (application, court notification, decision, objection or reports in bankruptcy procedures). The disclosure policy never mentions bankruptcy procedures; its list only covers winding-up and liquidation.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(26)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "No item on court judgements or orders that may adversely affect the use of assets above 5% of net assets.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court judgments or orders that may adversely affect use of assets worth 5% or more of net assets must be disclosed. The policy's list has no such item; the disputes item covers the amount in dispute, not judgments restricting use of assets.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(27)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",
+     "reason": "The call and agenda are listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(28)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",
+     "reason": "The results of the assembly are listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(29)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any proposed change in the capital.",
+     "reason": "Listed; the convertible debt statement part is outside scope (no such instruments).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any proposed change in the capital.",
+     "reason": "Any proposed change in capital must be disclosed; the policy lists it. The statement of impact on convertible debt holders applies only where such instruments exist.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(30)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends that would otherwise have been expected.",
+     "reason": "Decisions or recommendations to declare or pay dividends or other distributions are listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends that would otherwise have been expected.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(31)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends that would otherwise have been expected.",
+     "reason": "Decisions not to pay expected dividends are listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends that would otherwise have been expected.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(32)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision to call, repurchase, redeem or propose to buy any of its securities, with the total amount and value.",
+     "reason": "Listed with amount and value ('draw' omitted, not substantive for shares).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any decision to call, repurchase, redeem or propose to buy any of its securities, with the total amount and value.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(33)": {
+    "accept": [
+     "not_applicable"
+    ],
+    "reviewer_A": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "The whole element concerns debt instruments and convertible debt instruments, which are outside this assessment.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "The element concerns only payments on debt instruments or convertible debt instruments, which are outside this assessment (the policy does list this event on page 61).",
+     "also_defensible": "covered"
+    }
+   },
+   "65(a)(34)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the rights attached to any class of listed shares or to convertible debt instruments.",
+     "reason": "Changes in rights attaching to listed shares are listed; the convertible debt part is out of scope.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Any change in the rights attached to any class of listed shares or to convertible debt instruments.",
+     "reason": "The policy lists this event among those always disclosed immediately, with the same threshold and basis (latest reviewed interim or audited annual statements, as stated in the list heading) where the element sets one.",
+     "also_defensible": null
+    }
+   },
+   "66(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Financial statements are disclosed to the Authority and the public before they are published to shareholders or third parties.",
+     "reason": "Annual and interim (quarterly) statements are disclosed to the Authority and the public on approval and before publication to shareholders.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Financial statements are disclosed to the Authority and the public before they are published to shareholders or third parties.",
+     "reason": "Annual and interim statements must be disclosed to the Authority and public upon approval and before release to shareholders or third parties; the policy states this for interim and annual statements.",
+     "also_defensible": null
+    }
+   },
+   "66(a)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Interim financial statements are disclosed after being approved by the Board and signed by a director authorised by the Board, the Chief Executive Officer and the Chief Financial Officer,",
+     "reason": "Board approval and the three signatories are stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Interim financial statements are disclosed after being approved by the Board and signed by a director authorised by the Board, the Chief Executive Officer and the Chief Financial Officer,",
+     "reason": "Interim approval requires board approval and signature by an authorised director, the CEO and the CFO; the policy states all of these.",
+     "also_defensible": null
+    }
+   },
+   "66(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Annual audited financial statements are disclosed upon approval in accordance with the Companies Law and the Corporate Governance Regulations,",
+     "reason": "Annual approval follows the Companies Law and the Corporate Governance Regulations.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "Annual audited financial statements are disclosed upon approval in accordance with the Companies Law and the Corporate Governance Regulations,",
+     "reason": "Annual statements are approved under the Companies Law and the Corporate Governance Regulations; stated.",
+     "also_defensible": null
+    }
+   },
+   "66(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "within 30 days of the end of the quarter. They are prepared in accordance with the accounting and auditing standards adopted by SOCPA and reviewed by the external auditor.",
+     "reason": "SOCPA standards and the 30-day deadline for interim statements are stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "and within 30 days of the end of the quarter. They are prepared in accordance with the accounting and auditing standards adopted by SOCPA and reviewed by the external auditor.",
+     "reason": "Interim statements must follow SOCPA standards and be disclosed within 30 days; both stated.",
+     "also_defensible": null
+    }
+   },
+   "66(d)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 61,
+     "quote": "Annual audited financial statements are disclosed upon approval in accordance with the Companies Law and the Corporate Governance Regulations, and within three months of the end of the financial year.",
+     "reason": "The three-month deadline is stated, but the requirement to disclose the annual statements at least 21 calendar days before the annual general assembly is absent (and SOCPA preparation is not stated for annual statements).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 61,
+     "quote": "Annual audited financial statements are disclosed upon approval in accordance with the Companies Law and the Corporate Governance Regulations, and within three months of the end of the financial year.",
+     "reason": "Annual statements must follow SOCPA standards, be disclosed within three months and at least 21 calendar days before the annual general assembly. The three-month deadline is stated, but the 21-day minimum before the general assembly is absent (and SOCPA preparation is stated only for interim statements).",
+     "also_defensible": null
+    }
+   },
+   "67": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The Board's annual report, containing the information required by the Corporate Governance Regulations and a review of the year's operations and the factors affecting the business, is provided to the Authority and disclosed to shareholders within three months of the end of the financial year.",
+     "reason": "Content, recipients and the three-month deadline are stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 61,
+     "quote": "The Board's annual report, containing the information required by the Corporate Governance Regulations and a review of the year's operations and the factors affecting the business, is provided to the Authority and disclosed to shareholders within three months of the end of the financial year.",
+     "reason": "The board report with CGR content and a review of operations must be provided within three months; stated.",
+     "also_defensible": null
+    }
+   },
+   "68": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Directors and senior executives shall exercise their powers in the interest of the Company in all disclosure matters.",
+     "reason": "Directors and senior executives must exercise their powers in the Company's interest; the policy limits this to disclosure matters, which is its scope.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 60,
+     "quote": "Directors and senior executives shall exercise their powers in the interest of the Company in all disclosure matters.",
+     "reason": "Directors and senior executives must exercise their powers in the issuer's interest; the policy states it (limited to disclosure matters, which is the scope of this policy).",
+     "also_defensible": "partly"
+    }
+   },
+   "69": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy does not require sending the Authority copies of notices, documents or information sent to shareholders; it only covers financial statements and the Board report.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Copies of notices, documents or information sent to shareholders must be sent to the Authority unless disclosed on the Exchange. The disclosure policy does not address this.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H11": {
+   "71(a)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "From 15 calendar days before the end of each financial quarter until the date of disclosure of the reviewed interim financial statements for that quarter.",
+     "reason": "The 15-day quarterly closed period to disclosure of reviewed interim statements is stated for directors, senior executives, audit committee members and associates.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "From 15 calendar days before the end of each financial quarter until the date of disclosure of the reviewed interim financial statements for that quarter.",
+     "reason": "The 15-day pre-quarter-end closed period until disclosure of reviewed interims applies to directors, senior executives, audit committee members and associates; stated.",
+     "also_defensible": null
+    }
+   },
+   "71(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "From 30 calendar days before the end of the financial year until the date of disclosure of the audited annual financial statements, or of the fourth-quarter interim financial statements if these have been reviewed and disclosed in accordance with the regulations.",
+     "reason": "The 30-day year-end closed period with the fourth-quarter alternative is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "From 30 calendar days before the end of the financial year until the date of disclosure of the audited annual financial statements, or of the fourth-quarter interim financial statements if these have been reviewed and disclosed in accordance with the regulations.",
+     "reason": "The 30-day pre-year-end closed period is stated with the same end points.",
+     "also_defensible": null
+    }
+   },
+   "71(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "The closed periods do not apply to exercising subscription rights in a rights issue or to selling those rights.",
+     "reason": "The rights issue exception is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "The closed periods do not apply to exercising subscription rights in a rights issue or to selling those rights.",
+     "reason": "The rights issue exception is stated.",
+     "also_defensible": null
+    }
+   },
+   "71(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "If a Board member's membership ends or he is dismissed, an Audit Committee member's membership ends, or a senior executive resigns during a closed period, the closed period continues to apply to him and his associates until it ends.",
+     "reason": "Leavers during a closed period remain bound with their associates.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 63,
+     "quote": "If a Board member's membership ends or he is dismissed, an Audit Committee member's membership ends, or a senior executive resigns during a closed period, the closed period continues to apply to him and his associates until it ends.",
+     "reason": "The closed period continues to apply to leavers and their associates; stated.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H12": {
+   "70(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Any person who becomes the owner of, or interested in, 5% or more of any class of voting shares or convertible debt instruments of the Company must notify the Saudi Exchange by the end of the third trading day after the transaction or event that resulted in that ownership or interest.",
+     "reason": "The 5% notification to the Exchange by the third trading day is stated, and the next bullet requires the list of interested persons.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Any person who becomes the owner of, or interested in, 5% or more of any class of voting shares or convertible debt instruments of the Company must notify the Saudi Exchange by the end of the third trading day after the transaction or event that resulted in that ownership or interest.",
+     "reason": "5% notification by the end of the third trading day, with the list of interested persons (next bullet), is stated.",
+     "also_defensible": null
+    }
+   },
+   "70(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "The person must notify the Exchange of any change to that list, including any event requiring a person to be added to or removed from it, by the end of the third trading day after the event.",
+     "reason": "Changes to the list must be notified within the same deadline.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "The person must notify the Exchange of any change to that list, including any event requiring a person to be added to or removed from it, by the end of the third trading day after the event.",
+     "reason": "Notification of changes to the list within three trading days is stated.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the person is deemed interested in shares owned or controlled by (a) his relatives,",
+     "reason": "Relatives are included.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the person is deemed interested in shares owned or controlled by (a) his relatives, (b) any company he controls, and (c) any other persons with whom he has agreed to act in concert",
+     "reason": "Relatives are included in the deemed interest; stated.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "(b) any company he controls,",
+     "reason": "Controlled companies are included.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the person is deemed interested in shares owned or controlled by (a) his relatives, (b) any company he controls, and (c) any other persons with whom he has agreed to act in concert",
+     "reason": "Controlled companies are included; stated.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "(c) any other persons with whom he has agreed to act in concert to acquire an interest in or exercise voting rights in the shares or convertible debt instruments of the Company.",
+     "reason": "Concert parties are included.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the person is deemed interested in shares owned or controlled by (a) his relatives, (b) any company he controls, and (c) any other persons with whom he has agreed to act in concert",
+     "reason": "Persons acting in concert are included; stated.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the names of the persons who own or have the right to dispose of the shares or convertible debt instruments;",
+     "reason": "Required notice content.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the names of the persons who own or have the right to dispose of the shares or convertible debt instruments; details of the ownership process; and details of any loans or financial support for the ownership process received from any other person.",
+     "reason": "Names of owners or persons with the right to dispose must be in the notice; stated.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "details of the ownership process;",
+     "reason": "Required notice content.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the names of the persons who own or have the right to dispose of the shares or convertible debt instruments; details of the ownership process; and details of any loans or financial support for the ownership process received from any other person.",
+     "reason": "Details of the ownership process must be in the notice; stated.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "details of any loans or financial support for the ownership process received from any other person.",
+     "reason": "Required notice content.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "the names of the persons who own or have the right to dispose of the shares or convertible debt instruments; details of the ownership process; and details of any loans or financial support for the ownership process received from any other person.",
+     "reason": "Details of loans or financial support must be in the notice; stated.",
+     "also_defensible": null
+    }
+   },
+   "72(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "The substantial shareholders shown in the prospectus as owners of the Company's shares may not dispose of any of their shares for six months from the date trading in the shares first starts on the Exchange, or for any longer period stated in the prospectus.",
+     "reason": "Six-month lock-up from first trading, or longer if stated, is set; partners will sign undertakings.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "The substantial shareholders shown in the prospectus as owners of the Company's shares may not dispose of any of their shares for six months from the date trading in the shares first starts on the Exchange, or for any longer period stated in the prospectus.",
+     "reason": "Six-month lock-up of substantial shareholders from first trading, or longer if stated; stated.",
+     "also_defensible": null
+    }
+   },
+   "72(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Where the registered owner shown in the prospectus is different from the beneficial owner, the beneficial owner must undertake that the registered holder will not dispose of the shares during the same six-month period.",
+     "reason": "Beneficial owner undertaking and definition are stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Where the registered owner shown in the prospectus is different from the beneficial owner, the beneficial owner must undertake that the registered holder will not dispose of the shares during the same six-month period.",
+     "reason": "Beneficial owner undertaking for six months, with the beneficial owner definition; stated.",
+     "also_defensible": null
+    }
+   },
+   "72(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Shares granted to these shareholders during the lock-up period through a capitalisation issue may not be disposed of until the lock-up period ends.",
+     "reason": "Bonus shares during lock-up are locked up too.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 65,
+     "quote": "Shares granted to these shareholders during the lock-up period through a capitalisation issue may not be disposed of until the lock-up period ends.",
+     "reason": "Capitalisation-issue shares stay locked up until the lock-up ends; stated.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H13": {
+   "6(a)(3)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 4,
+     "quote": "A shareholder who wishes to sell any of his shares shall first offer them to the other shareholders by written notice through the Board of Directors, stating the number of shares and the price.",
+     "reason": "Although Article 10 says shares are transferable, Article 11 of the draft bylaws imposes a right of first refusal with a 30-day waiting period on every sale, not limited to the pre-listing period, so the shares are not freely transferable and tradable.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 4,
+     "quote": "Article 11 - Right of first refusal. A shareholder who wishes to sell any of his shares shall first offer them to the other shareholders by written notice through the Board of Directors, stating the number of shares and the price.",
+     "reason": "Shares to be listed must be freely transferable and tradable. Although Article 10 refers to transfer under the Capital Market Law after listing, Article 11 of the draft bylaws imposes a 30-day right of first refusal on any sale with no exception after listing, so the shares are not freely transferable.",
+     "also_defensible": "partly"
+    }
+   },
+   "6(b)": {
+    "accept": [
+     "missing",
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The bylaws impose a transfer restriction (Article 11 right of first refusal) but say nothing about it being approved by the Authority or about informing investors; CMA approval at listing is an outside fact.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Any transfer restriction must be approved by the CMA at listing with appropriate information to investors. The bylaws contain a right of first refusal but say nothing about CMA approval or investor information for it; actual CMA approval at listing is a future outside fact.",
+     "also_defensible": "violated"
+    }
+   }
+  },
+  "H14": {
+   "16(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 48,
+     "quote": "The Board therefore has six non-executive members (of whom two are independent) and one executive member.",
+     "reason": "Six of the seven proposed directors are non-executive, a majority.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 48,
+     "quote": "The Board therefore has six non-executive members (of whom two are independent) and one executive member.",
+     "reason": "A majority of non-executive directors is required; the approved seven-member board has six non-executive members.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H15": {
+   "16(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 48,
+     "quote": "The Board therefore has six non-executive members (of whom two are independent) and one executive member.",
+     "reason": "With seven members, one third is 2.33, so at least three independent directors are needed (the greater of two and one third); the proposed board has only two.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 48,
+     "quote": "The Board therefore has six non-executive members (of whom two are independent) and one executive member.",
+     "reason": "Independent directors must be at least two or one third of the board, whichever is greater; for seven members one third is 2.33, so at least three are needed. The approved board has only two independent members, below the required number.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H16": {
+   "17(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 4,
+     "quote": "The Company is managed by a Board of Directors of seven (7) members elected by the Ordinary General Assembly for a term not exceeding four years,",
+     "reason": "The draft bylaws fix the board at seven members, more than three.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 4,
+     "quote": "Article 15 - Management of the Company. The Company is managed by a Board of Directors of seven (7) members",
+     "reason": "The bylaws must fix the number of board members at three or more; the draft bylaws fix seven.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H17": {
+   "23(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 48,
+     "quote": "The Chairman has not held any executive role since he stepped down as General Manager of the Company in 2018 and receives no salary from the Group.",
+     "reason": "The Chairman is non-executive with no executive position; the CEO is a different person (Faisal Al-Shehri).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 48,
+     "quote": "The Chairman has not held any executive role since he stepped down as General Manager of the Company in 2018 and receives no salary from the Group.",
+     "reason": "The chairman must not hold an executive position; the proposed chairman is classified non-executive and has held no executive role since 2018.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H18": {
+   "51(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 53,
+     "quote": "The Audit Committee is formed by the Board (and confirmed by the General Assembly as required by the Bylaws) with not less than three and not more than five members, from among non-executive directors or others. No executive director may be a member.",
+     "reason": "Formed by Board resolution, 3 to 5 members, no executive director; the charter also requires a finance and accounting specialist (Dr. Lama Al-Rashed).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 53,
+     "quote": "The Audit Committee is formed by the Board (and confirmed by the General Assembly as required by the Bylaws) with not less than three and not more than five members, from among non-executive directors or others. No executive director may be a member.",
+     "reason": "Formation by board resolution, no executive director, three to five members and a finance/accounting specialist are required. The charter states all, and the proposed members (Dr. Lama Al-Rashed, accounting specialist; Majed Al-Otaibi; Hisham Bakr) are three non-executives.",
+     "also_defensible": null
+    }
+   },
+   "51(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 53,
+     "quote": "At least one member shall be an independent director and at least one member shall be specialised in finance and accounting.",
+     "reason": "At least one independent director is required; two of the three proposed members are independent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 53,
+     "quote": "At least one member shall be an independent director and",
+     "reason": "At least one independent director is required; the charter requires it and two proposed members are independent.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H19": {
+   "57(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Board forms a combined Nomination and Remuneration Committee of three members. Members may not be executive directors, and at least one member shall be an independent director.",
+     "reason": "The Board forms the (combined) remuneration committee, no executive directors, at least one independent director (Majed Al-Otaibi).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Board forms a combined Nomination and Remuneration Committee of three members. Members may not be executive directors, and at least one member shall be an independent director.",
+     "reason": "A board-formed remuneration committee with no executive directors and at least one independent is required; the combined committee meets this (chair Majed Al-Otaibi is independent).",
+     "also_defensible": null
+    }
+   },
+   "61(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Board forms a combined Nomination and Remuneration Committee of three members. Members may not be executive directors, and at least one member shall be an independent director.",
+     "reason": "Same combined committee serves as the nomination committee with the same composition rules.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Board forms a combined Nomination and Remuneration Committee of three members. Members may not be executive directors, and at least one member shall be an independent director.",
+     "reason": "Same requirements for the nomination committee; met by the combined committee.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H20": {
+   "59(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration supports the Group's strategy of growth in packaging and its long-term objectives.",
+     "reason": "Consistency with strategy and objectives is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration supports the Group's strategy of growth in packaging and its long-term objectives.",
+     "reason": "Consistency with strategy and objectives is stated.",
+     "also_defensible": null
+    }
+   },
+   "59(2)": {
+    "accept": [
+     "partly",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 54,
+     "quote": "Executive remuneration consists of a fixed salary and an annual bonus; the bonus is linked to achievement of the approved budget (EBITDA, cash conversion) and individual objectives over the year.",
+     "reason": "Variable pay rewards performance, but only annual budget and individual targets over one year; nothing links remuneration to long-term performance or the Company's long-term development.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 54,
+     "quote": "Executive remuneration consists of a fixed salary and an annual bonus; the bonus is linked to achievement of the approved budget (EBITDA, cash conversion) and individual objectives over the year.",
+     "reason": "Remuneration should encourage success and long-term development, for example by linking the variable part to long-term performance. The policy has a performance bonus, but it is tied to one-year budget targets; no link to long-term performance or development is set.",
+     "also_defensible": "covered"
+    }
+   },
+   "59(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration levels are set according to the job grade, responsibilities, qualifications, experience, skills and performance.",
+     "reason": "All the listed factors are stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration levels are set according to the job grade, responsibilities, qualifications, experience, skills and performance.",
+     "reason": "All listed criteria are stated.",
+     "also_defensible": null
+    }
+   },
+   "59(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The level of risk taken by the Group is considered when setting targets, so that incentives do not encourage excessive risk.",
+     "reason": "Risk is taken into account.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The level of risk taken by the Group is considered when setting targets, so that incentives do not encourage excessive risk.",
+     "reason": "Consistency with the company's risks is stated.",
+     "also_defensible": null
+    }
+   },
+   "59(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Committee compares remuneration with similar Saudi industrial companies every two years, without automatically matching the highest levels.",
+     "reason": "Peer comparison while avoiding unjustified increases.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "The Committee compares remuneration with similar Saudi industrial companies every two years, without automatically matching the highest levels.",
+     "reason": "Peer practices are considered while avoiding unjustified increases; stated.",
+     "also_defensible": null
+    }
+   },
+   "59(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration should be sufficient to attract and retain qualified professionals without being excessive.",
+     "reason": "Attract and retain without exaggeration.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration should be sufficient to attract and retain qualified professionals without being excessive.",
+     "reason": "Attract and retain without exaggeration; stated.",
+     "also_defensible": null
+    }
+   },
+   "59(7)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration for new senior appointments is proposed by the Nomination and Remuneration Committee as part of the nomination process.",
+     "reason": "New appointments' pay is set with the nomination committee (combined committee).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 54,
+     "quote": "Remuneration for new senior appointments is proposed by the Nomination and Remuneration Committee as part of the nomination process.",
+     "reason": "Coordination with the nomination committee for new appointments; the combined committee proposes it.",
+     "also_defensible": null
+    }
+   },
+   "59(8)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The remuneration policy says nothing about suspending or reclaiming remuneration set on inaccurate information.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy must address suspension or reclaiming of remuneration based on inaccurate information. The remuneration policy (Part 7) has no suspension or clawback provision.",
+     "also_defensible": null
+    }
+   },
+   "59(9)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The remuneration policy says nothing about granting Company shares to board members or executives.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "The policy must regulate grants of company shares to board members and executives. The remuneration policy mentions only salary, bonus, fixed board fees and allowances; share grants are not addressed.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H21": {
+   "70": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Board of Managers approved the Group's internal control framework on 10/02/2025G (corresponding to 11/08/1446H), based on the COSO model.",
+     "reason": "A board-approved internal control framework covers policies and procedures, compliance with laws, related party transaction approval and accountability of department heads; the Manual makes approving the internal control system a Board responsibility.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Board of Managers approved the Group's internal control framework on 10/02/2025G (corresponding to 11/08/1446H), based on the COSO model.",
+     "reason": "The board must approve an internal control system covering risk policies, governance and legal compliance, accountability and related party transactions. The Board of Managers approved a COSO framework covering policies, compliance with laws, related party approval and departmental accountability; the Board Charter also reserves approval of the internal control system to the Board.",
+     "also_defensible": "partly"
+    }
+   },
+   "71(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Risk and Compliance Manager maintains the Group risk register, coordinates quarterly risk assessments with each subsidiary and reports to the Chief Executive Officer and, after conversion, to the Audit Committee twice a year.",
+     "reason": "A risk management function (Risk and Compliance Manager) and an Internal Audit department both exist.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Risk and Compliance Manager maintains the Group risk register, coordinates quarterly risk assessments with each subsidiary",
+     "reason": "Units for risk assessment/management and internal audit are required; a Risk and Compliance function and an Internal Audit department exist.",
+     "also_defensible": null
+    }
+   },
+   "73": {
+    "accept": [
+     "partly",
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 55,
+     "quote": "The Internal Audit department consists of the Internal Audit Manager (Sultan Ali Al-Dossary, CIA) and one internal auditor; specialised IT audits are outsourced to an external firm.",
+     "reason": "The unit has internal auditors, but the manager's appointment is decided by the CEO (only in consultation with the audit committee chair) and the unit is responsible to the CEO, not appointed on the audit committee's recommendation or responsible before it.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 55,
+     "quote": "The Internal Audit department consists of the Internal Audit Manager (Sultan Ali Al-Dossary, CIA) and one internal auditor;",
+     "reason": "At least one internal auditor, appointed on the audit committee's recommendation and responsible before it, is required. Internal auditors exist, but the manager's appointment is decided by the CEO (only in consultation with the committee chair) and the department reports to the CEO, so the audit committee recommendation and accountability parts are absent.",
+     "also_defensible": "violated"
+    }
+   },
+   "73(1)": {
+    "accept": [
+     "partly",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 55,
+     "quote": "Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not assigned operational duties.",
+     "reason": "Auditors have no conflicting operational duties and the manager is CIA-qualified, but independence is not ensured (the unit reports to the CEO) and training is not addressed.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 55,
+     "quote": "Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not assigned operational duties.",
+     "reason": "Internal audit staff must be competent, independent, trained and free of conflicting functions. A CIA-qualified manager and no operational duties are shown, but independence is weakened because the department reports administratively and functionally to the CEO, who also sets its plan and the manager's pay.",
+     "also_defensible": "covered"
+    }
+   },
+   "73(2)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 55,
+     "quote": "The Internal Audit department reports administratively and functionally to the Chief Executive Officer and sends a summary of its findings to the Audit Committee every quarter.",
+     "reason": "The unit reports and is accountable to the CEO; sending summaries to the audit committee does not make it subordinate to it.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 55,
+     "quote": "The Internal Audit department reports administratively and functionally to the Chief Executive Officer and sends a summary of its findings to the Audit Committee every quarter.",
+     "reason": "The department must report to, and be subordinate and accountable to, the audit committee. The manual makes it report administratively and functionally to the CEO, only sending summaries to the committee.",
+     "also_defensible": "partly"
+    }
+   },
+   "73(3)": {
+    "accept": [
+     "violated",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 55,
+     "quote": "The appointment, performance evaluation and remuneration of the Internal Audit Manager are decided by the Chief Executive Officer in consultation with the chair of the Audit Committee.",
+     "reason": "Remuneration of the internal audit manager is decided by the CEO, not on the audit committee's recommendation.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 55,
+     "quote": "The appointment, performance evaluation and remuneration of the Internal Audit Manager are decided by the Chief Executive Officer in consultation with the chair of the Audit Committee.",
+     "reason": "The internal audit manager's remuneration must be set on the audit committee's recommendation. The manual has it decided by the CEO, with only consultation of the committee chair.",
+     "also_defensible": "partly"
+    }
+   },
+   "73(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not assigned operational duties.",
+     "reason": "Unrestricted access is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not assigned operational duties.",
+     "reason": "Unrestricted access to information is stated.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H22": {
+   "81": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "This policy was proposed by the Audit Committee designate and approved with this Manual.",
+     "reason": "The whistleblowing policy was proposed by the audit committee and approved with the Manual (by the partners, to be re-adopted by the first Board).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "This policy was proposed by the Audit Committee designate and approved with this Manual.",
+     "reason": "Complaint and whistleblowing policies must be developed by the board on the audit committee's proposal; the policy was proposed by the audit committee designate and approved with the manual (to be re-adopted by the first Board).",
+     "also_defensible": null
+    }
+   },
+   "81(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Any stakeholder - employees, customers, suppliers, shareholders or others - may report conduct of the executive management or any employee that violates laws, regulations or Group policies, or concerns about the financial statements, internal controls or any other matter,",
+     "reason": "Stakeholders including employees can report executive management violations and financial statement or control concerns; investigations are coordinated and material matters go to the Board.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Any stakeholder - employees, customers, suppliers, shareholders or others - may report conduct of the executive management or any employee that violates laws, regulations or Group policies, or concerns about the financial statements, internal controls or any other matter,",
+     "reason": "Stakeholders can report executive misconduct and financial concerns whether or not it affects them, with investigation under audit committee supervision and reporting to the Board.",
+     "also_defensible": null
+    }
+   },
+   "81(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "A reporter may contact the independent chair of the Audit Committee directly and confidentially, in particular where the report concerns executive management.",
+     "reason": "Direct confidential contact with an independent audit committee member.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "A reporter may contact the independent chair of the Audit Committee directly and confidentially, in particular where the report concerns executive management.",
+     "reason": "Confidential direct contact with an independent audit committee member is provided.",
+     "also_defensible": null
+    }
+   },
+   "81(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Compliance function (Huda Saad Al-Malki) is designated to receive and log reports,",
+     "reason": "A named employee receives reports.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The Compliance function (Huda Saad Al-Malki) is designated to receive and log reports,",
+     "reason": "A named employee is designated to receive reports.",
+     "also_defensible": null
+    }
+   },
+   "81(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Reports may be made by email to speakup@rimaalpack.example, by the dedicated telephone line 920099990 (available 24 hours), or by letter marked confidential.",
+     "reason": "Dedicated email and telephone line.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Reports may be made by email to speakup@rimaalpack.example, by the dedicated telephone line 920099990 (available 24 hours), or by letter marked confidential.",
+     "reason": "A dedicated email and phone line are given.",
+     "also_defensible": null
+    }
+   },
+   "81(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "The identity of the reporter is kept confidential. Reporters acting in good faith are protected from dismissal, demotion, harassment or any other retaliation; retaliation is a disciplinary offence.",
+     "reason": "Protection from retaliation is stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Reporters acting in good faith are protected from dismissal, demotion, harassment or any other retaliation; retaliation is a disciplinary offence.",
+     "reason": "Protection of reporters is provided.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H23": {
+   "83": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "(8) Whistleblowing Policy; (9) Code of Professional Conduct and Ethics; (10) Related Party Transactions Policy.",
+     "reason": "A Code of Professional Conduct and Ethics is part of the approved Manual (Part 10).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "(9) Code of Professional Conduct and Ethics;",
+     "reason": "A board-established professional conduct and ethics policy is required; the approved manual includes a Code of Professional Conduct and Ethics (Part 10), to be re-adopted by the first Board.",
+     "also_defensible": null
+    }
+   },
+   "83(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Every Board member, executive and employee shall act with loyalty and care towards the Company, protect its interests and contribute to its development, and shall not put personal interests ahead of the Company's interests.",
+     "reason": "Duties of loyalty and care and not prioritising personal interests.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 55,
+     "quote": "Every Board member, executive and employee shall act with loyalty and care towards the Company, protect its interests and contribute to its development, and shall not put personal interests ahead of the Company's interests.",
+     "reason": "Duties of loyalty and care and not prioritising personal interests; stated.",
+     "also_defensible": null
+    }
+   },
+   "83(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Each Board member represents all shareholders and acts in the best interest of the Company and its shareholders as a whole, taking into account the rights of other stakeholders, and not only the interests of the party that nominated him.",
+     "reason": "Board members represent all shareholders.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Each Board member represents all shareholders and acts in the best interest of the Company and its shareholders as a whole, taking into account the rights of other stakeholders, and not only the interests of the party that nominated him.",
+     "reason": "Stated in substance.",
+     "also_defensible": null
+    }
+   },
+   "83(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Board members and senior executives shall comply with all applicable laws, regulations and instructions, and lead by example in compliance.",
+     "reason": "Compliance principle.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Board members and senior executives shall comply with all applicable laws, regulations and instructions, and lead by example in compliance.",
+     "reason": "Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "No Board member or executive may use his position to obtain a benefit for himself or for a third party.",
+     "reason": "No abuse of position.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "No Board member or executive may use his position to obtain a benefit for himself or for a third party.",
+     "reason": "Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Company assets and resources (including equipment, vehicles, information systems and staff time) are used only for the Company's purposes and not for personal interests.",
+     "reason": "Assets used only for Company purposes.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Company assets and resources (including equipment, vehicles, information systems and staff time) are used only for the Company's purposes and not for personal interests.",
+     "reason": "Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Access to internal and confidential information is granted on a need-to-know basis set by the information classification procedure, which defines who may access which information and when; no one may use such information for personal benefit",
+     "reason": "Rules on who may access internal information and when, and no personal use or disclosure.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 56,
+     "quote": "Access to internal and confidential information is granted on a need-to-know basis set by the information classification procedure, which defines who may access which information and when; no one may use such information for personal benefit",
+     "reason": "Rules on who may access internal information and when, and against personal use or disclosure; stated.",
+     "also_defensible": null
+    }
+   }
+  }
+ }
+}
