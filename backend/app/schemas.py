@@ -51,6 +51,14 @@ class DocumentUploadOut(DocumentOut):
     warning: str | None = None
 
 
+
+class DocumentPageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    page_number: int
+    text: str
+
+
 class RequirementOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

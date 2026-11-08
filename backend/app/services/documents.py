@@ -6,7 +6,7 @@ from fastapi import UploadFile
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
-from app.models import Document
+from app.models import Document, DocumentPage
 from app.services import extractor, storage
 from app.services.document_types import get_allowed_document_types
 
@@ -47,9 +47,10 @@ async def upload_document(
         raise InvalidFileError("The uploaded file is not a PDF.")
 
     try:
-        text = await run_in_threadpool(extractor.extract_text, data)
+        pages = await run_in_threadpool(extractor.extract_pages, data)
     except extractor.ExtractionError as exc:
         raise InvalidFileError(str(exc)) from exc
+    text = extractor.join_pages(pages)
 
     path = storage.save_pdf(company_id, data)
     document = Document(
@@ -58,6 +59,10 @@ async def upload_document(
         original_name=(file.filename or "unnamed.pdf")[:ORIGINAL_NAME_MAX_LENGTH],
         file_path=str(path),
         extracted_text=text,
+        pages=[
+            DocumentPage(page_number=number, text=page_text)
+            for number, page_text in enumerate(pages, start=1)
+        ],
     )
     try:
         db.add(document)

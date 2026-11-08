@@ -3,9 +3,9 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Company, Document
+from app.models import Company, Document, DocumentPage
 from app.routes.companies import get_company_or_404
-from app.schemas import DocumentOut, DocumentUploadOut
+from app.schemas import DocumentOut, DocumentPageOut, DocumentUploadOut
 from app.services import documents as document_service
 from app.services.storage import MAX_UPLOAD_BYTES, FileTooLargeError
 
@@ -63,6 +63,19 @@ def list_documents(
         .order_by(Document.uploaded_at, Document.id)
     )
     return [DocumentOut(**row._mapping) for row in db.execute(stmt)]
+
+
+@router.get("/{document_id}/pages", response_model=list[DocumentPageOut])
+def list_document_pages(
+    document_id: int,
+    company: Company = Depends(get_company_or_404),
+    db: Session = Depends(get_db),
+) -> list[DocumentPage]:
+    """Return the extracted text of each page, with its real page number."""
+    document = db.get(Document, document_id)
+    if document is None or document.company_id != company.id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
+    return document.pages
 
 
 @router.delete("/{document_id}", status_code=status.HTTP_204_NO_CONTENT)
