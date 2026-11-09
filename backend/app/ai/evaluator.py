@@ -91,11 +91,112 @@ def _parts(quote: str) -> list[str]:
     return [normalize(p) for p in parts if normalize(p)]
 
 
+ARABIC = re.compile(r"[\u0600-\u06FF]")
+# Letters that Arabic PDF extraction splits, merges or reorders: every alef form and the alef maksura are compared
+# as one letter class removed from the skeleton, and tatweel and diacritics (marks) are dropped.
+_ALEFS = str.maketrans("", "", "\u0627\u0623\u0625\u0622\u0671\u0649\u0640")
+MIN_SEGMENT, MIN_LONGEST, MIN_SHARE = 4, 15, 0.8
+# A segment is a run of Arabic letters and spaces, or a run of Latin letters: extraction keeps the order inside
+# such a run and may move whole runs around digits, brackets, punctuation and line breaks.
+SEGMENT = re.compile(r"[\u0621-\u064A\u064B-\u065F\u0670-\u06D3 ]+|[A-Za-z]+")
+
+
+def _skeleton(text: str) -> str:
+    """Letters only: no spaces, digits, punctuation, brackets, marks or alef forms."""
+    return _skeleton_map(text)[0]
+
+
+def _skeleton_map(text: str) -> tuple[str, list[int]]:
+    """The skeleton, and for each of its letters the position of that letter in the NFKC text."""
+    text = unicodedata.normalize("NFKC", text).lower()
+    letters, where = [], []
+    for i, ch in enumerate(text):
+        if ch.translate(_ALEFS) and unicodedata.category(ch).startswith("L"):
+            letters.append(ch)
+            where.append(i)
+    return "".join(letters), where
+
+
+NUMBER_WINDOW = 20  # characters around the neighbouring text in which a quoted number or negation must appear
+# Negation words carry the meaning of a sentence but almost vanish from the letter skeleton ("لا" + "ال" reads
+# like the prefix "لل"), so each one must also appear as a word near its neighbouring text.
+NEGATIONS = {"لا", "لم", "لن", "ليس", "ليست", "غير", "عدم", "دون", "بدون"}
+
+
+def _arabic_match(quote: str, page_text: str) -> bool:
+    """Fallback for Arabic quotes, which PDF text extraction reorders around digits, brackets, punctuation and
+    left-to-right words. The quote is cut at every such character into segments (SEGMENT); each segment of 4
+    letters or more must appear, letter for letter, in the page's letter skeleton. The longest segment must have 15 letters
+    or more, the matched segments must hold at least 80% of the quote's letters, and every number in the quote
+    must appear on the page close to the text next to it in the quote, so a quote cannot be assembled from short
+    common fragments or carry a wrong figure."""
+    segments = [_skeleton(x) for x in SEGMENT.findall(unicodedata.normalize("NFKC", quote))]
+    segments = [x for x in segments if x]
+    total = sum(len(x) for x in segments)
+    kept = [x for x in segments if len(x) >= MIN_SEGMENT]
+    if not kept or max(len(x) for x in kept) < MIN_LONGEST:
+        return False
+    page, where = _skeleton_map(page_text)
+    if not all(x in page for x in kept) or sum(len(x) for x in kept) < MIN_SHARE * total:
+        return False
+    # Every number must sit near the text it belongs to: within NUMBER_WINDOW characters of an occurrence of
+    # the nearest segment (4 letters or more) before or after it in the quote.
+    raw = unicodedata.normalize("NFKC", page_text).lower()
+    tokens = re.findall(r"\d+|" + SEGMENT.pattern, unicodedata.normalize("NFKC", quote))
+    split = []
+    for t in tokens:  # numbers and negation words are anchors; a segment is cut only around its negation words
+        if t.isdigit():
+            split.append(t)
+            continue
+        run = []
+        for w in t.split():
+            if w in NEGATIONS:
+                if run:
+                    split.append(" ".join(run))
+                split.append(w)
+                run = []
+            else:
+                run.append(w)
+        if run:
+            split.append(" ".join(run))
+    tokens = split
+    is_anchor = [t.isdigit() or t in NEGATIONS for t in tokens]
+    for k, tok in enumerate(tokens):
+        if not is_anchor[k]:
+            continue
+        before = [tokens[j] for j in range(k - 1, -1, -1) if not is_anchor[j]]
+        after = [tokens[j] for j in range(k + 1, len(tokens)) if not is_anchor[j]]
+        near = [_skeleton(t) for t in before if len(_skeleton(t)) >= MIN_SEGMENT][:1]
+        near += [_skeleton(t) for t in after if len(_skeleton(t)) >= MIN_SEGMENT][:1]
+        if not near:
+            return False
+        if not any(_number_near(tok, seg, page, where, raw) for seg in near):
+            return False
+    return True
+
+
+def _number_near(number: str, segment: str, page: str, where: list[int], raw: str) -> bool:
+    """True when the number (or negation word) appears within NUMBER_WINDOW characters of the segment."""
+    if number.isdigit():
+        pattern = re.compile(r"(?<!\d)" + number + r"(?!\d)")
+    else:
+        pattern = re.compile(r"(?<![\u0621-\u064A])" + number + r"(?![\u0621-\u064A])")
+    start = page.find(segment)
+    while start != -1:
+        lo = max(where[start] - NUMBER_WINDOW, 0)
+        hi = where[start + len(segment) - 1] + NUMBER_WINDOW
+        if pattern.search(raw, lo, hi + 1):
+            return True
+        start = page.find(segment, start + 1)
+    return False
+
+
 def find_quote(quote: str, pages: list[tuple[int, str]], claimed_page: int | None) -> int | None:
     """Return the page number that contains the quote, checking the claimed page first.
 
     The whole quote must be on one page. A quote that joins two passages of the same page is accepted only when
-    every passage is found on that page and each is long enough to prove something (15 characters or more)."""
+    every passage is found on that page and each is long enough to prove something (15 characters or more).
+    An Arabic quote that is not found that way gets one more, letter-level check (_arabic_match)."""
     needle = normalize(quote)
     if len(needle) < 15:  # too short to prove anything
         return None
@@ -108,6 +209,10 @@ def find_quote(quote: str, pages: list[tuple[int, str]], claimed_page: int | Non
         for number, text in ordered:
             page = normalize(text)
             if all(p in page for p in parts):
+                return number
+    if ARABIC.search(quote):  # Arabic only: English quotes never reach this fallback
+        for number, text in ordered:
+            if _arabic_match(quote, text):
                 return number
     return None
 

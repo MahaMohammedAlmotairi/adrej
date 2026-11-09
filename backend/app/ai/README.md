@@ -70,7 +70,7 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v11`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v11.1`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.
@@ -98,3 +98,7 @@ Offline tests (no API key): `python -m pytest -q tests`.
   Until then, the simplest option is to send all pages of the document whose type matches the
   requirement, which works for short documents but costs more for long ones.
 - Scanned pages have no text and need OCR.
+
+### Arabic quotes (v11.1)
+
+Arabic PDF text extraction moves digits, brackets, punctuation and Latin words around on a line, so a quote copied in reading order is often not found character for character. When an Arabic quote fails the normal check, `_arabic_match` compares letters only: the quote is cut into runs of Arabic letters (or Latin letters); each run of 4 letters or more must appear in the page's letter skeleton, the longest run must have 15 letters or more, the runs must hold 80% of the quote's letters, and every number and negation word must appear within 20 characters of the text next to it. English quotes never use this fallback. Tested on 146 Arabic quotes: all accepted on their page; 0 accepted with one word replaced or a negation added; 6 of 228 accepted with a number changed (when the changed number appears next to the same text, as in dates).

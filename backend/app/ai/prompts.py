@@ -9,7 +9,7 @@ Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from diffe
 prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v11"
+PROMPT_VERSION = "v11.1"  # v11 prompt text; v11.1 adds the Arabic quote check fallback (evaluator.py)
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]

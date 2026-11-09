@@ -132,3 +132,33 @@ def test_recheck_receives_the_first_notes():
                         {"elements": [{"id": "16(2)", "found": False, "page": None, "quote": "", "note": "no"}]})
     evaluate_requirement(client, "CG-01", "t", split_elements("CG-01", TWO), "board_information", PAGES)
     assert "Reviewer's note: no resolution" in client.calls[1]["input"]
+
+
+# Arabic quote check fallback (v11.1). The page text below is copied from the Nibras hold-out, as PyMuPDF extracts it:
+# the number and its brackets moved, and the sentence was split across lines in a different order.
+ARABIC_PAGE = ("ة لمدة ال تزيد على7( يتولى إدارة الشركة مجلس إدارة مؤلف من\n"
+               "سنوات، ويجوز إعادة انتخابهم. واستثنا ًء من ذلك، يعين المساهمون أول مجلس إدارة لمدة ثالث سنوات تبدأ من\n"
+               ") سبعة أعضاء تنتخبهم الجمعية العامة العادية")
+
+
+def test_arabic_quote_in_reading_order_is_found():
+    from app.ai.evaluator import find_quote
+    quote = "يتولى إدارة الشركة مجلس إدارة مؤلف من (7) سبعة أعضاء تنتخبهم الجمعية العامة العادية"
+    assert find_quote(quote, [(6, ARABIC_PAGE)], 6) == 6
+
+
+def test_arabic_quote_with_a_changed_word_or_number_is_rejected():
+    from app.ai.evaluator import find_quote
+    changed_word = "يتولى إدارة الشركة مجلس إدارة مؤلف من (7) تسعة أعضاء تنتخبهم الجمعية العامة العادية"
+    changed_number = "يتولى إدارة الشركة مجلس إدارة مؤلف من (9) سبعة أعضاء تنتخبهم الجمعية العامة العادية"
+    negated = "لا يتولى إدارة الشركة مجلس إدارة مؤلف من (7) سبعة أعضاء تنتخبهم الجمعية العامة العادية"
+    for quote in (changed_word, changed_number, negated):
+        assert find_quote(quote, [(6, ARABIC_PAGE)], 6) is None, quote
+
+
+def test_english_quotes_never_use_the_arabic_fallback():
+    from app.ai.evaluator import find_quote
+    page = "The Board consists of seven (7) members, of whom two are independent."
+    assert find_quote("The Board consists of seven (7) members", [(1, page)], 1) == 1
+    # punctuation and the number moved: an English quote must still match as written
+    assert find_quote("The Board consists of seven members (7)", [(1, page)], 1) is None

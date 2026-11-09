@@ -1,0 +1,92 @@
+[
+  {
+    "document": "01_commercial_registration",
+    "document_type": "commercial_registration",
+    "first_page": 1,
+    "last_page": 2
+  },
+  {
+    "document": "02a_articles_of_association_current",
+    "document_type": "articles_of_association",
+    "first_page": 3,
+    "last_page": 4
+  },
+  {
+    "document": "02b_draft_bylaws_joint_stock_company",
+    "document_type": "articles_of_association",
+    "first_page": 5,
+    "last_page": 8
+  },
+  {
+    "document": "03a_financial_statements_2023",
+    "document_type": "financial_statements",
+    "first_page": 9,
+    "last_page": 17
+  },
+  {
+    "document": "03b_financial_statements_2024",
+    "document_type": "financial_statements",
+    "first_page": 18,
+    "last_page": 27
+  },
+  {
+    "document": "03c_financial_statements_2025",
+    "document_type": "financial_statements",
+    "first_page": 28,
+    "last_page": 36
+  },
+  {
+    "document": "03d_interim_financial_information_h1_2026",
+    "document_type": "financial_statements",
+    "first_page": 37,
+    "last_page": 40
+  },
+  {
+    "document": "03e_working_capital_declaration",
+    "document_type": "financial_statements",
+    "first_page": 41,
+    "last_page": 42
+  },
+  {
+    "document": "04a_board_and_senior_management",
+    "document_type": "board_information",
+    "first_page": 43,
+    "last_page": 46
+  },
+  {
+    "document": "04b_list_of_directors_executives_shareholders",
+    "document_type": "board_information",
+    "first_page": 47,
+    "last_page": 48
+  },
+  {
+    "document": "05_governance_manual",
+    "document_type": "governance_documents",
+    "first_page": 49,
+    "last_page": 55
+  },
+  {
+    "document": "06_corporate_approvals_and_licences",
+    "document_type": "corporate_approvals",
+    "first_page": 56,
+    "last_page": 61
+  },
+  {
+    "document": "07_disclosure_and_insider_trading_policies",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 62,
+    "last_page": 66
+  },
+  {
+    "document": "08_ownership_records_and_substantial_shareholders",
+    "document_type": "ownership_records",
+    "first_page": 67,
+    "last_page": 68
+  },
+  {
+    "document": "09_company_structure_presentation",
+    "document_type": "filing_documents",
+    "first_page": 69,
+    "last_page": 70
+  }
+]
