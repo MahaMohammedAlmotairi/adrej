@@ -170,6 +170,9 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   20/22 = 91%, all 60/66, stable 22/22, missed gaps 0, elements exact 322/336 = 96%, invented gaps 11 (all H09
   POL-01), quote check overruled the model 0 times. The 2 misses (H05 Not Met, H20 Partially Met) are accepted
   second readings in the key. Matches the offline replay. Next: a NEW Arabic hold-out for the reportable number.
+- HOLD-OUT 5 (second ARABIC company, synthetic group with subsidiaries, employee share plan, licences): criteria
+  written 2026-11-09 before it exists: run ONCE with v11.1 / gpt-6.1-sol / medium; pass = majority >= 85% and 0
+  missed gaps. Its result is the reportable Arabic number; no change to the system based on it.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
