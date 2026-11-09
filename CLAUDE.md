@@ -166,6 +166,10 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   accepted, majority 20/22 = 91% (the 2 left are accepted second readings), missed gaps 0. False accepts: 0/146 with
   a word replaced, 0/146 with a negation added; residual 6/228 with a number changed (the new number sits next to
   the same text, as in dates). Next: one real Nibras run with v11.1, then a NEW Arabic hold-out.
+- NIBRAS REAL RUN with v11.1 (development data now; 2026-11-09, gpt-6.1-sol, effort medium, 3 runs): majority
+  20/22 = 91%, all 60/66, stable 22/22, missed gaps 0, elements exact 322/336 = 96%, invented gaps 11 (all H09
+  POL-01), quote check overruled the model 0 times. The 2 misses (H05 Not Met, H20 Partially Met) are accepted
+  second readings in the key. Matches the offline replay. Next: a NEW Arabic hold-out for the reportable number.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
