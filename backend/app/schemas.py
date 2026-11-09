@@ -144,6 +144,19 @@ class RequirementOut(BaseModel):
     review_status: str | None
 
 
+class AssessmentElementOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    element_id: str
+    text: str
+    verdict: str
+    document: str | None
+    page: int | None
+    quote: str | None
+    quote_verified: bool
+    note: str | None
+
+
 class AssessmentResultOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -152,6 +165,8 @@ class AssessmentResultOut(BaseModel):
     evidence: str | None
     gap: str | None
     recommendation: str | None
+    prompt_version: str | None
+    elements: list[AssessmentElementOut]
 
 
 class GroupScoreOut(BaseModel):

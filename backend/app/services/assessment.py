@@ -3,12 +3,12 @@
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Assessment, AssessmentResult, Company, Document, Requirement
-from app.services.rule_engine import RuleResult, evaluate_rule
+from app.models import Assessment, AssessmentElement, AssessmentResult, Company, Requirement
+from app.services.ai_evaluation import PENDING_AI, AIResult, evaluate_model_requirements
+from app.services.rule_engine import evaluate_rule
 from app.services.scoring import score_results
 
-# MODEL requirements wait for the AI evaluator, which is connected in a later step.
-PENDING_AI = "Pending AI Review"
+__all__ = ["PENDING_AI", "IncompleteProfileError", "run_assessment"]
 
 
 class IncompleteProfileError(Exception):
@@ -20,23 +20,28 @@ class IncompleteProfileError(Exception):
 def run_assessment(db: Session, company: Company) -> Assessment:
     """Evaluate every requirement that is not INFO, save one result per requirement, and score them.
 
-    Raises IncompleteProfileError when the profile questions are not all answered.
+    The rule engine handles CODE and DOC requirements and applicability; MODEL requirements
+    go to the AI evaluator. Raises IncompleteProfileError when the profile questions are
+    not all answered.
     """
     if not company.profile_complete:
         raise IncompleteProfileError(company.missing_profile_fields)
 
-    uploaded_types = set(
-        db.scalars(select(Document.document_type).where(Document.company_id == company.id))
-    )
-    requirements = db.scalars(
+    uploaded_types = {document.document_type for document in company.documents}
+    requirements = list(db.scalars(
         select(Requirement)
         .where(Requirement.evaluated_by != "INFO")
         .order_by(Requirement.checklist_id)
-    )
+    ))
+
+    results = {r.checklist_id: evaluate_rule(r, company, uploaded_types) for r in requirements}
+    for_ai = [r for r in requirements if results[r.checklist_id] is None]
+    results.update(evaluate_model_requirements(for_ai, company.documents))
 
     assessment = Assessment(company_id=company.id)
     for requirement in requirements:
-        result = evaluate_rule(requirement, company, uploaded_types) or RuleResult(PENDING_AI)
+        result = results[requirement.checklist_id]
+        ai = isinstance(result, AIResult)
         assessment.results.append(
             AssessmentResult(
                 checklist_id=requirement.checklist_id,
@@ -45,6 +50,8 @@ def run_assessment(db: Session, company: Company) -> Assessment:
                 evidence=result.evidence,
                 gap=result.gap,
                 recommendation=result.recommendation,
+                prompt_version=result.prompt_version if ai else None,
+                elements=[AssessmentElement(**element) for element in result.elements] if ai else [],
             )
         )
 

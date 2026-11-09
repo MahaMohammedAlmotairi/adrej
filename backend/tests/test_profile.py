@@ -164,7 +164,7 @@ def test_restructuring_date_is_cleared_unless_restructuring_is_true(client, auth
 def test_missing_restructuring_date_makes_profile_incomplete():
     """Guards the rule itself, e.g. for rows written outside the API."""
     company = Company(name="X", legal_form="LLC", market="Main", has_employee_share_plan=True,
-                      has_material_restructuring=True , has_government_approvals=False)
+                      has_material_restructuring=True,has_government_approvals=False)
 
     assert company.missing_profile_fields == ["material_restructuring_completed_on"]
     assert company.profile_complete is False
@@ -172,7 +172,7 @@ def test_missing_restructuring_date_makes_profile_incomplete():
 
 def test_blank_name_is_missing():
     company = Company(name="  ", legal_form="LLC", market="Main", has_employee_share_plan=True,
-                      has_material_restructuring=False , has_government_approvals=False)
+                      has_material_restructuring=False,has_government_approvals=False)
 
     assert company.missing_profile_fields == ["name"]
 

@@ -216,6 +216,35 @@ class AssessmentResult(Base):
     evidence: Mapped[str | None] = mapped_column(Text)
     gap: Mapped[str | None] = mapped_column(Text)
     recommendation: Mapped[str | None] = mapped_column(Text)
+    # MODEL items only: the evaluator's prompt version, so results of different versions are never mixed.
+    prompt_version: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="results")
     requirement: Mapped[Requirement] = relationship()
+    elements: Mapped[list["AssessmentElement"]] = relationship(
+        back_populates="result",
+        cascade="all, delete-orphan",
+        order_by="AssessmentElement.id",
+    )
+
+
+class AssessmentElement(Base):
+    """The AI evaluator's verdict on one element (paragraph) of a requirement's regulation text."""
+
+    __tablename__ = "assessment_elements"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    result_id: Mapped[int] = mapped_column(ForeignKey("assessment_results.id"), index=True)
+    element_id: Mapped[str] = mapped_column(String(30))  # article reference, e.g. "59(3)"
+    text: Mapped[str] = mapped_column(Text)
+    # covered, partly, violated, missing, not_shown or not_applicable
+    verdict: Mapped[str] = mapped_column(String(20))
+    model_verdict: Mapped[str] = mapped_column(String(20))
+    document: Mapped[str | None] = mapped_column(String(255))
+    page: Mapped[int | None] = mapped_column(Integer)
+    quote: Mapped[str | None] = mapped_column(Text)
+    quote_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    note: Mapped[str | None] = mapped_column(Text)
+    changed_by: Mapped[str | None] = mapped_column(String(20))
+
+    result: Mapped[AssessmentResult] = relationship(back_populates="elements")

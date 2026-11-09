@@ -18,6 +18,12 @@ from app.main import app  # noqa: E402
 from app.services.email_sender import ConsoleEmailBackend, get_email_backend  # noqa: E402
 
 
+@pytest.fixture(autouse=True)
+def no_openai(monkeypatch):
+    """Tests never call the OpenAI API, even when backend/.env has a key."""
+    monkeypatch.setattr("app.services.ai_evaluation.openai_client", lambda: None)
+
+
 @pytest.fixture
 def db_factory():
     """A fresh in-memory database per test; the real adrej.db is never touched."""

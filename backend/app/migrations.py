@@ -80,6 +80,7 @@ def upgrade_companies_table(engine: Engine) -> None:
 ADDED_COLUMNS = [
     ("companies", "has_government_approvals", "BOOLEAN"),
     ("requirements", "regulation_text", "TEXT"),
+    ("assessment_results", "prompt_version", "VARCHAR(10)"),
 ]
 
 
