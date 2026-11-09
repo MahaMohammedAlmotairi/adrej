@@ -1,19 +1,24 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+from app.auth_models import User
 from app.database import get_db
 from app.models import Company
 from app.schemas import CompanyCreate, CompanyOut
+from app.services.auth import get_current_user
 
 router = APIRouter(prefix="/companies", tags=["companies"])
 
 
-def get_company_or_404(company_id: int, db: Session = Depends(get_db)) -> Company:
-    """Dependency that loads a company by id or responds with 404."""
-    company = db.get(Company, company_id)
-    if company is None:
+def get_company_or_404(company_id: int, user: User = Depends(get_current_user)) -> Company:
+    """Dependency for /companies/{company_id}/...: the signed-in user's own company.
+
+    Any other id answers 404, as if it did not exist, so one company can never read or
+    change another company's documents.
+    """
+    if company_id != user.company_id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Company not found.")
-    return company
+    return user.company
 
 
 @router.post("", response_model=CompanyOut, status_code=status.HTTP_201_CREATED)
