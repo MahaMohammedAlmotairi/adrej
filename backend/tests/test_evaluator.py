@@ -162,3 +162,28 @@ def test_english_quotes_never_use_the_arabic_fallback():
     assert find_quote("The Board consists of seven (7) members", [(1, page)], 1) == 1
     # punctuation and the number moved: an English quote must still match as written
     assert find_quote("The Board consists of seven members (7)", [(1, page)], 1) is None
+
+
+def test_majority_status_keeps_the_most_common_and_breaks_ties_cautiously():
+    from app.ai.majority import majority_status
+    assert majority_status(["Met", "Partially Met", "Partially Met"]) == "Partially Met"
+    assert majority_status(["Met", "Met", "Not Met"]) == "Met"
+    assert majority_status(["Met", "Partially Met", "Not Met"]) == "Not Met"
+
+
+def test_majority_runs_three_times_and_returns_a_run_with_the_majority_status(monkeypatch):
+    import app.ai.majority as m
+
+    answers = iter(["Met", "Partially Met", "Partially Met"])
+
+    def fake(client, *args, **kwargs):
+        s = next(answers)
+        return SimpleNamespace(status=s, input_tokens=10, cached_tokens=1, output_tokens=2, cost_usd=0.01,
+                               notes=[], gap="" if s == "Met" else "gap")
+
+    monkeypatch.setattr(m, "evaluate_requirement", fake)
+    monkeypatch.setattr(m, "replace", lambda obj, **kw: SimpleNamespace(**{**vars(obj), **kw}))
+    r = m.evaluate_requirement_majority(None, "CHK-020", runs=3)
+    assert r.status == "Partially Met" and r.gap == "gap"
+    assert r.input_tokens == 30 and round(r.cost_usd, 2) == 0.03
+    assert r.notes[-1].startswith("Majority of 3 runs:")

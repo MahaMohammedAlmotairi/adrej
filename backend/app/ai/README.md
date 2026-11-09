@@ -55,7 +55,11 @@ result = evaluate_requirement(
 Pass `guidance=guidance_for(row.checklist_id)`. Four rows have guidance (CHK-047, CHK-049, CG-01, CG-02); the
 others get "". The hold-out numbers were measured with this guidance, so leaving it out is not the tested system.
 
-Always call `evaluate_requirement()`. Do not call the OpenAI API directly from the backend: the quote check,
+In the backend, call `evaluate_requirement_majority()` from `app/ai/majority.py` with the same arguments: it runs
+`evaluate_requirement()` 3 times in parallel and returns the majority result (a tie goes to the more cautious
+status), the same rule the test sets are scored with. Its tokens and cost are the totals of the 3 runs.
+
+Always go through `evaluate_requirement()` (directly or through the majority function). Do not call the OpenAI API directly from the backend: the quote check,
 the scope check, the topic check and the re-check happen inside it. The topic check (v10): the model says whether
 the pages are the company's document on the requirement's topic; if not, "missing" becomes "not_shown", so a wrong
 upload gives Insufficient Evidence instead of Not Met. The re-check (v10) sees the first call's note and does not
