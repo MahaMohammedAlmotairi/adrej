@@ -26,12 +26,16 @@ GROUP_WEIGHTS = {
 HIGH_THRESHOLD = 80
 MEDIUM_THRESHOLD = 50
 
+# A critical item with one of these statuses caps the level at Low: not met, or no proof that it is met.
+CAPPING_STATUSES = {"Not Met", "Insufficient Evidence"}
+
 
 @dataclass
 class ScoredItem:
     score_group: str | None
     is_critical: bool
     status: str | None
+    checklist_id: str = ""
 
 
 @dataclass
@@ -50,6 +54,8 @@ class Score:
     level: str | None
     capped_by_critical_item: bool
     groups: list[GroupScore]
+    # The critical items that cap the level, so the report can say why.
+    critical_items: list[ScoredItem]
 
 
 def level_for(score: float) -> str:
@@ -65,7 +71,7 @@ def calculate_score(items: Iterable[ScoredItem]) -> Score:
 
     Groups with nothing to score are left out and the other weights are scaled up, so a
     company is not marked down for a group that does not apply to it. A critical item that
-    is Not Met caps the level at Low whatever the percentage.
+    is Not Met or Insufficient Evidence caps the level at Low whatever the percentage.
     """
     items = list(items)
     groups = []
@@ -75,19 +81,21 @@ def calculate_score(items: Iterable[ScoredItem]) -> Score:
         score = round(earned / len(scored) * 100, 1) if scored else None
         groups.append(GroupScore(group, weight, earned, len(scored), score))
 
-    capped = any(i.is_critical and i.status == "Not Met" for i in items)
+    critical = [i for i in items if i.is_critical and i.status in CAPPING_STATUSES]
+    capped = bool(critical)
     counted = [g for g in groups if g.score is not None]
     if not counted:
-        return Score(overall=None, level=None, capped_by_critical_item=capped, groups=groups)
+        return Score(None, None, capped, groups, critical)
 
     total_weight = sum(g.weight for g in counted)
     overall = round(sum(g.score * g.weight for g in counted) / total_weight, 1)
     level = "Low" if capped else level_for(overall)
-    return Score(overall=overall, level=level, capped_by_critical_item=capped, groups=groups)
+    return Score(overall, level, capped, groups, critical)
 
 
 def score_results(results) -> Score:
     """Score a list of AssessmentResult rows using their requirement's group and critical flag."""
     return calculate_score(
-        ScoredItem(r.requirement.score_group, bool(r.requirement.is_critical), r.status) for r in results
+        ScoredItem(r.requirement.score_group, bool(r.requirement.is_critical), r.status, r.checklist_id)
+        for r in results
     )

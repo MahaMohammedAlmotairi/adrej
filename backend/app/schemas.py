@@ -179,6 +179,14 @@ class GroupScoreOut(BaseModel):
     score: float | None
 
 
+class CriticalItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    checklist_id: str
+    # "Not Met", or "Insufficient Evidence" (no proof found: check the right document was uploaded)
+    status: str
+
+
 class AssessmentOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -188,5 +196,6 @@ class AssessmentOut(BaseModel):
     overall_score: float | None
     readiness_level: str | None
     capped_by_critical_item: bool
+    critical_items: list[CriticalItemOut]
     groups: list[GroupScoreOut] = Field(validation_alias="group_scores")
     results: list[AssessmentResultOut]

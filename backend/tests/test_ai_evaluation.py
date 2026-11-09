@@ -36,7 +36,7 @@ def calls(monkeypatch):
         return fake_result()
 
     monkeypatch.setattr(ai_evaluation, "openai_client", lambda: object())
-    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", fake_evaluate)
+    monkeypatch.setattr(ai_evaluation, "evaluate_requirement_majority", fake_evaluate)
     return calls
 
 
@@ -100,7 +100,7 @@ def test_failed_call_leaves_the_item_pending(db_factory, calls, monkeypatch):
     def broken(client, **kwargs):
         raise TimeoutError
 
-    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", broken)
+    monkeypatch.setattr(ai_evaluation, "evaluate_requirement_majority", broken)
     with db_factory() as db:
         result = run_assessment(db, company_with(db, BOARD)).results[0]
 

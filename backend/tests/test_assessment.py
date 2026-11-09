@@ -109,6 +109,7 @@ def test_assessment_is_scored(client, auth):
     assert body["overall_score"] == round(50 * 25 / 60, 1)
     assert body["readiness_level"] == "Low"
     assert body["capped_by_critical_item"] is False
+    assert body["critical_items"] == []
     assert {g["group"]: g["score"] for g in body["groups"]} == {
         "ELIGIBILITY": 0.0,
         "DOCS_GOVERNANCE": 50.0,

@@ -66,6 +66,20 @@ def test_critical_item_not_met_caps_level_at_low():
     assert score.level == "Low"
 
 
+def test_critical_item_without_evidence_also_caps_level_at_low():
+    score = calculate_score([item("ELIGIBILITY", "Met")] * 9 + [item("ELIGIBILITY", "Insufficient Evidence", critical=True)])
+
+    assert score.level == "Low"
+    assert [i.status for i in score.critical_items] == ["Insufficient Evidence"]
+
+
+def test_critical_item_partially_met_does_not_cap():
+    score = calculate_score([item("ELIGIBILITY", "Met")] * 9 + [item("ELIGIBILITY", "Partially Met", critical=True)])
+
+    assert score.capped_by_critical_item is False
+    assert score.level == "High"
+
+
 def test_nothing_to_score_gives_no_score():
     score = calculate_score([item("ELIGIBILITY", "Pending AI Review")])
 

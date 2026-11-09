@@ -191,10 +191,17 @@ class Assessment(Base):
 
     @property
     def capped_by_critical_item(self) -> bool:
-        """True when a critical requirement is Not Met, which caps the level at Low."""
+        """True when a critical requirement is Not Met or Insufficient Evidence, which caps the level at Low."""
         from app.services.scoring import score_results
 
         return score_results(self.results).capped_by_critical_item
+
+    @property
+    def critical_items(self) -> list:
+        """The critical requirements that cap the level, with their status (the reason)."""
+        from app.services.scoring import score_results
+
+        return score_results(self.results).critical_items
 
     @property
     def group_scores(self) -> list:

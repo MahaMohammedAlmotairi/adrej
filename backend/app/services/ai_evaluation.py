@@ -16,8 +16,9 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from app.ai.elements import split_elements
-from app.ai.evaluator import evaluate_requirement, find_quote
+from app.ai.evaluator import find_quote
 from app.ai.guidance import guidance_for
+from app.ai.majority import evaluate_requirement_majority
 from app.models import Document, Requirement
 from app.services.rule_engine import INSUFFICIENT, RuleResult, label
 from app.settings import ENV_PATH
@@ -93,7 +94,7 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
         return AIResult(PENDING_AI, evidence="No regulation text to evaluate.")
 
     try:
-        result = evaluate_requirement(
+        result = evaluate_requirement_majority(  # 3 runs, majority status (app/ai/majority.py)
             client,
             checklist_id=requirement.checklist_id,
             title=requirement.condition_text,
