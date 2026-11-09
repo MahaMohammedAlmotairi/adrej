@@ -70,6 +70,7 @@ def test_model_item_is_judged_on_the_pages_of_its_document_type(db_factory, call
         assert calls[0]["document_type"] == "board_information"
         assert calls[0]["pages"] == [(1, "Board list"), (3, "Four of the seven directors are non-executive.")]
         assert [e.id for e in calls[0]["elements"]] == ["16(2)"]
+        assert calls[0]["guidance"].startswith("Count independent directors")
 
         assert result.status == "Partially Met"
         assert result.evidence == 'board.pdf, page 3: "four of the seven directors are non-executive"'

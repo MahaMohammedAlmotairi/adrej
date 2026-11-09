@@ -17,6 +17,7 @@ from openai import OpenAI
 
 from app.ai.elements import split_elements
 from app.ai.evaluator import evaluate_requirement, find_quote
+from app.ai.guidance import guidance_for
 from app.models import Document, Requirement
 from app.services.rule_engine import INSUFFICIENT, RuleResult, label
 from app.settings import ENV_PATH
@@ -99,7 +100,7 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
             elements=elements,
             document_type=doc_type,
             pages=[(p.number, p.text) for p in pages],
-            guidance="",  # Maha moves the tested checking steps to app/ai; until then none are sent.
+            guidance=guidance_for(requirement.checklist_id),  # the text the hold-out tests were run with
         )
     except Exception as exc:  # network error, quota, invalid answer...
         logger.exception("AI evaluation of %s failed.", requirement.checklist_id)
