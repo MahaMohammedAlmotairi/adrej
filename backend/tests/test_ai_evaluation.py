@@ -130,7 +130,9 @@ def test_elements_are_returned_by_the_api(client, db_factory, calls):
         token, _ = create_session(db, user)
         db.commit()
 
-    body = client.post("/assessments", headers={"Authorization": f"Bearer {token}"}).json()
+    headers = {"Authorization": f"Bearer {token}"}
+    created = client.post("/assessments", headers=headers).json()
+    body = client.get(f"/assessments/{created['id']}", headers=headers).json()
 
     elements = body["results"][0]["elements"]
     assert elements[0]["element_id"] == "16(2)" and elements[0]["page"] == 3

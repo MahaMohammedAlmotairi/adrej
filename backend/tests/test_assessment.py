@@ -1,10 +1,11 @@
 """Tests for running and reading readiness assessments (run from backend/: python -m pytest)."""
 
 import pytest
+from sqlalchemy import select
 
 from app.auth_models import User
-from app.models import Company, Document, Requirement
-from app.services.assessment import PENDING_AI
+from app.models import Assessment, Company, Document, Requirement
+from app.services.assessment import PENDING_AI, fail_unfinished_assessments
 from app.services.auth import create_session, hash_password
 
 COMPLETE = {
@@ -66,6 +67,13 @@ def statuses(body) -> dict[str, str]:
     return {result["checklist_id"]: result["status"] for result in body["results"]}
 
 
+def assess(client, auth) -> dict:
+    """Start an assessment and read it back. The test client runs the background task before returning."""
+    created = client.post("/assessments", headers=auth)
+    assert created.status_code == 202
+    return client.get(f"/assessments/{created.json()['id']}", headers=auth).json()
+
+
 def test_assessment_requires_a_session(client):
     assert client.post("/assessments").status_code == 401
 
@@ -80,11 +88,17 @@ def test_incomplete_profile_is_refused_with_missing_fields(client, db_factory):
     assert "legal_form" in response.json()["detail"]["missing_fields"]
 
 
-def test_assessment_evaluates_rules_and_leaves_model_items_pending(client, auth):
-    response = client.post("/assessments", headers=auth)
+def test_assessment_answers_at_once_and_completes_in_the_background(client, auth):
+    created = client.post("/assessments", headers=auth)
 
-    assert response.status_code == 201
-    assert statuses(response.json()) == {
+    assert created.status_code == 202
+    assert created.json()["status"] == "in_progress"
+    assert created.json()["results"] == []
+    assert assess(client, auth)["status"] == "completed"
+
+
+def test_assessment_evaluates_rules_and_leaves_model_items_pending(client, auth):
+    assert statuses(assess(client, auth)) == {
         "DOC-AOA": "Insufficient Evidence",
         "DOC-CR": "Met",
         "LR-01": "Not Met",
@@ -94,7 +108,7 @@ def test_assessment_evaluates_rules_and_leaves_model_items_pending(client, auth)
 
 
 def test_not_met_result_keeps_gap_and_recommendation(client, auth):
-    body = client.post("/assessments", headers=auth).json()
+    body = assess(client, auth)
 
     market_value = next(r for r in body["results"] if r["checklist_id"] == "LR-01")
     assert market_value["gap"] == "Below SR 300 million."
@@ -103,7 +117,7 @@ def test_not_met_result_keeps_gap_and_recommendation(client, auth):
 
 
 def test_assessment_is_scored(client, auth):
-    body = client.post("/assessments", headers=auth).json()
+    body = assess(client, auth)
 
     # ELIGIBILITY: LR-01 Not Met -> 0. DOCS_GOVERNANCE: DOC-CR Met, DOC-AOA Insufficient -> 50.
     assert body["overall_score"] == round(50 * 25 / 60, 1)
@@ -119,13 +133,42 @@ def test_assessment_is_scored(client, auth):
 
 
 def test_saved_assessment_can_be_read_again(client, auth):
-    created = client.post("/assessments", headers=auth).json()
+    first = assess(client, auth)
 
-    response = client.get(f"/assessments/{created['id']}", headers=auth)
+    again = client.get(f"/assessments/{first['id']}", headers=auth)
 
-    assert response.status_code == 200
-    assert statuses(response.json()) == statuses(created)
-    assert response.json()["groups"] == created["groups"]
+    assert again.status_code == 200
+    assert again.json() == first
+
+
+def test_failed_evaluation_marks_the_assessment_failed(client, auth, monkeypatch):
+    def broken(*args):
+        raise RuntimeError("database gone")
+
+    monkeypatch.setattr("app.services.assessment.evaluate_rule", broken)
+
+    assert assess(client, auth)["status"] == "failed"
+
+
+def test_second_assessment_is_refused_while_one_is_in_progress(client, db_factory, auth):
+    with db_factory() as db:
+        db.add(Assessment(company_id=1, status="in_progress"))
+        db.commit()
+
+    response = client.post("/assessments", headers=auth)
+
+    assert response.status_code == 409
+    assert response.json()["detail"]["code"] == "assessment_in_progress"
+    assert response.json()["detail"]["assessment_id"] == 1
+
+
+def test_unfinished_assessments_are_failed_at_startup(db_factory):
+    with db_factory() as db:
+        db.add_all([Assessment(company_id=1, status="in_progress"), Assessment(company_id=1, status="completed")])
+        db.commit()
+
+        assert fail_unfinished_assessments(db) == 1
+        assert [a.status for a in db.scalars(select(Assessment).order_by(Assessment.id))] == ["failed", "completed"]
 
 
 def test_unknown_assessment_is_not_found(client, auth):

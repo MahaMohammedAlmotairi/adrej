@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app import auth_models  # noqa: F401  (registers auth tables for create_all)
-from app.database import init_db
+from app.database import SessionLocal, init_db
 from app.routes import (
     assessments,
     auth,
@@ -16,6 +16,7 @@ from app.routes import (
     profile,
     requirements,
 )
+from app.services.assessment import fail_unfinished_assessments
 from app.services.storage import UPLOAD_DIR
 
 
@@ -23,6 +24,8 @@ from app.services.storage import UPLOAD_DIR
 async def lifespan(app: FastAPI):
     UPLOAD_DIR.mkdir(exist_ok=True)
     init_db()
+    with SessionLocal() as db:
+        fail_unfinished_assessments(db)
     yield
 
 

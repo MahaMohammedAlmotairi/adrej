@@ -193,6 +193,8 @@ class AssessmentOut(BaseModel):
     id: int
     company_id: int
     created_at: datetime
+    # in_progress, completed or failed. Poll GET /assessments/{id} until it is not in_progress.
+    status: str
     overall_score: float | None
     readiness_level: str | None
     capped_by_critical_item: bool

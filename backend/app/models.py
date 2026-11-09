@@ -185,6 +185,8 @@ class Assessment(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
     overall_score: Mapped[float | None] = mapped_column(Float)
     readiness_level: Mapped[str | None] = mapped_column(String(20))
+    # in_progress while the requirements are evaluated in the background, then completed or failed.
+    status: Mapped[str] = mapped_column(String(20), default="in_progress")
 
     company: Mapped[Company] = relationship(back_populates="assessments")
     results: Mapped[list["AssessmentResult"]] = relationship(back_populates="assessment")

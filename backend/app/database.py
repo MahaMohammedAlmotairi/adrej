@@ -28,6 +28,11 @@ def init_db() -> None:
     Base.metadata.create_all(bind=engine)
 
 
+def get_session_factory() -> sessionmaker:
+    """FastAPI dependency: the session factory for work that runs after the response (background tasks)."""
+    return SessionLocal
+
+
 def get_db():
     """FastAPI dependency that yields a session and always closes it."""
     db = SessionLocal()
