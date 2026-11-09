@@ -161,6 +161,11 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   >= 85% with 0 missed gaps; (3) false-accept tests give 0 accepts: every verified Arabic quote checked against
   the wrong pages, and every such quote with one word of its longest segment replaced. Then one real Nibras run,
   and the reportable Arabic number comes from a NEW Arabic hold-out.
+- ARABIC QUOTE CHECK FIX RESULT (v11.1, offline replay of the recorded runs, 2026-11-09): criteria met. English
+  runs (Munjid, Barqan x2, Rimaal, Rafeef): 0 changed verdicts. Nibras (now development data): 10 rejected quotes
+  accepted, majority 20/22 = 91% (the 2 left are accepted second readings), missed gaps 0. False accepts: 0/146 with
+  a word replaced, 0/146 with a negation added; residual 6/228 with a number changed (the new number sits next to
+  the same text, as in dates). Next: one real Nibras run with v11.1, then a NEW Arabic hold-out.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
