@@ -181,6 +181,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   share plan still awaiting the extraordinary general assembly, so the case came out Met instead of Partially Met).
   It is the element the two reviewers split on (both arbiters: partly); the key is not changed after the result.
   The backend runs each item once, so a miss in 1 of 3 runs can reach a real company: counted as a fail.
+- FIRST FULL BACKEND RUN (Raghad's branch, Rimaal documents, one run, 2026-11-09, v11.1, guidance passed as ""):
+  overall 82.8% High; 23 MODEL rows: 21 match the key, CHK-049 Partially Met (an accepted reading), CG-09
+  Partially Met instead of Met (81(1): 'partly' because the audit committee reports only material matters to the
+  board; literal-scope invented gap). Missed gaps 0. With the key's statuses the score would be about 81.4%, still
+  High. The 11 DOC/CODE/not-applicable rows are as the profile and uploads say. Guidance moved to
+  app/ai/guidance.py (guidance_for) so the backend sends the tested text; same text, checked against every test set.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
