@@ -13,6 +13,7 @@ import openpyxl
 import pymupdf
 
 from app.ai.evaluator import derive_status, normalize
+from app.ai.guidance import GUIDANCE
 
 BACKEND = Path(__file__).resolve().parents[1]
 CHECKLIST = BACKEND / "data" / "Adrej_CMA_Readiness_Checklist_v8.xlsx"
@@ -35,14 +36,8 @@ ELEMENT_KEY = json.loads((BACKEND / "data" / "tests" / "munjid" / "element_key.j
 PDF = BACKEND / "data" / "tests" / "munjid" / "Munjid_data_room.pdf"
 OUT = BACKEND / "data" / "tests" / "munjid_test_set.json"
 
-# Checking hints, sent with the requirement. Since prompt v8 they only help read the facts (counting,
-# dates); the model judges each element and the code derives the status, so no hint names a status.
-HINT = {
-    "CHK-047": "Find the year the company started its current main activity, and check whether anything shows a change of main activity or a long stop since then.",
-    "CHK-049": "Find the end date of the latest audited financial year and the expected date of approval. If they are more than six months apart, the element needs interim financial statements reviewed by the auditor; figures stated to be neither audited nor reviewed break it.",
-    "CG-01": "Count independent directors as non-executive. Use the list of directors (the current board, or the board approved to take office on conversion).",
-    "CG-02": "The required number is the greater of two and one third of the board size, rounded up (a board of 7 needs 3). Count only the directors described as independent in the list of directors.",
-}
+# Checking hints, sent with the requirement. They live in app/ai/guidance.py so the backend sends the same text.
+HINT = GUIDANCE
 G = {cid: HINT.get(cid, "") for cid in [
     "CHK-047", "CHK-048", "CHK-049", "CHK-052", "CHK-051", "CHK-020", "CHK-106", "LR-04", "CG-01", "CG-02", "CG-03",
     "CG-04", "CG-05", "CG-06", "CG-07", "CG-08", "CG-09", "CG-10", "CHK-021", "POL-01", "POL-02", "POL-03"]}

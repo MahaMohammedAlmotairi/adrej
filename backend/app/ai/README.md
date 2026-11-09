@@ -36,6 +36,7 @@ The model does **not** choose the status and does **not** write the gap.
 from openai import OpenAI
 from app.ai.elements import split_elements
 from app.ai.evaluator import evaluate_requirement
+from app.ai.guidance import guidance_for
 
 client = OpenAI()  # reads OPENAI_API_KEY from the environment (.env)
 elements = split_elements(row.checklist_id, row.regulation_text)   # regulation_text column of the checklist
@@ -47,8 +48,12 @@ result = evaluate_requirement(
     elements=elements,
     document_type=row.evidence_document,
     pages=[(461, "page text ..."), (464, "page text ...")],
+    guidance=guidance_for(row.checklist_id),   # the same guidance the test sets were run with
 )
 ```
+
+Pass `guidance=guidance_for(row.checklist_id)`. Four rows have guidance (CHK-047, CHK-049, CG-01, CG-02); the
+others get "". The hold-out numbers were measured with this guidance, so leaving it out is not the tested system.
 
 Always call `evaluate_requirement()`. Do not call the OpenAI API directly from the backend: the quote check,
 the scope check, the topic check and the re-check happen inside it. The topic check (v10): the model says whether
