@@ -36,6 +36,7 @@ from openai import OpenAI
 
 from app.ai.elements import split_elements
 from app.ai.evaluator import DEFAULT_EFFORT, DEFAULT_MODEL, evaluate_requirement
+from app.ai.majority import majority_status
 from app.ai.prompts import PROMPT_VERSION, STATUSES
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
@@ -75,13 +76,7 @@ def load_verdicts(xlsx_path: Path) -> dict[str, str]:
     return verdicts
 
 
-CAUTION = {status: rank for rank, status in enumerate(STATUSES)}  # later in STATUSES = more cautious
-
-
-def majority(answers: list[str]) -> str:
-    """Most common answer; a tie goes to the more cautious status."""
-    counts = Counter(answers)
-    return max(counts, key=lambda s: (counts[s], CAUTION.get(s, 0)))
+majority = majority_status  # the same rule the backend uses (app/ai/majority.py)
 
 
 def print_stability(done: list[dict], repeat: int) -> None:
