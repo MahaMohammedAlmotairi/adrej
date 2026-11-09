@@ -155,6 +155,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   with approval). H14 and H23 are arguable readings; not re-arbitrated.
 - CLEAN HOLD-OUTS TOTAL for gpt-6.1-sol (Rimaal + Nibras + Rafeef): 60/68 = 88% majority (95% CI about 78-94%),
   English 43/46 = 93%, Arabic 17/22 = 77%; missed gaps 0 in every run. With Barqan: 85/93 = 91%.
+- ARABIC QUOTE CHECK FIX: criteria written 2026-11-09 BEFORE any replay or run. Change = a fallback in find_quote
+  used ONLY for quotes containing Arabic letters (English quotes go through the unchanged path). Pass if: (1) every
+  English run CSV replays with zero changed verdicts; (2) Nibras replay (now development data) reaches majority
+  >= 85% with 0 missed gaps; (3) false-accept tests give 0 accepts: every verified Arabic quote checked against
+  the wrong pages, and every such quote with one word of its longest segment replaced. Then one real Nibras run,
+  and the reportable Arabic number comes from a NEW Arabic hold-out.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
