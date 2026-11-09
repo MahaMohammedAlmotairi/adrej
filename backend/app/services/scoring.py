@@ -58,6 +58,19 @@ class Score:
     critical_items: list[ScoredItem]
 
 
+def severity_for(status: str | None, is_critical: bool) -> str | None:
+    """How serious a gap is, for the report: high, medium, or None when the item is not a gap.
+
+    High: a critical item that is not Met, or any item that is Not Met. Medium: Partially Met
+    or Insufficient Evidence. Met, Not Applicable and Pending AI Review are not gaps.
+    """
+    if status not in STATUS_POINTS or status == "Met":
+        return None
+    if is_critical or status == "Not Met":
+        return "high"
+    return "medium"
+
+
 def level_for(score: float) -> str:
     if score >= HIGH_THRESHOLD:
         return "High"

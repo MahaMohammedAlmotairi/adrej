@@ -161,7 +161,14 @@ class AssessmentResultOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     checklist_id: str
+    # The requirement, for the report: its text, where it comes from, its group and whether it is critical.
+    title: str | None
+    reference: str | None
+    score_group: str | None
+    is_critical: bool
     status: str | None
+    # high or medium for a gap; null for Met, Not Applicable and Pending AI Review.
+    severity: str | None
     evidence: str | None
     gap: str | None
     recommendation: str | None
@@ -185,6 +192,18 @@ class CriticalItemOut(BaseModel):
     checklist_id: str
     # "Not Met", or "Insufficient Evidence" (no proof found: check the right document was uploaded)
     status: str
+
+
+class AssessmentSummaryOut(BaseModel):
+    """One line of the company's assessment history (GET /assessments), without the results."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    created_at: datetime
+    status: str
+    overall_score: float | None
+    readiness_level: str | None
 
 
 class AssessmentOut(BaseModel):

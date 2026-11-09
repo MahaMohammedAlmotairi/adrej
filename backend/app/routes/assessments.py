@@ -1,12 +1,13 @@
 """Readiness assessments of the signed-in user's company."""
 
 from fastapi import APIRouter, BackgroundTasks, Depends, status
+from sqlalchemy import select
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.auth_models import User
 from app.database import get_db, get_session_factory
 from app.models import Assessment
-from app.schemas import AssessmentOut
+from app.schemas import AssessmentOut, AssessmentSummaryOut
 from app.services import assessment as assessment_service
 from app.services.auth import auth_error, get_current_user
 
@@ -43,6 +44,16 @@ def create_assessment(
         )
     background.add_task(assessment_service.complete_in_background, session_factory, assessment.id)
     return assessment
+
+
+@router.get("", response_model=list[AssessmentSummaryOut])
+def list_assessments(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> list[Assessment]:
+    """The company's assessments, newest first (the history page and the latest result)."""
+    return list(db.scalars(
+        select(Assessment)
+        .where(Assessment.company_id == user.company_id)
+        .order_by(Assessment.created_at.desc(), Assessment.id.desc())
+    ))
 
 
 @router.get("/{assessment_id}", response_model=AssessmentOut)

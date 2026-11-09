@@ -24,6 +24,7 @@ def make_requirements() -> list[Requirement]:
     return [
         Requirement(
             checklist_id="LR-01", evaluated_by="CODE", score_group="ELIGIBILITY", profile_field="expected_market_value",
+            condition_text="Market value of at least SR 300 million", source_article_2026="Art. 7(f)",
             operator="greater_than_or_equal", expected_value=300_000_000,
             default_gap="Below SR 300 million.", default_recommendation="Review the valuation.",
         ),
@@ -51,6 +52,20 @@ def sign_in(db_factory, **profile) -> dict[str, str]:
         db.add(Document(company_id=company.id, document_type="commercial_registration",
                         original_name="cr.pdf", file_path="cr.pdf", extracted_text="CR"))
         user = User(email="raghad@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
+        db.add(user)
+        db.flush()
+        token, _ = create_session(db, user)
+        db.commit()
+    return {"Authorization": f"Bearer {token}"}
+
+
+def sign_in_other_company(db_factory) -> dict[str, str]:
+    """Headers for a user of a second, complete company (the requirements already exist)."""
+    with db_factory() as db:
+        company = Company(name="شركة أخرى", **COMPLETE)
+        db.add(company)
+        db.flush()
+        user = User(email="other@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
         db.flush()
         token, _ = create_session(db, user)
@@ -169,6 +184,39 @@ def test_unfinished_assessments_are_failed_at_startup(db_factory):
 
         assert fail_unfinished_assessments(db) == 1
         assert [a.status for a in db.scalars(select(Assessment).order_by(Assessment.id))] == ["failed", "completed"]
+
+
+def test_results_carry_the_requirement_and_the_severity(client, auth):
+    results = {r["checklist_id"]: r for r in assess(client, auth)["results"]}
+
+    market_value = results["LR-01"]
+    assert market_value["title"] == "Market value of at least SR 300 million"
+    assert market_value["reference"] == "Listing Rules Art. 7(f)"
+    assert market_value["score_group"] == "ELIGIBILITY"
+    assert market_value["is_critical"] is False
+    assert {cid: r["severity"] for cid, r in results.items()} == {
+        "DOC-AOA": "medium",
+        "DOC-CR": None,
+        "LR-01": "high",
+        "MODEL-ESP": None,
+        "MODEL-FS": None,
+    }
+
+
+def test_assessments_are_listed_newest_first(client, auth, db_factory):
+    first = assess(client, auth)
+    second = assess(client, auth)
+    other = sign_in_other_company(db_factory)
+    assess(client, other)
+
+    listed = client.get("/assessments", headers=auth).json()
+
+    assert [a["id"] for a in listed] == [second["id"], first["id"]]
+    assert listed[0] == {key: second[key] for key in ("id", "created_at", "status", "overall_score", "readiness_level")}
+
+
+def test_listing_requires_a_session(client):
+    assert client.get("/assessments").status_code == 401
 
 
 def test_unknown_assessment_is_not_found(client, auth):

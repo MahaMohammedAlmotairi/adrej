@@ -1,6 +1,6 @@
 """Unit tests for the readiness score (run from backend/: python -m pytest)."""
 
-from app.services.scoring import ScoredItem, calculate_score
+from app.services.scoring import ScoredItem, calculate_score, severity_for
 
 
 def item(group, status, critical=False):
@@ -85,3 +85,13 @@ def test_nothing_to_score_gives_no_score():
 
     assert score.overall is None
     assert score.level is None
+
+
+def test_severity_of_a_gap():
+    assert severity_for("Not Met", is_critical=False) == "high"
+    assert severity_for("Insufficient Evidence", is_critical=True) == "high"
+    assert severity_for("Partially Met", is_critical=False) == "medium"
+    assert severity_for("Insufficient Evidence", is_critical=False) == "medium"
+    assert severity_for("Met", is_critical=True) is None
+    assert severity_for("Not Applicable", is_critical=False) is None
+    assert severity_for("Pending AI Review", is_critical=True) is None

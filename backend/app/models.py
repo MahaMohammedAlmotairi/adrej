@@ -144,6 +144,15 @@ class Requirement(Base):
     guidance: Mapped[str | None] = mapped_column(Text)
     review_status: Mapped[str | None] = mapped_column(String(20))
 
+    @property
+    def reference(self) -> str | None:
+        """Where the requirement comes from, with the 2026 article numbers the evaluator quotes."""
+        regulation = {"LR": "Listing Rules", "CG": "Corporate Governance Regulations"}.get(
+            self.checklist_id.split("-")[0], "ROSCO"
+        )
+        article = self.source_article_2026 or self.source_article
+        return f"{regulation} {article}" if article else None
+
 
 class Document(Base):
     __tablename__ = "documents"
@@ -235,6 +244,29 @@ class AssessmentResult(Base):
         cascade="all, delete-orphan",
         order_by="AssessmentElement.id",
     )
+
+    # What the report shows next to the status, read from the requirement.
+    @property
+    def title(self) -> str | None:
+        return self.requirement.condition_text
+
+    @property
+    def reference(self) -> str | None:
+        return self.requirement.reference
+
+    @property
+    def score_group(self) -> str | None:
+        return self.requirement.score_group
+
+    @property
+    def is_critical(self) -> bool:
+        return bool(self.requirement.is_critical)
+
+    @property
+    def severity(self) -> str | None:
+        from app.services.scoring import severity_for
+
+        return severity_for(self.status, self.is_critical)
 
 
 class AssessmentElement(Base):
