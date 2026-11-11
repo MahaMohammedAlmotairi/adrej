@@ -10,6 +10,7 @@ export interface ProfileFormState {
   hasEmployeeSharePlan: boolean | null
   hasMaterialRestructuring: boolean | null
   materialRestructuringCompletedOn: string
+  hasGovernmentApprovals: boolean | null
 }
 
 /** Error messages keyed like the backend's field errors (camelCase ProfileAnswers keys). */
@@ -26,6 +27,7 @@ export function toFormState(profile: CompanyProfile): ProfileFormState {
     hasEmployeeSharePlan: profile.hasEmployeeSharePlan,
     hasMaterialRestructuring: profile.hasMaterialRestructuring,
     materialRestructuringCompletedOn: profile.materialRestructuringCompletedOn ?? '',
+    hasGovernmentApprovals: profile.hasGovernmentApprovals,
   }
 }
 
@@ -88,6 +90,7 @@ export function validateProfileForm(form: ProfileFormState): { answers?: Profile
       hasMaterialRestructuring: form.hasMaterialRestructuring,
       // Cleared unless the answer is yes, as the backend does.
       materialRestructuringCompletedOn: restructured ? form.materialRestructuringCompletedOn : null,
+      hasGovernmentApprovals: form.hasGovernmentApprovals,
     },
   }
 }

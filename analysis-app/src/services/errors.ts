@@ -11,11 +11,13 @@ export type ApiErrorCode =
   | 'email_send_failed'
   | 'invalid_reset_token'
   | 'unauthorized'
-  // Client-side and mock errors
+  // Backend assessment errors
+  | 'company_incomplete'
+  | 'assessment_in_progress'
+  // Client-side errors
   | 'validation_error'
   | 'network'
   | 'not_found'
-  | 'company_incomplete'
   | 'unknown'
 
 /** Extra fields the backend sends with some errors, already in camelCase. */
@@ -24,6 +26,8 @@ export interface ApiErrorExtra {
   resendAvailableAt?: string
   /** Field-level messages from a 422 response, keyed by camelCase field name. */
   fieldErrors?: Record<string, string>
+  /** With assessment_in_progress: the assessment that is still running. */
+  assessmentId?: string
 }
 
 /** Error thrown by every service function. Screens map `code` to a message. */

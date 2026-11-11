@@ -1,12 +1,33 @@
 import type { DocumentType } from '../types/documentType'
-import { mockDocumentTypes } from './mock/documentTypes'
-import { networkDelay } from './mock/latency'
+import { apiRequest } from './http'
 
-/**
- * The documents the company can upload. Mock for now, with the signature the real
- * GET /document-types call will have; switching to the backend only changes this file.
- */
+/** GET /document-types (snake_case). */
+interface DocumentTypeDto {
+  code: string
+  name_ar: string
+  description_ar: string
+  icon: string
+  display_order: number
+  condition_count: number
+  critical_count: number
+  required: boolean
+  after_advisors: boolean
+  allow_multiple: boolean
+}
+
+/** The documents the company can upload, with the checklist conditions that depend on each. */
 export async function getDocumentTypes(): Promise<DocumentType[]> {
-  await networkDelay()
-  return mockDocumentTypes.map((type) => ({ ...type }))
+  const types = await apiRequest<DocumentTypeDto[]>('/document-types')
+  return types.map((t) => ({
+    code: t.code,
+    nameAr: t.name_ar,
+    descriptionAr: t.description_ar,
+    icon: t.icon,
+    conditionCount: t.condition_count,
+    criticalCount: t.critical_count,
+    displayOrder: t.display_order,
+    allowMultiple: t.allow_multiple,
+    required: t.required,
+    afterAdvisors: t.after_advisors,
+  }))
 }

@@ -1,8 +1,4 @@
-/**
- * The only module screens import for data. Auth and the company profile use
- * the real backend; analyses (analyses.ts) and document types (documentTypes.ts)
- * are still mocks with the same signatures the real API will have.
- */
+/** The only module screens import for data. Every service calls the real backend. */
 export { createAnalysis, getAnalysis, getLatestAnalysis, listAnalyses } from './analyses'
 export {
   forgotPassword,

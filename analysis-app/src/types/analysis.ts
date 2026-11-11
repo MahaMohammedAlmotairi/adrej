@@ -1,35 +1,35 @@
-export type AnalysisStatus = 'in_progress' | 'completed' | 'rejected' | 'failed'
-
-/** 1 = company type check, 2 = file analysis. */
-export type AnalysisStep = 1 | 2
+export type AnalysisStatus = 'in_progress' | 'completed' | 'failed'
 
 export type Severity = 'high' | 'medium' | 'low'
 
 export type ReadinessLevel = 'high' | 'medium' | 'low'
 
-export interface AnalysisFile {
-  slotId: string
-  name: string
-  size: number
-  type: string
-}
+/** The backend's score group codes. */
+export type ScoreGroupId = 'ELIGIBILITY' | 'DOCS_GOVERNANCE' | 'POST_LISTING' | 'SUBMISSION'
 
 export interface ScoreGroup {
-  id: string
+  id: ScoreGroupId
   name: string
   /** Weight in the overall score, as a percentage. */
   weight: number
-  /** 0–100. */
-  score: number
+  /** 0–100, or null when nothing in the group could be scored (it does not count in the overall score). */
+  score: number | null
+}
+
+/** A critical requirement that caps the level at low, and why. */
+export interface CriticalItem {
+  checklistId: string
+  /** not_met: the requirement is not met. no_evidence: nothing in the uploaded documents shows it. */
+  reason: 'not_met' | 'no_evidence'
 }
 
 export interface AnalysisResult {
   /** 0–100. */
   score: number
   level: ReadinessLevel
-  /** True when a critical item is not met and the level is capped at low. */
+  /** True when a critical item is not met (or has no evidence) and the level is capped at low. */
   cappedByCriticalItem: boolean
-  summary: string
+  criticalItems: CriticalItem[]
   groups: ScoreGroup[]
 }
 
@@ -51,16 +51,16 @@ export interface Recommendation {
 export interface Analysis {
   /** Opaque identifier from the backend. Display it as-is; never parse it. */
   id: string
-  companyId: string
   /** ISO 8601 timestamp. */
   createdAt: string
   status: AnalysisStatus
-  files: AnalysisFile[]
-  currentStep: AnalysisStep
+  /** Set once completed (also in the history list). */
+  overallScore: number | null
+  level: ReadinessLevel | null
+  /** Only from getAnalysis, once completed. */
   result?: AnalysisResult
   gaps?: Gap[]
   recommendations?: Recommendation[]
-  rejectionReason?: string
 }
 
 /** One file chosen on the upload screen, tagged with its slot. */
@@ -68,9 +68,4 @@ export interface AnalysisUpload {
   /** The document type code (evidence_document), e.g. "financial_statements". */
   slotId: string
   file: File
-}
-
-export interface CreateAnalysisOptions {
-  /** Development only: make the company type check fail. */
-  simulateRejection?: boolean
 }

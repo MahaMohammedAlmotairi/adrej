@@ -5,7 +5,6 @@ import { Badge, type BadgeTone } from './Badge'
 const statusTone: Record<AnalysisStatus, BadgeTone> = {
   in_progress: 'primary',
   completed: 'success',
-  rejected: 'danger',
   failed: 'warning',
 }
 

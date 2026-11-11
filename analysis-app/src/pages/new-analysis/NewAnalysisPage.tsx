@@ -128,7 +128,6 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
   const [showProfileRequired, setShowProfileRequired] = useState(false)
   // Set on the first submit; afterwards missing required documents are flagged live.
   const [requiredChecked, setRequiredChecked] = useState(false)
-  const [simulateRejection, setSimulateRejection] = useState(false)
 
   // Enabled once any file is added; missing required documents are reported on click.
   const canSubmit = Object.values(slots).some((slot) => slot.files.length > 0) && !submitting
@@ -170,7 +169,7 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
     setSubmitting(true)
     setSubmitError(null)
     try {
-      const analysis = await createAnalysis(uploads, { simulateRejection })
+      const analysis = await createAnalysis(uploads)
       navigate(ROUTES.analysis(analysis.id))
     } catch (error) {
       setSubmitError(`${strings.upload.submitError} ${errorMessage(error)}`)
@@ -246,18 +245,6 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
         )}
 
         <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6">
-          {import.meta.env.DEV && (
-            <label className="flex w-fit cursor-pointer items-center gap-2 text-sm text-muted">
-              <input
-                type="checkbox"
-                checked={simulateRejection}
-                onChange={(e) => setSimulateRejection(e.target.checked)}
-                disabled={submitting}
-                className="size-4 accent-primary"
-              />
-              {strings.upload.simulateRejection}
-            </label>
-          )}
           {showRequiredMissing &&
             missingRequired.map((type) => (
               <p key={type.code} role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">

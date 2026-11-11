@@ -1,4 +1,4 @@
-import { AlertTriangle, ClipboardList, Lightbulb, SearchX, XCircle, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, ClipboardList, Lightbulb, SearchX, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
@@ -106,7 +106,7 @@ export function AnalysisPage() {
     <>
       <PageHeader
         title={strings.analysis.title}
-        subtitle={`${strings.analysis.createdAt(formatDate(analysis.createdAt))} · ${strings.analysis.filesCount(analysis.files.length)}`}
+        subtitle={strings.analysis.createdAt(formatDate(analysis.createdAt))}
         meta={<CopyableId value={analysis.id} label={strings.analysis.idLabel} />}
         actions={<StatusBadge status={analysis.status} />}
       />
@@ -116,24 +116,6 @@ export function AnalysisPage() {
           <p className="mb-6 text-sm text-muted">{strings.analysis.inProgressText}</p>
           <StepProgress steps={steps} />
         </Card>
-      )}
-
-      {analysis.status === 'rejected' && (
-        <div className="flex flex-col gap-5">
-          <Card className="border-danger/40">
-            <EmptyState
-              icon={XCircle}
-              tone="danger"
-              title={strings.analysis.rejectedTitle}
-              text={strings.analysis.rejectedText}
-              action={{ label: strings.analysis.uploadOther, onClick: goUpload }}
-              secondaryAction={{ label: strings.common.backHome, onClick: goHome }}
-            />
-          </Card>
-          <Card>
-            <StepProgress steps={steps} />
-          </Card>
-        </div>
       )}
 
       {analysis.status === 'failed' && (

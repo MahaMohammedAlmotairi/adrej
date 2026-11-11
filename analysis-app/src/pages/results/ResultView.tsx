@@ -24,10 +24,21 @@ export function ResultView({ result }: { result: AnalysisResult }) {
           <Badge tone={levelTone[result.level]}>{strings.analysis.levels[result.level]}</Badge>
         </div>
         {result.cappedByCriticalItem && (
-          <p className="mt-4 flex items-start gap-2 text-start text-sm text-danger">
+          <div className="mt-4 flex items-start gap-2 text-start text-sm text-danger">
             <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
-            {strings.analysis.criticalCap}
-          </p>
+            <div>
+              <p>{strings.analysis.criticalCap}</p>
+              <ul className="mt-1 list-disc ps-5">
+                {result.criticalItems.map((item) => (
+                  <li key={item.checklistId}>
+                    {item.reason === 'not_met'
+                      ? strings.analysis.criticalNotMet(item.checklistId)
+                      : strings.analysis.criticalNoEvidence(item.checklistId)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         )}
       </Card>
 
@@ -38,26 +49,23 @@ export function ResultView({ result }: { result: AnalysisResult }) {
               <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm">
                 <span className="font-medium text-text">{group.name}</span>
                 <span className="shrink-0 text-muted">
-                  <Percent value={group.score} /> · {strings.analysis.groupWeight} <Percent value={group.weight} />
+                  {group.score === null ? strings.analysis.groupNotScored : <Percent value={group.score} />} ·{' '}
+                  {strings.analysis.groupWeight} <Percent value={group.weight} />
                 </span>
               </div>
               <div
                 role="progressbar"
                 aria-label={group.name}
-                aria-valuenow={group.score}
+                aria-valuenow={group.score ?? undefined}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 className="h-2 overflow-hidden rounded-full bg-border"
               >
-                <div className="h-full rounded-full bg-primary" style={{ width: `${group.score}%` }} />
+                <div className="h-full rounded-full bg-primary" style={{ width: `${group.score ?? 0}%` }} />
               </div>
             </li>
           ))}
         </ul>
-      </Card>
-
-      <Card title={strings.analysis.summaryTitle} className="lg:col-span-3">
-        <p className="text-sm leading-relaxed text-text">{result.summary}</p>
       </Card>
     </div>
   )
