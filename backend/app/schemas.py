@@ -107,6 +107,22 @@ class DocumentUploadOut(DocumentOut):
     warning: str | None = None
 
 
+class DocumentTypeOut(BaseModel):
+    """One uploadable document type (GET /document-types)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    name_ar: str
+    description_ar: str
+    icon: str
+    display_order: int
+    condition_count: int
+    critical_count: int
+    required: bool
+    after_advisors: bool
+    allow_multiple: bool
+
 
 class DocumentPageOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
