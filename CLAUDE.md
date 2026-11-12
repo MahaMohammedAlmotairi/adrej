@@ -188,6 +188,16 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   board; literal-scope invented gap). Missed gaps 0. With the key's statuses the score would be about 81.4%, still
   High. The 11 DOC/CODE/not-applicable rows are as the profile and uploads say. Guidance moved to
   app/ai/guidance.py (guidance_for) so the backend sends the tested text; same text, checked against every test set.
+- CLAUDE MODEL COMPARISON: criteria written 2026-11-12 BEFORE any Claude run (Maha chose both models and all six sets).
+  Models: claude-sonnet-5-5 and claude-opus-5-5, effort medium, same prompt v11.1 text, same code checks, 3 runs,
+  against the recorded gpt-6.1-sol runs. Sets: Munjid, Barqan, Rimaal, Nibras, Rafeef, Murooj (about 140 cases).
+  No prompt change for Claude (the prompt was tuned with GPT models, so the comparison slightly favours sol; say so).
+  Decision, in this order: (1) missed gaps at the majority level must be 0 on every set to be eligible; single-run
+  missed gaps are the tie-breaker; (2) majority status accuracy over all cases: a model is better only if it is right
+  in at least 5 more cases (about 3.5 points), otherwise it is a tie; (3) fewer invented gaps; (4) more stable cases;
+  (5) cost per company and time. A tie keeps gpt-6.1-sol (already integrated and measured on more data).
+  These six sets are then selection data. The real company's files (received 2026-11-12, not opened) become the next
+  hold-out: answer key labelled blind before any run, run once with the chosen model, nothing changed after it.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
