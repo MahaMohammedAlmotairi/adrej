@@ -111,3 +111,10 @@ Offline tests (no API key): `python -m pytest -q tests`.
 ### Arabic quotes (v11.1)
 
 Arabic PDF text extraction moves digits, brackets, punctuation and Latin words around on a line, so a quote copied in reading order is often not found character for character. When an Arabic quote fails the normal check, `_arabic_match` compares letters only: the quote is cut into runs of Arabic letters (or Latin letters); each run of 4 letters or more must appear in the page's letter skeleton, the longest run must have 15 letters or more, the runs must hold 80% of the quote's letters, and every number and negation word must appear within 20 characters of the text next to it. English quotes never use this fallback. Tested on 146 Arabic quotes: all accepted on their page; 0 accepted with one word replaced or a negation added; 6 of 228 accepted with a number changed (when the changed number appears next to the same text, as in dates).
+
+## Claude models (comparison branch)
+
+`evaluate_requirement` also runs Claude models (`model="claude-sonnet-5-5"` or `"claude-opus-5-5"`): the same
+instructions, message and JSON schema go through the Anthropic Messages API (`output_config` with the effort and
+the schema). Create the client with `make_client(model)`; it reads `ANTHROPIC_API_KEY` from `backend/.env`.
+The OpenAI path is unchanged. Comparison runs: `python -m scripts.run_model_comparison --model claude-sonnet-5-5`.

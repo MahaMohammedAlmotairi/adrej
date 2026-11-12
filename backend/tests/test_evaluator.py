@@ -187,3 +187,44 @@ def test_majority_runs_three_times_and_returns_a_run_with_the_majority_status(mo
     assert r.status == "Partially Met" and r.gap == "gap"
     assert r.input_tokens == 30 and round(r.cost_usd, 2) == 0.03
     assert r.notes[-1].startswith("Majority of 3 runs:")
+
+
+class FakeClaudeClient:
+    """Stands in for anthropic.Anthropic: messages.stream(...) yields queued JSON answers."""
+
+    def __init__(self, *answers):
+        self.answers = list(answers)
+        self.calls = []
+        self.messages = SimpleNamespace(stream=self._stream)
+
+    def _stream(self, **kwargs):
+        self.calls.append(kwargs)
+        text = json.dumps(self.answers.pop(0))
+        message = SimpleNamespace(
+            stop_reason="end_turn", content=[SimpleNamespace(type="thinking"), SimpleNamespace(type="text", text=text)],
+            usage=SimpleNamespace(input_tokens=100, cache_read_input_tokens=50, cache_creation_input_tokens=0,
+                                  output_tokens=20))
+
+        class Ctx:
+            def __enter__(self_inner):
+                return SimpleNamespace(get_final_message=lambda: message)
+
+            def __exit__(self_inner, *exc):
+                return False
+        return Ctx()
+
+
+def test_claude_model_gets_the_same_prompt_schema_and_effort():
+    from app.ai.prompts import OUTPUT_SCHEMA, SYSTEM_PROMPT
+    elements = split_elements("CHK-T", "The issuer must have audited financial statements.")
+    page = "The audited financial statements for 2025 were approved."
+    answer = {"document_title": "FS", "topic_document": True,
+              "elements": [{"id": e.id, "verdict": "covered", "page": 1, "quote": "audited financial statements for 2025",
+                            "note": "n"} for e in elements if e.role == "element"]}
+    client = FakeClaudeClient(answer)
+    r = evaluate_requirement(client, "CHK-T", "Audited statements", elements, "financial_statements",
+                             [(1, page)], model="claude-sonnet-5-5")
+    call = client.calls[0]
+    assert call["system"][0]["text"] == SYSTEM_PROMPT
+    assert call["output_config"] == {"effort": "medium", "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}}
+    assert r.status == "Met" and r.input_tokens == 150 and r.cached_tokens == 50

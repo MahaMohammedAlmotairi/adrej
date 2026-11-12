@@ -36,7 +36,26 @@ PRICES = {
     "gpt-6-luna": (0.10, 0.01, 0.50),
     "gpt-6.1-sol": (2.00, 0.10, 10.00),
     "gpt-6-astra": (10.00, 1.00, 50.00),
+    # Anthropic Claude Platform pricing page, November 2026 (cache hits as "cached input").
+    "claude-sonnet-5-5": (2.00, 0.10, 10.00),
+    "claude-opus-5-5": (4.00, 0.20, 20.00),
 }
+
+# Claude models think before the JSON answer; the limit covers thinking and the answer together.
+CLAUDE_MAX_TOKENS = 32000
+
+
+def is_claude(model: str) -> bool:
+    return model.startswith("claude")
+
+
+def make_client(model: str):
+    """The API client for a model: Anthropic for claude-* (ANTHROPIC_API_KEY), OpenAI otherwise (OPENAI_API_KEY)."""
+    if is_claude(model):
+        import anthropic
+        return anthropic.Anthropic(max_retries=8)
+    from openai import OpenAI as _OpenAI
+    return _OpenAI()
 
 INSUFFICIENT = "Insufficient Evidence"
 NEEDS_QUOTE = {"covered", "partly", "violated"}
@@ -243,7 +262,27 @@ def _clean_id(value: str) -> str:
     return re.sub(r"\s+", "", re.sub(r"^\s*(art(icle)?\.?)\s*", "", value, flags=re.I))
 
 
+def _call_claude(client, model, effort, instructions, message, schema):
+    """Same instructions, message and JSON schema as the OpenAI call, through the Anthropic Messages API."""
+    with client.messages.stream(
+        model=model, max_tokens=CLAUDE_MAX_TOKENS,
+        system=[{"type": "text", "text": instructions, "cache_control": {"type": "ephemeral"}}],
+        messages=[{"role": "user", "content": message}],
+        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+    ) as stream:
+        response = stream.get_final_message()
+    if response.stop_reason != "end_turn":
+        raise RuntimeError(f"Claude stopped with {response.stop_reason!r} before a complete answer")
+    text = next(b.text for b in response.content if b.type == "text")
+    u = response.usage
+    cached = u.cache_read_input_tokens or 0
+    total_in = u.input_tokens + cached + (u.cache_creation_input_tokens or 0)
+    return json.loads(text), total_in, cached, u.output_tokens
+
+
 def _call(client, model, effort, instructions, message, name, schema):
+    if is_claude(model):
+        return _call_claude(client, model, effort, instructions, message, schema)
     response = client.responses.create(
         model=model, instructions=instructions, input=message, reasoning={"effort": effort},
         text={"format": {"type": "json_schema", "name": name, "schema": schema, "strict": True}},
