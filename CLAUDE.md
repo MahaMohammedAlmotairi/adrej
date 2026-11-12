@@ -193,9 +193,15 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   against the recorded gpt-6.1-sol runs. Sets: Munjid, Barqan, Rimaal, Nibras, Rafeef, Murooj (about 140 cases).
   No prompt change for Claude (the prompt was tuned with GPT models, so the comparison slightly favours sol; say so).
   Decision, in this order: (1) missed gaps at the majority level must be 0 on every set to be eligible; single-run
-  missed gaps are the tie-breaker; (2) majority status accuracy over all cases: a model is better only if it is right
-  in at least 5 more cases (about 3.5 points), otherwise it is a tie; (3) fewer invented gaps; (4) more stable cases;
+  missed gaps are the tie-breaker; (2) majority status accuracy over all cases, compared case by case (same cases,
+  same key) with an exact McNemar test on the cases where only one model is right: a model is better only if
+  p < 0.05 (two-sided), otherwise it is a tie (refined 2026-11-12, still before any run: a fixed "5 more cases" can
+  be chance, e.g. 5 vs 0 discordant cases gives p = 0.06); (3) fewer invented gaps; (4) more stable cases;
   (5) cost per company and time. A tie keeps gpt-6.1-sol (already integrated and measured on more data).
+  Single run instead of majority of 3 (added 2026-11-12, before any run, Maha agreed): the backend may switch to one
+  run with the chosen model only if, over all six sets, EVERY single run has 0 missed gaps (about 420 answers) and
+  single-run status accuracy is >= 85%. Even then the report states the bound: 0 in n answers means the miss rate is
+  below about 3/n with 95% confidence (rule of three), not zero. One missed gap in any run keeps the majority of 3.
   These six sets are then selection data. The real company's files (received 2026-11-12, not opened) become the next
   hold-out: answer key labelled blind before any run, run once with the chosen model, nothing changed after it.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
