@@ -83,7 +83,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met or Insufficient Evidence, the overall level is capped at Low regardless of the percentage (Insufficient Evidence added 2026-11-09, Maha: no proof of a mandatory condition cannot be Medium). The message names the reason: not met, or no evidence found (check the right document was uploaded). Partially Met does not cap.
-- Every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
+- SUPERSEDED 2026-11-14 by the single run decision (v11.2, one call per MODEL row; see below). Was: every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
 
 ### Document classification
 
@@ -243,6 +243,22 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   a gap. If any fails, the change is not adopted and the result is reported as it is, without tuning on these sets.
   If all pass, the reportable number is the real company hold-out, run ONCE with v11.2 and one run per item:
   pass = 0 missed gaps and accuracy >= 85%.
+- v11.2 REGRESSION RESULT (2026-11-14, gpt-6.1-sol, effort medium, ONE run, six sets, 143 cases): (a) missed gaps
+  0 over 637 keyed elements: PASS; (b) status 135/143 = 94.4%: PASS; (c) Barqan H01 came out Partially Met, not Met:
+  FAILS as written. Murooj H01 (the target miss) is now Partially Met as keyed. The other 7 mismatches are the same
+  cases sol always missed (Nibras H05, H20; Rafeef H14, H16, H23; Murooj H05, H23). Invented gaps 30, elements exact
+  599/637 = 94.0%, cost $3.15 (about $0.5 per company instead of $1.3 with 3 runs).
+  Why (c) failed: the criterion assumed Barqan has no pending approval, without checking the key. The model quoted
+  page 50, "Remuneration Policy ... (to be submitted to the General Assembly after conversion)", and noted that
+  board-member plan awards still need General Assembly approval: both are in Barqan's documents. The element key
+  for H01 el 17, labelled blind by two reviewers on 2026-11-07, already accepts 'covered/partly', so Partially Met
+  is an accepted second reading (counted as in Nibras and Murooj). The key is not changed; the prompt is not tuned.
+  DECISION (2026-11-14, Maha): v11.2 is adopted with this recorded: (c) failed as written because its premise was
+  wrong, shown by the key written before the run. The system runs ONE call per MODEL row (evaluate_requirement,
+  not evaluate_requirement_majority) with the CHK-020 guidance. Effect of the guidance on a company with a pending
+  approval: CHK-020 becomes Partially Met, the cautious direction (at most 0.5 of 13+ DOCS_GOVERNANCE items, under
+  1 point of the overall score); it cannot cause a missed gap. Reportable number: the real company hold-out, run
+  ONCE with v11.2, one run per item: pass = 0 missed gaps and accuracy >= 85%.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
