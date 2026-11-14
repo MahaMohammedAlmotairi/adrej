@@ -210,6 +210,21 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   Note for the real company: Fable 5.2 requires 30-day data retention at Anthropic (no zero retention by default).
   These six sets are then selection data. The real company's files (received 2026-11-12, not opened) become the next
   hold-out: answer key labelled blind before any run, run once with the chosen model, nothing changed after it.
+- MODEL COMPARISON RESULT (2026-11-14, v11.1, effort medium, 3 runs, 143 cases, rescored against the current keys):
+  gpt-6.1-sol: majority 136/143 = 95.1%, single 406/429, stable 139, missed gaps majority 0 / single 1 (Murooj H01
+  el 17, run 1), invented gaps 29 (majority) / 87 (single), cost $6.04.
+  claude-fable-5-2: NOT ELIGIBLE (rule 1). Majority 135/143 = 94.4%, stable 142, invented gaps 1 / 3, but missed
+  gaps at the majority level 18 (Munjid T19 POL-01 x11, Nibras H09 POL-01 x6, Murooj H01 el 17), 54 single, the
+  same elements in all 3 runs: it marks a disclosure item 'covered' while its own note says part is missing (for
+  example 65(a)(10) "does not separately name unexpected termination"). Systematically lenient, the dangerous
+  direction. Cost $54.50 (about 9x sol). McNemar vs sol: 2 vs 3 discordant, p = 1.0.
+  gpt-6-astra: Murooj incomplete (OpenAI credit ran out: 51 of 75 answers are errors). On the 5 complete sets
+  (118 cases) its majority answers are wrong on exactly the same 5 cases as sol: 0 discordant. Missed gaps 0 in
+  all 357 completed answers, invented gaps 29 / 87 on the complete sets. Even if Astra got every Murooj case right,
+  at most 2 discordant cases (sol's Murooj errors H05, H23) give p = 0.5: it cannot be better by rule 2.
+  DECISION (rules written before the runs): neither candidate replaces sol; the system model stays gpt-6.1-sol at
+  effort medium. The single-run rule applies to the chosen model, and sol had 1 single-run missed gap, so the
+  backend keeps the majority of 3. Next: the real company's files as the hold-out.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
