@@ -23,6 +23,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True)
     parser.add_argument("--only", help="Comma-separated set names, for example Nibras,Murooj (after an interruption)")
+    parser.add_argument("--repeat", default="3", help="Runs per case (1 for the single-run regression, v11.2)")
     parser.add_argument("--workers", default="4", help="Parallel calls; lower it if the API answers 429")
     args = parser.parse_args()
     wanted = {s.strip().lower() for s in args.only.split(",")} if args.only else None
@@ -31,7 +32,7 @@ def main():
             continue
         print(f"\n===== {name} with {args.model} =====", flush=True)
         done = subprocess.run([sys.executable, "-m", "scripts.evaluate_test_set", "--pdf", pdf, "--test-set", test_set,
-                               "--repeat", "3", "--model", args.model, "--workers", args.workers])
+                               "--repeat", args.repeat, "--model", args.model, "--workers", args.workers])
         if done.returncode != 0:
             sys.exit(f"{name} stopped (exit {done.returncode}). Fix the error, then rerun with --only {name},...")
 

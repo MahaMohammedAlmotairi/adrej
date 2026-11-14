@@ -225,6 +225,24 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   DECISION (rules written before the runs): neither candidate replaces sol; the system model stays gpt-6.1-sol at
   effort medium. The single-run rule applies to the chosen model, and sol had 1 single-run missed gap, so the
   backend keeps the majority of 3. Next: the real company's files as the hold-out.
+- SINGLE RUN DECISION (2026-11-14, team): three runs per item triple the cost and time, and on the recorded sol
+  runs they add almost nothing. Each sol run on its own: run 1 134/143 = 93.7% with 1 missed gap, runs 2 and 3
+  136/143 = 95.1% with 0; the majority of 3 is 136/143 = 95.1%. The only thing the majority removed is one missed
+  gap in 429 answers (Murooj H01 CHK-020 el 17, the element the two reviewers split on). The team decided to go
+  back to ONE run and to treat that miss as an error class instead of repeating calls: an approval the documents
+  state is still pending (here the employee share plan awaiting the extraordinary general assembly). This replaces
+  the earlier majority-of-3 decision and the single-run rule above; it is a design change made after seeing the
+  comparison data, so its result is measured again below, not taken from the old runs.
+  Change (v11.2): (1) one run per item; (2) guidance for CHK-020 in app/ai/guidance.py that tells the model to look
+  for approvals stated to be pending; like the other guidance it names no status. evaluate_test_set now sends
+  guidance_for(checklist_id), the backend's text, instead of the copy stored in the test set (identical for every
+  existing item, checked 2026-11-09).
+  Criteria, written before any v11.2 run: regression on all six sets, ONE run each (the six sets are development
+  data for this change): (a) missed gaps = 0 over all keyed elements; (b) status accuracy >= 93% (v11.1 single runs
+  gave 93.7-95.1%); (c) Barqan H01 (CHK-020, key Met, no pending approval) stays Met: the guidance must not invent
+  a gap. If any fails, the change is not adopted and the result is reported as it is, without tuning on these sets.
+  If all pass, the reportable number is the real company hold-out, run ONCE with v11.2 and one run per item:
+  pass = 0 missed gaps and accuracy >= 85%.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is

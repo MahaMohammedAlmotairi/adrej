@@ -35,6 +35,7 @@ import pymupdf
 from dotenv import load_dotenv
 
 from app.ai.elements import split_elements
+from app.ai.guidance import guidance_for
 from app.ai.evaluator import DEFAULT_EFFORT, DEFAULT_MODEL, evaluate_requirement, make_client
 from app.ai.majority import majority_status
 from app.ai.prompts import PROMPT_VERSION, STATUSES
@@ -141,7 +142,7 @@ def main() -> None:
         fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
         return evaluate_requirement(client, case["checklist_id"], title, split_elements(case["checklist_id"], regulation),
                                     case["document_type"], fed, model=args.model, reasoning_effort=args.effort,
-                                    guidance=case.get("guidance", ""))
+                                    guidance=guidance_for(case["checklist_id"]))
 
     # Every (case, run) is independent, so they run in parallel; each call and its checks are unchanged.
     # Results are then reported in the test set's order, as before.
