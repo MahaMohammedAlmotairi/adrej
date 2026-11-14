@@ -39,6 +39,8 @@ PRICES = {
     # Anthropic Claude Platform pricing page, November 2026 (cache hits as "cached input").
     "claude-sonnet-5-5": (2.00, 0.10, 10.00),
     "claude-opus-5-5": (4.00, 0.20, 20.00),
+    # Claude Fable 5.2 (released 2026-11-09): Anthropic's most capable model on the public API.
+    "claude-fable-5-2": (8.00, 0.20, 40.00),
 }
 
 # Claude models think before the JSON answer; the limit covers thinking and the answer together.

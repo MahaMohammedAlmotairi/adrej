@@ -202,6 +202,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   run with the chosen model only if, over all six sets, EVERY single run has 0 missed gaps (about 420 answers) and
   single-run status accuracy is >= 85%. Even then the report states the bound: 0 in n answers means the miss rate is
   below about 3/n with 95% confidence (rule of three), not zero. One missed gap in any run keeps the majority of 3.
+  CHANGED 2026-11-14, still before any Claude run (Maha): the candidates are the most capable model of each
+  provider instead of Sonnet/Opus: claude-fable-5-2 (Anthropic, $8/$40 per MTok) and gpt-6-astra (OpenAI, $10/$50),
+  each at effort medium, against the recorded gpt-6.1-sol runs. Same sets, same prompt v11.1, same rules above. Each
+  candidate is compared with sol by McNemar; a candidate replaces sol only if it is eligible (rule 1) and better
+  (rule 2). If both qualify, they are compared with each other by McNemar; a tie between them goes to the cheaper.
+  Note for the real company: Fable 5.2 requires 30-day data retention at Anthropic (no zero retention by default).
   These six sets are then selection data. The real company's files (received 2026-11-12, not opened) become the next
   hold-out: answer key labelled blind before any run, run once with the chosen model, nothing changed after it.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
