@@ -1,0 +1,140 @@
+[
+  {
+    "document": "01_commercial_registration",
+    "document_type": "commercial_registration",
+    "first_page": 1,
+    "last_page": 2
+  },
+  {
+    "document": "02_draft_bylaws",
+    "document_type": "articles_of_association",
+    "first_page": 3,
+    "last_page": 6
+  },
+  {
+    "document": "03a_audited_financial_statements_2023",
+    "document_type": "financial_statements",
+    "first_page": 7,
+    "last_page": 16
+  },
+  {
+    "document": "03b_audited_financial_statements_2024",
+    "document_type": "financial_statements",
+    "first_page": 17,
+    "last_page": 26
+  },
+  {
+    "document": "03c_audited_financial_statements_2025",
+    "document_type": "financial_statements",
+    "first_page": 27,
+    "last_page": 36
+  },
+  {
+    "document": "03d_interim_financial_information_h1_2026",
+    "document_type": "financial_statements",
+    "first_page": 37,
+    "last_page": 41
+  },
+  {
+    "document": "03e_working_capital_statement",
+    "document_type": "financial_statements",
+    "first_page": 42,
+    "last_page": 43
+  },
+  {
+    "document": "04a_board_and_senior_management",
+    "document_type": "board_information",
+    "first_page": 44,
+    "last_page": 46
+  },
+  {
+    "document": "04b_list_of_directors_executives_shareholders_relatives",
+    "document_type": "board_information",
+    "first_page": 47,
+    "last_page": 48
+  },
+  {
+    "document": "05a_partners_resolution_2026_06_22",
+    "document_type": "corporate_approvals",
+    "first_page": 49,
+    "last_page": 49
+  },
+  {
+    "document": "05b_board_resolution_2026_09_14",
+    "document_type": "corporate_approvals",
+    "first_page": 50,
+    "last_page": 51
+  },
+  {
+    "document": "05c_partners_resolution_conversion_offering_esp_2026_10_12",
+    "document_type": "corporate_approvals",
+    "first_page": 52,
+    "last_page": 54
+  },
+  {
+    "document": "05d_board_resolution_2026_10_20",
+    "document_type": "corporate_approvals",
+    "first_page": 55,
+    "last_page": 56
+  },
+  {
+    "document": "06a_corporate_governance_manual",
+    "document_type": "governance_documents",
+    "first_page": 57,
+    "last_page": 59
+  },
+  {
+    "document": "06b_committee_charters",
+    "document_type": "governance_documents",
+    "first_page": 60,
+    "last_page": 61
+  },
+  {
+    "document": "06c_remuneration_policy",
+    "document_type": "governance_documents",
+    "first_page": 62,
+    "last_page": 63
+  },
+  {
+    "document": "06d_internal_control_risk_internal_audit_framework",
+    "document_type": "governance_documents",
+    "first_page": 64,
+    "last_page": 65
+  },
+  {
+    "document": "06e_whistleblowing_policy",
+    "document_type": "governance_documents",
+    "first_page": 66,
+    "last_page": 66
+  },
+  {
+    "document": "06f_code_of_professional_conduct",
+    "document_type": "governance_documents",
+    "first_page": 67,
+    "last_page": 68
+  },
+  {
+    "document": "07a_disclosure_policy",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 69,
+    "last_page": 71
+  },
+  {
+    "document": "07b_insider_dealing_blackout_policy",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 72,
+    "last_page": 72
+  },
+  {
+    "document": "08_ownership_records_substantial_shareholders",
+    "document_type": "ownership_records",
+    "first_page": 73,
+    "last_page": 74
+  },
+  {
+    "document": "09_company_structure_presentation",
+    "document_type": "filing_documents",
+    "first_page": 75,
+    "last_page": 75
+  }
+]

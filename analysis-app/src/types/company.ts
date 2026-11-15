@@ -14,6 +14,7 @@ export interface ProfileAnswers {
   hasMaterialRestructuring: boolean | null
   /** ISO date (YYYY-MM-DD); only set when hasMaterialRestructuring is true. */
   materialRestructuringCompletedOn: string | null
+  hasGovernmentApprovals: boolean | null
 }
 
 /** Profile fields the backend can report as missing. */

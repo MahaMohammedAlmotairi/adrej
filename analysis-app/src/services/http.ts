@@ -16,7 +16,8 @@ export function onUnauthorized(listener: UnauthorizedListener): () => void {
 }
 
 interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PUT'
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
+  /** Sent as JSON, or as multipart/form-data when it is a FormData (file uploads). */
   body?: unknown
   /** Attach the stored token. 401s on these requests sign the user out. */
   auth?: boolean
@@ -49,6 +50,7 @@ function toExtra(detail: Record<string, unknown>): ApiErrorExtra {
   const extra: ApiErrorExtra = {}
   if (typeof detail.remaining_attempts === 'number') extra.remainingAttempts = detail.remaining_attempts
   if (typeof detail.resend_available_at === 'string') extra.resendAvailableAt = detail.resend_available_at
+  if (typeof detail.assessment_id === 'number') extra.assessmentId = String(detail.assessment_id)
   return extra
 }
 
@@ -75,10 +77,12 @@ async function toApiError(response: Response): Promise<ApiError> {
   return new ApiError(response.status === 401 ? 'unauthorized' : 'unknown')
 }
 
-/** JSON request to the backend. Throws ApiError for every failure, including network errors. */
+/** Request to the backend. Throws ApiError for every failure, including network errors. */
 export async function apiRequest<T>(path: string, { method = 'GET', body, auth = false }: RequestOptions = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' }
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const isForm = body instanceof FormData
+  // The browser sets the multipart Content-Type itself, with its boundary.
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json'
   const token = auth ? getToken() : null
   if (token) headers.Authorization = `Bearer ${token}`
 
@@ -87,7 +91,7 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, auth =
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined ? undefined : isForm ? body : JSON.stringify(body),
     })
   } catch {
     throw new ApiError('network')

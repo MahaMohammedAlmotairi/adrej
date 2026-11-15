@@ -1,5 +1,4 @@
-
-import { AlertTriangle, Clock, SearchX, XCircle, type LucideIcon } from 'lucide-react'
+import { AlertTriangle, Clock, SearchX, type LucideIcon } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
@@ -26,11 +25,6 @@ const notReady: Record<
     icon: Clock,
     title: strings.results.inProgressTitle,
     text: strings.results.inProgressText,
-  },
-  rejected: {
-    icon: XCircle,
-    title: strings.results.rejectedTitle,
-    text: strings.results.rejectedText,
   },
   failed: {
     icon: AlertTriangle,

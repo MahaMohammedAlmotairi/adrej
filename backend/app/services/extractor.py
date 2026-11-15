@@ -12,17 +12,21 @@ class ExtractionError(Exception):
     pass
 
 
-def extract_text(data: bytes) -> str:
-    """Return the text of all pages, separated by blank lines."""
+def extract_pages(data: bytes) -> list[str]:
+    """Return the text of each page in order (the first item is page 1)."""
     try:
         with pymupdf.open(stream=data, filetype="pdf") as doc:
             pages = [page.get_text("text") for page in doc]
     except Exception as exc:
         raise ExtractionError(f"Could not read the PDF: {exc}") from exc
-    text = "\n\n".join(page.strip() for page in pages).strip()
     # PDFs often store Arabic as presentation forms (shaped glyphs such as U+FEB7).
     # NFKC maps them back to the base letters so the text can be searched and analysed.
-    return unicodedata.normalize("NFKC", text)
+    return [unicodedata.normalize("NFKC", page).strip() for page in pages]
+
+
+def join_pages(pages: list[str]) -> str:
+    """Return the text of all pages, separated by blank lines."""
+    return "\n\n".join(pages).strip()
 
 
 def is_probably_scanned(text: str) -> bool:

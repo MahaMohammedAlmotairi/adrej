@@ -5,6 +5,7 @@ import { strings } from '../config/strings'
 import type { Analysis } from '../types/analysis'
 import { formatDate } from '../utils/format'
 import { CopyableId } from './CopyableId'
+import { Percent } from './Percent'
 import { StatusBadge } from './StatusBadge'
 
 export function AnalysisListItem({ analysis }: { analysis: Analysis }) {
@@ -22,7 +23,11 @@ export function AnalysisListItem({ analysis }: { analysis: Analysis }) {
           {formatDate(analysis.createdAt)}
         </Link>
         <div className="flex flex-wrap items-center gap-x-3 text-xs text-muted">
-          <span>{strings.analysis.filesCount(analysis.files.length)}</span>
+          {analysis.overallScore !== null && analysis.level && (
+            <span>
+              <Percent value={analysis.overallScore} /> · {strings.analysis.levels[analysis.level]}
+            </span>
+          )}
           <CopyableId value={analysis.id} label={strings.analysis.idLabel} className="relative z-10" />
         </div>
       </div>

@@ -65,7 +65,7 @@ pip install -r requirements.txt
 
 ### 5. Import the checklist
 
-This creates the SQLite database (`backend/adrej.db`) and loads the 264 checklist items. It is safe to run again.
+This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklist rows (checklist v8). It is safe to run again.
 
 ```powershell
 python -m scripts.import_checklist

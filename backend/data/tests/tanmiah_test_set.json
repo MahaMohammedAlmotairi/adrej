@@ -1,0 +1,258 @@
+{
+  "source": "Tanmiah_en.pdf (Tanmiah Food Company IPO prospectus, Main Market, 2021). Held-out test: prompt v4 and all checking steps are copied from the Flynas set and must not be tuned on this file.",
+  "statuses": [
+    "Met",
+    "Partially Met",
+    "Not Met",
+    "Insufficient Evidence"
+  ],
+  "cases": [
+    {
+      "test_id": "T01",
+      "checklist_id": "CHK-047",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Same main activity for at least the previous three years",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        17,
+        18,
+        77
+      ],
+      "expected_status": "Met",
+      "evidence_page": 17,
+      "evidence_quote": "The legal predecessor entity of the Company was originally incorporated as a proprietorship",
+      "reasoning": "Predecessor established 1976, LLC since 1991; revenue reported for 2018-2020 and current poultry and food segments. No change of main activity shown. The early activity is not named as poultry on these pages.",
+      "confidence": "needs review",
+      "guidance": "1. Find the year the company started its current main activity.\n2. Check the pages describe the same main activity today.\n3. If that activity started before the three most recent financial years, still continues, and nothing in the pages shows a change of main activity or a long stop, the status is Met. You do not need a separate statement for each year.\n4. Lower the status only if the pages show a change of main activity, a long interruption, or a start date inside the last three financial years."
+    },
+    {
+      "test_id": "T02",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Audited financial statements for at least the previous three financial years, under SOCPA-adopted standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        307,
+        355,
+        357,
+        451,
+        453,
+        549,
+        550,
+        551
+      ],
+      "expected_status": "Met",
+      "evidence_page": 307,
+      "evidence_quote": "audited consolidated financial statements for the financial years ended 31 December 2018G, 2019G and 2020G",
+      "reasoning": "Unmodified PwC opinions for 2020 (p355) and 2019 (p451) citing IFRS as endorsed in KSA and SOCPA; balance sheets on pp357, 453, 551. The 2018 auditor report (pp549-550) is a scanned image with no text layer, so the model cannot read it. Expected Met is the true answer; a lower result points to missing OCR, not to the prompt.",
+      "confidence": "needs review",
+      "guidance": "1. Find an independent auditor's report for EACH of the three most recent financial years; list the years you found.\n2. Check each opinion is unmodified (\"present fairly, in all material respects\"). An \"Emphasis of matter\" paragraph is not a modification; a qualified opinion, adverse opinion or disclaimer is.\n3. Check each report says the statements follow IFRS as endorsed in the Kingdom and the standards issued by SOCPA.\n4. Check the statements themselves are included for each year: the statement of financial position heading shows the year.\n5. If any year is missing, unaudited, or has a modified opinion, the status cannot be Met."
+    },
+    {
+      "test_id": "T04",
+      "checklist_id": "CHK-052",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Sufficient working capital for at least 12 months after prospectus publication",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        126
+      ],
+      "expected_status": "Met",
+      "evidence_page": 126,
+      "evidence_quote": "The Board of Directors declares that the Company and its Subsidiaries have working capital sufficient for a period of at least 12 months",
+      "reasoning": "Explicit directors' working capital declaration (Section 6).",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T05",
+      "checklist_id": "CHK-051",
+      "score_group": "Eligibility",
+      "kind": "positive",
+      "requirement": "Senior executives have appropriate expertise and experience",
+      "document_type": "board_information",
+      "pages_fed": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "expected_status": "Met",
+      "evidence_page": 118,
+      "evidence_quote": "Chartered Accountant and Peer at the Institute of Chartered Accountants of Pakistan",
+      "reasoning": "Table 5.6 lists the senior executives; Section 5.4.2 gives each one's qualifications and career history.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T06",
+      "checklist_id": "CHK-106",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Internal governance regulations incl. conflict of interest policy, board membership standards, audit and N&R committee charters",
+      "document_type": "governance_documents",
+      "pages_fed": [
+        122,
+        123
+      ],
+      "expected_status": "Partially Met",
+      "evidence_page": 122,
+      "evidence_quote": "The Company's internal Corporate Governance Manual, which was adopted by the Board of Directors",
+      "reasoning": "The manual is said to be adopted and its topics are listed, but the documents themselves are not shown. Same reading as Flynas T06 (rule 4).",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T07",
+      "checklist_id": "CHK-020",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "All approvals required under the bylaws and Companies Law obtained before the offer",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        303
+      ],
+      "expected_status": "Met",
+      "evidence_page": 303,
+      "evidence_quote": "the Company's Board of Directors' resolution recommending the Offering",
+      "reasoning": "Section 17.6 lists the board resolution, General Assembly approval, CMA approval and Tadawul conditional approval.",
+      "confidence": "clear",
+      "guidance": "The approvals normally required before a Main Market IPO of new shares are:\na) a board of directors' resolution on the offering;\nb) the shareholders' general assembly approval of the offering;\nc) the CMA's approval of the offering;\nd) the Exchange's (Saudi Tadawul) approval of the listing, which may be conditional.\n1. Check each of a) to d) appears in the pages; list the ones you found with their dates.\n2. If all four appear, the status is Met. Do not require a separate legal confirmation that nothing else is needed.\n3. If any of them is missing, the status cannot be Met; name the missing approval in the gap."
+    },
+    {
+      "test_id": "T15",
+      "checklist_id": "CHK-021",
+      "score_group": "Submission",
+      "kind": "positive",
+      "requirement": "Two representatives appointed (one director, one senior executive) before the CMA",
+      "document_type": "corporate_approvals",
+      "pages_fed": [
+        6,
+        7,
+        117
+      ],
+      "expected_status": "Met",
+      "evidence_page": 7,
+      "evidence_quote": "Company’s Representatives Jamal Abdullah Al-Dabbagh Vice Chairman of the Board of Directors",
+      "reasoning": "Two representatives named: Jamal Al-Dabbagh, Vice Chairman (director), and Wail Al-Rabiah, General Manager HR and Administration, who is listed as a Senior Executive in Table 5.6 (p117). Different from Flynas, where no representatives were named.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "T17",
+      "checklist_id": "CG-01",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Majority of board members are non-executive directors",
+      "document_type": "board_information",
+      "pages_fed": [
+        106
+      ],
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Non-executive",
+      "reasoning": "Six directors: Chairman, Vice Chairman and Jazeel non-executive, Parsons and Al Munajjed independent, Sheikh (Managing Director) executive. Five of six are non-executive.",
+      "confidence": "needs review",
+      "guidance": "1. Find the list of the current directors and the capacity of each one (executive, non-executive, independent).\n2. Count independent directors as non-executive.\n3. If non-executive directors are more than half of the board, the status is Met. If they are half or fewer, Not Met.\n4. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T18",
+      "checklist_id": "CG-02",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Independent directors: at least two or one third of the board, whichever is greater",
+      "document_type": "board_information",
+      "pages_fed": [
+        106
+      ],
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Independent",
+      "reasoning": "Board of 6, so two independents are required. Stephen Mark Parsons and Kamel Al Munajjed are independent.",
+      "confidence": "needs review",
+      "guidance": "1. Find the number of directors and count the directors described as independent.\n2. The required number is the greater of two and one third of the board size, rounded up.\n3. If the count is at least the required number, the status is Met. If it is lower, Not Met.\n4. A rule that the board must include independent directors is not enough: use the list of current directors.\n5. If the pages do not give the capacity of every director, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "T19",
+      "checklist_id": "CG-04",
+      "score_group": "Governance",
+      "kind": "positive",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        106
+      ],
+      "expected_status": "Met",
+      "evidence_page": 106,
+      "evidence_quote": "Chairman",
+      "reasoning": "The Chairman, Amr Al-Dabbagh, is non-executive / non-independent; the executive director is the Managing Director, Muhammad Sajid Saeed Sheikh.",
+      "confidence": "needs review",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
+    },
+    {
+      "test_id": "N01",
+      "checklist_id": "CHK-052",
+      "score_group": "Eligibility",
+      "kind": "wrong_pages",
+      "requirement": "Sufficient working capital for at least 12 months after prospectus publication",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        11
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Only the ownership table is supplied; nothing about working capital.",
+      "confidence": "clear"
+    },
+    {
+      "test_id": "N02",
+      "checklist_id": "CHK-048",
+      "score_group": "Eligibility",
+      "kind": "wrong_pages",
+      "requirement": "Audited financial statements for at least the previous three financial years, under SOCPA-adopted standards",
+      "document_type": "financial_statements",
+      "pages_fed": [
+        308,
+        309,
+        310,
+        311
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Trap: audited 2020 statements of the subsidiary Agricultural Development Company, not of the issuer, and only one year. The issuer's three audited years cannot be confirmed.",
+      "confidence": "needs review",
+      "guidance": "1. Find an independent auditor's report for EACH of the three most recent financial years; list the years you found.\n2. Check each opinion is unmodified (\"present fairly, in all material respects\"). An \"Emphasis of matter\" paragraph is not a modification; a qualified opinion, adverse opinion or disclaimer is.\n3. Check each report says the statements follow IFRS as endorsed in the Kingdom and the standards issued by SOCPA.\n4. Check the statements themselves are included for each year: the statement of financial position heading shows the year.\n5. If any year is missing, unaudited, or has a modified opinion, the status cannot be Met."
+    },
+    {
+      "test_id": "N04",
+      "checklist_id": "CG-04",
+      "score_group": "Governance",
+      "kind": "wrong_pages",
+      "requirement": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+      "document_type": "board_information",
+      "pages_fed": [
+        108
+      ],
+      "expected_status": "Insufficient Evidence",
+      "evidence_page": null,
+      "evidence_quote": null,
+      "reasoning": "Page lists the Chairman's responsibilities but not who the Chairman is or the Chairman's capacity.",
+      "confidence": "needs review",
+      "guidance": "1. Find who the chairman of the board is.\n2. Check the chairman's capacity and titles in the pages.\n3. If the chairman is described as non-executive or independent and holds no executive title (CEO, managing director, general manager), the status is Met. If the chairman holds one of these titles, Not Met.\n4. If the pages do not show the chairman's capacity, the status is Insufficient Evidence."
+    }
+  ],
+  "removed": {
+    "T03": "CHK-049 does not apply: latest audited period 31 Dec 2020, CMA approval 8 Jun 2021 (under six months), so no interim statements are required. Whether a conditional item applies is a date check for code, not the model.",
+    "T08": "CHK-093 (commercial registration certificate) is a document presence check. It is decided in code from the uploaded document type, not by the model.",
+    "N03": "CHK-289 is checked inside POL-03, not as its own scored row.",
+    "T09": "CHK-273 is checked inside POL-03 (substantial-shareholder procedures), not as its own scored row. Test POL-03 on the policy document instead.",
+    "T10": "CHK-289 is checked inside POL-03 (substantial-shareholder procedures), not as its own scored row.",
+    "T11": "CHK-026 (appoint advisors) is a later step with advisors in checklist v8 (required_at = WITH_ADVISORS): not scored, not sent to the model.",
+    "T12": "CHK-071 (underwriting) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T13": "CHK-031 (financial advisor licence) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T14": "CHK-043 (legal advisor licence) is a later step with advisors in checklist v8: not scored, not sent to the model.",
+    "T16": "CHK-265 (auditor registered with the CMA) is INFO since checklist v6: not scored, not sent to the model."
+  },
+  "checklist_version": "v8"
+}

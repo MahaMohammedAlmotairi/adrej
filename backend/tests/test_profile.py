@@ -17,6 +17,7 @@ COMPLETE = {
     "public_ownership_percentage": 35,
     "has_employee_share_plan": False,
     "has_material_restructuring": False,
+    "has_government_approvals": False,
 }
 
 
@@ -53,7 +54,7 @@ def test_new_profile_is_incomplete_and_lists_missing_fields(client, auth):
     body = client.get("/profile", headers=auth).json()
 
     assert body["profile_complete"] is False
-    assert body["missing_fields"] == ["legal_form", "market", "has_employee_share_plan", "has_material_restructuring"]
+    assert body["missing_fields"] == ["legal_form", "market", "has_employee_share_plan", "has_material_restructuring", "has_government_approvals"]
     assert body["legal_form"] is None and body["has_employee_share_plan"] is None
 
 
@@ -84,7 +85,7 @@ def test_partial_profile_can_be_saved(client, auth):
 
 def test_false_counts_as_answered(client, auth):
     body = put(client, auth, legal_form="LLC", market="Main", has_employee_share_plan=False,
-               has_material_restructuring=False).json()
+               has_material_restructuring=False, has_government_approvals=False).json()
 
     assert body["profile_complete"] is True
 
@@ -163,7 +164,7 @@ def test_restructuring_date_is_cleared_unless_restructuring_is_true(client, auth
 def test_missing_restructuring_date_makes_profile_incomplete():
     """Guards the rule itself, e.g. for rows written outside the API."""
     company = Company(name="X", legal_form="LLC", market="Main", has_employee_share_plan=True,
-                      has_material_restructuring=True)
+                      has_material_restructuring=True, has_government_approvals=False)
 
     assert company.missing_profile_fields == ["material_restructuring_completed_on"]
     assert company.profile_complete is False
@@ -171,7 +172,7 @@ def test_missing_restructuring_date_makes_profile_incomplete():
 
 def test_blank_name_is_missing():
     company = Company(name="  ", legal_form="LLC", market="Main", has_employee_share_plan=True,
-                      has_material_restructuring=False)
+                      has_material_restructuring=False, has_government_approvals=False)
 
     assert company.missing_profile_fields == ["name"]
 

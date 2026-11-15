@@ -39,6 +39,7 @@ const fieldLabels: Record<ProfileField, string> = {
   hasEmployeeSharePlan: t.employeeShares.label,
   hasMaterialRestructuring: t.restructuring.label,
   materialRestructuringCompletedOn: t.restructuringDate.label,
+  hasGovernmentApprovals: t.governmentApprovals.label,
 }
 
 const optionalLabel = (label: string) => `${label} ${t.optional}`
@@ -49,7 +50,13 @@ const optionalLabel = (label: string) => `${label} ${t.optional}`
  * backend (profile_complete / missing_fields); this list never decides that.
  */
 function requiredQuestions(profile: CompanyProfile): ProfileField[] {
-  const fields: ProfileField[] = ['legalForm', 'market', 'hasEmployeeSharePlan', 'hasMaterialRestructuring']
+  const fields: ProfileField[] = [
+    'legalForm',
+    'market',
+    'hasEmployeeSharePlan',
+    'hasMaterialRestructuring',
+    'hasGovernmentApprovals',
+  ]
   if (profile.hasMaterialRestructuring) fields.push('materialRestructuringCompletedOn')
   return fields
 }
@@ -67,6 +74,8 @@ function isUnanswered(form: ProfileFormState, field: ProfileField): boolean {
       return form.hasMaterialRestructuring === null
     case 'materialRestructuringCompletedOn':
       return !form.materialRestructuringCompletedOn
+    case 'hasGovernmentApprovals':
+      return form.hasGovernmentApprovals === null
     default:
       return true
   }
@@ -222,6 +231,16 @@ export function ProfileQuestionsForm({ initial }: { initial: CompanyProfile }) {
               />
             </FieldFrame>
           )}
+          <FieldFrame field="hasGovernmentApprovals" missing={isMissing('hasGovernmentApprovals')}>
+            <YesNoField
+              label={t.governmentApprovals.label}
+              description={t.governmentApprovals.description}
+              value={form.hasGovernmentApprovals}
+              onChange={(value) => update('hasGovernmentApprovals', value)}
+              error={errors.hasGovernmentApprovals}
+              disabled={saving}
+            />
+          </FieldFrame>
         </Section>
 
         <div className="flex flex-col gap-3 border-t border-border pt-5">

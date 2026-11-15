@@ -57,6 +57,7 @@ class CompanyProfileUpdate(BaseModel):
     # Declared after has_material_restructuring so its validator can read that answer;
     # validate_default makes the "required when true" check run when it is omitted.
     material_restructuring_completed_on: date | None = Field(default=None, validate_default=True)
+    has_government_approvals: bool | None = None
 
     @field_validator("material_restructuring_completed_on")
     @classmethod
@@ -85,6 +86,7 @@ class CompanyOut(BaseModel):
     has_employee_share_plan: bool | None
     has_material_restructuring: bool | None
     material_restructuring_completed_on: date | None
+    has_government_approvals: bool | None
     created_at: datetime
     # Computed by Company.missing_profile_fields; analyses may only start when complete.
     profile_complete: bool
@@ -105,14 +107,132 @@ class DocumentUploadOut(DocumentOut):
     warning: str | None = None
 
 
+class DocumentTypeOut(BaseModel):
+    """One uploadable document type (GET /document-types)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    code: str
+    name_ar: str
+    description_ar: str
+    icon: str
+    display_order: int
+    condition_count: int
+    critical_count: int
+    required: bool
+    after_advisors: bool
+    allow_multiple: bool
+
+
+class DocumentPageOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    page_number: int
+    text: str
+
+
 class RequirementOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     checklist_id: str
     source_article: str | None
+    source_article_2026: str | None
+    paragraph: str | None
     chapter: str | None
     condition_text: str | None
     category: str | None
     special_handling: str | None
     evidence_document: str | None
     evidence_note: str | None
+    evaluated_by: str
+    score_group: str | None
+    is_critical: bool
+    required_at: str | None
+    applies_if: str | None
+    parent_check: str | None
+    profile_field: str | None
+    operator: str | None
+    expected_value: float | None
+    default_gap: str | None
+    default_recommendation: str | None
+    regulation_text: str | None
+    guidance: str | None
+    review_status: str | None
+
+
+class AssessmentElementOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    element_id: str
+    text: str
+    verdict: str
+    document: str | None
+    page: int | None
+    quote: str | None
+    quote_verified: bool
+    note: str | None
+
+
+class AssessmentResultOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    checklist_id: str
+    # The requirement, for the report: its text, where it comes from, its group and whether it is critical.
+    title: str | None
+    reference: str | None
+    score_group: str | None
+    is_critical: bool
+    status: str | None
+    # high or medium for a gap; null for Met, Not Applicable and Pending AI Review.
+    severity: str | None
+    evidence: str | None
+    gap: str | None
+    recommendation: str | None
+    prompt_version: str | None
+    elements: list[AssessmentElementOut]
+
+
+class GroupScoreOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    group: str
+    weight: int
+    earned: float
+    scoreable: int
+    score: float | None
+
+
+class CriticalItemOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    checklist_id: str
+    # "Not Met", or "Insufficient Evidence" (no proof found: check the right document was uploaded)
+    status: str
+
+
+class AssessmentSummaryOut(BaseModel):
+    """One line of the company's assessment history (GET /assessments), without the results."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    created_at: datetime
+    status: str
+    overall_score: float | None
+    readiness_level: str | None
+
+
+class AssessmentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    company_id: int
+    created_at: datetime
+    # in_progress, completed or failed. Poll GET /assessments/{id} until it is not in_progress.
+    status: str
+    overall_score: float | None
+    readiness_level: str | None
+    capped_by_critical_item: bool
+    critical_items: list[CriticalItemOut]
+    groups: list[GroupScoreOut] = Field(validation_alias="group_scores")
+    results: list[AssessmentResultOut]

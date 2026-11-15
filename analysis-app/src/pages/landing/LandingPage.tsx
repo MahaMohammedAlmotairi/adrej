@@ -2,7 +2,6 @@ import { Navigate } from 'react-router-dom'
 import heroImage from '../../assets/images/photo1.jpg'
 import { useAuth } from '../../auth/useAuth'
 import { Button } from '../../components/Button'
-import { DevBanner } from '../../components/DevBanner'
 import { LoadingState } from '../../components/LoadingState'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
@@ -31,8 +30,6 @@ export function LandingPage() {
 
   return (
     <div className="bg-surface text-text">
-      <DevBanner />
-
       <div className="relative">
         {/* Navbar sits on top of the hero image. */}
         <header className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-6 py-5 ${PAGE_X}`}>

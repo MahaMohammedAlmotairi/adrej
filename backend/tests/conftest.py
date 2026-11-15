@@ -13,9 +13,15 @@ from sqlalchemy import create_engine  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
 from sqlalchemy.pool import StaticPool  # noqa: E402
 
-from app.database import Base, get_db  # noqa: E402
+from app.database import Base, get_db, get_session_factory  # noqa: E402
 from app.main import app  # noqa: E402
 from app.services.email_sender import ConsoleEmailBackend, get_email_backend  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def no_openai(monkeypatch):
+    """Tests never call the OpenAI API, even when backend/.env has a key."""
+    monkeypatch.setattr("app.services.ai_evaluation.openai_client", lambda: None)
 
 
 @pytest.fixture
@@ -37,6 +43,7 @@ def client(db_factory):
             db.close()
 
     app.dependency_overrides[get_db] = override_get_db
+    app.dependency_overrides[get_session_factory] = lambda: db_factory
     app.dependency_overrides[get_email_backend] = ConsoleEmailBackend
     # Not used as a context manager, so the app lifespan (which opens adrej.db) doesn't run.
     yield TestClient(app)

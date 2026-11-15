@@ -6,7 +6,7 @@ from fastapi import UploadFile
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
-from app.models import Document
+from app.models import Document, DocumentPage
 from app.services import extractor, storage
 from app.services.document_types import get_allowed_document_types
 
@@ -57,8 +57,9 @@ async def upload_documents(
         # One file at a time, so only one file's bytes are in memory.
         for file in files:
             name = (file.filename or "unnamed.pdf")[:ORIGINAL_NAME_MAX_LENGTH]
-            text, path = await _validate_and_save(company_id, file, name)
+            pages, path = await _validate_and_save(company_id, file, name)
             saved_paths.append(path)
+            text = extractor.join_pages(pages)
             texts.append(text)
             documents.append(
                 Document(
@@ -67,6 +68,10 @@ async def upload_documents(
                     original_name=name,
                     file_path=str(path),
                     extracted_text=text,
+                    pages=[
+                        DocumentPage(page_number=number, text=page_text)
+                        for number, page_text in enumerate(pages, start=1)
+                    ],
                 )
             )
         db.add_all(documents)
@@ -85,7 +90,7 @@ async def upload_documents(
 
 
 async def _validate_and_save(company_id: int, file: UploadFile, name: str):
-    """Read, check, and extract one upload, then write it to disk. Returns (text, path)."""
+    """Read, check, and extract one upload, then write it to disk. Returns (pages, path)."""
     try:
         data = await storage.read_upload_limited(file)
     except storage.FileTooLargeError:
@@ -96,11 +101,11 @@ async def _validate_and_save(company_id: int, file: UploadFile, name: str):
         raise InvalidFileError(f"'{name}' is not a PDF.")
 
     try:
-        text = await run_in_threadpool(extractor.extract_text, data)
+        pages = await run_in_threadpool(extractor.extract_pages, data)
     except extractor.ExtractionError as exc:
         raise InvalidFileError(f"'{name}': {exc}") from exc
 
-    return text, storage.save_pdf(company_id, data)
+    return pages, storage.save_pdf(company_id, data)
 
 
 def delete_document(db: Session, document: Document) -> None:

@@ -13,6 +13,7 @@ export interface CompanyDto {
   has_employee_share_plan: boolean | null
   has_material_restructuring: boolean | null
   material_restructuring_completed_on: string | null
+  has_government_approvals: boolean | null
   created_at: string
   profile_complete: boolean
   missing_fields: string[]
@@ -31,6 +32,7 @@ export const toCompany = (dto: CompanyDto): Company => ({
   hasEmployeeSharePlan: dto.has_employee_share_plan,
   hasMaterialRestructuring: dto.has_material_restructuring,
   materialRestructuringCompletedOn: dto.material_restructuring_completed_on,
+  hasGovernmentApprovals: dto.has_government_approvals,
   profileComplete: dto.profile_complete,
   missingFields: dto.missing_fields.map(snakeToCamel) as ProfileField[],
 })
@@ -44,4 +46,5 @@ export const toProfileUpdateDto = (answers: ProfileAnswers) => ({
   has_employee_share_plan: answers.hasEmployeeSharePlan,
   has_material_restructuring: answers.hasMaterialRestructuring,
   material_restructuring_completed_on: answers.materialRestructuringCompletedOn,
+  has_government_approvals: answers.hasGovernmentApprovals,
 })

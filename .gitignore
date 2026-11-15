@@ -11,3 +11,6 @@ backend/email_previews/
 
 # Secrets
 .env
+
+# Model evaluation outputs (kept locally)
+backend/results/

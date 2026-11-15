@@ -21,10 +21,16 @@ class Base(DeclarativeBase):
 def init_db() -> None:
     """Upgrade older tables, then create all tables that do not exist yet."""
     from app import models  # noqa: F401  (registers models on Base.metadata)
-    from app.migrations import upgrade_companies_table
+    from app.migrations import add_missing_columns, upgrade_companies_table
 
     upgrade_companies_table(engine)
+    add_missing_columns(engine)
     Base.metadata.create_all(bind=engine)
+
+
+def get_session_factory() -> sessionmaker:
+    """FastAPI dependency: the session factory for work that runs after the response (background tasks)."""
+    return SessionLocal
 
 
 def get_db():

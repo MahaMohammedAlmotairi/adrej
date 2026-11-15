@@ -73,3 +73,27 @@ def upgrade_companies_table(engine: Engine) -> None:
         conn.execute(text("DROP TABLE companies"))
         conn.execute(text("ALTER TABLE companies_new RENAME TO companies"))
     logger.warning("Upgraded the companies table (%d rows) with the profile question columns.", len(rows))
+
+
+# Columns added to existing tables after they were first created: (table, column, SQL type).
+# SQLite can add a nullable column in place, so these need no table rebuild.
+ADDED_COLUMNS = [
+    ("companies", "has_government_approvals", "BOOLEAN"),
+    ("requirements", "regulation_text", "TEXT"),
+    ("assessment_results", "prompt_version", "VARCHAR(10)"),
+    # Assessments saved before this column were evaluated in the request, so they are complete.
+    ("assessments", "status", "VARCHAR(20) NOT NULL DEFAULT 'completed'"),
+]
+
+
+def add_missing_columns(engine: Engine) -> None:
+    """Add the ADDED_COLUMNS that an older adrej.db does not have yet."""
+    inspector = inspect(engine)
+    with engine.begin() as conn:
+        for table, column, sql_type in ADDED_COLUMNS:
+            if not inspector.has_table(table):
+                continue
+            if column in {c["name"] for c in inspector.get_columns(table)}:
+                continue
+            conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {sql_type}"))
+            logger.warning("Added the %s.%s column.", table, column)

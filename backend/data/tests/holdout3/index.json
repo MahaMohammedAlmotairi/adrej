@@ -1,0 +1,80 @@
+[
+  {
+    "document": "01_commercial_registration",
+    "document_type": "commercial_registration",
+    "first_page": 1,
+    "last_page": 1
+  },
+  {
+    "document": "02_articles_of_association_and_draft_bylaws",
+    "document_type": "articles_of_association",
+    "first_page": 2,
+    "last_page": 6
+  },
+  {
+    "document": "03a_consolidated_financial_statements_2023",
+    "document_type": "financial_statements",
+    "first_page": 7,
+    "last_page": 17
+  },
+  {
+    "document": "03b_consolidated_financial_statements_2024",
+    "document_type": "financial_statements",
+    "first_page": 18,
+    "last_page": 29
+  },
+  {
+    "document": "03c_consolidated_financial_statements_2025",
+    "document_type": "financial_statements",
+    "first_page": 30,
+    "last_page": 40
+  },
+  {
+    "document": "03d_interim_management_accounts_h1_2026",
+    "document_type": "financial_statements",
+    "first_page": 41,
+    "last_page": 45
+  },
+  {
+    "document": "03e_working_capital_statement",
+    "document_type": "financial_statements",
+    "first_page": 46,
+    "last_page": 47
+  },
+  {
+    "document": "04_board_and_senior_management",
+    "document_type": "board_information",
+    "first_page": 48,
+    "last_page": 51
+  },
+  {
+    "document": "05_corporate_governance_manual",
+    "document_type": "governance_documents",
+    "first_page": 52,
+    "last_page": 56
+  },
+  {
+    "document": "06_partners_and_board_resolutions",
+    "document_type": "corporate_approvals",
+    "first_page": 57,
+    "last_page": 59
+  },
+  {
+    "document": "07_disclosure_and_insider_dealing_policies",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 60,
+    "last_page": 63
+  },
+  {
+    "document": "08_ownership_records",
+    "document_type": "ownership_records",
+    "first_page": 64,
+    "last_page": 65
+  },
+  {
+    "document": "09_group_structure_presentation",
+    "document_type": "filing_documents",
+    "first_page": 66,
+    "last_page": 67
+  }
+]

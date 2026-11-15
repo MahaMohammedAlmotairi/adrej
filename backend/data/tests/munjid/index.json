@@ -1,0 +1,92 @@
+[
+  {
+    "document": "01_commercial_registration",
+    "document_type": "commercial_registration",
+    "first_page": 1,
+    "last_page": 1
+  },
+  {
+    "document": "02_draft_bylaws",
+    "document_type": "articles_of_association",
+    "first_page": 2,
+    "last_page": 5
+  },
+  {
+    "document": "03a_audited_financial_statements_2025",
+    "document_type": "financial_statements",
+    "first_page": 6,
+    "last_page": 16
+  },
+  {
+    "document": "03b_audited_financial_statements_2024",
+    "document_type": "financial_statements",
+    "first_page": 17,
+    "last_page": 27
+  },
+  {
+    "document": "03c_audited_financial_statements_2023",
+    "document_type": "financial_statements",
+    "first_page": 28,
+    "last_page": 38
+  },
+  {
+    "document": "04_interim_management_accounts_H1_2026",
+    "document_type": "financial_statements",
+    "first_page": 39,
+    "last_page": 39
+  },
+  {
+    "document": "05_working_capital_statement",
+    "document_type": "financial_statements",
+    "first_page": 40,
+    "last_page": 40
+  },
+  {
+    "document": "06_board_and_senior_management",
+    "document_type": "board_information",
+    "first_page": 41,
+    "last_page": 43
+  },
+  {
+    "document": "07_corporate_governance_manual",
+    "document_type": "governance_documents",
+    "first_page": 44,
+    "last_page": 46
+  },
+  {
+    "document": "08_partners_and_board_resolutions",
+    "document_type": "corporate_approvals",
+    "first_page": 47,
+    "last_page": 48
+  },
+  {
+    "document": "09_disclosure_policy",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 49,
+    "last_page": 51
+  },
+  {
+    "document": "10_insider_dealing_policy",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 52,
+    "last_page": 52
+  },
+  {
+    "document": "11_partners_register_and_procedures",
+    "document_type": "ownership_records",
+    "first_page": 53,
+    "last_page": 53
+  },
+  {
+    "document": "12_company_structure_presentation",
+    "document_type": "filing_documents",
+    "first_page": 54,
+    "last_page": 54
+  },
+  {
+    "document": "13_related_persons_list",
+    "document_type": "board_information",
+    "first_page": 55,
+    "last_page": 55
+  }
+]

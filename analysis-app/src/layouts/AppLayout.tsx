@@ -1,7 +1,6 @@
 import { BarChart3, ClipboardList, FilePlus2, History, Lightbulb, Menu, Settings, User } from 'lucide-react'
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
-import { DevBanner } from '../components/DevBanner'
 import { Sidebar } from '../components/Sidebar'
 import { SidebarGroup } from '../components/SidebarGroup'
 import { SidebarItem } from '../components/SidebarItem'
@@ -70,7 +69,6 @@ export function AppLayout() {
       </header>
 
       <main className="md:ms-64">
-        <DevBanner />
         <div className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
           <Outlet />
         </div>

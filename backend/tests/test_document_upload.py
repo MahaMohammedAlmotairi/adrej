@@ -1,8 +1,10 @@
 import pymupdf
 import pytest
 
+from app.auth_models import User
 from app.models import Company, Document, Requirement
 from app.services import storage
+from app.services.auth import create_session, hash_password
 from app.services.documents import MAX_FILES_PER_UPLOAD
 
 DOC_TYPE = "financial_statements"
@@ -14,16 +16,30 @@ def make_pdf(text: str) -> bytes:
     return doc.tobytes()
 
 
-@pytest.fixture
-def company_id(db_factory, tmp_path, monkeypatch):
-    """A company and an allowed document type; files are written to a temp folder."""
-    monkeypatch.setattr(storage, "UPLOAD_DIR", tmp_path)
+def signed_in_company(db_factory, email: str) -> tuple[int, str]:
+    """A company with a signed-in user; returns the company id and the user's bearer token."""
     with db_factory() as db:
-        db.add(Requirement(checklist_id="CHK-001", evidence_document=DOC_TYPE))
         company = Company(name="Test Co")
         db.add(company)
+        db.flush()
+        user = User(email=email, password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
+        db.add(user)
+        db.flush()
+        token, _ = create_session(db, user)
         db.commit()
-        return company.id
+        return company.id, token
+
+
+@pytest.fixture
+def company_id(client, db_factory, tmp_path, monkeypatch):
+    """The signed-in user's company and an allowed document type; files are written to a temp folder."""
+    monkeypatch.setattr(storage, "UPLOAD_DIR", tmp_path)
+    with db_factory() as db:
+        db.add(Requirement(checklist_id="CHK-001", evaluated_by="DOC", evidence_document=DOC_TYPE))
+        db.commit()
+    company_id, token = signed_in_company(db_factory, "owner@example.com")
+    client.headers["Authorization"] = f"Bearer {token}"
+    return company_id
 
 
 def upload(client, company_id, files):
@@ -83,3 +99,18 @@ def test_too_many_files_is_rejected(client, company_id, db_factory, tmp_path):
 
     assert response.status_code == 400
     assert stored(db_factory, tmp_path) == (0, [])
+
+
+def test_upload_requires_a_session(client, company_id):
+    del client.headers["Authorization"]
+
+    assert upload(client, company_id, [("a.pdf", make_pdf("x"))]).status_code == 401
+
+
+def test_another_companys_documents_are_not_found(client, company_id, db_factory, tmp_path):
+    other_id, _ = signed_in_company(db_factory, "other@example.com")
+
+    assert upload(client, other_id, [("a.pdf", make_pdf("x"))]).status_code == 404
+    assert client.get(f"/companies/{other_id}/documents").status_code == 404
+    rows, files = stored(db_factory, tmp_path)
+    assert rows == 0 and files == []

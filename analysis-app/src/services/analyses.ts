@@ -1,103 +1,161 @@
-import type { Analysis, AnalysisFile, AnalysisUpload, CreateAnalysisOptions } from '../types/analysis'
-import { ApiError } from './errors'
+import type {
+  Analysis,
+  AnalysisResult,
+  AnalysisStatus,
+  AnalysisUpload,
+  Gap,
+  ReadinessLevel,
+  Recommendation,
+  ScoreGroupId,
+  Severity,
+} from '../types/analysis'
+import { strings } from '../config/strings'
 import { getCurrentAccount } from './accountCache'
-import { mockGaps, mockRecommendations, mockResult } from './mock/fixtures'
-import { networkDelay } from './mock/latency'
-import { readJson, writeJson } from './mock/storage'
+import { me } from './auth'
+import { ApiError } from './errors'
+import { apiRequest } from './http'
 
-const STORAGE_KEY = 'adrej.mock.analyses.v2'
-const SEQUENCE_KEY = 'adrej.mock.analysisSequence'
-const STEP_1_MS = 3000
-const STEP_2_MS = 5000
-
-/** What the mock persists. Status is derived from elapsed time on every read. */
-interface StoredAnalysis {
-  id: string
-  companyId: string
-  createdAt: string
-  files: AnalysisFile[]
-  rejectAtStep1: boolean
+/** GET /assessments: one line of the history. */
+interface AssessmentSummaryDto {
+  id: number
+  created_at: string
+  status: AnalysisStatus
+  overall_score: number | null
+  readiness_level: 'High' | 'Medium' | 'Low' | null
 }
 
-let records: StoredAnalysis[] = readJson<StoredAnalysis[]>(STORAGE_KEY, [])
-
-function persist() {
-  writeJson(STORAGE_KEY, records)
+interface AssessmentResultDto {
+  checklist_id: string
+  title: string | null
+  reference: string | null
+  status: string | null
+  severity: Severity | null
+  gap: string | null
+  recommendation: string | null
 }
 
-/** Short readable IDs: AN-0001, AN-0002, … */
-function nextId(): string {
-  const sequence = readJson<number>(SEQUENCE_KEY, 0) + 1
-  writeJson(SEQUENCE_KEY, sequence)
-  return `AN-${String(sequence).padStart(4, '0')}`
+/** GET /assessments/{id} and POST /assessments. */
+interface AssessmentDto extends AssessmentSummaryDto {
+  capped_by_critical_item: boolean
+  critical_items: { checklist_id: string; status: string }[]
+  groups: { group: ScoreGroupId; weight: number; score: number | null }[]
+  results: AssessmentResultDto[]
 }
 
-function toAnalysis(record: StoredAnalysis, now = Date.now()): Analysis {
-  const elapsed = now - Date.parse(record.createdAt)
-  const base = { id: record.id, companyId: record.companyId, createdAt: record.createdAt, files: record.files }
+interface DocumentDto {
+  id: number
+}
 
-  if (elapsed < STEP_1_MS) return { ...base, status: 'in_progress', currentStep: 1 }
-  if (record.rejectAtStep1) {
-    return { ...base, status: 'rejected', currentStep: 1, rejectionReason: 'not_joint_stock_company' }
-  }
-  if (elapsed < STEP_1_MS + STEP_2_MS) return { ...base, status: 'in_progress', currentStep: 2 }
+const SEVERITY_ORDER: Record<Severity, number> = { high: 0, medium: 1, low: 2 }
+
+function toLevel(level: AssessmentSummaryDto['readiness_level']): ReadinessLevel | null {
+  return level ? (level.toLowerCase() as ReadinessLevel) : null
+}
+
+function toSummary(dto: AssessmentSummaryDto): Analysis {
   return {
-    ...base,
-    status: 'completed',
-    currentStep: 2,
-    result: mockResult,
-    gaps: mockGaps,
-    recommendations: mockRecommendations,
+    id: String(dto.id),
+    createdAt: dto.created_at,
+    status: dto.status,
+    overallScore: dto.overall_score,
+    level: toLevel(dto.readiness_level),
   }
 }
 
-/** The real signed-in company (from /auth). The mock scopes analyses to it. */
-function currentCompany() {
-  const account = getCurrentAccount()
-  if (!account) throw new ApiError('unauthorized')
-  return { companyId: account.company.id, profileComplete: account.company.profileComplete }
-}
-
-/** The signed-in company's analyses, newest first. */
-function companyRecords(): StoredAnalysis[] {
-  const { companyId } = currentCompany()
-  return records
-    .filter((r) => r.companyId === companyId)
-    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-}
-
-/** The analysis is attached to the signed-in user's company, whose profile must be complete. */
-export async function createAnalysis(files: AnalysisUpload[], options: CreateAnalysisOptions = {}): Promise<Analysis> {
-  await networkDelay()
-  const company = currentCompany()
-  if (!company.profileComplete) throw new ApiError('company_incomplete')
-  const record: StoredAnalysis = {
-    id: nextId(),
-    companyId: company.companyId,
-    createdAt: new Date().toISOString(),
-    files: files.map(({ slotId, file }) => ({ slotId, name: file.name, size: file.size, type: file.type })),
-    rejectAtStep1: Boolean(options.simulateRejection),
+function toResult(dto: AssessmentDto): AnalysisResult | undefined {
+  const level = toLevel(dto.readiness_level)
+  if (dto.overall_score === null || !level) return undefined
+  return {
+    score: dto.overall_score,
+    level,
+    cappedByCriticalItem: dto.capped_by_critical_item,
+    criticalItems: dto.critical_items.map((item) => ({
+      checklistId: item.checklist_id,
+      reason: item.status === 'Not Met' ? 'not_met' : 'no_evidence',
+    })),
+    groups: dto.groups.map((g) => ({ id: g.group, name: strings.analysis.groups[g.group], weight: g.weight, score: g.score })),
   }
-  records = [record, ...records]
-  persist()
-  return toAnalysis(record)
+}
+
+/** A gap for every result with a severity (not met, partly met or without evidence), most severe first. */
+function gapResults(dto: AssessmentDto): (AssessmentResultDto & { severity: Severity })[] {
+  return dto.results
+    .filter((r): r is AssessmentResultDto & { severity: Severity } => r.severity !== null)
+    .sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity])
+}
+
+function toGaps(dto: AssessmentDto): Gap[] {
+  return gapResults(dto).map((r) => ({
+    id: r.checklist_id,
+    title: r.title ?? r.checklist_id,
+    description: r.gap ?? r.status ?? '',
+    severity: r.severity,
+    reference: r.reference ?? r.checklist_id,
+  }))
+}
+
+function toRecommendations(dto: AssessmentDto): Recommendation[] {
+  return gapResults(dto)
+    .filter((r) => r.recommendation)
+    .map((r) => ({
+      id: r.checklist_id,
+      title: r.title ?? r.checklist_id,
+      description: r.recommendation ?? '',
+      priority: r.severity,
+    }))
+}
+
+function toAnalysis(dto: AssessmentDto): Analysis {
+  const analysis = toSummary(dto)
+  if (dto.status !== 'completed') return analysis
+  return { ...analysis, result: toResult(dto), gaps: toGaps(dto), recommendations: toRecommendations(dto) }
+}
+
+async function currentCompanyId(): Promise<string> {
+  const account = getCurrentAccount() ?? (await me())
+  return account.company.id
+}
+
+/**
+ * Replaces the company's documents with the chosen files, then starts an assessment.
+ * The assessment runs in the background: the result starts in_progress; poll getAnalysis.
+ * Documents from earlier analyses are removed first, so the result reflects exactly the
+ * files on the screen (past results keep their own evidence text).
+ */
+export async function createAnalysis(files: AnalysisUpload[]): Promise<Analysis> {
+  const [latest] = await apiRequest<AssessmentSummaryDto[]>('/assessments', { auth: true })
+  // Removing documents while an assessment reads them would change its result.
+  if (latest?.status === 'in_progress') throw new ApiError('assessment_in_progress', { assessmentId: String(latest.id) })
+
+  const base = `/companies/${encodeURIComponent(await currentCompanyId())}/documents`
+  const existing = await apiRequest<DocumentDto[]>(base, { auth: true })
+  for (const document of existing) {
+    await apiRequest<void>(`${base}/${document.id}`, { method: 'DELETE', auth: true })
+  }
+
+  // One request per document type; several files of a type go together.
+  const byType = new Map<string, File[]>()
+  for (const { slotId, file } of files) byType.set(slotId, [...(byType.get(slotId) ?? []), file])
+  for (const [documentType, typeFiles] of byType) {
+    const form = new FormData()
+    form.append('document_type', documentType)
+    for (const file of typeFiles) form.append('file', file)
+    await apiRequest<unknown>(base, { method: 'POST', body: form, auth: true })
+  }
+
+  return toAnalysis(await apiRequest<AssessmentDto>('/assessments', { method: 'POST', auth: true }))
 }
 
 export async function getAnalysis(id: string): Promise<Analysis> {
-  await networkDelay()
-  const record = companyRecords().find((r) => r.id === id)
-  if (!record) throw new ApiError('not_found')
-  return toAnalysis(record)
+  return toAnalysis(await apiRequest<AssessmentDto>(`/assessments/${encodeURIComponent(id)}`, { auth: true }))
 }
 
+/** The company's analyses, newest first (summaries: no result, gaps or recommendations). */
 export async function listAnalyses(): Promise<Analysis[]> {
-  await networkDelay()
-  const now = Date.now()
-  return companyRecords().map((r) => toAnalysis(r, now))
+  return (await apiRequest<AssessmentSummaryDto[]>('/assessments', { auth: true })).map(toSummary)
 }
 
 export async function getLatestAnalysis(): Promise<Analysis | null> {
-  await networkDelay()
-  const [latest] = companyRecords()
-  return latest ? toAnalysis(latest) : null
+  const [latest] = await listAnalyses()
+  return latest ?? null
 }

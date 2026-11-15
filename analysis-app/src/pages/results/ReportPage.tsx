@@ -55,7 +55,7 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
             <span className={`report-level report-level-${result.level}`}>الجاهزية {levelLabel[result.level]}</span>
           </div>
           <div className="report-summary-card">
-            <p>{result.summary}</p>
+            {result.summary && <p>{result.summary}</p>}
             {result.cappedByCriticalItem && <p className="report-caution">تنبيه: تم تقييد مستوى الجاهزية بسبب متطلب حرج غير مستوفى.</p>}
             <div className="report-kpis">
               <div><b>{result.groups.length}</b><span>محاور التقييم</span></div>
@@ -74,8 +74,8 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
           {result.groups.map((group) => (
             <div className="report-bar-row" key={group.id}>
               <div className="report-bar-title"><strong>{group.name}</strong><span>الوزن {group.weight}%</span></div>
-              <div className="report-bar-track" role="img" aria-label={`${group.name}: ${group.score} بالمئة`}><div className="report-bar-fill" style={{ width: `${clampScore(group.score)}%` }} /></div>
-              <strong dir="ltr" className="report-bar-value">{group.score}%</strong>
+              <div className="report-bar-track" role="img" aria-label={group.score === null ? `${group.name}: لا ينطبق` : `${group.name}: ${group.score} بالمئة`}><div className="report-bar-fill" style={{ width: `${clampScore(group.score ?? 0)}%` }} /></div>
+              <strong dir="ltr" className="report-bar-value">{group.score === null ? '—' : `${group.score}%`}</strong>
             </div>
           ))}
         </div>
@@ -101,15 +101,16 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
         ))}</div> : <p className="report-empty">لا توجد توصيات مسجلة لهذه النتيجة.</p>}
       </section>
 
-      <section className="report-section report-unit" aria-labelledby="report-files-title">
-        <div className="report-heading"><span className="report-heading-mark"/><h2 id="report-files-title">المستندات المسجلة <span className="report-count">{analysis.files.length}</span></h2></div>
-        {analysis.files.length ? <ul className="report-documents">{analysis.files.map((file, i) => <li key={`${file.slotId}-${i}`}><span className="report-file-icon">PDF</span><span dir="auto">{file.name}</span></li>)}</ul> : <p className="report-empty">لا توجد ملفات مسجلة.</p>}
-      </section>
+      {analysis.files && (
+        <section className="report-section report-unit" aria-labelledby="report-files-title">
+          <div className="report-heading"><span className="report-heading-mark"/><h2 id="report-files-title">المستندات المسجلة <span className="report-count">{analysis.files.length}</span></h2></div>
+          {analysis.files.length ? <ul className="report-documents">{analysis.files.map((file, i) => <li key={`${file.slotId}-${i}`}><span className="report-file-icon">PDF</span><span dir="auto">{file.name}</span></li>)}</ul> : <p className="report-empty">لا توجد ملفات مسجلة.</p>}
+        </section>
+      )}
 
       <footer className="report-footer report-unit">
         <strong>تنويه مهم</strong>
         <p>هذا التقرير أداة تقييم أولي مساعدة، ولا يمثل موافقة أو شهادة امتثال صادرة عن هيئة السوق المالية. تُراجع النتائج والمراجع من قبل مختصين قبل اتخاذ أي قرار بالإدراج.</p>
-        <p className="report-demo-warning">نسخة تجريبية: النتائج والفجوات والتوصيات المعروضة حاليًا بيانات محاكاة وليست نتيجة تحليل فعلي للمستندات.</p>
         <div className="report-footer-brand">ADREJ | أدرج <span>IPO Readiness Assessment</span></div>
       </footer>
     </article>

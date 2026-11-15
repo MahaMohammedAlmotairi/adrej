@@ -1,0 +1,6687 @@
+{
+ "company": {
+  "name": "Rimaal Packaging Industries Company",
+  "short_name": "Rimaal",
+  "language": "en",
+  "profile": {
+   "has_employee_share_plan": false,
+   "has_material_restructuring": true
+  },
+  "letterhead": [
+   "Rimaal Packaging Industries Company - Limited Liability Company - Unified No. 7099990629 - Capital SAR 120,000,000",
+   "Second Industrial City, Street 62, Dammam 34332, Kingdom of Saudi Arabia - www.rimaalpack.example"
+  ]
+ },
+ "documents": [
+  {
+   "file": "01_commercial_registration",
+   "document_type": "commercial_registration",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Commercial Registration Extract"
+    },
+    {
+     "t": "center",
+     "text": "Ministry of Commerce - Unified Commercial Register"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Field",
+       "Details"
+      ],
+      [
+       "Trade name",
+       "Rimaal Packaging Industries Company"
+      ],
+      [
+       "Legal form",
+       "Limited Liability Company"
+      ],
+      [
+       "Unified National Number",
+       "7099990629"
+      ],
+      [
+       "Registration date",
+       "{{D:12/04/2009}}"
+      ],
+      [
+       "Status",
+       "Active"
+      ],
+      [
+       "Head office",
+       "Second Industrial City, Street 62, Dammam 34332, Eastern Province"
+      ],
+      [
+       "Capital",
+       "SAR 120,000,000 (one hundred and twenty million Saudi Riyals), fully paid"
+      ],
+      [
+       "Number of shares",
+       "12,000,000 shares of SAR 10 each"
+      ],
+      [
+       "Financial year end",
+       "31 December"
+      ],
+      [
+       "Activities",
+       "Manufacture of plastic packaging films and bags; manufacture of laminated and printed flexible packaging; wholesale of packaging materials"
+      ],
+      [
+       "Management",
+       "Board of Managers of five members; Chairman of the Board of Managers: Abdulrahman Saleh Al-Qahtani; Chief Executive Officer: Faisal Nasser Al-Shehri"
+      ],
+      [
+       "Website",
+       "www.rimaalpack.example"
+      ],
+      [
+       "Date of extract",
+       "{{D:02/11/2026}}"
+      ]
+     ],
+     "widths": [
+      5,
+      12
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Partners"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Partner",
+       "Nationality / type",
+       "Shares",
+       "Value (SAR)",
+       "Percentage"
+      ],
+      [
+       "Abdulrahman Saleh Al-Qahtani",
+       "Saudi",
+       "4,800,000",
+       "48,000,000",
+       "40%"
+      ],
+      [
+       "Khalid Ibrahim Al-Mutairi",
+       "Saudi",
+       "3,000,000",
+       "30,000,000",
+       "25%"
+      ],
+      [
+       "Afaq Al-Tanmiya Investment Company",
+       "Saudi closed joint stock company",
+       "2,400,000",
+       "24,000,000",
+       "20%"
+      ],
+      [
+       "Saleh Abdulrahman Al-Qahtani",
+       "Saudi",
+       "1,200,000",
+       "12,000,000",
+       "10%"
+      ],
+      [
+       "Nora Fahad Al-Dosari",
+       "Saudi",
+       "600,000",
+       "6,000,000",
+       "5%"
+      ],
+      [
+       "Total",
+       "",
+       "12,000,000",
+       "120,000,000",
+       "100%"
+      ]
+     ],
+     "widths": [
+      5.5,
+      4,
+      2.5,
+      3,
+      2
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Branches"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Branch",
+       "City",
+       "Activity"
+      ],
+      [
+       "Rimaal Packaging Industries Company - Riyadh branch",
+       "Riyadh",
+       "Sales office and warehouse"
+      ],
+      [
+       "Rimaal Packaging Industries Company - Jeddah branch",
+       "Jeddah",
+       "Sales office"
+      ]
+     ],
+     "widths": [
+      8,
+      3,
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Ownership in other entities"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Entity owned by the company",
+       "Unified number (placeholder)",
+       "Ownership"
+      ],
+      [
+       "Rimaal Printing and Labels Company (LLC)",
+       "7099990519",
+       "100%"
+      ],
+      [
+       "Sawaed Recycled Polymers Company (LLC)",
+       "7099990520",
+       "60%"
+      ],
+      [
+       "Arfaj Corrugated Cartons Company (LLC)",
+       "7099990521",
+       "100%"
+      ]
+     ],
+     "widths": [
+      8,
+      5,
+      4
+     ]
+    },
+    {
+     "t": "small",
+     "text": "This extract is issued electronically and reflects the register data at the date of the extract."
+    }
+   ]
+  },
+  {
+   "file": "02_articles_of_association_and_draft_bylaws",
+   "document_type": "articles_of_association",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Articles of Association"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company (Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "As amended and restated by resolution of the partners dated {{D:25/06/2024}} to comply with the Companies Law"
+    },
+    {
+     "t": "h2",
+     "text": "Article 1 - Formation"
+    },
+    {
+     "t": "p",
+     "text": "A limited liability company is formed between the partners named in Article 6 in accordance with the Companies Law and these Articles."
+    },
+    {
+     "t": "h2",
+     "text": "Article 2 - Name"
+    },
+    {
+     "t": "p",
+     "text": "Rimaal Packaging Industries Company, a limited liability company."
+    },
+    {
+     "t": "h2",
+     "text": "Article 3 - Objects"
+    },
+    {
+     "t": "p",
+     "text": "The manufacture of plastic packaging films and bags, laminated and printed flexible packaging, corrugated packaging, recycling of plastic waste, and the wholesale of packaging materials. The company may own shares in other companies carrying on similar or complementary activities."
+    },
+    {
+     "t": "h2",
+     "text": "Article 4 - Head office"
+    },
+    {
+     "t": "p",
+     "text": "Dammam. The partners may open branches inside or outside the Kingdom."
+    },
+    {
+     "t": "h2",
+     "text": "Article 5 - Term"
+    },
+    {
+     "t": "p",
+     "text": "Unlimited."
+    },
+    {
+     "t": "h2",
+     "text": "Article 6 - Capital"
+    },
+    {
+     "t": "p",
+     "text": "The capital is SAR 120,000,000 divided into 12,000,000 equal shares of SAR 10 each, fully paid and distributed among the partners as shown in the partners' register maintained by the company."
+    },
+    {
+     "t": "h2",
+     "text": "Article 7 - Transfer of shares"
+    },
+    {
+     "t": "p",
+     "text": "A partner may transfer his shares to another partner or to a third party. A partner wishing to transfer shares to a non-partner shall notify the other partners through the managers, and the other partners shall have a pre-emptive right to purchase the shares at fair value within thirty days of notification, in proportion to their holdings."
+    },
+    {
+     "t": "h2",
+     "text": "Article 8 - Management"
+    },
+    {
+     "t": "p",
+     "text": "The company is managed by a Board of Managers of five members appointed by the partners for three years. The Board of Managers appoints its chairman and the Chief Executive Officer and has the widest powers to manage the company except those reserved to the partners."
+    },
+    {
+     "t": "h2",
+     "text": "Article 9 - Partners' resolutions"
+    },
+    {
+     "t": "p",
+     "text": "Ordinary resolutions are passed by partners holding more than half of the capital. Resolutions to amend these Articles, increase or reduce capital, convert the company into another form, or merge the company require partners holding at least three quarters of the capital."
+    },
+    {
+     "t": "h2",
+     "text": "Article 10 - Financial year and accounts"
+    },
+    {
+     "t": "p",
+     "text": "The financial year starts on 1 January and ends on 31 December. The managers prepare the financial statements, which are audited by an external auditor appointed by the partners and presented to the partners within six months of year end."
+    },
+    {
+     "t": "h2",
+     "text": "Article 11 - Distribution of profits"
+    },
+    {
+     "t": "p",
+     "text": "Net profits after zakat are distributed as resolved by the partners. The partners may form reserves as they consider appropriate."
+    },
+    {
+     "t": "h2",
+     "text": "Article 12 - Dissolution"
+    },
+    {
+     "t": "p",
+     "text": "The company is dissolved in the cases set out in the Companies Law."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Abdulrahman Saleh Al-Qahtani - Partner",
+      "Khalid Ibrahim Al-Mutairi - Partner",
+      "Afaq Al-Tanmiya Investment Company - Partner (by its authorised signatory)",
+      "Saleh Abdulrahman Al-Qahtani - Partner",
+      "Nora Fahad Al-Dosari - Partner"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "title",
+     "text": "Draft Bylaws of Rimaal Packaging Industries Company (A Closed Joint Stock Company)"
+    },
+    {
+     "t": "center",
+     "text": "Approved by the partners' resolution dated {{D:18/08/2026}}; to take effect on registration of the conversion with the Ministry of Commerce"
+    },
+    {
+     "t": "h2",
+     "text": "Chapter One: Formation of the Company"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 1 - Conversion.</b> Rimaal Packaging Industries Company, a limited liability company registered under Unified National Number 7099990629, is converted into a closed joint stock company in accordance with the Companies Law and these Bylaws."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 2 - Name.</b> Rimaal Packaging Industries Company (a Saudi Joint Stock Company)."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 3 - Objects.</b> The objects of the Company are the manufacture of plastic, laminated, printed and corrugated packaging, recycling of plastic waste and wholesale of packaging materials, carried out after obtaining the necessary licences."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 4 - Participation and ownership in companies.</b> The Company may establish companies alone or with others, and own shares in other companies, provided its ownership in a company it does not control does not exceed the limit set by the General Assembly."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 5 - Head office.</b> Dammam. Branches may be opened by resolution of the Board."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 6 - Duration.</b> Unlimited."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Two: Capital and Shares"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 7 - Capital.</b> The capital of the Company is SAR 120,000,000 divided into 12,000,000 ordinary shares of equal nominal value of SAR 10 each, all fully paid, representing the net equity of the partners as determined for the conversion."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 8 - Subscription.</b> The shareholders have subscribed for all the shares in proportion to their shares in the limited liability company."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 9 - Register of shareholders.</b> Shares are nominal. The Company keeps a register of shareholders and, after listing, the register kept by the Securities Depository Center is the reference."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 10 - Trading of shares.</b> Shares are transferable in accordance with the Companies Law and, after listing, the Capital Market Law and its implementing regulations."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 11 - Right of first refusal.</b> A shareholder who wishes to sell any of his shares shall first offer them to the other shareholders by written notice through the Board of Directors, stating the number of shares and the price. The other shareholders may buy the offered shares in proportion to their holdings within thirty days of the notice; only after that period lapses may the shares be sold to others at a price not lower than the price offered to the shareholders."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 12 - Capital increase.</b> The Extraordinary General Assembly may increase the capital, provided the original capital is fully paid. Shareholders have a pre-emptive right to subscribe for new cash shares unless the Extraordinary General Assembly suspends that right, including for an initial public offering."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 13 - Capital reduction.</b> The Extraordinary General Assembly may reduce capital in accordance with the Companies Law."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 14 - Purchase of own shares.</b> The Company may purchase or pledge its own shares in accordance with the Companies Law and the regulations of the competent authority."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Three: Board of Directors"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 15 - Management of the Company.</b> The Company is managed by a Board of Directors of seven (7) members elected by the Ordinary General Assembly for a term not exceeding four years, by cumulative voting. Members may be re-elected. The composition of the Board shall reflect the requirements on non-executive and independent members in the Corporate Governance Regulations."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 16 - End of membership.</b> Membership ends at the end of the term, by resignation, death, incapacity or dismissal by the General Assembly, or if the member no longer meets the requirements of the applicable regulations."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 17 - Vacancy.</b> If a seat becomes vacant the Board may appoint a temporary member having the required experience, to be presented to the next Ordinary General Assembly."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 18 - Powers of the Board.</b> The Board has the widest powers to manage the Company within its objects, except matters reserved to the General Assembly."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 19 - Remuneration of members.</b> Remuneration is determined in accordance with the remuneration policy approved by the General Assembly and within the limits of the Companies Law."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 20 - Chairman, Vice Chairman and Secretary.</b> The Board appoints a Chairman and a Vice Chairman from among its non-executive members and may appoint a Chief Executive Officer. The Chairman may not hold any executive position in the Company. The Board appoints a Secretary."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 21 - Meetings and quorum.</b> The Board meets at least four times a year at the invitation of the Chairman. A meeting is valid if attended by at least half of the members. Resolutions are passed by majority of those present."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Four: Shareholders' Assemblies"
+    },
+    {
+     "t": "p",
+     "text": "<b>Articles 22 to 30.</b> Attendance, constituent assembly, powers of the Ordinary and Extraordinary General Assemblies, invitation (published at least 21 days before the meeting), quorum, voting, resolutions and minutes, all as set out in the Companies Law and its implementing regulations. Each share carries one vote; cumulative voting applies in electing the Board."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Five: Audit Committee"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 31 - Formation.</b> An Audit Committee of not less than three and not more than five members, none of whom is an executive Board member, is formed by resolution of the Ordinary General Assembly upon the Board's recommendation. Its powers, duties and members' remuneration are set by the Audit Committee charter."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Six: Auditor"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 32 - Appointment.</b> The Company has one or more auditors licensed in the Kingdom, appointed by the Ordinary General Assembly on the nomination of the Audit Committee, for a renewable term."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Seven: Company Accounts and Distribution of Profits"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 33 - Financial year.</b> The financial year begins on 1 January and ends on 31 December."
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 34 - Distribution of profits.</b> The General Assembly may set aside reserves and distribute dividends; the Board may distribute interim dividends upon authorisation from the General Assembly."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Eight: Disputes"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 35 - Liability action.</b> Shareholders may bring a liability action against the Board in accordance with the Companies Law."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Nine: Dissolution and Liquidation"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 36.</b> On expiry or dissolution, the Company enters liquidation in accordance with the Companies Law."
+    },
+    {
+     "t": "h2",
+     "text": "Chapter Ten: Final Provisions"
+    },
+    {
+     "t": "p",
+     "text": "<b>Article 37.</b> The Companies Law and its implementing regulations apply to any matter not provided for in these Bylaws. These Bylaws are filed and published in accordance with the Companies Law."
+    }
+   ]
+  },
+  {
+   "file": "03a_consolidated_financial_statements_2023",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "center",
+     "text": "(A Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "Consolidated Financial Statements<br/>for the year ended {{D:31/12/2023}}<br/>together with the Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "<b>Contents</b>"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Independent auditor's report",
+      "Consolidated statement of financial position",
+      "Consolidated statement of profit or loss and other comprehensive income",
+      "Consolidated statement of changes in equity",
+      "Consolidated statement of cash flows",
+      "Notes to the consolidated financial statements"
+     ]
+    },
+    {
+     "t": "small",
+     "text": "All amounts are in Saudi Riyals unless otherwise stated."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "To the Partners of Rimaal Packaging Industries Company (a Limited Liability Company)<br/>Dammam, Kingdom of Saudi Arabia"
+    },
+    {
+     "t": "h3",
+     "text": "Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We have audited the consolidated financial statements of Rimaal Packaging Industries Company (the \"Company\") and its subsidiaries (together the \"Group\"), which comprise the consolidated statement of financial position as at {{D:31/12/2023}}, and the consolidated statements of profit or loss and other comprehensive income, changes in equity and cash flows for the year then ended, and notes to the consolidated financial statements, including material accounting policy information."
+    },
+    {
+     "t": "p",
+     "text": "In our opinion, the accompanying consolidated financial statements present fairly, in all material respects, the consolidated financial position of the Group as at {{D:31/12/2023}}, and its consolidated financial performance and its consolidated cash flows for the year then ended in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)."
+    },
+    {
+     "t": "h3",
+     "text": "Basis for opinion"
+    },
+    {
+     "t": "p",
+     "text": "We conducted our audit in accordance with International Standards on Auditing that are endorsed in the Kingdom of Saudi Arabia. Our responsibilities under those standards are further described in the Auditor's Responsibilities section of our report. We are independent of the Group in accordance with the International Code of Ethics for Professional Accountants (including International Independence Standards) that is endorsed in the Kingdom of Saudi Arabia, and we have fulfilled our other ethical responsibilities in accordance with the Code. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our opinion."
+    },
+    {
+     "t": "h3",
+     "text": "Responsibilities of management and those charged with governance"
+    },
+    {
+     "t": "p",
+     "text": "Management is responsible for the preparation and fair presentation of the consolidated financial statements in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA, the applicable requirements of the Regulations for Companies and the Company's Articles of Association, and for such internal control as management determines is necessary to enable the preparation of consolidated financial statements that are free from material misstatement, whether due to fraud or error. The Board of Managers is responsible for overseeing the Group's financial reporting process."
+    },
+    {
+     "t": "h3",
+     "text": "Auditor's responsibilities for the audit of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "Our objectives are to obtain reasonable assurance about whether the consolidated financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion. Reasonable assurance is a high level of assurance, but is not a guarantee that an audit conducted in accordance with ISAs endorsed in the Kingdom of Saudi Arabia will always detect a material misstatement when it exists. As part of the audit we exercise professional judgement, assess the risks of material misstatement, obtain an understanding of internal control relevant to the audit, evaluate the appropriateness of accounting policies and the reasonableness of estimates, conclude on the appropriateness of the going concern basis of accounting and obtain sufficient appropriate audit evidence regarding the financial information of the entities within the Group."
+    },
+    {
+     "t": "h3",
+     "text": "Report on other legal and regulatory requirements"
+    },
+    {
+     "t": "p",
+     "text": "Based on the information that has been made available to us, nothing has come to our attention that causes us to believe that the Company is not in compliance, in all material respects, with the applicable requirements of the Regulations for Companies and the Company's Articles of Association in so far as they affect the preparation and presentation of the consolidated financial statements."
+    },
+    {
+     "t": "p",
+     "text": "For Wadi Hanifa Certified Public Accountants<br/><b>Turki Mansour Al-Harbi</b><br/>Certified Public Accountant - Licence No. (517)<br/>Al-Khobar, {{D:24/03/2024}}"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of financial position as at {{D:31/12/2023}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "{{D:31/12/2023}}",
+       "{{D:31/12/2022}}"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "174,500,000",
+       "166,900,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "9,900,000",
+       "9,600,000"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "184,400,000",
+       "176,500,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "",
+       "49,400,000",
+       "46,100,000"
+      ],
+      [
+       "Trade receivables",
+       "",
+       "64,400,000",
+       "60,000,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "",
+       "7,200,000",
+       "6,900,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "18,486,000",
+       "22,120,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "139,486,000",
+       "135,120,000"
+      ],
+      [
+       "<b>TOTAL ASSETS</b>",
+       "",
+       "323,886,000",
+       "311,620,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "1",
+       "120,000,000",
+       "120,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "",
+       "18,318,000",
+       "18,318,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "36,296,000",
+       "22,666,000"
+      ],
+      [
+       "Equity attributable to the owners of the Company",
+       "",
+       "174,614,000",
+       "160,984,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "14,240,000",
+       "13,600,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "188,854,000",
+       "174,584,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term Murabaha financing - non-current portion",
+       "7",
+       "36,000,000",
+       "42,000,000"
+      ],
+      [
+       "Lease liabilities - non-current portion",
+       "",
+       "8,266,000",
+       "7,949,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "8",
+       "14,700,000",
+       "13,200,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "58,966,000",
+       "63,149,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trade payables",
+       "",
+       "39,400,000",
+       "36,600,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "",
+       "11,900,000",
+       "11,000,000"
+      ],
+      [
+       "Murabaha financing - current portion",
+       "7",
+       "18,000,000",
+       "20,000,000"
+      ],
+      [
+       "Lease liabilities - current portion",
+       "",
+       "2,066,000",
+       "1,987,000"
+      ],
+      [
+       "Zakat payable",
+       "9",
+       "4,700,000",
+       "4,300,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "76,066,000",
+       "73,887,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "135,032,000",
+       "137,036,000"
+      ],
+      [
+       "<b>TOTAL EQUITY AND LIABILITIES</b>",
+       "",
+       "323,886,000",
+       "311,620,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      5,
+      11,
+      12,
+      18,
+      20,
+      25,
+      32,
+      33,
+      34
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Yousef Ahmed Al-Ghamdi - Chief Financial Officer",
+      "Faisal Nasser Al-Shehri - Chief Executive Officer",
+      "Abdulrahman Saleh Al-Qahtani - Chairman of the Board of Managers"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of profit or loss and other comprehensive income for the year ended {{D:31/12/2023}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "Year ended {{D:31/12/2023}}",
+       "Year ended {{D:31/12/2022}}"
+      ],
+      [
+       "Revenue",
+       "10",
+       "312,600,000",
+       "288,400,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(237,576,000)",
+       "(220,626,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "75,024,000",
+       "67,774,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(18,443,000)",
+       "(17,304,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(20,319,000)",
+       "(19,034,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "1,100,000",
+       "900,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "37,362,000",
+       "32,336,000"
+      ],
+      [
+       "Finance costs",
+       "",
+       "(4,192,000)",
+       "(4,852,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "33,170,000",
+       "27,484,000"
+      ],
+      [
+       "Zakat",
+       "9",
+       "(4,700,000)",
+       "(4,300,000)"
+      ],
+      [
+       "Profit for the year",
+       "",
+       "28,470,000",
+       "23,184,000"
+      ],
+      [
+       "Other comprehensive income - items that will not be reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Re-measurement loss on employees' end-of-service benefits",
+       "8",
+       "(600,000)",
+       "(400,000)"
+      ],
+      [
+       "Total comprehensive income for the year",
+       "",
+       "27,870,000",
+       "22,784,000"
+      ],
+      [
+       "Profit attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "26,230,000",
+       "21,184,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,240,000",
+       "2,000,000"
+      ],
+      [
+       "Total comprehensive income attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "25,630,000",
+       "20,784,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,240,000",
+       "2,000,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      7,
+      9,
+      11,
+      14
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of changes in equity for the year ended {{D:31/12/2023}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total - owners",
+       "Non-controlling interests",
+       "Total equity"
+      ],
+      [
+       "Balance at {{D:31/12/2021}}",
+       "120,000,000",
+       "16,200,000",
+       "14,000,000",
+       "150,200,000",
+       "12,800,000",
+       "163,000,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "21,184,000",
+       "21,184,000",
+       "2,000,000",
+       "23,184,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(400,000)",
+       "(400,000)",
+       "-",
+       "(400,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "20,784,000",
+       "20,784,000",
+       "2,000,000",
+       "22,784,000"
+      ],
+      [
+       "Transfer to statutory reserve",
+       "-",
+       "2,118,000",
+       "(2,118,000)",
+       "-",
+       "-",
+       "-"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(10,000,000)",
+       "(10,000,000)",
+       "-",
+       "(10,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(1,200,000)",
+       "(1,200,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2022}}",
+       "120,000,000",
+       "18,318,000",
+       "22,666,000",
+       "160,984,000",
+       "13,600,000",
+       "174,584,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "26,230,000",
+       "26,230,000",
+       "2,240,000",
+       "28,470,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(600,000)",
+       "(600,000)",
+       "-",
+       "(600,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "25,630,000",
+       "25,630,000",
+       "2,240,000",
+       "27,870,000"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(12,000,000)",
+       "(12,000,000)",
+       "-",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(1,600,000)",
+       "(1,600,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2023}}",
+       "120,000,000",
+       "18,318,000",
+       "36,296,000",
+       "174,614,000",
+       "14,240,000",
+       "188,854,000"
+      ]
+     ],
+     "widths": [
+      4.4,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      8,
+      14
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of cash flows for the year ended {{D:31/12/2023}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Year ended {{D:31/12/2023}}",
+       "Year ended {{D:31/12/2022}}"
+      ],
+      [
+       "<b>Operating activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "33,170,000",
+       "27,484,000"
+      ],
+      [
+       "Adjustments for:",
+       "",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "13,400,000",
+       "12,600,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "1,900,000",
+       "1,800,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "2,400,000",
+       "2,200,000"
+      ],
+      [
+       "Finance costs",
+       "4,192,000",
+       "4,852,000"
+      ],
+      [
+       "Changes in working capital:",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "(3,300,000)",
+       "(1,000,000)"
+      ],
+      [
+       "Trade receivables",
+       "(4,400,000)",
+       "(2,700,000)"
+      ],
+      [
+       "Prepayments and other current assets",
+       "(300,000)",
+       "-"
+      ],
+      [
+       "Trade payables",
+       "2,800,000",
+       "400,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "900,000",
+       "100,000"
+      ],
+      [
+       "Cash generated from operations",
+       "50,762,000",
+       "45,736,000"
+      ],
+      [
+       "Employees' end-of-service benefits paid",
+       "(1,500,000)",
+       "(1,300,000)"
+      ],
+      [
+       "Zakat paid",
+       "(4,300,000)",
+       "(4,000,000)"
+      ],
+      [
+       "Finance costs paid",
+       "(3,596,000)",
+       "(4,216,000)"
+      ],
+      [
+       "<b>Net cash from operating activities</b>",
+       "41,366,000",
+       "36,220,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(21,000,000)",
+       "(17,500,000)"
+      ],
+      [
+       "<b>Net cash used in investing activities</b>",
+       "(21,000,000)",
+       "(17,500,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Proceeds from Murabaha financing",
+       "12,000,000",
+       "10,000,000"
+      ],
+      [
+       "Repayment of Murabaha financing",
+       "(20,000,000)",
+       "(22,000,000)"
+      ],
+      [
+       "Payment of lease liabilities",
+       "(2,400,000)",
+       "(2,300,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "(12,000,000)",
+       "(10,000,000)"
+      ],
+      [
+       "Dividends paid to non-controlling interests",
+       "(1,600,000)",
+       "(1,200,000)"
+      ],
+      [
+       "<b>Net cash (used in) / from financing activities</b>",
+       "(24,000,000)",
+       "(25,500,000)"
+      ],
+      [
+       "<b>Net change in cash and cash equivalents</b>",
+       "(3,634,000)",
+       "(6,780,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of the year",
+       "22,120,000",
+       "28,900,000"
+      ],
+      [
+       "<b>Cash and cash equivalents at end of the year</b>",
+       "18,486,000",
+       "22,120,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      14,
+      18,
+      21,
+      28,
+      29,
+      31
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Notes to the consolidated financial statements"
+    },
+    {
+     "t": "h2",
+     "text": "1. Corporate information"
+    },
+    {
+     "t": "p",
+     "text": "Rimaal Packaging Industries Company (the \"Company\") is a limited liability company registered in Dammam, Kingdom of Saudi Arabia, under Unified National Number 7099990629. The Company was first registered on {{D:12/04/2009}} and its registered office is at the Second Industrial City, Dammam. The Company's share capital is SAR 120,000,000 divided into 12,000,000 shares of SAR 10 each, fully paid (unchanged since 2018)."
+    },
+    {
+     "t": "p",
+     "text": "The principal activity of the Company since its formation is the manufacture of flexible plastic packaging (printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers. The Company and its subsidiaries (the \"Group\") operate in the packaging sector only. The consolidated financial statements include the Company and the following subsidiaries:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Subsidiary",
+       "Place of incorporation",
+       "Principal activity",
+       "Effective ownership 2023",
+       "Effective ownership 2022"
+      ],
+      [
+       "Rimaal Printing and Labels Company (LLC)",
+       "Jeddah, KSA",
+       "Printing of labels, sleeves and printed cartons",
+       "100%",
+       "100%"
+      ],
+      [
+       "Sawaed Recycled Polymers Company (LLC)",
+       "Jubail, KSA",
+       "Recycling of PET and PE waste into resin",
+       "60%",
+       "60%"
+      ]
+     ],
+     "widths": [
+      4.6,
+      2.6,
+      4.6,
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "<b>Statement of compliance.</b> These consolidated financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA) (collectively \"IFRS as endorsed in KSA\")."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of measurement.</b> The consolidated financial statements are prepared under the historical cost convention, except for employees' end-of-service benefits which are measured at the present value of the defined benefit obligation using the projected unit credit method, on the going concern basis."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of consolidation.</b> Subsidiaries are entities controlled by the Group. The financial statements of subsidiaries are included from the date control commences until the date control ceases. Intra-group balances and transactions are eliminated. Non-controlling interests are measured at their proportionate share of the acquiree's identifiable net assets."
+    },
+    {
+     "t": "p",
+     "text": "<b>Functional and presentation currency.</b> Saudi Riyals (SAR), the functional currency of all Group entities."
+    },
+    {
+     "t": "h2",
+     "text": "3. Material accounting policies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue is recognised at a point in time when control of the goods passes to the customer, generally on delivery. Revenue is measured net of rebates and returns.",
+      "Inventories are stated at the lower of cost (weighted average) and net realisable value.",
+      "Property, plant and equipment are stated at cost less accumulated depreciation; depreciation is charged on a straight-line basis: buildings 20 to 33 years, machinery 8 to 15 years, vehicles and equipment 4 to 5 years.",
+      "Business combinations are accounted for using the acquisition method; goodwill is tested for impairment annually.",
+      "Leases are recognised as right-of-use assets and lease liabilities at the commencement date, except short-term and low-value leases.",
+      "Zakat is provided in accordance with the regulations of the Zakat, Tax and Customs Authority (ZATCA) and charged to profit or loss."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4. Significant judgements and estimates"
+    },
+    {
+     "t": "p",
+     "text": "Significant estimates relate to the useful lives of property, plant and equipment, the expected credit loss allowance on trade receivables, the actuarial assumptions for end-of-service benefits."
+    },
+    {
+     "t": "h2",
+     "text": "5. Property, plant and equipment"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2023"
+      ],
+      [
+       "Net book value at 1 January",
+       "166,900,000"
+      ],
+      [
+       "Additions",
+       "21,000,000"
+      ],
+      [
+       "Depreciation charge for the year",
+       "(13,400,000)"
+      ],
+      [
+       "Net book value at 31 December",
+       "174,500,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "7. Murabaha financing"
+    },
+    {
+     "t": "p",
+     "text": "The Group has Sharia-compliant Murabaha facilities from local commercial banks, secured by promissory notes and a corporate guarantee of the Company. Profit is charged at SIBOR plus an agreed margin. The facilities include covenants on the ratio of net debt to EBITDA and a minimum tangible net worth, which were complied with at the reporting date."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2023",
+       "2022"
+      ],
+      [
+       "Non-current portion",
+       "36,000,000",
+       "42,000,000"
+      ],
+      [
+       "Current portion",
+       "18,000,000",
+       "20,000,000"
+      ],
+      [
+       "Total Murabaha financing",
+       "54,000,000",
+       "62,000,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8. Employees' end-of-service benefits"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2023"
+      ],
+      [
+       "Balance at 1 January",
+       "13,200,000"
+      ],
+      [
+       "Current service cost and interest cost",
+       "2,400,000"
+      ],
+      [
+       "Re-measurement loss recognised in other comprehensive income",
+       "600,000"
+      ],
+      [
+       "Benefits paid",
+       "(1,500,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "14,700,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9. Zakat"
+    },
+    {
+     "t": "p",
+     "text": "The Company and its subsidiaries file separate zakat returns. Zakat assessments up to 2021 have been finalised with ZATCA. Returns for later years have been filed and are under review."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2023"
+      ],
+      [
+       "Balance at 1 January",
+       "4,300,000"
+      ],
+      [
+       "Charge for the year",
+       "4,700,000"
+      ],
+      [
+       "Paid during the year",
+       "(4,300,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "4,700,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10. Revenue"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Revenue from external customers by business line",
+       "2023",
+       "2022"
+      ],
+      [
+       "Flexible packaging (the Company)",
+       "221,400,000",
+       "205,000,000"
+      ],
+      [
+       "Printing and labels (Rimaal Printing and Labels Company)",
+       "50,200,000",
+       "46,100,000"
+      ],
+      [
+       "Recycled resin (Sawaed Recycled Polymers Company)",
+       "41,000,000",
+       "37,300,000"
+      ],
+      [
+       "Total revenue",
+       "312,600,000",
+       "288,400,000"
+      ]
+     ],
+     "widths": [
+      10,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11. Related party transactions"
+    },
+    {
+     "t": "p",
+     "text": "Related parties comprise the partners, members of the Board of Managers, key management personnel and entities under their control or significant influence, and Sadeem Resin Trading Establishment (the 40% partner in Sawaed Recycled Polymers Company). Transactions are made on terms approved by the Board of Managers."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Related party / nature of transaction",
+       "2023"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - sales of recycled resin",
+       "6,850,000"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - purchases of raw polymers",
+       "3,920,000"
+      ],
+      [
+       "Key management personnel - salaries, allowances and benefits",
+       "7,420,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "h2",
+     "text": "12. Dividends"
+    },
+    {
+     "t": "p",
+     "text": "During the year the partners approved and paid dividends of SAR 12,000,000 (prior year SAR 10,000,000). Sawaed Recycled Polymers Company paid dividends of SAR 1,600,000 to its non-controlling partner."
+    },
+    {
+     "t": "p",
+     "text": "Following the entry into force of the new Companies Law in January 2023, the partners resolved on {{D:30/05/2023}} to stop further transfers to the statutory reserve, as the Company's amended Articles of Association no longer require them. The existing reserve is retained."
+    },
+    {
+     "t": "h2",
+     "text": "13. Events after the reporting period"
+    },
+    {
+     "t": "p",
+     "text": "On {{D:14/02/2024}} the Company signed a share purchase agreement to acquire 100% of Arfaj Corrugated Cartons Company for SAR 96,000,000, subject to partners' and regulatory approvals. The transaction was not completed at the date of approval of these financial statements."
+    },
+    {
+     "t": "h2",
+     "text": "14. Approval of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "These consolidated financial statements were approved by the Board of Managers on {{D:24/03/2024}}."
+    }
+   ]
+  },
+  {
+   "file": "03b_consolidated_financial_statements_2024",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "center",
+     "text": "(A Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "Consolidated Financial Statements<br/>for the year ended {{D:31/12/2024}}<br/>together with the Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "<b>Contents</b>"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Independent auditor's report",
+      "Consolidated statement of financial position",
+      "Consolidated statement of profit or loss and other comprehensive income",
+      "Consolidated statement of changes in equity",
+      "Consolidated statement of cash flows",
+      "Notes to the consolidated financial statements"
+     ]
+    },
+    {
+     "t": "small",
+     "text": "All amounts are in Saudi Riyals unless otherwise stated."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "To the Partners of Rimaal Packaging Industries Company (a Limited Liability Company)<br/>Dammam, Kingdom of Saudi Arabia"
+    },
+    {
+     "t": "h3",
+     "text": "Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We have audited the consolidated financial statements of Rimaal Packaging Industries Company (the \"Company\") and its subsidiaries (together the \"Group\"), which comprise the consolidated statement of financial position as at {{D:31/12/2024}}, and the consolidated statements of profit or loss and other comprehensive income, changes in equity and cash flows for the year then ended, and notes to the consolidated financial statements, including material accounting policy information."
+    },
+    {
+     "t": "p",
+     "text": "In our opinion, the accompanying consolidated financial statements present fairly, in all material respects, the consolidated financial position of the Group as at {{D:31/12/2024}}, and its consolidated financial performance and its consolidated cash flows for the year then ended in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)."
+    },
+    {
+     "t": "h3",
+     "text": "Basis for opinion"
+    },
+    {
+     "t": "p",
+     "text": "We conducted our audit in accordance with International Standards on Auditing that are endorsed in the Kingdom of Saudi Arabia. Our responsibilities under those standards are further described in the Auditor's Responsibilities section of our report. We are independent of the Group in accordance with the International Code of Ethics for Professional Accountants (including International Independence Standards) that is endorsed in the Kingdom of Saudi Arabia, and we have fulfilled our other ethical responsibilities in accordance with the Code. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our opinion."
+    },
+    {
+     "t": "h3",
+     "text": "Responsibilities of management and those charged with governance"
+    },
+    {
+     "t": "p",
+     "text": "Management is responsible for the preparation and fair presentation of the consolidated financial statements in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA, the applicable requirements of the Regulations for Companies and the Company's Articles of Association, and for such internal control as management determines is necessary to enable the preparation of consolidated financial statements that are free from material misstatement, whether due to fraud or error. The Board of Managers is responsible for overseeing the Group's financial reporting process."
+    },
+    {
+     "t": "h3",
+     "text": "Auditor's responsibilities for the audit of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "Our objectives are to obtain reasonable assurance about whether the consolidated financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion. Reasonable assurance is a high level of assurance, but is not a guarantee that an audit conducted in accordance with ISAs endorsed in the Kingdom of Saudi Arabia will always detect a material misstatement when it exists. As part of the audit we exercise professional judgement, assess the risks of material misstatement, obtain an understanding of internal control relevant to the audit, evaluate the appropriateness of accounting policies and the reasonableness of estimates, conclude on the appropriateness of the going concern basis of accounting and obtain sufficient appropriate audit evidence regarding the financial information of the entities within the Group."
+    },
+    {
+     "t": "h3",
+     "text": "Report on other legal and regulatory requirements"
+    },
+    {
+     "t": "p",
+     "text": "Based on the information that has been made available to us, nothing has come to our attention that causes us to believe that the Company is not in compliance, in all material respects, with the applicable requirements of the Regulations for Companies and the Company's Articles of Association in so far as they affect the preparation and presentation of the consolidated financial statements."
+    },
+    {
+     "t": "p",
+     "text": "For Wadi Hanifa Certified Public Accountants<br/><b>Turki Mansour Al-Harbi</b><br/>Certified Public Accountant - Licence No. (517)<br/>Al-Khobar, {{D:23/03/2025}}"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of financial position as at {{D:31/12/2024}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "{{D:31/12/2024}}",
+       "{{D:31/12/2023}}"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "228,600,000",
+       "174,500,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "10,900,000",
+       "9,900,000"
+      ],
+      [
+       "Goodwill",
+       "6",
+       "21,700,000",
+       "-"
+      ],
+      [
+       "Intangible assets - customer relationships",
+       "6",
+       "13,000,000",
+       "-"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "274,200,000",
+       "184,400,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "",
+       "58,400,000",
+       "49,400,000"
+      ],
+      [
+       "Trade receivables",
+       "",
+       "77,000,000",
+       "64,400,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "",
+       "8,600,000",
+       "7,200,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "21,340,000",
+       "18,486,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "165,340,000",
+       "139,486,000"
+      ],
+      [
+       "<b>TOTAL ASSETS</b>",
+       "",
+       "439,540,000",
+       "323,886,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "1",
+       "120,000,000",
+       "120,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "",
+       "18,318,000",
+       "18,318,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "54,490,000",
+       "36,296,000"
+      ],
+      [
+       "Equity attributable to the owners of the Company",
+       "",
+       "192,808,000",
+       "174,614,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "14,680,000",
+       "14,240,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "207,488,000",
+       "188,854,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term Murabaha financing - non-current portion",
+       "7",
+       "103,000,000",
+       "36,000,000"
+      ],
+      [
+       "Lease liabilities - non-current portion",
+       "",
+       "9,082,000",
+       "8,266,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "8",
+       "19,300,000",
+       "14,700,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "131,382,000",
+       "58,966,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trade payables",
+       "",
+       "47,200,000",
+       "39,400,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "",
+       "13,800,000",
+       "11,900,000"
+      ],
+      [
+       "Murabaha financing - current portion",
+       "7",
+       "32,000,000",
+       "18,000,000"
+      ],
+      [
+       "Lease liabilities - current portion",
+       "",
+       "2,270,000",
+       "2,066,000"
+      ],
+      [
+       "Zakat payable",
+       "9",
+       "5,400,000",
+       "4,700,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "100,670,000",
+       "76,066,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "232,052,000",
+       "135,032,000"
+      ],
+      [
+       "<b>TOTAL EQUITY AND LIABILITIES</b>",
+       "",
+       "439,540,000",
+       "323,886,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      7,
+      13,
+      14,
+      20,
+      22,
+      27,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Yousef Ahmed Al-Ghamdi - Chief Financial Officer",
+      "Faisal Nasser Al-Shehri - Chief Executive Officer",
+      "Abdulrahman Saleh Al-Qahtani - Chairman of the Board of Managers"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of profit or loss and other comprehensive income for the year ended {{D:31/12/2024}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "Year ended {{D:31/12/2024}}",
+       "Year ended {{D:31/12/2023}}"
+      ],
+      [
+       "Revenue",
+       "10",
+       "371,900,000",
+       "312,600,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(281,528,000)",
+       "(237,576,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "90,372,000",
+       "75,024,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(22,314,000)",
+       "(18,443,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(24,545,000)",
+       "(20,319,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "1,300,000",
+       "1,100,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "44,813,000",
+       "37,362,000"
+      ],
+      [
+       "Finance costs",
+       "",
+       "(6,479,000)",
+       "(4,192,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "38,334,000",
+       "33,170,000"
+      ],
+      [
+       "Zakat",
+       "9",
+       "(5,400,000)",
+       "(4,700,000)"
+      ],
+      [
+       "Profit for the year",
+       "",
+       "32,934,000",
+       "28,470,000"
+      ],
+      [
+       "Other comprehensive income - items that will not be reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Re-measurement loss on employees' end-of-service benefits",
+       "8",
+       "(300,000)",
+       "(600,000)"
+      ],
+      [
+       "Total comprehensive income for the year",
+       "",
+       "32,634,000",
+       "27,870,000"
+      ],
+      [
+       "Profit attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "30,494,000",
+       "26,230,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,440,000",
+       "2,240,000"
+      ],
+      [
+       "Total comprehensive income attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "30,194,000",
+       "25,630,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,440,000",
+       "2,240,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      7,
+      9,
+      11,
+      14
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of changes in equity for the year ended {{D:31/12/2024}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total - owners",
+       "Non-controlling interests",
+       "Total equity"
+      ],
+      [
+       "Balance at {{D:31/12/2022}}",
+       "120,000,000",
+       "18,318,000",
+       "22,666,000",
+       "160,984,000",
+       "13,600,000",
+       "174,584,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "26,230,000",
+       "26,230,000",
+       "2,240,000",
+       "28,470,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(600,000)",
+       "(600,000)",
+       "-",
+       "(600,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "25,630,000",
+       "25,630,000",
+       "2,240,000",
+       "27,870,000"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(12,000,000)",
+       "(12,000,000)",
+       "-",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(1,600,000)",
+       "(1,600,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2023}}",
+       "120,000,000",
+       "18,318,000",
+       "36,296,000",
+       "174,614,000",
+       "14,240,000",
+       "188,854,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "30,494,000",
+       "30,494,000",
+       "2,440,000",
+       "32,934,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(300,000)",
+       "(300,000)",
+       "-",
+       "(300,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "30,194,000",
+       "30,194,000",
+       "2,440,000",
+       "32,634,000"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(12,000,000)",
+       "(12,000,000)",
+       "-",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(2,000,000)",
+       "(2,000,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2024}}",
+       "120,000,000",
+       "18,318,000",
+       "54,490,000",
+       "192,808,000",
+       "14,680,000",
+       "207,488,000"
+      ]
+     ],
+     "widths": [
+      4.4,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      7,
+      13
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of cash flows for the year ended {{D:31/12/2024}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Year ended {{D:31/12/2024}}",
+       "Year ended {{D:31/12/2023}}"
+      ],
+      [
+       "<b>Operating activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "38,334,000",
+       "33,170,000"
+      ],
+      [
+       "Adjustments for:",
+       "",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "15,900,000",
+       "13,400,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "2,200,000",
+       "1,900,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "1,000,000",
+       "-"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "2,900,000",
+       "2,400,000"
+      ],
+      [
+       "Finance costs",
+       "6,479,000",
+       "4,192,000"
+      ],
+      [
+       "Changes in working capital:",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "2,500,000",
+       "(3,300,000)"
+      ],
+      [
+       "Trade receivables",
+       "5,700,000",
+       "(4,400,000)"
+      ],
+      [
+       "Prepayments and other current assets",
+       "200,000",
+       "(300,000)"
+      ],
+      [
+       "Trade payables",
+       "(4,600,000)",
+       "2,800,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "(2,000,000)",
+       "900,000"
+      ],
+      [
+       "Cash generated from operations",
+       "68,613,000",
+       "50,762,000"
+      ],
+      [
+       "Employees' end-of-service benefits paid",
+       "(1,700,000)",
+       "(1,500,000)"
+      ],
+      [
+       "Zakat paid",
+       "(5,600,000)",
+       "(4,300,000)"
+      ],
+      [
+       "Finance costs paid",
+       "(5,859,000)",
+       "(3,596,000)"
+      ],
+      [
+       "<b>Net cash from operating activities</b>",
+       "55,454,000",
+       "41,366,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(18,000,000)",
+       "(21,000,000)"
+      ],
+      [
+       "Acquisition of a subsidiary, net of cash acquired (note 6)",
+       "(89,800,000)",
+       "-"
+      ],
+      [
+       "<b>Net cash used in investing activities</b>",
+       "(107,800,000)",
+       "(21,000,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Proceeds from Murabaha financing",
+       "90,000,000",
+       "12,000,000"
+      ],
+      [
+       "Repayment of Murabaha financing",
+       "(18,000,000)",
+       "(20,000,000)"
+      ],
+      [
+       "Payment of lease liabilities",
+       "(2,800,000)",
+       "(2,400,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "(12,000,000)",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends paid to non-controlling interests",
+       "(2,000,000)",
+       "(1,600,000)"
+      ],
+      [
+       "<b>Net cash (used in) / from financing activities</b>",
+       "55,200,000",
+       "(24,000,000)"
+      ],
+      [
+       "<b>Net change in cash and cash equivalents</b>",
+       "2,854,000",
+       "(3,634,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of the year",
+       "18,486,000",
+       "22,120,000"
+      ],
+      [
+       "<b>Cash and cash equivalents at end of the year</b>",
+       "21,340,000",
+       "18,486,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      15,
+      19,
+      23,
+      30,
+      31,
+      33
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Notes to the consolidated financial statements"
+    },
+    {
+     "t": "h2",
+     "text": "1. Corporate information"
+    },
+    {
+     "t": "p",
+     "text": "Rimaal Packaging Industries Company (the \"Company\") is a limited liability company registered in Dammam, Kingdom of Saudi Arabia, under Unified National Number 7099990629. The Company was first registered on {{D:12/04/2009}} and its registered office is at the Second Industrial City, Dammam. The Company's share capital is SAR 120,000,000 divided into 12,000,000 shares of SAR 10 each, fully paid (unchanged since 2018)."
+    },
+    {
+     "t": "p",
+     "text": "The principal activity of the Company since its formation is the manufacture of flexible plastic packaging (printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers. The Company and its subsidiaries (the \"Group\") operate in the packaging sector only. The consolidated financial statements include the Company and the following subsidiaries:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Subsidiary",
+       "Place of incorporation",
+       "Principal activity",
+       "Effective ownership 2024",
+       "Effective ownership 2023"
+      ],
+      [
+       "Rimaal Printing and Labels Company (LLC)",
+       "Jeddah, KSA",
+       "Printing of labels, sleeves and printed cartons",
+       "100%",
+       "100%"
+      ],
+      [
+       "Sawaed Recycled Polymers Company (LLC)",
+       "Jubail, KSA",
+       "Recycling of PET and PE waste into resin",
+       "60%",
+       "60%"
+      ],
+      [
+       "Arfaj Corrugated Cartons Company (LLC)",
+       "Riyadh, KSA",
+       "Manufacture of corrugated boxes and sheets",
+       "100%",
+       "-"
+      ]
+     ],
+     "widths": [
+      4.6,
+      2.6,
+      4.6,
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Arfaj Corrugated Cartons Company was acquired with effect from {{D:01/07/2024}} (see note 6)."
+    },
+    {
+     "t": "h2",
+     "text": "2. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "<b>Statement of compliance.</b> These consolidated financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA) (collectively \"IFRS as endorsed in KSA\")."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of measurement.</b> The consolidated financial statements are prepared under the historical cost convention, except for employees' end-of-service benefits which are measured at the present value of the defined benefit obligation using the projected unit credit method, on the going concern basis."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of consolidation.</b> Subsidiaries are entities controlled by the Group. The financial statements of subsidiaries are included from the date control commences until the date control ceases. Intra-group balances and transactions are eliminated. Non-controlling interests are measured at their proportionate share of the acquiree's identifiable net assets."
+    },
+    {
+     "t": "p",
+     "text": "<b>Functional and presentation currency.</b> Saudi Riyals (SAR), the functional currency of all Group entities."
+    },
+    {
+     "t": "h2",
+     "text": "3. Material accounting policies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue is recognised at a point in time when control of the goods passes to the customer, generally on delivery. Revenue is measured net of rebates and returns.",
+      "Inventories are stated at the lower of cost (weighted average) and net realisable value.",
+      "Property, plant and equipment are stated at cost less accumulated depreciation; depreciation is charged on a straight-line basis: buildings 20 to 33 years, machinery 8 to 15 years, vehicles and equipment 4 to 5 years.",
+      "Business combinations are accounted for using the acquisition method; goodwill is tested for impairment annually.",
+      "Leases are recognised as right-of-use assets and lease liabilities at the commencement date, except short-term and low-value leases.",
+      "Zakat is provided in accordance with the regulations of the Zakat, Tax and Customs Authority (ZATCA) and charged to profit or loss."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4. Significant judgements and estimates"
+    },
+    {
+     "t": "p",
+     "text": "Significant estimates relate to the useful lives of property, plant and equipment, the expected credit loss allowance on trade receivables, the actuarial assumptions for end-of-service benefits, and the fair values of assets acquired and liabilities assumed in the business combination and the annual goodwill impairment test."
+    },
+    {
+     "t": "h2",
+     "text": "5. Property, plant and equipment"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024"
+      ],
+      [
+       "Net book value at 1 January",
+       "174,500,000"
+      ],
+      [
+       "Additions",
+       "18,000,000"
+      ],
+      [
+       "Acquired through business combination (note 6)",
+       "52,000,000"
+      ],
+      [
+       "Depreciation charge for the year",
+       "(15,900,000)"
+      ],
+      [
+       "Net book value at 31 December",
+       "228,600,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6. Business combination, goodwill and intangible assets"
+    },
+    {
+     "t": "p",
+     "text": "On {{D:14/02/2024}} the Company signed a share purchase agreement with Qimam Al-Wusta Holding Company to acquire 100% of the shares of Arfaj Corrugated Cartons Company (LLC), a manufacturer of corrugated cartons in Riyadh. The acquisition was approved by the partners on {{D:20/03/2024}}, received the no-objection of the General Authority for Competition on {{D:30/05/2024}}, and was completed on {{D:01/07/2024}}, when the Company obtained control and the ownership was registered in its name. The cash consideration of SAR 96,000,000 was paid in full on completion and was financed mainly by a new Murabaha term facility (note 7)."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Fair values at the acquisition date",
+       "SAR"
+      ],
+      [
+       "Property, plant and equipment",
+       "52,000,000"
+      ],
+      [
+       "Right-of-use assets",
+       "2,400,000"
+      ],
+      [
+       "Intangible assets - customer relationships",
+       "14,000,000"
+      ],
+      [
+       "Inventories",
+       "11,500,000"
+      ],
+      [
+       "Trade receivables",
+       "18,300,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "1,600,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "6,200,000"
+      ],
+      [
+       "Trade payables",
+       "(12,400,000)"
+      ],
+      [
+       "Accrued expenses and other liabilities",
+       "(3,900,000)"
+      ],
+      [
+       "Murabaha financing",
+       "(9,000,000)"
+      ],
+      [
+       "Lease liabilities",
+       "(2,400,000)"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "(3,100,000)"
+      ],
+      [
+       "Zakat payable",
+       "(900,000)"
+      ],
+      [
+       "Total identifiable net assets",
+       "74,300,000"
+      ],
+      [
+       "Goodwill",
+       "21,700,000"
+      ],
+      [
+       "Purchase consideration paid in cash",
+       "96,000,000"
+      ],
+      [
+       "Less: cash acquired",
+       "(6,200,000)"
+      ],
+      [
+       "Net cash outflow on acquisition",
+       "89,800,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      14,
+      16,
+      18
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Goodwill reflects expected synergies from combining corrugated and flexible packaging sales to the same customers. From the acquisition date Arfaj contributed revenue of SAR 41,300,000 and profit of SAR 4,100,000 to the Group. Customer relationships are amortised over seven years. Acquisition-related costs of SAR 1,250,000 were charged to general and administrative expenses."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024",
+       "2023"
+      ],
+      [
+       "Goodwill",
+       "21,700,000",
+       "-"
+      ],
+      [
+       "Customer relationships - net",
+       "13,000,000",
+       "-"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "h2",
+     "text": "7. Murabaha financing"
+    },
+    {
+     "t": "p",
+     "text": "The Group has Sharia-compliant Murabaha facilities from local commercial banks, secured by promissory notes and a corporate guarantee of the Company. Profit is charged at SIBOR plus an agreed margin. The facilities include covenants on the ratio of net debt to EBITDA and a minimum tangible net worth, which were complied with at the reporting date. During 2024 the Company drew a new five-year Murabaha term facility of SAR 90,000,000 to fund the acquisition of Arfaj Corrugated Cartons Company."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024",
+       "2023"
+      ],
+      [
+       "Non-current portion",
+       "103,000,000",
+       "36,000,000"
+      ],
+      [
+       "Current portion",
+       "32,000,000",
+       "18,000,000"
+      ],
+      [
+       "Total Murabaha financing",
+       "135,000,000",
+       "54,000,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8. Employees' end-of-service benefits"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024"
+      ],
+      [
+       "Balance at 1 January",
+       "14,700,000"
+      ],
+      [
+       "Current service cost and interest cost",
+       "2,900,000"
+      ],
+      [
+       "Acquired through business combination",
+       "3,100,000"
+      ],
+      [
+       "Re-measurement loss recognised in other comprehensive income",
+       "300,000"
+      ],
+      [
+       "Benefits paid",
+       "(1,700,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "19,300,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9. Zakat"
+    },
+    {
+     "t": "p",
+     "text": "The Company and its subsidiaries file separate zakat returns. Zakat assessments up to 2022 have been finalised with ZATCA. Returns for later years have been filed and are under review."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2024"
+      ],
+      [
+       "Balance at 1 January",
+       "4,700,000"
+      ],
+      [
+       "Assumed on acquisition of a subsidiary",
+       "900,000"
+      ],
+      [
+       "Charge for the year",
+       "5,400,000"
+      ],
+      [
+       "Paid during the year",
+       "(5,600,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "5,400,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10. Revenue"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Revenue from external customers by business line",
+       "2024",
+       "2023"
+      ],
+      [
+       "Flexible packaging (the Company)",
+       "233,100,000",
+       "221,400,000"
+      ],
+      [
+       "Printing and labels (Rimaal Printing and Labels Company)",
+       "52,700,000",
+       "50,200,000"
+      ],
+      [
+       "Recycled resin (Sawaed Recycled Polymers Company)",
+       "44,800,000",
+       "41,000,000"
+      ],
+      [
+       "Corrugated cartons (Arfaj Corrugated Cartons Company)",
+       "41,300,000",
+       "-"
+      ],
+      [
+       "Total revenue",
+       "371,900,000",
+       "312,600,000"
+      ]
+     ],
+     "widths": [
+      10,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11. Related party transactions"
+    },
+    {
+     "t": "p",
+     "text": "Related parties comprise the partners, members of the Board of Managers, key management personnel and entities under their control or significant influence, and Sadeem Resin Trading Establishment (the 40% partner in Sawaed Recycled Polymers Company). Transactions are made on terms approved by the Board of Managers."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Related party / nature of transaction",
+       "2024"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - sales of recycled resin",
+       "7,310,000"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - purchases of raw polymers",
+       "4,150,000"
+      ],
+      [
+       "Key management personnel - salaries, allowances and benefits",
+       "8,060,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "h2",
+     "text": "12. Dividends"
+    },
+    {
+     "t": "p",
+     "text": "During the year the partners approved and paid dividends of SAR 12,000,000 (prior year SAR 12,000,000). Sawaed Recycled Polymers Company paid dividends of SAR 2,000,000 to its non-controlling partner."
+    },
+    {
+     "t": "h2",
+     "text": "13. Events after the reporting period"
+    },
+    {
+     "t": "p",
+     "text": "There have been no significant events after the reporting date that require adjustment of, or disclosure in, these consolidated financial statements."
+    },
+    {
+     "t": "h2",
+     "text": "14. Approval of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "These consolidated financial statements were approved by the Board of Managers on {{D:23/03/2025}}."
+    }
+   ]
+  },
+  {
+   "file": "03c_consolidated_financial_statements_2025",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "center",
+     "text": "(A Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "Consolidated Financial Statements<br/>for the year ended {{D:31/12/2025}}<br/>together with the Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "<b>Contents</b>"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Independent auditor's report",
+      "Consolidated statement of financial position",
+      "Consolidated statement of profit or loss and other comprehensive income",
+      "Consolidated statement of changes in equity",
+      "Consolidated statement of cash flows",
+      "Notes to the consolidated financial statements"
+     ]
+    },
+    {
+     "t": "small",
+     "text": "All amounts are in Saudi Riyals unless otherwise stated."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Independent Auditor's Report"
+    },
+    {
+     "t": "p",
+     "text": "To the Partners of Rimaal Packaging Industries Company (a Limited Liability Company)<br/>Dammam, Kingdom of Saudi Arabia"
+    },
+    {
+     "t": "h3",
+     "text": "Opinion"
+    },
+    {
+     "t": "p",
+     "text": "We have audited the consolidated financial statements of Rimaal Packaging Industries Company (the \"Company\") and its subsidiaries (together the \"Group\"), which comprise the consolidated statement of financial position as at {{D:31/12/2025}}, and the consolidated statements of profit or loss and other comprehensive income, changes in equity and cash flows for the year then ended, and notes to the consolidated financial statements, including material accounting policy information."
+    },
+    {
+     "t": "p",
+     "text": "In our opinion, the accompanying consolidated financial statements present fairly, in all material respects, the consolidated financial position of the Group as at {{D:31/12/2025}}, and its consolidated financial performance and its consolidated cash flows for the year then ended in accordance with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA)."
+    },
+    {
+     "t": "h3",
+     "text": "Basis for opinion"
+    },
+    {
+     "t": "p",
+     "text": "We conducted our audit in accordance with International Standards on Auditing that are endorsed in the Kingdom of Saudi Arabia. Our responsibilities under those standards are further described in the Auditor's Responsibilities section of our report. We are independent of the Group in accordance with the International Code of Ethics for Professional Accountants (including International Independence Standards) that is endorsed in the Kingdom of Saudi Arabia, and we have fulfilled our other ethical responsibilities in accordance with the Code. We believe that the audit evidence we have obtained is sufficient and appropriate to provide a basis for our opinion."
+    },
+    {
+     "t": "h3",
+     "text": "Responsibilities of management and those charged with governance"
+    },
+    {
+     "t": "p",
+     "text": "Management is responsible for the preparation and fair presentation of the consolidated financial statements in accordance with IFRS as endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements endorsed by SOCPA, the applicable requirements of the Regulations for Companies and the Company's Articles of Association, and for such internal control as management determines is necessary to enable the preparation of consolidated financial statements that are free from material misstatement, whether due to fraud or error. The Board of Managers is responsible for overseeing the Group's financial reporting process."
+    },
+    {
+     "t": "h3",
+     "text": "Auditor's responsibilities for the audit of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "Our objectives are to obtain reasonable assurance about whether the consolidated financial statements as a whole are free from material misstatement, whether due to fraud or error, and to issue an auditor's report that includes our opinion. Reasonable assurance is a high level of assurance, but is not a guarantee that an audit conducted in accordance with ISAs endorsed in the Kingdom of Saudi Arabia will always detect a material misstatement when it exists. As part of the audit we exercise professional judgement, assess the risks of material misstatement, obtain an understanding of internal control relevant to the audit, evaluate the appropriateness of accounting policies and the reasonableness of estimates, conclude on the appropriateness of the going concern basis of accounting and obtain sufficient appropriate audit evidence regarding the financial information of the entities within the Group."
+    },
+    {
+     "t": "h3",
+     "text": "Report on other legal and regulatory requirements"
+    },
+    {
+     "t": "p",
+     "text": "Based on the information that has been made available to us, nothing has come to our attention that causes us to believe that the Company is not in compliance, in all material respects, with the applicable requirements of the Regulations for Companies and the Company's Articles of Association in so far as they affect the preparation and presentation of the consolidated financial statements."
+    },
+    {
+     "t": "p",
+     "text": "For Wadi Hanifa Certified Public Accountants<br/><b>Turki Mansour Al-Harbi</b><br/>Certified Public Accountant - Licence No. (517)<br/>Al-Khobar, {{D:22/03/2026}}"
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of financial position as at {{D:31/12/2025}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "{{D:31/12/2025}}",
+       "{{D:31/12/2024}}"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "5",
+       "234,800,000",
+       "228,600,000"
+      ],
+      [
+       "Right-of-use assets",
+       "",
+       "9,800,000",
+       "10,900,000"
+      ],
+      [
+       "Goodwill",
+       "6",
+       "21,700,000",
+       "21,700,000"
+      ],
+      [
+       "Intangible assets - customer relationships",
+       "6",
+       "11,000,000",
+       "13,000,000"
+      ],
+      [
+       "Total non-current assets",
+       "",
+       "277,300,000",
+       "274,200,000"
+      ],
+      [
+       "Current assets",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "",
+       "70,100,000",
+       "58,400,000"
+      ],
+      [
+       "Trade receivables",
+       "",
+       "92,700,000",
+       "77,000,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "",
+       "10,000,000",
+       "8,600,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "",
+       "21,893,000",
+       "21,340,000"
+      ],
+      [
+       "Total current assets",
+       "",
+       "194,693,000",
+       "165,340,000"
+      ],
+      [
+       "<b>TOTAL ASSETS</b>",
+       "",
+       "471,993,000",
+       "439,540,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "1",
+       "120,000,000",
+       "120,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "",
+       "18,318,000",
+       "18,318,000"
+      ],
+      [
+       "Retained earnings",
+       "",
+       "77,402,000",
+       "54,490,000"
+      ],
+      [
+       "Equity attributable to the owners of the Company",
+       "",
+       "215,720,000",
+       "192,808,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "15,040,000",
+       "14,680,000"
+      ],
+      [
+       "Total equity",
+       "",
+       "230,760,000",
+       "207,488,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Long-term Murabaha financing - non-current portion",
+       "7",
+       "99,000,000",
+       "103,000,000"
+      ],
+      [
+       "Lease liabilities - non-current portion",
+       "",
+       "8,266,000",
+       "9,082,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "8",
+       "21,600,000",
+       "19,300,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "",
+       "128,866,000",
+       "131,382,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Trade payables",
+       "",
+       "57,000,000",
+       "47,200,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "",
+       "16,700,000",
+       "13,800,000"
+      ],
+      [
+       "Murabaha financing - current portion",
+       "7",
+       "30,000,000",
+       "32,000,000"
+      ],
+      [
+       "Lease liabilities - current portion",
+       "",
+       "2,067,000",
+       "2,270,000"
+      ],
+      [
+       "Zakat payable",
+       "9",
+       "6,600,000",
+       "5,400,000"
+      ],
+      [
+       "Total current liabilities",
+       "",
+       "112,367,000",
+       "100,670,000"
+      ],
+      [
+       "Total liabilities",
+       "",
+       "241,233,000",
+       "232,052,000"
+      ],
+      [
+       "<b>TOTAL EQUITY AND LIABILITIES</b>",
+       "",
+       "471,993,000",
+       "439,540,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      7,
+      13,
+      14,
+      20,
+      22,
+      27,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Yousef Ahmed Al-Ghamdi - Chief Financial Officer",
+      "Faisal Nasser Al-Shehri - Chief Executive Officer",
+      "Abdulrahman Saleh Al-Qahtani - Chairman of the Board of Managers"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of profit or loss and other comprehensive income for the year ended {{D:31/12/2025}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Note",
+       "Year ended {{D:31/12/2025}}",
+       "Year ended {{D:31/12/2024}}"
+      ],
+      [
+       "Revenue",
+       "10",
+       "452,300,000",
+       "371,900,000"
+      ],
+      [
+       "Cost of revenue",
+       "",
+       "(340,130,000)",
+       "(281,528,000)"
+      ],
+      [
+       "Gross profit",
+       "",
+       "112,170,000",
+       "90,372,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "",
+       "(26,686,000)",
+       "(22,314,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "",
+       "(28,947,000)",
+       "(24,545,000)"
+      ],
+      [
+       "Other income, net",
+       "",
+       "1,400,000",
+       "1,300,000"
+      ],
+      [
+       "Operating profit",
+       "",
+       "57,937,000",
+       "44,813,000"
+      ],
+      [
+       "Finance costs",
+       "",
+       "(8,865,000)",
+       "(6,479,000)"
+      ],
+      [
+       "Profit before zakat",
+       "",
+       "49,072,000",
+       "38,334,000"
+      ],
+      [
+       "Zakat",
+       "9",
+       "(6,600,000)",
+       "(5,400,000)"
+      ],
+      [
+       "Profit for the year",
+       "",
+       "42,472,000",
+       "32,934,000"
+      ],
+      [
+       "Other comprehensive income - items that will not be reclassified to profit or loss:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Re-measurement loss on employees' end-of-service benefits",
+       "8",
+       "(800,000)",
+       "(300,000)"
+      ],
+      [
+       "Total comprehensive income for the year",
+       "",
+       "41,672,000",
+       "32,634,000"
+      ],
+      [
+       "Profit attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "39,712,000",
+       "30,494,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,760,000",
+       "2,440,000"
+      ],
+      [
+       "Total comprehensive income attributable to:",
+       "",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "",
+       "38,912,000",
+       "30,194,000"
+      ],
+      [
+       "Non-controlling interests",
+       "",
+       "2,760,000",
+       "2,440,000"
+      ]
+     ],
+     "widths": [
+      8.6,
+      1.4,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      3,
+      7,
+      9,
+      11,
+      14
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of changes in equity for the year ended {{D:31/12/2025}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total - owners",
+       "Non-controlling interests",
+       "Total equity"
+      ],
+      [
+       "Balance at {{D:31/12/2023}}",
+       "120,000,000",
+       "18,318,000",
+       "36,296,000",
+       "174,614,000",
+       "14,240,000",
+       "188,854,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "30,494,000",
+       "30,494,000",
+       "2,440,000",
+       "32,934,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(300,000)",
+       "(300,000)",
+       "-",
+       "(300,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "30,194,000",
+       "30,194,000",
+       "2,440,000",
+       "32,634,000"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(12,000,000)",
+       "(12,000,000)",
+       "-",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(2,000,000)",
+       "(2,000,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2024}}",
+       "120,000,000",
+       "18,318,000",
+       "54,490,000",
+       "192,808,000",
+       "14,680,000",
+       "207,488,000"
+      ],
+      [
+       "Profit for the year",
+       "-",
+       "-",
+       "39,712,000",
+       "39,712,000",
+       "2,760,000",
+       "42,472,000"
+      ],
+      [
+       "Other comprehensive loss",
+       "-",
+       "-",
+       "(800,000)",
+       "(800,000)",
+       "-",
+       "(800,000)"
+      ],
+      [
+       "Total comprehensive income",
+       "-",
+       "-",
+       "38,912,000",
+       "38,912,000",
+       "2,760,000",
+       "41,672,000"
+      ],
+      [
+       "Dividends to partners (note 12)",
+       "-",
+       "-",
+       "(16,000,000)",
+       "(16,000,000)",
+       "-",
+       "(16,000,000)"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(2,400,000)",
+       "(2,400,000)"
+      ],
+      [
+       "Balance at {{D:31/12/2025}}",
+       "120,000,000",
+       "18,318,000",
+       "77,402,000",
+       "215,720,000",
+       "15,040,000",
+       "230,760,000"
+      ]
+     ],
+     "widths": [
+      4.4,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      7,
+      13
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Consolidated statement of cash flows for the year ended {{D:31/12/2025}}"
+    },
+    {
+     "t": "small",
+     "text": "(Saudi Riyals)"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Year ended {{D:31/12/2025}}",
+       "Year ended {{D:31/12/2024}}"
+      ],
+      [
+       "<b>Operating activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "49,072,000",
+       "38,334,000"
+      ],
+      [
+       "Adjustments for:",
+       "",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "19,800,000",
+       "15,900,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "2,600,000",
+       "2,200,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "2,000,000",
+       "1,000,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "3,600,000",
+       "2,900,000"
+      ],
+      [
+       "Finance costs",
+       "8,865,000",
+       "6,479,000"
+      ],
+      [
+       "Changes in working capital:",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "(11,700,000)",
+       "2,500,000"
+      ],
+      [
+       "Trade receivables",
+       "(15,700,000)",
+       "5,700,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "(1,400,000)",
+       "200,000"
+      ],
+      [
+       "Trade payables",
+       "9,800,000",
+       "(4,600,000)"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "2,900,000",
+       "(2,000,000)"
+      ],
+      [
+       "Cash generated from operations",
+       "69,837,000",
+       "68,613,000"
+      ],
+      [
+       "Employees' end-of-service benefits paid",
+       "(2,100,000)",
+       "(1,700,000)"
+      ],
+      [
+       "Zakat paid",
+       "(5,400,000)",
+       "(5,600,000)"
+      ],
+      [
+       "Finance costs paid",
+       "(8,184,000)",
+       "(5,859,000)"
+      ],
+      [
+       "<b>Net cash from operating activities</b>",
+       "54,153,000",
+       "55,454,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(26,000,000)",
+       "(18,000,000)"
+      ],
+      [
+       "Acquisition of a subsidiary, net of cash acquired (note 6)",
+       "-",
+       "(89,800,000)"
+      ],
+      [
+       "<b>Net cash used in investing activities</b>",
+       "(26,000,000)",
+       "(107,800,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       "",
+       ""
+      ],
+      [
+       "Proceeds from Murabaha financing",
+       "20,000,000",
+       "90,000,000"
+      ],
+      [
+       "Repayment of Murabaha financing",
+       "(26,000,000)",
+       "(18,000,000)"
+      ],
+      [
+       "Payment of lease liabilities",
+       "(3,200,000)",
+       "(2,800,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "(16,000,000)",
+       "(12,000,000)"
+      ],
+      [
+       "Dividends paid to non-controlling interests",
+       "(2,400,000)",
+       "(2,000,000)"
+      ],
+      [
+       "<b>Net cash (used in) / from financing activities</b>",
+       "(27,600,000)",
+       "55,200,000"
+      ],
+      [
+       "<b>Net change in cash and cash equivalents</b>",
+       "553,000",
+       "2,854,000"
+      ],
+      [
+       "Cash and cash equivalents at beginning of the year",
+       "21,340,000",
+       "18,486,000"
+      ],
+      [
+       "<b>Cash and cash equivalents at end of the year</b>",
+       "21,893,000",
+       "21,340,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      15,
+      19,
+      23,
+      30,
+      31,
+      33
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Notes to the consolidated financial statements"
+    },
+    {
+     "t": "h2",
+     "text": "1. Corporate information"
+    },
+    {
+     "t": "p",
+     "text": "Rimaal Packaging Industries Company (the \"Company\") is a limited liability company registered in Dammam, Kingdom of Saudi Arabia, under Unified National Number 7099990629. The Company was first registered on {{D:12/04/2009}} and its registered office is at the Second Industrial City, Dammam. The Company's share capital is SAR 120,000,000 divided into 12,000,000 shares of SAR 10 each, fully paid (unchanged since 2018)."
+    },
+    {
+     "t": "p",
+     "text": "The principal activity of the Company since its formation is the manufacture of flexible plastic packaging (printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers. The Company and its subsidiaries (the \"Group\") operate in the packaging sector only. The consolidated financial statements include the Company and the following subsidiaries:"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Subsidiary",
+       "Place of incorporation",
+       "Principal activity",
+       "Effective ownership 2025",
+       "Effective ownership 2024"
+      ],
+      [
+       "Rimaal Printing and Labels Company (LLC)",
+       "Jeddah, KSA",
+       "Printing of labels, sleeves and printed cartons",
+       "100%",
+       "100%"
+      ],
+      [
+       "Sawaed Recycled Polymers Company (LLC)",
+       "Jubail, KSA",
+       "Recycling of PET and PE waste into resin",
+       "60%",
+       "60%"
+      ],
+      [
+       "Arfaj Corrugated Cartons Company (LLC)",
+       "Riyadh, KSA",
+       "Manufacture of corrugated boxes and sheets",
+       "100%",
+       "100%"
+      ]
+     ],
+     "widths": [
+      4.6,
+      2.6,
+      4.6,
+      2.6,
+      2.6
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "<b>Statement of compliance.</b> These consolidated financial statements have been prepared in accordance with International Financial Reporting Standards (IFRS) that are endorsed in the Kingdom of Saudi Arabia and other standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional Accountants (SOCPA) (collectively \"IFRS as endorsed in KSA\")."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of measurement.</b> The consolidated financial statements are prepared under the historical cost convention, except for employees' end-of-service benefits which are measured at the present value of the defined benefit obligation using the projected unit credit method, on the going concern basis."
+    },
+    {
+     "t": "p",
+     "text": "<b>Basis of consolidation.</b> Subsidiaries are entities controlled by the Group. The financial statements of subsidiaries are included from the date control commences until the date control ceases. Intra-group balances and transactions are eliminated. Non-controlling interests are measured at their proportionate share of the acquiree's identifiable net assets."
+    },
+    {
+     "t": "p",
+     "text": "<b>Functional and presentation currency.</b> Saudi Riyals (SAR), the functional currency of all Group entities."
+    },
+    {
+     "t": "h2",
+     "text": "3. Material accounting policies"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue is recognised at a point in time when control of the goods passes to the customer, generally on delivery. Revenue is measured net of rebates and returns.",
+      "Inventories are stated at the lower of cost (weighted average) and net realisable value.",
+      "Property, plant and equipment are stated at cost less accumulated depreciation; depreciation is charged on a straight-line basis: buildings 20 to 33 years, machinery 8 to 15 years, vehicles and equipment 4 to 5 years.",
+      "Business combinations are accounted for using the acquisition method; goodwill is tested for impairment annually.",
+      "Leases are recognised as right-of-use assets and lease liabilities at the commencement date, except short-term and low-value leases.",
+      "Zakat is provided in accordance with the regulations of the Zakat, Tax and Customs Authority (ZATCA) and charged to profit or loss."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4. Significant judgements and estimates"
+    },
+    {
+     "t": "p",
+     "text": "Significant estimates relate to the useful lives of property, plant and equipment, the expected credit loss allowance on trade receivables, the actuarial assumptions for end-of-service benefits, and the fair values of assets acquired and liabilities assumed in the business combination and the annual goodwill impairment test."
+    },
+    {
+     "t": "h2",
+     "text": "5. Property, plant and equipment"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025"
+      ],
+      [
+       "Net book value at 1 January",
+       "228,600,000"
+      ],
+      [
+       "Additions",
+       "26,000,000"
+      ],
+      [
+       "Depreciation charge for the year",
+       "(19,800,000)"
+      ],
+      [
+       "Net book value at 31 December",
+       "234,800,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "6. Business combination, goodwill and intangible assets"
+    },
+    {
+     "t": "p",
+     "text": "Goodwill of SAR 21,700,000 arose on the acquisition of Arfaj Corrugated Cartons Company, completed on {{D:01/07/2024}} (see the Group's 2024 consolidated financial statements). The annual impairment test at {{D:31/12/2025}}, based on value in use with a pre-zakat discount rate of 11.5%, showed headroom and no impairment was recognised. Arfaj's first full financial year within the Group ended on {{D:31/12/2025}}, with revenue of SAR 88,600,000."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025",
+       "2024"
+      ],
+      [
+       "Goodwill",
+       "21,700,000",
+       "21,700,000"
+      ],
+      [
+       "Customer relationships - net",
+       "11,000,000",
+       "13,000,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "h2",
+     "text": "7. Murabaha financing"
+    },
+    {
+     "t": "p",
+     "text": "The Group has Sharia-compliant Murabaha facilities from local commercial banks, secured by promissory notes and a corporate guarantee of the Company. Profit is charged at SIBOR plus an agreed margin. The facilities include covenants on the ratio of net debt to EBITDA and a minimum tangible net worth, which were complied with at the reporting date."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025",
+       "2024"
+      ],
+      [
+       "Non-current portion",
+       "99,000,000",
+       "103,000,000"
+      ],
+      [
+       "Current portion",
+       "30,000,000",
+       "32,000,000"
+      ],
+      [
+       "Total Murabaha financing",
+       "129,000,000",
+       "135,000,000"
+      ]
+     ],
+     "widths": [
+      9,
+      4,
+      4
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "8. Employees' end-of-service benefits"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025"
+      ],
+      [
+       "Balance at 1 January",
+       "19,300,000"
+      ],
+      [
+       "Current service cost and interest cost",
+       "3,600,000"
+      ],
+      [
+       "Re-measurement loss recognised in other comprehensive income",
+       "800,000"
+      ],
+      [
+       "Benefits paid",
+       "(2,100,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "21,600,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "9. Zakat"
+    },
+    {
+     "t": "p",
+     "text": "The Company and its subsidiaries file separate zakat returns. Zakat assessments up to 2023 have been finalised with ZATCA. Returns for later years have been filed and are under review."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "2025"
+      ],
+      [
+       "Balance at 1 January",
+       "5,400,000"
+      ],
+      [
+       "Charge for the year",
+       "6,600,000"
+      ],
+      [
+       "Paid during the year",
+       "(5,400,000)"
+      ],
+      [
+       "Balance at 31 December",
+       "6,600,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "10. Revenue"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Revenue from external customers by business line",
+       "2025",
+       "2024"
+      ],
+      [
+       "Flexible packaging (the Company)",
+       "255,200,000",
+       "233,100,000"
+      ],
+      [
+       "Printing and labels (Rimaal Printing and Labels Company)",
+       "58,700,000",
+       "52,700,000"
+      ],
+      [
+       "Recycled resin (Sawaed Recycled Polymers Company)",
+       "49,800,000",
+       "44,800,000"
+      ],
+      [
+       "Corrugated cartons (Arfaj Corrugated Cartons Company)",
+       "88,600,000",
+       "41,300,000"
+      ],
+      [
+       "Total revenue",
+       "452,300,000",
+       "371,900,000"
+      ]
+     ],
+     "widths": [
+      10,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      5
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "11. Related party transactions"
+    },
+    {
+     "t": "p",
+     "text": "Related parties comprise the partners, members of the Board of Managers, key management personnel and entities under their control or significant influence, and Sadeem Resin Trading Establishment (the 40% partner in Sawaed Recycled Polymers Company). Transactions are made on terms approved by the Board of Managers."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Related party / nature of transaction",
+       "2025"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - sales of recycled resin",
+       "7,940,000"
+      ],
+      [
+       "Sadeem Resin Trading Establishment - purchases of raw polymers",
+       "4,600,000"
+      ],
+      [
+       "Key management personnel - salaries, allowances and benefits",
+       "8,910,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1
+    },
+    {
+     "t": "h2",
+     "text": "12. Dividends"
+    },
+    {
+     "t": "p",
+     "text": "During the year the partners approved and paid dividends of SAR 16,000,000 (prior year SAR 12,000,000). Sawaed Recycled Polymers Company paid dividends of SAR 2,400,000 to its non-controlling partner."
+    },
+    {
+     "t": "h2",
+     "text": "13. Events after the reporting period"
+    },
+    {
+     "t": "p",
+     "text": "There have been no significant events after the reporting date that require adjustment of, or disclosure in, these consolidated financial statements."
+    },
+    {
+     "t": "h2",
+     "text": "14. Approval of the consolidated financial statements"
+    },
+    {
+     "t": "p",
+     "text": "These consolidated financial statements were approved by the Board of Managers on {{D:22/03/2026}}."
+    }
+   ]
+  },
+  {
+   "file": "03d_interim_management_accounts_h1_2026",
+   "document_type": "financial_statements",
+   "letterhead": false,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "center",
+     "text": "(A Limited Liability Company)"
+    },
+    {
+     "t": "center",
+     "text": "Interim Condensed Consolidated Financial Information (Management Accounts)<br/>for the six-month period ended {{D:30/06/2026}}"
+    },
+    {
+     "t": "p",
+     "text": "<b>Important notice:</b> This interim financial information has been prepared by the Group's finance department and approved by the Board of Managers for internal purposes and for the partners. It <b>has not been reviewed or audited</b> by the Group's external auditor. Figures for the six-month period ended {{D:30/06/2025}} are also unreviewed management figures."
+    },
+    {
+     "t": "small",
+     "text": "All amounts are in Saudi Riyals unless otherwise stated."
+    },
+    {
+     "t": "h1",
+     "text": "Interim condensed consolidated statement of financial position as at {{D:30/06/2026}}"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "{{D:30/06/2026}} (unreviewed)",
+       "{{D:31/12/2025}} (audited)"
+      ],
+      [
+       "<b>ASSETS</b>",
+       "",
+       ""
+      ],
+      [
+       "Non-current assets",
+       "",
+       ""
+      ],
+      [
+       "Property, plant and equipment",
+       "235,600,000",
+       "234,800,000"
+      ],
+      [
+       "Right-of-use assets",
+       "9,050,000",
+       "9,800,000"
+      ],
+      [
+       "Goodwill",
+       "21,700,000",
+       "21,700,000"
+      ],
+      [
+       "Intangible assets - customer relationships",
+       "10,000,000",
+       "11,000,000"
+      ],
+      [
+       "Total non-current assets",
+       "276,350,000",
+       "277,300,000"
+      ],
+      [
+       "Current assets",
+       "",
+       ""
+      ],
+      [
+       "Inventories",
+       "74,200,000",
+       "70,100,000"
+      ],
+      [
+       "Trade receivables",
+       "98,800,000",
+       "92,700,000"
+      ],
+      [
+       "Prepayments and other current assets",
+       "11,800,000",
+       "10,000,000"
+      ],
+      [
+       "Cash and cash equivalents",
+       "20,126,000",
+       "21,893,000"
+      ],
+      [
+       "Total current assets",
+       "204,926,000",
+       "194,693,000"
+      ],
+      [
+       "<b>TOTAL ASSETS</b>",
+       "481,276,000",
+       "471,993,000"
+      ],
+      [
+       "<b>EQUITY AND LIABILITIES</b>",
+       "",
+       ""
+      ],
+      [
+       "Equity",
+       "",
+       ""
+      ],
+      [
+       "Share capital",
+       "120,000,000",
+       "120,000,000"
+      ],
+      [
+       "Statutory reserve",
+       "18,318,000",
+       "18,318,000"
+      ],
+      [
+       "Retained earnings",
+       "99,535,000",
+       "77,402,000"
+      ],
+      [
+       "Equity attributable to the owners of the Company",
+       "237,853,000",
+       "215,720,000"
+      ],
+      [
+       "Non-controlling interests",
+       "15,280,000",
+       "15,040,000"
+      ],
+      [
+       "Total equity",
+       "253,133,000",
+       "230,760,000"
+      ],
+      [
+       "Non-current liabilities",
+       "",
+       ""
+      ],
+      [
+       "Long-term Murabaha financing - non-current portion",
+       "89,000,000",
+       "99,000,000"
+      ],
+      [
+       "Lease liabilities - non-current portion",
+       "7,634,000",
+       "8,266,000"
+      ],
+      [
+       "Employees' end-of-service benefits",
+       "22,500,000",
+       "21,600,000"
+      ],
+      [
+       "Total non-current liabilities",
+       "119,134,000",
+       "128,866,000"
+      ],
+      [
+       "Current liabilities",
+       "",
+       ""
+      ],
+      [
+       "Trade payables",
+       "58,600,000",
+       "57,000,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "17,000,000",
+       "16,700,000"
+      ],
+      [
+       "Murabaha financing - current portion",
+       "28,000,000",
+       "30,000,000"
+      ],
+      [
+       "Lease liabilities - current portion",
+       "1,909,000",
+       "2,067,000"
+      ],
+      [
+       "Zakat payable",
+       "3,500,000",
+       "6,600,000"
+      ],
+      [
+       "Total current liabilities",
+       "109,009,000",
+       "112,367,000"
+      ],
+      [
+       "Total liabilities",
+       "228,143,000",
+       "241,233,000"
+      ],
+      [
+       "<b>TOTAL EQUITY AND LIABILITIES</b>",
+       "481,276,000",
+       "471,993,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      7,
+      13,
+      14,
+      20,
+      22,
+      27,
+      34,
+      35,
+      36
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Interim condensed consolidated statement of profit or loss and other comprehensive income"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Six months ended {{D:30/06/2026}}",
+       "Six months ended {{D:30/06/2025}}"
+      ],
+      [
+       "Revenue",
+       "236,400,000",
+       "218,700,000"
+      ],
+      [
+       "Cost of revenue",
+       "(177,300,000)",
+       "(164,900,000)"
+      ],
+      [
+       "Gross profit",
+       "59,100,000",
+       "53,800,000"
+      ],
+      [
+       "Selling and distribution expenses",
+       "(13,711,000)",
+       "(12,903,000)"
+      ],
+      [
+       "General and administrative expenses",
+       "(14,893,000)",
+       "(13,997,000)"
+      ],
+      [
+       "Other income, net",
+       "700,000",
+       "600,000"
+      ],
+      [
+       "Operating profit",
+       "31,196,000",
+       "27,500,000"
+      ],
+      [
+       "Finance costs",
+       "(4,123,000)",
+       "(3,950,000)"
+      ],
+      [
+       "Profit before zakat",
+       "27,073,000",
+       "23,550,000"
+      ],
+      [
+       "Zakat",
+       "(3,500,000)",
+       "(3,200,000)"
+      ],
+      [
+       "Profit for the period",
+       "23,573,000",
+       "20,350,000"
+      ],
+      [
+       "Other comprehensive income - items that will not be reclassified to profit or loss:",
+       "",
+       ""
+      ],
+      [
+       "Re-measurement loss on employees' end-of-service benefits",
+       "-",
+       "-"
+      ],
+      [
+       "Total comprehensive income for the period",
+       "23,573,000",
+       "20,350,000"
+      ],
+      [
+       "Profit attributable to:",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "22,133,000",
+       "19,030,000"
+      ],
+      [
+       "Non-controlling interests",
+       "1,440,000",
+       "1,320,000"
+      ],
+      [
+       "Total comprehensive income attributable to:",
+       "",
+       ""
+      ],
+      [
+       "Owners of the Company",
+       "22,133,000",
+       "19,030,000"
+      ],
+      [
+       "Non-controlling interests",
+       "1,440,000",
+       "1,320,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      3.5,
+      3.5
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      3,
+      7,
+      9,
+      11,
+      14
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Interim condensed consolidated statement of changes in equity for the six months ended {{D:30/06/2026}}"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Share capital",
+       "Statutory reserve",
+       "Retained earnings",
+       "Total - owners",
+       "Non-controlling interests",
+       "Total equity"
+      ],
+      [
+       "Balance at {{D:31/12/2025}} (audited)",
+       "120,000,000",
+       "18,318,000",
+       "77,402,000",
+       "215,720,000",
+       "15,040,000",
+       "230,760,000"
+      ],
+      [
+       "Profit for the period",
+       "-",
+       "-",
+       "22,133,000",
+       "22,133,000",
+       "1,440,000",
+       "23,573,000"
+      ],
+      [
+       "Dividends to non-controlling interests",
+       "-",
+       "-",
+       "-",
+       "-",
+       "(1,200,000)",
+       "(1,200,000)"
+      ],
+      [
+       "Balance at {{D:30/06/2026}} (unreviewed)",
+       "120,000,000",
+       "18,318,000",
+       "99,535,000",
+       "237,853,000",
+       "15,280,000",
+       "253,133,000"
+      ]
+     ],
+     "widths": [
+      4.4,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1,
+      2.1
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      1,
+      4
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Interim condensed consolidated statement of cash flows for the six months ended {{D:30/06/2026}}"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "",
+       "Six months ended {{D:30/06/2026}}"
+      ],
+      [
+       "<b>Operating activities</b>",
+       ""
+      ],
+      [
+       "Profit before zakat",
+       "27,073,000"
+      ],
+      [
+       "Adjustments for:",
+       ""
+      ],
+      [
+       "Depreciation of property, plant and equipment",
+       "10,200,000"
+      ],
+      [
+       "Depreciation of right-of-use assets",
+       "1,350,000"
+      ],
+      [
+       "Amortisation of intangible assets",
+       "1,000,000"
+      ],
+      [
+       "Provision for employees' end-of-service benefits",
+       "1,900,000"
+      ],
+      [
+       "Finance costs",
+       "4,123,000"
+      ],
+      [
+       "Changes in working capital:",
+       ""
+      ],
+      [
+       "Inventories",
+       "(4,100,000)"
+      ],
+      [
+       "Trade receivables",
+       "(6,100,000)"
+      ],
+      [
+       "Prepayments and other current assets",
+       "(1,800,000)"
+      ],
+      [
+       "Trade payables",
+       "1,600,000"
+      ],
+      [
+       "Accrued expenses and other current liabilities",
+       "300,000"
+      ],
+      [
+       "Cash generated from operations",
+       "35,546,000"
+      ],
+      [
+       "Employees' end-of-service benefits paid",
+       "(1,000,000)"
+      ],
+      [
+       "Zakat paid",
+       "(6,600,000)"
+      ],
+      [
+       "Finance costs paid",
+       "(3,813,000)"
+      ],
+      [
+       "<b>Net cash from operating activities</b>",
+       "24,133,000"
+      ],
+      [
+       "<b>Investing activities</b>",
+       ""
+      ],
+      [
+       "Purchase of property, plant and equipment",
+       "(11,000,000)"
+      ],
+      [
+       "<b>Net cash used in investing activities</b>",
+       "(11,000,000)"
+      ],
+      [
+       "<b>Financing activities</b>",
+       ""
+      ],
+      [
+       "Proceeds from Murabaha financing",
+       "-"
+      ],
+      [
+       "Repayment of Murabaha financing",
+       "(12,000,000)"
+      ],
+      [
+       "Payment of lease liabilities",
+       "(1,700,000)"
+      ],
+      [
+       "Dividends paid to partners",
+       "-"
+      ],
+      [
+       "Dividends paid to non-controlling interests",
+       "(1,200,000)"
+      ],
+      [
+       "<b>Net cash (used in) / from financing activities</b>",
+       "(14,900,000)"
+      ],
+      [
+       "<b>Net change in cash and cash equivalents</b>",
+       "(1,767,000)"
+      ],
+      [
+       "Cash and cash equivalents at beginning of the period",
+       "21,893,000"
+      ],
+      [
+       "<b>Cash and cash equivalents at end of the period</b>",
+       "20,126,000"
+      ]
+     ],
+     "widths": [
+      10.0,
+      7.0
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      15,
+      19,
+      22,
+      29,
+      30,
+      32
+     ]
+    },
+    {
+     "t": "small",
+     "text": "Comparative cash flow information for the six months ended {{D:30/06/2025}} is not presented in these management accounts."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "Selected explanatory notes"
+    },
+    {
+     "t": "h2",
+     "text": "1. Basis of preparation"
+    },
+    {
+     "t": "p",
+     "text": "This interim condensed consolidated financial information has been prepared using the recognition and measurement principles of IFRS as endorsed in KSA and the same accounting policies as the audited consolidated financial statements for the year ended {{D:31/12/2025}}, with the format of IAS 34 \"Interim Financial Reporting\". It does not include all the information required for a full set of financial statements and should be read with the 2025 audited consolidated financial statements. The Group has not engaged its external auditor to review interim financial information; no review conclusion under the International Standard on Review Engagements 2410 has been issued for this period."
+    },
+    {
+     "t": "h2",
+     "text": "2. Group structure"
+    },
+    {
+     "t": "p",
+     "text": "There were no changes in the Group structure during the period. The Group comprises the Company and its subsidiaries Rimaal Printing and Labels Company (100%), Sawaed Recycled Polymers Company (60%) and Arfaj Corrugated Cartons Company (100%)."
+    },
+    {
+     "t": "h2",
+     "text": "3. Seasonality"
+    },
+    {
+     "t": "p",
+     "text": "Demand from beverage and food customers is higher in the months before summer and before Ramadan; results for the six months are not necessarily indicative of the full year."
+    },
+    {
+     "t": "h2",
+     "text": "4. Murabaha financing"
+    },
+    {
+     "t": "p",
+     "text": "During the period the Group repaid SAR 12,000,000 of Murabaha financing and did not draw new facilities. Outstanding Murabaha financing at {{D:30/06/2026}} was SAR 117,000,000, of which SAR 28,000,000 is due within twelve months. Undrawn short-term working capital facilities amounted to SAR 45,000,000."
+    },
+    {
+     "t": "h2",
+     "text": "5. Dividends"
+    },
+    {
+     "t": "p",
+     "text": "No dividends were declared to the partners during the period. The partners have resolved to retain profits until the planned initial public offering."
+    },
+    {
+     "t": "h2",
+     "text": "6. Approval"
+    },
+    {
+     "t": "p",
+     "text": "This interim financial information was approved by the Board of Managers on {{D:10/08/2026}}."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Yousef Ahmed Al-Ghamdi - Chief Financial Officer",
+      "Faisal Nasser Al-Shehri - Chief Executive Officer"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "03e_working_capital_statement",
+   "document_type": "financial_statements",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Statement of the Board of Managers on the Working Capital of the Group"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company and its subsidiaries"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:15/09/2026}}"
+    },
+    {
+     "t": "p",
+     "text": "The Board of Managers of Rimaal Packaging Industries Company has reviewed the Group's working capital position and the cash flow forecast prepared by the finance department for the twelve-month period from {{D:01/07/2026}} to {{D:30/06/2027}}, and the assumptions on which it is based."
+    },
+    {
+     "t": "h2",
+     "text": "1. Working capital position at {{D:30/06/2026}}"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Item (management accounts, unreviewed)",
+       "SAR"
+      ],
+      [
+       "Total current assets",
+       "204,926,000"
+      ],
+      [
+       "Total current liabilities",
+       "109,009,000"
+      ],
+      [
+       "Net working capital",
+       "95,917,000"
+      ],
+      [
+       "Current ratio",
+       "1.88 times"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      3
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "2. Cash flow forecast"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Twelve-month cash flow forecast ({{D:01/07/2026}} to {{D:30/06/2027}})",
+       "SAR"
+      ],
+      [
+       "Cash and cash equivalents at {{D:30/06/2026}} (management accounts)",
+       "20,126,000"
+      ],
+      [
+       "Net cash from operating activities after zakat and finance costs",
+       "52,400,000"
+      ],
+      [
+       "Capital expenditure (maintenance and new lamination line)",
+       "(24,000,000)"
+      ],
+      [
+       "Scheduled repayments of Murabaha financing",
+       "(27,000,000)"
+      ],
+      [
+       "Lease payments",
+       "(3,400,000)"
+      ],
+      [
+       "Dividends to non-controlling partner of Sawaed",
+       "(2,400,000)"
+      ],
+      [
+       "Dividends to partners",
+       "-"
+      ],
+      [
+       "Forecast cash and cash equivalents at {{D:30/06/2027}}",
+       "15,726,000"
+      ],
+      [
+       "Undrawn working capital facilities available throughout the period",
+       "45,000,000"
+      ],
+      [
+       "Forecast liquidity headroom at {{D:30/06/2027}}",
+       "60,726,000"
+      ]
+     ],
+     "widths": [
+      11,
+      6
+     ],
+     "numeric_from": 1,
+     "bold_rows": [
+      8,
+      10
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "3. Main assumptions"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Revenue growth of 6% compared with the twelve months ended {{D:30/06/2026}}, based on signed annual supply agreements with the Group's ten largest customers.",
+      "Gross margin in line with the first half of 2026; polymer prices at the average of the last six months.",
+      "No proceeds from the planned initial public offering are included.",
+      "Existing Murabaha facilities remain available and are repaid according to their schedules; the short-term facilities are renewed in March 2027 on similar terms."
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "4. Statement"
+    },
+    {
+     "t": "p",
+     "text": "Based on the above, the Board of Managers is of the opinion that the Group has sufficient working capital for its present requirements for the twelve months ending {{D:30/06/2027}}. The Board of Managers will update this statement once the timetable of the offering is set with the financial advisor."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Abdulrahman Saleh Al-Qahtani - Chairman of the Board of Managers",
+      "Faisal Nasser Al-Shehri - Chief Executive Officer",
+      "Yousef Ahmed Al-Ghamdi - Chief Financial Officer"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "04_board_and_senior_management",
+   "document_type": "board_information",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Board of Directors and Senior Management"
+    },
+    {
+     "t": "center",
+     "text": "Information prepared for the IPO readiness file - status at {{D:01/11/2026}}"
+    },
+    {
+     "t": "h1",
+     "text": "1. Current management of the Company (limited liability company)"
+    },
+    {
+     "t": "p",
+     "text": "The Company is currently managed by a Board of Managers of five members appointed by the partners on {{D:25/06/2024}}: Abdulrahman Saleh Al-Qahtani (Chairman), Khalid Ibrahim Al-Mutairi, Faisal Nasser Al-Shehri, Saleh Abdulrahman Al-Qahtani and Hisham Omar Bakr. Day-to-day management is delegated to the Chief Executive Officer."
+    },
+    {
+     "t": "h1",
+     "text": "2. Proposed Board of Directors of the joint stock company"
+    },
+    {
+     "t": "p",
+     "text": "By resolution dated {{D:18/08/2026}} the partners approved the following Board of Directors of seven members, to be appointed at the constituent assembly on conversion for a first term of three years. Classification follows the definitions of the Corporate Governance Regulations; independence was confirmed by declarations signed by the two independent members."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Position (proposed JSC board)",
+       "Classification",
+       "Representing",
+       "Shareholding (direct)"
+      ],
+      [
+       "Abdulrahman Saleh Al-Qahtani",
+       "Chairman",
+       "Non-executive",
+       "Himself",
+       "40%"
+      ],
+      [
+       "Khalid Ibrahim Al-Mutairi",
+       "Vice Chairman",
+       "Non-executive",
+       "Himself",
+       "25%"
+      ],
+      [
+       "Faisal Nasser Al-Shehri",
+       "Member and Chief Executive Officer",
+       "Executive",
+       "-",
+       "-"
+      ],
+      [
+       "Saleh Abdulrahman Al-Qahtani",
+       "Member",
+       "Non-executive",
+       "Himself",
+       "10%"
+      ],
+      [
+       "Hisham Omar Bakr",
+       "Member",
+       "Non-executive",
+       "Afaq Al-Tanmiya Investment Company",
+       "- (20% held by the represented partner)"
+      ],
+      [
+       "Dr. Lama Abdullah Al-Rashed",
+       "Member",
+       "Independent",
+       "-",
+       "-"
+      ],
+      [
+       "Majed Fahd Al-Otaibi",
+       "Member",
+       "Independent",
+       "-",
+       "-"
+      ]
+     ],
+     "widths": [
+      4,
+      3.6,
+      2.4,
+      3.5,
+      3.5
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Board therefore has six non-executive members (of whom two are independent) and one executive member. The Chairman has not held any executive role since he stepped down as General Manager of the Company in 2018 and receives no salary from the Group."
+    },
+    {
+     "t": "h2",
+     "text": "Biographies of the proposed directors"
+    },
+    {
+     "t": "p",
+     "text": "<b>Abdulrahman Saleh Al-Qahtani</b> - Chairman, non-executive (age 63). Founder of the Company in 2009 and General Manager until 2018. B.Sc. Industrial Engineering. More than 35 years in industrial manufacturing, including 15 years with a Saudi petrochemical converter before founding the Company. Chairman of the Board of Managers since 2018."
+    },
+    {
+     "t": "p",
+     "text": "<b>Khalid Ibrahim Al-Mutairi</b> - Vice Chairman, non-executive (age 58). Co-founder. MBA. 30 years in trading and industrial investments; owner of a family investment office. Member of the Board of Managers since 2009."
+    },
+    {
+     "t": "p",
+     "text": "<b>Faisal Nasser Al-Shehri</b> - Member and Chief Executive Officer, executive (age 47). See senior management below."
+    },
+    {
+     "t": "p",
+     "text": "<b>Saleh Abdulrahman Al-Qahtani</b> - Member, non-executive (age 34). B.Sc. Finance, M.Sc. Supply Chain Management. 11 years of experience; currently Business Development Director at a family investment office unrelated to the Group's operations. Not an employee of the Group."
+    },
+    {
+     "t": "p",
+     "text": "<b>Hisham Omar Bakr</b> - Member, non-executive, representing Afaq Al-Tanmiya Investment Company (age 45). CFA charterholder. 20 years in private equity and corporate finance; currently Investment Director at Afaq Al-Tanmiya Investment Company."
+    },
+    {
+     "t": "p",
+     "text": "<b>Dr. Lama Abdullah Al-Rashed</b> - Independent member (age 51). Ph.D. Accounting; SOCPA fellow. Associate professor of accounting; former audit committee member of two Saudi joint stock companies. 25 years of experience in accounting, auditing and financial reporting. Proposed chair of the Audit Committee."
+    },
+    {
+     "t": "p",
+     "text": "<b>Majed Fahd Al-Otaibi</b> - Independent member (age 60). B.Sc. Economics. 32 years in corporate banking with Saudi banks, last position Head of Corporate Banking for the Eastern Province (retired 2022). Proposed chair of the Nomination and Remuneration Committee."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "3. Senior management"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Name",
+       "Position",
+       "Qualification",
+       "Years of experience",
+       "Previous positions"
+      ],
+      [
+       "Faisal Nasser Al-Shehri",
+       "Chief Executive Officer (since 2018)",
+       "B.Sc. Chemical Engineering, King Fahd University of Petroleum and Minerals; Executive MBA",
+       "24",
+       "VP Operations, a regional flexible-film manufacturer (2010-2018); plant manager in a petrochemical converter (2002-2010)"
+      ],
+      [
+       "Yousef Ahmed Al-Ghamdi",
+       "Chief Financial Officer (since 2017)",
+       "B.Sc. Accounting, King Saud University; SOCPA fellowship; CMA (US)",
+       "18",
+       "Finance Manager, a listed building materials company (2011-2017); senior auditor, an audit firm (2008-2011)"
+      ],
+      [
+       "Eng. Bandar Salem Al-Zahrani",
+       "Chief Operating Officer (since 2020)",
+       "B.Sc. Mechanical Engineering; Lean Six Sigma Black Belt",
+       "19",
+       "Production Director, a corrugated packaging group (2012-2020); maintenance engineer (2007-2012)"
+      ],
+      [
+       "Rania Mohammed Al-Harthi",
+       "Chief Commercial Officer (since 2021)",
+       "B.Sc. Marketing; MBA",
+       "14",
+       "Key Account Director, a regional food and beverage company (2015-2021); sales roles in FMCG (2012-2015)"
+      ],
+      [
+       "Ahmed Tariq Hamdan",
+       "Head of Legal and Company Secretary (since 2022)",
+       "LL.B., licensed lawyer",
+       "12",
+       "Senior legal counsel, an industrial holding company (2017-2022); associate, a law firm (2014-2017)"
+      ],
+      [
+       "Sultan Ali Al-Dossary",
+       "Internal Audit Manager (since 2023)",
+       "B.Sc. Accounting; CIA",
+       "11",
+       "Internal audit senior, a manufacturing group (2018-2023); external auditor (2015-2018)"
+      ],
+      [
+       "Huda Saad Al-Malki",
+       "Risk and Compliance Manager (since 2024)",
+       "B.Sc. Finance; Certificate in Risk Management",
+       "9",
+       "Risk analyst, a Saudi bank (2017-2024)"
+      ],
+      [
+       "Omar Khalil Haddad",
+       "General Manager, Arfaj Corrugated Cartons Company (since 2016, retained after acquisition)",
+       "B.Sc. Industrial Engineering",
+       "21",
+       "Plant manager, corrugated box manufacturers in Saudi Arabia and Jordan"
+      ]
+     ],
+     "widths": [
+      3.2,
+      3.4,
+      3.8,
+      1.6,
+      5.0
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The senior management team has run the Group through the integration of Arfaj Corrugated Cartons Company in 2024 and 2025. The Chief Executive Officer, Chief Financial Officer and Chief Operating Officer have each spent their careers in packaging, manufacturing or finance of industrial companies. There is no current vacancy in a senior executive position."
+    },
+    {
+     "t": "h1",
+     "text": "4. Proposed board committees"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Committee",
+       "Members",
+       "Classification"
+      ],
+      [
+       "Audit Committee",
+       "Dr. Lama Abdullah Al-Rashed (Chair)<br/>Majed Fahd Al-Otaibi<br/>Hisham Omar Bakr",
+       "Independent, finance and accounting specialist<br/>Independent<br/>Non-executive"
+      ],
+      [
+       "Nomination and Remuneration Committee",
+       "Majed Fahd Al-Otaibi (Chair)<br/>Khalid Ibrahim Al-Mutairi<br/>Saleh Abdulrahman Al-Qahtani",
+       "Independent<br/>Non-executive<br/>Non-executive"
+      ]
+     ],
+     "widths": [
+      5,
+      6,
+      6
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "5. List of directors, senior executives, shareholders and their relatives"
+    },
+    {
+     "t": "small",
+     "text": "Civil registry numbers below are placeholders (1000000101 to 1000000199) used in this file; the actual numbers are held by the Legal department."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "#",
+       "Name",
+       "Capacity",
+       "Civil registry no. (placeholder)",
+       "Relationship"
+      ],
+      [
+       "1",
+       "Abdulrahman Saleh Al-Qahtani",
+       "Partner (40%); Chairman",
+       "1000000101",
+       "Father of Saleh Abdulrahman Al-Qahtani; husband of Munira Hamad Al-Subaie"
+      ],
+      [
+       "2",
+       "Khalid Ibrahim Al-Mutairi",
+       "Partner (25%); Vice Chairman",
+       "1000000102",
+       "Husband of Nora Fahad Al-Dosari; father of Ibrahim Khalid Al-Mutairi"
+      ],
+      [
+       "3",
+       "Faisal Nasser Al-Shehri",
+       "Director and CEO",
+       "1000000103",
+       "-"
+      ],
+      [
+       "4",
+       "Saleh Abdulrahman Al-Qahtani",
+       "Partner (10%); Director",
+       "1000000104",
+       "Son of Abdulrahman Saleh Al-Qahtani"
+      ],
+      [
+       "5",
+       "Hisham Omar Bakr",
+       "Director (representing Afaq Al-Tanmiya Investment Company)",
+       "1000000105",
+       "-"
+      ],
+      [
+       "6",
+       "Lama Abdullah Al-Rashed",
+       "Independent Director",
+       "1000000106",
+       "-"
+      ],
+      [
+       "7",
+       "Majed Fahd Al-Otaibi",
+       "Independent Director",
+       "1000000107",
+       "-"
+      ],
+      [
+       "8",
+       "Yousef Ahmed Al-Ghamdi",
+       "Chief Financial Officer",
+       "1000000108",
+       "-"
+      ],
+      [
+       "9",
+       "Bandar Salem Al-Zahrani",
+       "Chief Operating Officer",
+       "1000000109",
+       "-"
+      ],
+      [
+       "10",
+       "Rania Mohammed Al-Harthi",
+       "Chief Commercial Officer",
+       "1000000110",
+       "-"
+      ],
+      [
+       "11",
+       "Ahmed Tariq Hamdan",
+       "Head of Legal and Company Secretary",
+       "1000000111",
+       "-"
+      ],
+      [
+       "12",
+       "Sultan Ali Al-Dossary",
+       "Internal Audit Manager",
+       "1000000112",
+       "-"
+      ],
+      [
+       "13",
+       "Huda Saad Al-Malki",
+       "Risk and Compliance Manager",
+       "1000000113",
+       "-"
+      ],
+      [
+       "14",
+       "Nora Fahad Al-Dosari",
+       "Partner (5%)",
+       "1000000114",
+       "Wife of Khalid Ibrahim Al-Mutairi"
+      ],
+      [
+       "15",
+       "Munira Hamad Al-Subaie",
+       "Relative (no shares)",
+       "1000000115",
+       "Wife of Abdulrahman Saleh Al-Qahtani"
+      ],
+      [
+       "16",
+       "Ibrahim Khalid Al-Mutairi",
+       "Relative; procurement supervisor at Rimaal Printing and Labels Company",
+       "1000000116",
+       "Son of Khalid Ibrahim Al-Mutairi and Nora Fahad Al-Dosari"
+      ],
+      [
+       "17",
+       "Afaq Al-Tanmiya Investment Company",
+       "Partner (20%)",
+       "Unified no. 7099990622 (placeholder)",
+       "Represented on the board by Hisham Omar Bakr"
+      ]
+     ],
+     "widths": [
+      0.8,
+      3.8,
+      4.4,
+      3.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  {
+   "file": "05_corporate_governance_manual",
+   "document_type": "governance_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Corporate Governance Manual"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "center",
+     "text": "Approved by the partners on {{D:18/08/2026}}; effective from the date of registration of the conversion into a joint stock company"
+    },
+    {
+     "t": "h1",
+     "text": "Part 1 - General"
+    },
+    {
+     "t": "p",
+     "text": "This Manual sets out the governance framework of the Company and its subsidiaries in preparation for the conversion into a joint stock company and the listing of its shares on the Main Market. It was prepared with the help of an external governance consultant on the basis of the Corporate Governance Regulations issued by the Capital Market Authority and the Companies Law. The first Board of Directors will re-adopt the Manual at its first meeting and the General Assembly will approve the parts that require its approval. In case of conflict with the applicable regulations, the regulations prevail."
+    },
+    {
+     "t": "p",
+     "text": "The Manual consists of: (1) Board Charter; (2) Board Membership Standards and Procedures; (3) Conflict of Interest Policy; (4) Audit Committee Charter; (5) Nomination and Remuneration Committee Charter; (6) Remuneration Policy; (7) Internal Control, Risk Management and Internal Audit Framework; (8) Whistleblowing Policy; (9) Code of Professional Conduct and Ethics; (10) Related Party Transactions Policy."
+    },
+    {
+     "t": "h1",
+     "text": "Part 2 - Board Charter"
+    },
+    {
+     "t": "h3",
+     "text": "2.1 Composition"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The Board consists of seven members as set by the Bylaws.",
+      "The majority of members shall be non-executive directors.",
+      "The number of independent directors shall not be less than two or one third of the Board, whichever is greater.",
+      "The Chairman shall be a non-executive member and may not combine the chairmanship with the position of Chief Executive Officer, managing director or general manager."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "2.2 Responsibilities"
+    },
+    {
+     "t": "p",
+     "text": "The Board approves the strategy, annual budget, major capital expenditure, financing, the internal control system and the governance policies; appoints and monitors the Chief Executive Officer; and ensures accurate financial reporting and disclosure. The Board meets at least four times a year; members must attend in person or by video link."
+    },
+    {
+     "t": "h3",
+     "text": "2.3 Board Secretary"
+    },
+    {
+     "t": "p",
+     "text": "The Board appoints a Secretary who records minutes, keeps the Board's records and coordinates the flow of information."
+    },
+    {
+     "t": "h1",
+     "text": "Part 3 - Board Membership Standards and Procedures"
+    },
+    {
+     "t": "h3",
+     "text": "3.1 Standards"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Professional competence, leadership skills, financial literacy and an understanding of the packaging industry.",
+      "Ability to devote sufficient time; a member may not sit on the boards of more than five listed companies at the same time.",
+      "No conviction of a crime involving breach of trust or dishonesty, and no declared bankruptcy.",
+      "Independent members must meet the independence criteria of the Corporate Governance Regulations throughout their term (for example, not holding 5% or more of the shares, not being a relative of a director or senior executive, not having worked for the Group in the last two years, and not having served more than nine years as a member)."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "3.2 Procedures"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The Nomination and Remuneration Committee announces the call for nominations and reviews candidates against the standards and the skills matrix of the Board.",
+      "Candidates submit a CV, a declaration of independence (where relevant) and a disclosure of conflicts of interest.",
+      "The Committee recommends candidates to the Board, which submits them to the General Assembly; members are elected by cumulative voting.",
+      "The Committee reviews the independence of independent members annually and reports any change to the Board."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 4 - Conflict of Interest Policy"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "A director or senior executive with a direct or indirect interest in a transaction or contract with the Group must disclose it to the Board in writing before it is considered and may not vote on it.",
+      "Transactions in which a director has an interest require prior authorisation of the Ordinary General Assembly, renewed annually, as required by the Companies Law.",
+      "A director may not take part in a business competing with the Company without prior authorisation of the Ordinary General Assembly.",
+      "Gifts or benefits from suppliers or customers above a nominal value must be declined and reported to the Compliance function.",
+      "Each director and senior executive signs an annual disclosure of interests; the Legal department keeps the register of interests."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 5 - Audit Committee Charter"
+    },
+    {
+     "t": "h3",
+     "text": "5.1 Formation and membership"
+    },
+    {
+     "t": "p",
+     "text": "The Audit Committee is formed by the Board (and confirmed by the General Assembly as required by the Bylaws) with not less than three and not more than five members, from among non-executive directors or others. No executive director may be a member. At least one member shall be an independent director and at least one member shall be specialised in finance and accounting. The proposed first members are Dr. Lama Abdullah Al-Rashed (chair; independent; accounting specialist), Majed Fahd Al-Otaibi (independent) and Hisham Omar Bakr (non-executive)."
+    },
+    {
+     "t": "h3",
+     "text": "5.2 Duties"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Review the interim and annual financial statements before they are presented to the Board, and the accounting policies.",
+      "Recommend the appointment, remuneration and dismissal of the external auditor, and review its independence and scope.",
+      "Oversee the internal control system and the work of the internal audit function, and review its reports.",
+      "Review related party transactions and conflicts of interest and report to the Board.",
+      "Receive reports under the Whistleblowing Policy."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "5.3 Meetings"
+    },
+    {
+     "t": "p",
+     "text": "The Committee meets at least four times a year and meets the external auditor and the Internal Audit Manager without management at least once a year."
+    },
+    {
+     "t": "h1",
+     "text": "Part 6 - Nomination and Remuneration Committee Charter"
+    },
+    {
+     "t": "p",
+     "text": "The Board forms a combined Nomination and Remuneration Committee of three members. Members may not be executive directors, and at least one member shall be an independent director. The proposed first members are Majed Fahd Al-Otaibi (chair; independent), Khalid Ibrahim Al-Mutairi and Saleh Abdulrahman Al-Qahtani (both non-executive)."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Recommend to the Board the policies and standards for membership of the Board and executive management.",
+      "Review the structure, size and composition of the Board and its committees annually and recommend changes.",
+      "Prepare the remuneration policy for the Board, committees and executive management and submit it to the Board.",
+      "Review the remuneration of senior executives annually against the policy and performance.",
+      "Ensure the independence of independent members and the absence of conflicts of interest."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 7 - Remuneration Policy for Board Members, Committee Members and Executive Management"
+    },
+    {
+     "t": "h3",
+     "text": "7.1 Principles"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Remuneration supports the Group's strategy of growth in packaging and its long-term objectives.",
+      "Executive remuneration consists of a fixed salary and an annual bonus; the bonus is linked to achievement of the approved budget (EBITDA, cash conversion) and individual objectives over the year.",
+      "Remuneration levels are set according to the job grade, responsibilities, qualifications, experience, skills and performance.",
+      "The level of risk taken by the Group is considered when setting targets, so that incentives do not encourage excessive risk.",
+      "The Committee compares remuneration with similar Saudi industrial companies every two years, without automatically matching the highest levels.",
+      "Remuneration should be sufficient to attract and retain qualified professionals without being excessive.",
+      "Remuneration for new senior appointments is proposed by the Nomination and Remuneration Committee as part of the nomination process."
+     ]
+    },
+    {
+     "t": "h3",
+     "text": "7.2 Board and committee remuneration"
+    },
+    {
+     "t": "p",
+     "text": "Board members receive an annual fixed remuneration of SAR 150,000 (the Chairman SAR 250,000) and an attendance allowance of SAR 3,000 per meeting; committee members receive SAR 50,000 per committee per year. The total remuneration of each member shall not exceed the limits of the applicable regulations. Executive directors receive no board remuneration in addition to their employment package."
+    },
+    {
+     "t": "h3",
+     "text": "7.3 Disclosure"
+    },
+    {
+     "t": "p",
+     "text": "Remuneration of Board members and the five senior executives with the highest remuneration (including the CEO and CFO) will be disclosed in the annual Board report as required by the regulations."
+    },
+    {
+     "t": "h1",
+     "text": "Part 8 - Internal Control, Risk Management and Internal Audit Framework"
+    },
+    {
+     "t": "h3",
+     "text": "8.1 Internal control system"
+    },
+    {
+     "t": "p",
+     "text": "The Board of Managers approved the Group's internal control framework on {{D:10/02/2025}}, based on the COSO model. It covers the delegation of authority matrix, segregation of duties, policies and procedures for procurement, sales, inventory, treasury and payroll, compliance with laws and regulations, and the approval and monitoring of related party transactions. Each department head is accountable for the controls in his area and confirms compliance annually."
+    },
+    {
+     "t": "h3",
+     "text": "8.2 Risk management"
+    },
+    {
+     "t": "p",
+     "text": "The Risk and Compliance Manager maintains the Group risk register, coordinates quarterly risk assessments with each subsidiary and reports to the Chief Executive Officer and, after conversion, to the Audit Committee twice a year. The main risks are polymer price volatility, customer concentration, financing costs and occupational safety."
+    },
+    {
+     "t": "h3",
+     "text": "8.3 Internal audit"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The Internal Audit department consists of the Internal Audit Manager (Sultan Ali Al-Dossary, CIA) and one internal auditor; specialised IT audits are outsourced to an external firm.",
+      "The Internal Audit department reports administratively and functionally to the Chief Executive Officer and sends a summary of its findings to the Audit Committee every quarter.",
+      "The annual internal audit plan is prepared on a risk basis by the Internal Audit Manager and approved by the Chief Executive Officer, and is shared with the Audit Committee for information.",
+      "The appointment, performance evaluation and remuneration of the Internal Audit Manager are decided by the Chief Executive Officer in consultation with the chair of the Audit Committee.",
+      "Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not assigned operational duties."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 9 - Whistleblowing Policy"
+    },
+    {
+     "t": "p",
+     "text": "This policy was proposed by the Audit Committee designate and approved with this Manual."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Any stakeholder - employees, customers, suppliers, shareholders or others - may report conduct of the executive management or any employee that violates laws, regulations or Group policies, or concerns about the financial statements, internal controls or any other matter, whether or not the conduct affects the reporter.",
+      "Reports may be made by email to speakup@rimaalpack.example, by the dedicated telephone line 920099990 (available 24 hours), or by letter marked confidential.",
+      "The Compliance function (Huda Saad Al-Malki) is designated to receive and log reports, acknowledge receipt within five working days and coordinate the investigation under the supervision of the Audit Committee.",
+      "A reporter may contact the independent chair of the Audit Committee directly and confidentially, in particular where the report concerns executive management.",
+      "The identity of the reporter is kept confidential. Reporters acting in good faith are protected from dismissal, demotion, harassment or any other retaliation; retaliation is a disciplinary offence.",
+      "The Audit Committee receives a quarterly report on all cases and their outcome and reports material matters to the Board."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 10 - Code of Professional Conduct and Ethics"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Every Board member, executive and employee shall act with loyalty and care towards the Company, protect its interests and contribute to its development, and shall not put personal interests ahead of the Company's interests.",
+      "Each Board member represents all shareholders and acts in the best interest of the Company and its shareholders as a whole, taking into account the rights of other stakeholders, and not only the interests of the party that nominated him.",
+      "Board members and senior executives shall comply with all applicable laws, regulations and instructions, and lead by example in compliance.",
+      "No Board member or executive may use his position to obtain a benefit for himself or for a third party.",
+      "Company assets and resources (including equipment, vehicles, information systems and staff time) are used only for the Company's purposes and not for personal interests.",
+      "Access to internal and confidential information is granted on a need-to-know basis set by the information classification procedure, which defines who may access which information and when; no one may use such information for personal benefit or disclose it except as permitted by law or Company policy.",
+      "Employees shall treat colleagues, customers and suppliers with respect, refuse bribes and facilitation payments, and comply with health, safety and environmental rules.",
+      "Breaches are dealt with under the disciplinary rules; all staff sign an annual acknowledgement of this Code."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "Part 11 - Related Party Transactions Policy"
+    },
+    {
+     "t": "p",
+     "text": "Related party transactions are identified by the Legal department, reviewed by the Audit Committee and approved by the Board, with the interested member abstaining, and submitted to the General Assembly where required by the Companies Law. Transactions are concluded on arm's length terms and recorded in a register."
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Abdulrahman Saleh Al-Qahtani - Chairman of the Board of Managers",
+      "Ahmed Tariq Hamdan - Head of Legal and Company Secretary"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "06_partners_and_board_resolutions",
+   "document_type": "corporate_approvals",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Partners' and Board of Managers' Resolutions"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company (Limited Liability Company)"
+    },
+    {
+     "t": "p",
+     "text": "This file contains copies of the resolutions relevant to the planned conversion and initial public offering and other significant resolutions of the last three years."
+    },
+    {
+     "t": "h1",
+     "text": "1. Board of Managers resolution No. (BM-2026-07)"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:28/07/2026}}. Place: head office, Dammam. Present: all five members of the Board of Managers."
+    },
+    {
+     "t": "p",
+     "text": "After reviewing the feasibility study prepared by management on listing the Company's shares, the Board of Managers resolved unanimously to:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Recommend to the partners the conversion of the Company into a closed joint stock company and the offering of new shares to the public and listing on the Main Market of the Saudi Exchange.",
+      "Adopt the indicative IPO timetable below and authorise the CEO to start the selection of the financial advisor and legal advisor.",
+      "Recommend the use of the offering proceeds mainly for the repayment of the Murabaha facility used for the acquisition of Arfaj Corrugated Cartons Company and for expansion capital expenditure."
+     ]
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Milestone",
+       "Target date"
+      ],
+      [
+       "Appointment of financial advisor and legal advisor",
+       "{{D:31/12/2026}}"
+      ],
+      [
+       "Registration of conversion into a joint stock company",
+       "{{D:15/01/2027}}"
+      ],
+      [
+       "Submission of the application for registration and offer of shares to the CMA, with the audited financial statements for 2023, 2024 and 2025 and the management accounts for the six months ended {{D:30/06/2026}}",
+       "{{D:31/01/2027}}"
+      ],
+      [
+       "Expected approval of the application by the CMA",
+       "{{D:30/04/2027}}"
+      ],
+      [
+       "Expected publication of the prospectus and offering period",
+       "{{D:31/05/2027}}"
+      ],
+      [
+       "Expected start of trading",
+       "{{D:30/06/2027}}"
+      ]
+     ],
+     "widths": [
+      12,
+      5
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Abdulrahman Saleh Al-Qahtani - Chairman",
+      "Khalid Ibrahim Al-Mutairi - Member",
+      "Faisal Nasser Al-Shehri - Member",
+      "Saleh Abdulrahman Al-Qahtani - Member",
+      "Hisham Omar Bakr - Member"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "2. Partners' resolution No. (P-2026-03) - conversion and initial public offering"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:18/08/2026}}. Place: head office, Dammam. Present: all partners, holding 100% of the capital (Afaq Al-Tanmiya Investment Company represented by Hisham Omar Bakr under a power of attorney and a resolution of its board of directors dated {{D:11/08/2026}})."
+    },
+    {
+     "t": "p",
+     "text": "Having reviewed the recommendation of the Board of Managers dated {{D:28/07/2026}}, the audited consolidated financial statements for the year ended {{D:31/12/2025}} and the report of Wadi Hanifa Certified Public Accountants on the net assets of the Company for the purposes of conversion, the partners resolved unanimously, in accordance with Article 9 of the Articles of Association and the Companies Law:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "<b>First:</b> To convert the Company from a limited liability company into a closed joint stock company with a capital of SAR 120,000,000 divided into 12,000,000 ordinary shares of SAR 10 each, distributed among the partners in proportion to their current shares, and to complete the conversion procedures with the Ministry of Commerce.",
+      "<b>Second:</b> To approve the draft Bylaws of the joint stock company attached to this resolution.",
+      "<b>Third:</b> To approve, in principle, the increase of the capital through the offering of 4,000,000 new ordinary shares (representing 25% of the capital after the offering) to the public and the listing of all shares on the Main Market, subject to the approval of the Capital Market Authority and the Saudi Exchange. The partners waive their pre-emptive right in the new shares. The capital increase and the final terms of the offering shall be submitted to the Extraordinary General Assembly of the joint stock company after conversion for approval as required by the Companies Law and the Bylaws.",
+      "<b>Fourth:</b> To approve the formation of the first Board of Directors of seven members as listed in the Board information file, to take office on registration of the conversion, and the formation of the Audit Committee and the Nomination and Remuneration Committee.",
+      "<b>Fifth:</b> To approve the Corporate Governance Manual, the Disclosure Policy, the Insider Dealing Policy and the Substantial Shareholding Notification and Lock-up Procedure, effective from the registration of the conversion.",
+      "<b>Sixth:</b> To appoint Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of Legal and Company Secretary) as the Company's representatives before the Capital Market Authority for all matters relating to the Capital Market Law, the Companies Law, their implementing regulations and the Rules on the Offer of Securities and Continuing Obligations.",
+      "<b>Seventh:</b> To record that the Company has no employee share scheme and that no shares will be offered to employees as part of the offering.",
+      "<b>Eighth:</b> To authorise the Chairman of the Board of Managers and the Chief Executive Officer, jointly or severally, to sign the conversion documents, appoint the advisors and take all actions necessary to implement this resolution."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Abdulrahman Saleh Al-Qahtani - Partner (40%)",
+      "Khalid Ibrahim Al-Mutairi - Partner (25%)",
+      "Afaq Al-Tanmiya Investment Company - Partner (20%), by Hisham Omar Bakr",
+      "Saleh Abdulrahman Al-Qahtani - Partner (10%)",
+      "Nora Fahad Al-Dosari - Partner (5%)"
+     ]
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "h1",
+     "text": "3. Partners' resolution No. (P-2026-01) - annual matters"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:22/04/2026}}. Present: all partners holding 100% of the capital."
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Approval of the audited consolidated financial statements for the year ended {{D:31/12/2025}} and the report of the Board of Managers.",
+      "Approval of the retention of the 2025 profits, with no dividend to be paid until the planned offering.",
+      "Re-appointment of Wadi Hanifa Certified Public Accountants as external auditor for the financial year 2026.",
+      "Discharge of the members of the Board of Managers for the year 2025."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "4. Board of Managers resolution No. (BM-2026-09) - working capital statement"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:15/09/2026}}. The Board of Managers reviewed the twelve-month cash flow forecast to {{D:30/06/2027}} prepared by the finance department and approved the statement on the working capital of the Group dated the same day."
+    },
+    {
+     "t": "h1",
+     "text": "5. Acquisition of Arfaj Corrugated Cartons Company"
+    },
+    {
+     "t": "p",
+     "text": "<b>Board of Managers resolution No. (BM-2024-02)</b>, dated {{D:14/02/2024}}: approval to sign the share purchase agreement with Qimam Al-Wusta Holding Company for 100% of Arfaj Corrugated Cartons Company for SAR 96,000,000, subject to partners' approval and the no-objection of the General Authority for Competition."
+    },
+    {
+     "t": "p",
+     "text": "<b>Partners' resolution No. (P-2024-02)</b>, dated {{D:20/03/2024}}: approval of the acquisition and of a Murabaha term facility of up to SAR 90,000,000 to finance it (unanimous)."
+    },
+    {
+     "t": "p",
+     "text": "<b>Board of Managers resolution No. (BM-2024-06)</b>, dated {{D:01/07/2024}}: confirmation of completion of the acquisition, payment of the consideration and appointment of the Board of Managers of Arfaj Corrugated Cartons Company."
+    },
+    {
+     "t": "h1",
+     "text": "6. Partners' resolution No. (P-2024-04) - amended Articles of Association"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:25/06/2024}}. Approval of the amended and restated Articles of Association to comply with the Companies Law and re-appointment of the Board of Managers for three years."
+    },
+    {
+     "t": "h1",
+     "text": "7. Partners' resolution No. (P-2023-02)"
+    },
+    {
+     "t": "p",
+     "text": "Date: {{D:30/05/2023}}. Approval of the 2022 financial statements and of the discontinuation of transfers to the statutory reserve following the entry into force of the Companies Law."
+    }
+   ]
+  },
+  {
+   "file": "07_disclosure_and_insider_dealing_policies",
+   "document_type": "disclosure_and_insider_policies",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Disclosure Policy and Material Information Procedure"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company - approved by the partners on {{D:18/08/2026}}, effective on conversion and applicable from listing"
+    },
+    {
+     "t": "h1",
+     "text": "1. Purpose and scope"
+    },
+    {
+     "t": "p",
+     "text": "This policy sets out how the Company will disclose information to the Capital Market Authority (the Authority), the Saudi Exchange and the public after its shares are listed, so that all investors receive information at the same time. It applies to the Company and its subsidiaries, the Board of Directors, executive management and all employees."
+    },
+    {
+     "t": "h1",
+     "text": "2. Principles"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "All disclosures must be complete, clear, accurate and not misleading, and are published through the Saudi Exchange website (Tadawul) and other means specified by the Exchange in the Listing Rules, before or at the same time as any other channel.",
+      "Information that must be disclosed may not be given to any third party (analysts, journalists, banks or investors) before it has been filed with the Authority and published.",
+      "Where information is shared before publication with advisors, lenders or other persons who need it for their work, the Company must inform them in writing that the information is confidential and that they may not deal in the Company's securities until it is public, and keep a list of these persons.",
+      "Information on material developments is treated as confidential until disclosed; the Company takes all reasonable steps to prevent leaks, including limiting access, project code names and confidentiality undertakings.",
+      "Directors and senior executives shall exercise their powers in the interest of the Company in all disclosure matters."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "3. Disclosure Committee"
+    },
+    {
+     "t": "p",
+     "text": "A Disclosure Committee made up of the Chief Executive Officer, the Chief Financial Officer and the Head of Legal and Company Secretary assesses events, approves announcements and keeps a log of decisions. Announcements of financial results are approved by the Board."
+    },
+    {
+     "t": "h1",
+     "text": "4. Material developments"
+    },
+    {
+     "t": "p",
+     "text": "The Company will disclose to the Authority and the public without delay any material development in its sphere of activity that is not public knowledge and that may affect its assets and liabilities, financial position or general course of business or that of its subsidiaries, and that may reasonably lead to movements in the share price. To decide whether a development is material, the Committee asks whether a prudent investor would be likely to take the information into account in making an investment decision."
+    },
+    {
+     "t": "h1",
+     "text": "5. Events that are always disclosed"
+    },
+    {
+     "t": "p",
+     "text": "The following events will be disclosed immediately, whether or not they are considered material (percentages refer to the latest reviewed interim or audited annual financial statements, whichever is later, unless otherwise stated):"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Any purchase, sale, lease or mortgage of an asset at a price of 10% or more of net assets.",
+      "Any debt outside the ordinary course of business of 10% or more of net assets.",
+      "Any losses of 10% or more of net assets.",
+      "Any significant change in the production environment or activity, including the availability of resources and the possibility of obtaining them.",
+      "Any change in the composition of the Board, the Audit Committee or the position of Chief Executive Officer.",
+      "Any dispute, litigation, arbitration or mediation where the amount involved is 5% or more of net assets.",
+      "Any increase or decrease in net assets of 10% or more.",
+      "Any increase or decrease in gross profit of 10% or more according to the latest audited financial statements.",
+      "Entering into, or unexpected termination of, any contract with revenues of 5% or more of the gross revenues in the latest audited annual financial statements.",
+      "Any transaction or joint investment arrangement with a related party of 1% or more of the gross revenues in the latest audited annual financial statements.",
+      "Any interruption in the principal activities of the Company or its subsidiaries of 5% or more of the gross revenues in the latest audited annual financial statements.",
+      "Any change in the Bylaws or in the location of the head office.",
+      "Any change of the external auditor.",
+      "The presentation of a winding-up petition, a winding-up order or the appointment of a liquidator for the Company or its affiliates, and any resolution or event requiring the dissolution or liquidation of the Company or its affiliates.",
+      "The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",
+      "Any proposed change in the capital.",
+      "Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends that would otherwise have been expected.",
+      "Any decision to call, repurchase, redeem or propose to buy any of its securities, with the total amount and value.",
+      "Any decision not to make a payment on debt instruments or convertible debt instruments.",
+      "Any change in the rights attached to any class of listed shares or to convertible debt instruments."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "6. Financial statements and Board report"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Interim financial statements are disclosed after being approved by the Board and signed by a director authorised by the Board, the Chief Executive Officer and the Chief Financial Officer, and within 30 days of the end of the quarter. They are prepared in accordance with the accounting and auditing standards adopted by SOCPA and reviewed by the external auditor.",
+      "Annual audited financial statements are disclosed upon approval in accordance with the Companies Law and the Corporate Governance Regulations, and within three months of the end of the financial year.",
+      "Financial statements are disclosed to the Authority and the public before they are published to shareholders or third parties.",
+      "The Board's annual report, containing the information required by the Corporate Governance Regulations and a review of the year's operations and the factors affecting the business, is provided to the Authority and disclosed to shareholders within three months of the end of the financial year."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "7. Rumours and market speculation"
+    },
+    {
+     "t": "p",
+     "text": "The Company does not normally comment on market rumours. The Disclosure Committee will however assess whether a rumour relates to a material development and whether an announcement is needed, in particular when the rumour is accurate or causes unusual price movements, and will publish an announcement if required by the Authority."
+    },
+    {
+     "t": "h1",
+     "text": "8. Delay of disclosure"
+    },
+    {
+     "t": "p",
+     "text": "Where the Board considers that disclosure of a matter would be unduly detrimental to the Company and that omission is not likely to mislead investors, the Company may apply to the Authority for a waiver or for a delay of disclosure, providing on a strictly confidential basis a statement of the request and its reasons. The Company will comply with the decision of the Authority, including any later requirement to disclose."
+    },
+    {
+     "t": "h1",
+     "text": "9. Spokespersons"
+    },
+    {
+     "t": "p",
+     "text": "Only the Chairman, the Chief Executive Officer and the Chief Financial Officer (or persons they authorise in writing) may speak on behalf of the Company to the media, analysts or investors."
+    },
+    {
+     "t": "pagebreak"
+    },
+    {
+     "t": "title",
+     "text": "Insider Dealing and Closed Period Policy"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company - approved by the partners on {{D:18/08/2026}}, effective from listing"
+    },
+    {
+     "t": "h1",
+     "text": "1. Scope"
+    },
+    {
+     "t": "p",
+     "text": "This policy applies to Board members, members of the Audit Committee, senior executives and their associates (spouses, minor children and companies they control), and to any employee who has access to inside information."
+    },
+    {
+     "t": "h1",
+     "text": "2. General prohibition"
+    },
+    {
+     "t": "p",
+     "text": "No person who holds inside information about the Company may deal in its securities, directly or indirectly, or disclose that information to others or advise others to deal, until the information is published."
+    },
+    {
+     "t": "h1",
+     "text": "3. Closed periods"
+    },
+    {
+     "t": "p",
+     "text": "Board members, senior executives and Audit Committee members and their associates may not deal in any securities of the Company during the following periods:"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "From 15 calendar days before the end of each financial quarter until the date of disclosure of the reviewed interim financial statements for that quarter.",
+      "From 30 calendar days before the end of the financial year until the date of disclosure of the audited annual financial statements, or of the fourth-quarter interim financial statements if these have been reviewed and disclosed in accordance with the regulations."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Company Secretary circulates the calendar of closed periods at the start of each year and a reminder before each period."
+    },
+    {
+     "t": "h1",
+     "text": "4. Exceptions"
+    },
+    {
+     "t": "p",
+     "text": "The closed periods do not apply to exercising subscription rights in a rights issue or to selling those rights."
+    },
+    {
+     "t": "h1",
+     "text": "5. Persons who leave"
+    },
+    {
+     "t": "p",
+     "text": "If a Board member's membership ends or he is dismissed, an Audit Committee member's membership ends, or a senior executive resigns during a closed period, the closed period continues to apply to him and his associates until it ends."
+    },
+    {
+     "t": "h1",
+     "text": "6. Notification and records"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Board members and senior executives notify the Company Secretary of any dealing in the Company's securities within two business days; the Company makes the disclosures required by the Listing Rules.",
+      "The Company keeps an insider list of persons with access to inside information and updates it for each project.",
+      "Breaches are reported to the Audit Committee and may lead to disciplinary action, without prejudice to the penalties under the Capital Market Law."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Ahmed Tariq Hamdan - Head of Legal and Company Secretary"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "08_ownership_records",
+   "document_type": "ownership_records",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Ownership Records"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company"
+    },
+    {
+     "t": "h1",
+     "text": "1. Partners' register"
+    },
+    {
+     "t": "p",
+     "text": "Extract from the partners' register as at {{D:01/11/2026}}. The register is kept by the Legal department and matches the commercial registration. The column \"after offering\" shows the indicative ownership if the 4,000,000 new shares approved in principle by the partners on {{D:18/08/2026}} are issued; it is subject to the final terms of the offering."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Partner",
+       "ID (placeholder)",
+       "Shares",
+       "Nominal value (SAR)",
+       "Before offering",
+       "After offering (indicative)"
+      ],
+      [
+       "Abdulrahman Saleh Al-Qahtani",
+       "1000000101",
+       "4,800,000",
+       "48,000,000",
+       "40.00%",
+       "30.00%"
+      ],
+      [
+       "Khalid Ibrahim Al-Mutairi",
+       "1000000102",
+       "3,000,000",
+       "30,000,000",
+       "25.00%",
+       "18.75%"
+      ],
+      [
+       "Afaq Al-Tanmiya Investment Company",
+       "7099990622",
+       "2,400,000",
+       "24,000,000",
+       "20.00%",
+       "15.00%"
+      ],
+      [
+       "Saleh Abdulrahman Al-Qahtani",
+       "1000000104",
+       "1,200,000",
+       "12,000,000",
+       "10.00%",
+       "7.50%"
+      ],
+      [
+       "Nora Fahad Al-Dosari",
+       "1000000114",
+       "600,000",
+       "6,000,000",
+       "5.00%",
+       "3.75%"
+      ],
+      [
+       "Public (new shares)",
+       "-",
+       "4,000,000",
+       "40,000,000",
+       "-",
+       "25.00%"
+      ],
+      [
+       "Total",
+       "",
+       "16,000,000",
+       "160,000,000",
+       "100.00%",
+       "100.00%"
+      ]
+     ],
+     "widths": [
+      4.6,
+      2.4,
+      2.2,
+      2.8,
+      2.4,
+      2.6
+     ],
+     "numeric_from": 2,
+     "bold_rows": [
+      7
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Capital history"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Date",
+       "Event",
+       "Capital (SAR)"
+      ],
+      [
+       "{{D:12/04/2009}}",
+       "Formation by Abdulrahman Saleh Al-Qahtani and Khalid Ibrahim Al-Mutairi",
+       "40,000,000"
+      ],
+      [
+       "{{D:03/09/2014}}",
+       "Capital increase from retained earnings",
+       "80,000,000"
+      ],
+      [
+       "{{D:21/11/2018}}",
+       "Capital increase in cash; admission of Afaq Al-Tanmiya Investment Company (20%); transfer of shares to Saleh Abdulrahman Al-Qahtani and Nora Fahad Al-Dosari",
+       "120,000,000"
+      ],
+      [
+       "{{D:25/06/2024}}",
+       "Articles amended and restated under the Companies Law (no change in ownership)",
+       "120,000,000"
+      ]
+     ],
+     "widths": [
+      3,
+      10,
+      4
+     ]
+    },
+    {
+     "t": "h2",
+     "text": "Indirect interests and relationships"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Abdulrahman Saleh Al-Qahtani and his son Saleh Abdulrahman Al-Qahtani together hold 50% before the offering.",
+      "Khalid Ibrahim Al-Mutairi and his wife Nora Fahad Al-Dosari together hold 30% before the offering.",
+      "Afaq Al-Tanmiya Investment Company is a closed joint stock company owned by 34 Saudi investors; none of them holds more than 15% of it or is related to the other partners.",
+      "No partner holds shares on behalf of another person, and there are no agreements between partners on voting or acting in concert, other than the partners' agreement of 2018 which will terminate on listing."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "2. Substantial Shareholding Notification and Lock-up Procedure"
+    },
+    {
+     "t": "small",
+     "text": "Approved by the partners on {{D:18/08/2026}}; applies from listing."
+    },
+    {
+     "t": "h2",
+     "text": "2.1 Notification of substantial holdings"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Any person who becomes the owner of, or interested in, 5% or more of any class of voting shares or convertible debt instruments of the Company must notify the Saudi Exchange by the end of the third trading day after the transaction or event that resulted in that ownership or interest.",
+      "The notification to the Authority shall include a list of the persons who have an interest in the shares or convertible debt instruments owned or controlled by that person.",
+      "The person must notify the Exchange of any change to that list, including any event requiring a person to be added to or removed from it, by the end of the third trading day after the event.",
+      "In calculating the shares in which a person is interested, the person is deemed interested in shares owned or controlled by (a) his relatives, (b) any company he controls, and (c) any other persons with whom he has agreed to act in concert to acquire an interest in or exercise voting rights in the shares or convertible debt instruments of the Company.",
+      "Notifications are made in the form prepared for this purpose and contain at least: the names of the persons who own or have the right to dispose of the shares or convertible debt instruments; details of the ownership process; and details of any loans or financial support for the ownership process received from any other person."
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Company Secretary will remind the existing partners and their relatives of these obligations before listing, monitor the shareholder register received from the Securities Depository Center, and keep a record of notifications received."
+    },
+    {
+     "t": "h2",
+     "text": "2.2 Lock-up of substantial shareholders"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "The substantial shareholders shown in the prospectus as owners of the Company's shares may not dispose of any of their shares for six months from the date trading in the shares first starts on the Exchange, or for any longer period stated in the prospectus.",
+      "Where the registered owner shown in the prospectus is different from the beneficial owner, the beneficial owner must undertake that the registered holder will not dispose of the shares during the same six-month period. A person is a beneficial owner if he has the ultimate beneficial ownership or control of the shares, whether through a chain of companies or otherwise.",
+      "Shares granted to these shareholders during the lock-up period through a capitalisation issue may not be disposed of until the lock-up period ends.",
+      "Each of the five current partners (and, for Afaq Al-Tanmiya Investment Company, its board of directors) will sign a lock-up undertaking before the prospectus is filed."
+     ]
+    },
+    {
+     "t": "signatures",
+     "lines": [
+      "Ahmed Tariq Hamdan - Head of Legal and Company Secretary"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "09_group_structure_presentation",
+   "document_type": "filing_documents",
+   "letterhead": true,
+   "blocks": [
+    {
+     "t": "title",
+     "text": "Group Structure Presentation"
+    },
+    {
+     "t": "center",
+     "text": "Rimaal Packaging Industries Company - prepared for the IPO readiness file, {{D:01/11/2026}}"
+    },
+    {
+     "t": "h1",
+     "text": "1. Shareholders"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Shareholder",
+       "Ownership"
+      ],
+      [
+       "Abdulrahman Saleh Al-Qahtani",
+       "40%"
+      ],
+      [
+       "Khalid Ibrahim Al-Mutairi",
+       "25%"
+      ],
+      [
+       "Afaq Al-Tanmiya Investment Company",
+       "20%"
+      ],
+      [
+       "Saleh Abdulrahman Al-Qahtani",
+       "10%"
+      ],
+      [
+       "Nora Fahad Al-Dosari",
+       "5%"
+      ]
+     ],
+     "widths": [
+      12,
+      5
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "2. The Company"
+    },
+    {
+     "t": "p",
+     "text": "Rimaal Packaging Industries Company, limited liability company, Unified National Number 7099990629, capital SAR 120,000,000, head office in the Second Industrial City, Dammam. Main activity since 2009: manufacture of flexible plastic packaging. Two plants in Dammam (film extrusion; printing and lamination), about 640 employees in the Group."
+    },
+    {
+     "t": "h2",
+     "text": "Branches"
+    },
+    {
+     "t": "bullets",
+     "items": [
+      "Riyadh branch - sales office and warehouse.",
+      "Jeddah branch - sales office."
+     ]
+    },
+    {
+     "t": "h1",
+     "text": "3. Subsidiaries"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Subsidiary",
+       "Ownership",
+       "Other partner",
+       "Activity",
+       "Since"
+      ],
+      [
+       "Rimaal Printing and Labels Company (LLC), Jeddah",
+       "100%",
+       "-",
+       "Labels, sleeves and printed cartons",
+       "2016 (founded)"
+      ],
+      [
+       "Sawaed Recycled Polymers Company (LLC), Jubail",
+       "60%",
+       "Sadeem Resin Trading Establishment (40%)",
+       "Recycling of PET and PE waste into resin",
+       "2019 (founded)"
+      ],
+      [
+       "Arfaj Corrugated Cartons Company (LLC), Riyadh",
+       "100%",
+       "-",
+       "Corrugated boxes and sheets",
+       "{{D:01/07/2024}} (acquired)"
+      ]
+     ],
+     "widths": [
+      5,
+      2,
+      3.6,
+      4,
+      2.4
+     ]
+    },
+    {
+     "t": "p",
+     "text": "The Group has no associates or joint ventures and no branches outside the Kingdom."
+    },
+    {
+     "t": "h1",
+     "text": "4. Restructuring statement"
+    },
+    {
+     "t": "p",
+     "text": "In the last three financial years the Group has undergone one material change in its structure: the acquisition of 100% of Arfaj Corrugated Cartons Company from Qimam Al-Wusta Holding Company."
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Item",
+       "Details"
+      ],
+      [
+       "Share purchase agreement",
+       "{{D:14/02/2024}}"
+      ],
+      [
+       "Partners' approval",
+       "{{D:20/03/2024}}"
+      ],
+      [
+       "General Authority for Competition no-objection",
+       "{{D:30/05/2024}}"
+      ],
+      [
+       "Completion (transfer of ownership and control, payment of consideration)",
+       "{{D:01/07/2024}}"
+      ],
+      [
+       "Consideration",
+       "SAR 96,000,000 in cash"
+      ],
+      [
+       "Shareholders' equity of Arfaj at {{D:31/12/2023}} (its audited financial statements)",
+       "SAR 68,400,000"
+      ],
+      [
+       "Equity attributable to the owners of the Company at {{D:31/12/2023}} (latest annual financial statements before the acquisition)",
+       "SAR 174,614,000"
+      ],
+      [
+       "Arfaj equity as a percentage of the Company's equity",
+       "39.2%"
+      ],
+      [
+       "Consideration as a percentage of the Group's total net assets at {{D:31/12/2023}}",
+       "50.8%"
+      ]
+     ],
+     "widths": [
+      10,
+      7
+     ]
+    },
+    {
+     "t": "p",
+     "text": "Because these percentages exceed 30%, the Company treats the acquisition as a material restructuring. The acquisition was completed on {{D:01/07/2024}} and the full financial year ended {{D:31/12/2025}} has since elapsed; Arfaj has been fully consolidated in the audited financial statements for 2024 (from {{D:01/07/2024}}) and 2025. No other acquisition or disposal of assets contributing 30% or more of revenue, net income or net assets took place in 2023, 2024, 2025 or 2026 to date, and no further restructuring is planned before the offering, other than the conversion into a joint stock company."
+    },
+    {
+     "t": "h1",
+     "text": "5. Simplified structure chart"
+    },
+    {
+     "t": "table",
+     "rows": [
+      [
+       "Level",
+       "Entity"
+      ],
+      [
+       "Shareholders",
+       "Al-Qahtani family 50% | Al-Mutairi family 30% | Afaq Al-Tanmiya Investment Company 20%"
+      ],
+      [
+       "Parent",
+       "Rimaal Packaging Industries Company (Dammam) - branches in Riyadh and Jeddah"
+      ],
+      [
+       "Subsidiaries",
+       "Rimaal Printing and Labels 100% | Sawaed Recycled Polymers 60% | Arfaj Corrugated Cartons 100%"
+      ]
+     ],
+     "widths": [
+      4,
+      13
+     ]
+    }
+   ]
+  }
+ ]
+}

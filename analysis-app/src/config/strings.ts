@@ -5,7 +5,6 @@ import { MAX_FILE_SIZE_MB } from './upload'
 export const strings = {
   appName: 'أدرِج',
   appTagline: 'تقييم الجاهزية للطرح العام',
-  devBanner: 'بيانات التحليلات تجريبية — غير مرتبطة بالخادم',
 
   common: {
     loading: 'جارٍ التحميل…',
@@ -196,7 +195,8 @@ export const strings = {
 
   upload: {
     title: 'تحليل جديد',
-    subtitle: 'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير.',
+    subtitle:
+      'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير. الملفات المرفوعة هنا تحل محل مستندات التحليل السابق.',
     checklistLabel: 'مستندات الشركة',
     afterAdvisorsTitle: 'مستندات مرحلة ما بعد تعيين المستشارين (اختيارية)',
     // `name` is the document type's Arabic name, e.g. "القوائم المالية".
@@ -223,7 +223,6 @@ export const strings = {
     tooLarge: (name: string) => `${name}: حجم الملف يتجاوز ${MAX_FILE_SIZE_MB}MB، لذلك لم يُضف.`,
     submit: 'ابدأ التحليل',
     submitError: 'تعذّر بدء التحليل. حاول مرة أخرى.',
-    simulateRejection: 'محاكاة الرفض (للتجربة)',
     companyRequiredTitle: 'يجب إكمال بيانات الشركة قبل بدء التحليل',
     companyRequiredText: 'لا يوجد اسم لشركتك في بيانات الحساب. راجع الملف الشخصي.',
     goToProfile: 'الانتقال إلى الملف الشخصي',
@@ -235,12 +234,11 @@ export const strings = {
     title: 'تحليل الجاهزية',
     idLabel: 'رقم التحليل',
     createdAt: (date: string) => `بدأ في ${date}`,
-    filesCount: (count: number) => (count === 1 ? 'ملف واحد' : count === 2 ? 'ملفان' : `${count} ملفات`),
     inProgressTitle: 'جارٍ تحليل الملفات',
-    inProgressText: 'يمكنك مغادرة هذه الصفحة؛ سيستمر التحليل ويظهر في السجل.',
+    inProgressText: 'قد يستغرق التحليل عدة دقائق. يمكنك مغادرة هذه الصفحة؛ سيستمر التحليل ويظهر في السجل.',
     steps: {
-      companyType: 'التحقق من نوع الشركة',
-      fileAnalysis: 'تحليل الملفات',
+      upload: 'رفع المستندات',
+      fileAnalysis: 'تحليل المستندات',
     },
     stepState: {
       pending: 'بانتظار البدء',
@@ -248,9 +246,6 @@ export const strings = {
       done: 'مكتمل',
       failed: 'فشل',
     },
-    rejectedTitle: 'لا يمكن إكمال التحليل',
-    rejectedText:
-      'يُشترط أن تكون الشركة مساهمة مقفلة لإكمال الإجراءات. يرجى التحقق من الملفات المرفوعة والمحاولة مرة أخرى.',
     uploadOther: 'رفع ملفات أخرى',
     failedTitle: 'تعذّر إكمال التحليل',
     failedText: 'حدث خطأ تقني أثناء التحليل. يمكنك رفع الملفات مرة أخرى.',
@@ -264,9 +259,18 @@ export const strings = {
       low: 'منخفض',
     },
     criticalCap: 'المستوى محدود بـ «منخفض» لعدم استيفاء متطلب أساسي.',
+    // Why a critical requirement caps the level; `id` is its checklist id, e.g. CHK-048.
+    criticalNotMet: (id: string) => `${id}: غير مستوفى.`,
+    criticalNoEvidence: (id: string) => `${id}: لم يُعثر على دليل. تأكد من رفع المستند الصحيح.`,
     groupsTitle: 'الدرجة حسب المجموعة',
     groupWeight: 'الوزن',
-    summaryTitle: 'الملخص',
+    groupNotScored: 'لا ينطبق',
+    groups: {
+      ELIGIBILITY: 'الأهلية',
+      DOCS_GOVERNANCE: 'المستندات النظامية والحوكمة',
+      POST_LISTING: 'الجاهزية لما بعد الإدراج',
+      SUBMISSION: 'الجاهزية للتعاقد مع المستشارين',
+    },
     findingsTitle: 'الفجوات والتوصيات',
     gapsCount: (count: number) => (count === 0 ? 'لا توجد فجوات' : count === 1 ? 'فجوة واحدة' : `${count} فجوات`),
     recommendationsCount: (count: number) =>
@@ -293,8 +297,6 @@ export const strings = {
     emptyText: 'ستظهر النتائج هنا بعد اكتمال أول تحليل.',
     inProgressTitle: 'هذا التحليل ما زال قيد التنفيذ',
     inProgressText: 'ستظهر النتائج هنا عند اكتماله. يمكنك متابعة تقدّمه من صفحة التحليل.',
-    rejectedTitle: 'هذا التحليل مرفوض',
-    rejectedText: 'لم يكتمل التحليل لعدم استيفاء شرط نوع الشركة، لذلك لا توجد نتائج.',
     failedTitle: 'هذا التحليل لم يكتمل',
     failedText: 'حدث خطأ تقني أثناء التحليل، لذلك لا توجد نتائج.',
     openAnalysis: 'فتح صفحة التحليل',
@@ -387,6 +389,10 @@ export const strings = {
         'الاستحواذ على شركة تبلغ حقوق ملكيتها 30% أو أكثر من حقوق ملكية الشركة',
       ],
     },
+    governmentApprovals: {
+      label: 'هل يحتاج نشاط الشركة إلى تراخيص أو موافقات حكومية؟',
+      description: 'مثل موافقة البنك المركزي أو هيئة الاتصالات أو غيرها من الجهات المختصة بنشاط الشركة.',
+    },
     restructuringDate: {
       label: 'تاريخ اكتمال إعادة الهيكلة',
       description: 'التاريخ الذي اكتملت فيه إعادة الهيكلة الجوهرية.',
@@ -405,7 +411,6 @@ export const strings = {
   status: {
     in_progress: 'قيد التحليل',
     completed: 'مكتمل',
-    rejected: 'مرفوض',
     failed: 'فشل',
   },
 
@@ -431,6 +436,7 @@ export const strings = {
     network: 'تعذر الاتصال بالخادم',
     not_found: 'العنصر المطلوب غير موجود.',
     company_incomplete: 'يجب إكمال بيانات الشركة قبل بدء التحليل.',
+    assessment_in_progress: 'يوجد تحليل قيد التنفيذ. انتظر حتى يكتمل ثم ابدأ تحليلًا جديدًا.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 } as const
