@@ -1,5 +1,6 @@
 import { AlertTriangle, Clock, SearchX, type LucideIcon } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
@@ -16,32 +17,77 @@ import { GapsList } from './GapsList'
 import { RecommendationsList } from './RecommendationsList'
 import { ResultView } from './ResultView'
 
-const notReady: Record<Exclude<AnalysisStatus, 'completed'>, { icon: LucideIcon; title: string; text: string }> = {
-  in_progress: { icon: Clock, title: strings.results.inProgressTitle, text: strings.results.inProgressText },
-  failed: { icon: AlertTriangle, title: strings.results.failedTitle, text: strings.results.failedText },
+const notReady: Record<
+  Exclude<AnalysisStatus, 'completed'>,
+  { icon: LucideIcon; title: string; text: string }
+> = {
+  in_progress: {
+    icon: Clock,
+    title: strings.results.inProgressTitle,
+    text: strings.results.inProgressText,
+  },
+  failed: {
+    icon: AlertTriangle,
+    title: strings.results.failedTitle,
+    text: strings.results.failedText,
+  },
 }
 
-function ViewContent({ view, analysis }: { view: View; analysis: Analysis }) {
-  if (view === 'result') return analysis.result ? <ResultView result={analysis.result} /> : null
-  if (view === 'gaps') return <GapsList gaps={analysis.gaps ?? []} />
-  return <RecommendationsList recommendations={analysis.recommendations ?? []} />
+function ViewContent({
+  view,
+  analysis,
+}: {
+  view: View
+  analysis: Analysis
+}) {
+  if (view === 'result') {
+    return analysis.result
+      ? <ResultView result={analysis.result} />
+      : null
+  }
+
+  if (view === 'gaps') {
+    return <GapsList gaps={analysis.gaps ?? []} />
+  }
+
+  return (
+    <RecommendationsList
+      recommendations={analysis.recommendations ?? []}
+    />
+  )
 }
 
-/** /result, /gaps and /recommendations: one part of a completed analysis, picked with a selector or ?id=. */
+/**
+ * Displays completed analysis results,
+ * identified gaps, and recommendations.
+ */
 export function ResultsPage({ view }: { view: View }) {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const requestedId = searchParams.get('id')
 
   const list = useAsync(listAnalyses)
-  const completed = list.data?.filter((a) => a.status === 'completed') ?? []
-  const selectedId = requestedId ?? completed[0]?.id ?? null
+
+  const completed =
+    list.data?.filter((a) => a.status === 'completed') ?? []
+
+  const selectedId =
+    requestedId ?? completed[0]?.id ?? null
+
   const selected = useAsync(
-    () => (selectedId ? getAnalysis(selectedId) : Promise.resolve(null)),
+    () =>
+      selectedId
+        ? getAnalysis(selectedId)
+        : Promise.resolve(null),
     selectedId ?? '',
   )
 
-  const header = <PageHeader title={strings.nav[view]} subtitle={strings.results.subtitle[view]} />
+  const header = (
+    <PageHeader
+      title={strings.nav[view]}
+      subtitle={strings.results.subtitle[view]}
+    />
+  )
 
   if (list.status === 'loading') {
     return (
@@ -57,7 +103,10 @@ export function ResultsPage({ view }: { view: View }) {
       <>
         {header}
         <Card>
-          <ErrorState text={strings.results.loadError} onRetry={list.reload} />
+          <ErrorState
+            text={strings.results.loadError}
+            onRetry={list.reload}
+          />
         </Card>
       </>
     )
@@ -72,7 +121,10 @@ export function ResultsPage({ view }: { view: View }) {
             icon={SearchX}
             title={strings.results.emptyTitle}
             text={strings.results.emptyText}
-            action={{ label: strings.home.startAnalysis, onClick: () => navigate(ROUTES.newAnalysis) }}
+            action={{
+              label: strings.home.startAnalysis,
+              onClick: () => navigate(ROUTES.newAnalysis),
+            }}
           />
         </Card>
       </>
@@ -80,11 +132,16 @@ export function ResultsPage({ view }: { view: View }) {
   }
 
   const analysis = selected.data
-  const openAnalysis = { label: strings.results.openAnalysis, onClick: () => navigate(ROUTES.analysis(selectedId)) }
+
+  const openAnalysis = {
+    label: strings.results.openAnalysis,
+    onClick: () => navigate(ROUTES.analysis(selectedId)),
+  }
 
   return (
     <>
       {header}
+
       <AnalysisSelector
         analyses={completed}
         value={selectedId}
@@ -92,14 +149,23 @@ export function ResultsPage({ view }: { view: View }) {
         onChange={(id) => setSearchParams({ id })}
       />
 
-      {selected.status === 'loading' && <LoadingState />}
+      {selected.status === 'loading' && (
+        <LoadingState />
+      )}
 
       {selected.status === 'error' && (
         <Card>
           {isNotFound(selected.error) ? (
-            <EmptyState icon={SearchX} title={strings.analysis.notFoundTitle} text={strings.analysis.notFoundText} />
+            <EmptyState
+              icon={SearchX}
+              title={strings.analysis.notFoundTitle}
+              text={strings.analysis.notFoundText}
+            />
           ) : (
-            <ErrorState text={errorMessage(selected.error)} onRetry={selected.reload} />
+            <ErrorState
+              text={errorMessage(selected.error)}
+              onRetry={selected.reload}
+            />
           )}
         </Card>
       )}
@@ -108,13 +174,38 @@ export function ResultsPage({ view }: { view: View }) {
         <Card>
           <EmptyState
             {...notReady[analysis.status]}
-            tone={analysis.status === 'in_progress' ? 'default' : 'danger'}
+            tone={
+              analysis.status === 'in_progress'
+                ? 'default'
+                : 'danger'
+            }
             action={openAnalysis}
           />
         </Card>
       )}
 
-      {analysis?.status === 'completed' && <ViewContent view={view} analysis={analysis} />}
+      {analysis?.status === 'completed' && (
+        <div className="flex flex-col gap-4">
+
+          {/* IPO Readiness Report */}
+          {analysis.result && (
+            <div>
+              <Button
+                to={ROUTES.report(analysis.id)}
+                variant="secondary"
+              >
+                عرض التقرير / حفظ PDF
+              </Button>
+            </div>
+          )}
+
+          <ViewContent
+            view={view}
+            analysis={analysis}
+          />
+
+        </div>
+      )}
     </>
   )
 }

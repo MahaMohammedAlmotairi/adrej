@@ -31,6 +31,8 @@ export interface AnalysisResult {
   cappedByCriticalItem: boolean
   criticalItems: CriticalItem[]
   groups: ScoreGroup[]
+  /** A short written summary for the report; the backend does not send one yet. */
+  summary?: string
 }
 
 export interface Gap {
@@ -59,6 +61,8 @@ export interface Analysis {
   level: ReadinessLevel | null
   /** Only from getAnalysis, once completed. */
   result?: AnalysisResult
+  /** The documents the analysis was run on, for the report; the backend does not send them yet. */
+  files?: { slotId: string; name: string }[]
   gaps?: Gap[]
   recommendations?: Recommendation[]
 }

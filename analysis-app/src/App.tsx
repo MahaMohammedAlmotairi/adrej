@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './auth/AuthProvider'
 import { RequireAuth } from './auth/RequireAuth'
@@ -13,6 +14,7 @@ import { NewAnalysisPage } from './pages/new-analysis/NewAnalysisPage'
 import { ProfilePage } from './pages/profile/ProfilePage'
 import { RegisterPage } from './pages/register/RegisterPage'
 import { ResetPasswordPage } from './pages/reset-password/ResetPasswordPage'
+import { ReportPage } from './pages/results/ReportPage'
 import { ResultsPage } from './pages/results/ResultsPage'
 import { SettingsPage } from './pages/settings/SettingsPage'
 import { VerifyPage } from './pages/verify/VerifyPage'
@@ -38,6 +40,7 @@ export default function App() {
             <Route path={ROUTES.home} element={<HomePage />} />
             <Route path={ROUTES.newAnalysis} element={<NewAnalysisPage />} />
             <Route path={ROUTES.analysisPattern} element={<AnalysisPage />} />
+            <Route path={ROUTES.reportPattern} element={<ReportPage />} />
             <Route path={ROUTES.result} element={<ResultsPage key="result" view="result" />} />
             <Route path={ROUTES.gaps} element={<ResultsPage key="gaps" view="gaps" />} />
             <Route path={ROUTES.recommendations} element={<ResultsPage key="recommendations" view="recommendations" />} />
