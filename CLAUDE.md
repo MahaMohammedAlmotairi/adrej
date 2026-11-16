@@ -29,6 +29,17 @@ This directory **is the Adrej codebase**. The report and project reference docum
 ## Git conventions
 
 - Do NOT add `Co-Authored-By` trailers or any AI/Claude attribution to commit messages or PR descriptions. This is also enforced in `.claude/settings.json` (`attribution.commit` / `attribution.pr` set to empty).
+- Every commit Claude makes for Maha is authored and committed as her: `Maha Almotairi <m.almohammed256@gmail.com>`,
+  never as "Claude" or any other name. Set it in the repo (`git config user.name` / `user.email`), not per command.
+- Commits are NOT signed (`git config commit.gpgsign false`): a signature from a tool's own key is not linked to
+  her GitHub account and shows "Unverified". Her own unsigned commits show no badge; Claude's must look the same.
+- Past commits are not rewritten to fix authorship or signatures (no rebase, amend of pushed commits or force push).
+
+## Documentation rule
+
+- Every change to behaviour, an interface or a decision updates, in the same commit, the README that describes it
+  (`backend/app/ai/README.md` for the AI module, `README.md` for setup and structure) and the matching CLAUDE.md
+  section. A README that still describes the old behaviour is a bug.
 
 ## Scope (narrowed)
 
