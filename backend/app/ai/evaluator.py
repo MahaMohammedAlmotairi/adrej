@@ -285,8 +285,10 @@ def _call_claude(client, model, effort, instructions, message, schema):
 def _call(client, model, effort, instructions, message, name, schema):
     if is_claude(model):
         return _call_claude(client, model, effort, instructions, message, schema)
+    # store=False: OpenAI keeps no copy of the request or answer as application state (company documents are
+    # confidential; nothing in Adrej reads a stored response back). Abuse-monitoring logs (up to 30 days) still apply.
     response = client.responses.create(
-        model=model, instructions=instructions, input=message, reasoning={"effort": effort},
+        model=model, instructions=instructions, input=message, reasoning={"effort": effort}, store=False,
         text={"format": {"type": "json_schema", "name": name, "schema": schema, "strict": True}},
     )
     usage = response.usage

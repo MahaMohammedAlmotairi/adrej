@@ -228,3 +228,13 @@ def test_claude_model_gets_the_same_prompt_schema_and_effort():
     assert call["system"][0]["text"] == SYSTEM_PROMPT
     assert call["output_config"] == {"effort": "medium", "format": {"type": "json_schema", "schema": OUTPUT_SCHEMA}}
     assert r.status == "Met" and r.input_tokens == 150 and r.cached_tokens == 50
+
+
+def test_openai_calls_are_not_stored():
+    """Company documents are confidential: every OpenAI call is sent with store=False."""
+    client = FakeClient({"document_title": "Policy", "topic_document": True, "elements": [el(e.id, "not_shown") for e in split_elements("X-1", "Article 1: The company shall keep a register.") if e.role == "element"]},
+                        {"elements": []})
+    evaluate_requirement(client, checklist_id="X-1", title="t",
+                         elements=split_elements("X-1", "Article 1: The company shall keep a register."),
+                         document_type="governance_documents", pages=[(1, "Unrelated text.")])
+    assert client.calls and all(call.get("store") is False for call in client.calls)

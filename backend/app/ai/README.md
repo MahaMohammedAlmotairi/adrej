@@ -70,6 +70,10 @@ keep a gap that is only a detail fixed by the regulation, a power of the Authori
 
 Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
 
+**Data handling.** Every OpenAI call is sent with `store=False`, so OpenAI keeps no copy of the request or the answer
+as application state (nothing in Adrej reads a stored response back). API data is not used for training by
+default; OpenAI's abuse-monitoring logs (up to 30 days) still apply. Tested in `tests/test_evaluator.py`.
+
 ## Output: `ItemResult`
 
 | Field | Type | Meaning |

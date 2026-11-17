@@ -41,6 +41,17 @@ This directory **is the Adrej codebase**. The report and project reference docum
   (`backend/app/ai/README.md` for the AI module, `README.md` for setup and structure) and the matching CLAUDE.md
   section. A README that still describes the old behaviour is a bug.
 
+## Security measures (record for the report's Security section)
+
+- 2026-11-17: every OpenAI call is sent with `store=False` (app/ai/evaluator.py, tested): OpenAI keeps no copy of
+  company documents or answers as application state. API data is not used for training by default; abuse-monitoring
+  logs are kept up to 30 days (OpenAI "Your data" page). Zero data retention needs OpenAI's approval: not requested.
+- API keys live only in `backend/.env`, which is never committed; keys are never shared in chat or screenshots.
+- The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
+  committed to GitHub, deleted from the system after the evaluation; processed only by the system model
+  (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
+- Backend routes under /companies/{company_id}/ require the signed-in user's own company (2026-11-09).
+
 ## Scope (narrowed)
 
 - Target: Limited Liability Companies (LLC) preparing for IPO
