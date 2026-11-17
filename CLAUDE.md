@@ -43,6 +43,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ## Security measures (record for the report's Security section)
 
+- 2026-11-17: the Arabic translation calls (app/ai/arabic.py, scripts) are also sent with `store=False`.
 - 2026-11-17: every OpenAI call is sent with `store=False` (app/ai/evaluator.py, tested): OpenAI keeps no copy of
   company documents or answers as application state. API data is not used for training by default; abuse-monitoring
   logs are kept up to 30 days (OpenAI "Your data" page). Zero data retention needs OpenAI's approval: not requested.
@@ -281,6 +282,20 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   approval: CHK-020 becomes Partially Met, the cautious direction (at most 0.5 of 13+ DOCS_GOVERNANCE items, under
   1 point of the overall score); it cannot cause a missed gap. Reportable number: the real company hold-out, run
   ONCE with v11.2, one run per item: pass = 0 missed gaps and accuracy >= 85%.
+- ARABIC OUTPUT (ar1): criteria written 2026-11-17 BEFORE any translation run (Maha: Arabic output now, not Future
+  Work; the English 2026 text stays the source of truth; the model must use the official CMA wording, not its own).
+  Design: the evaluation is unchanged (v11.2, English); app/ai/arabic.py adds Arabic AFTER it and never changes a
+  verdict, status or English text. Official terms: data/arabic_glossary.json, 81 terms, each found in the CMA's
+  official Arabic texts (Glossary of Defined Terms 2026, ROSCO 2024, Corporate Governance Regulations, Listing Rules
+  2026, read by OCR because their PDF text layer reverses joined letters). Wording reference: the official Arabic
+  article of each item (data/arabic_reference.json). Fixed texts (34 titles, 117 regulation paragraphs) are
+  translated once by scripts/build_arabic_texts.py into data/arabic_texts.json; the model's notes are translated
+  per company (translate_notes, store=False). check_translation() rejects any text that drops or changes a number
+  or does not use the official term; a rejected text is shown in English.
+  Pass criteria: (1) tests show the Arabic step never changes the evaluation and survives API errors; (2) fixed
+  texts: >= 95% pass the checks (the rest stay English and are listed); (3) notes of every gap element in the v11.2
+  six-set runs (scripts/check_arabic_notes.py): >= 90% pass; (4) Maha reads 20 random fixed texts and 20 notes
+  against the official wording; a wrong term is fixed in the glossary (never a prompt change for one case).
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
