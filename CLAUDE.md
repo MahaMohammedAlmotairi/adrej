@@ -296,6 +296,13 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   texts: >= 95% pass the checks (the rest stay English and are listed); (3) notes of every gap element in the v11.2
   six-set runs (scripts/check_arabic_notes.py): >= 90% pass; (4) Maha reads 20 random fixed texts and 20 notes
   against the official wording; a wrong term is fixed in the glossary (never a prompt change for one case).
+- ARABIC OUTPUT RESULT (2026-11-18, gpt-6.1-sol, run by Maha): (1) PASS, tests. (2) fixed texts 151/151 = 100% pass the
+  checks (34 titles, 117 paragraphs; data/arabic_texts.json). (3) notes 258/260 = 99.2% (a first run lost the
+  connection on every call and was rerun; the script now retries). The 2 rejected stay English as designed:
+  "external auditors" not given its official term (مراجع الحسابات), and one long CHK-020 note. Seen while checking,
+  to fix after the review: the POL-02 title carries the internal text "parent_check = POL-02" (in the English too);
+  paragraph references inside regulation text keep Latin letters ("الفقرة (a)") instead of the official (أ); the
+  CG-02 title reads "العضو المستقل" where the plural fits. (4) pending: Maha's review of 20 fixed texts + 20 notes.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
