@@ -90,6 +90,14 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - On upload, the user selects the document type from a dropdown using the evidence_document values (excluding "none").
 - Automatic document classification by AI is listed as Future Work.
 
+### Readiness report (backend side)
+
+- The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
+  model, so it always matches the scores. It names the critical item that caps the level and why.
+- Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
+  analysis replaces the company's documents.
+- `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored.
+
 ## Evaluation workflow for the AI module (always follow)
 
 Based on DeepLearning.AI, "Building Systems with the ChatGPT API", Evaluation part I (Andrew Ng).
