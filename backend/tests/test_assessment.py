@@ -39,6 +39,9 @@ def make_requirements() -> list[Requirement]:
         Requirement(checklist_id="MODEL-FS", evaluated_by="MODEL", evidence_document="financial_statements"),
         Requirement(checklist_id="MODEL-ESP", evaluated_by="MODEL", applies_if="has_employee_share_plan"),
         Requirement(checklist_id="INFO-1", evaluated_by="INFO"),
+        Requirement(checklist_id="ADV-1", evaluated_by="INFO", required_at="WITH_ADVISORS",
+                    condition_text="Appoint a financial advisor", source_article_2026="Article 27",
+                    evidence_document="advisor_documents"),
     ]
 
 
@@ -217,6 +220,49 @@ def test_assessments_are_listed_newest_first(client, auth, db_factory):
 
 def test_listing_requires_a_session(client):
     assert client.get("/assessments").status_code == 401
+
+
+def test_report_has_a_summary_written_from_the_results(client, auth):
+    body = assess(client, auth)
+
+    assert body["summary"] == (
+        "درجة الجاهزية 20.8% بمستوى منخفض. "
+        "الشروط المقيّمة: 3. المستوفاة: 1، والمستوفاة جزئيًا: 0، وغير المستوفاة أو بلا دليل: 2. "
+        "أعلى المحاور: المستندات النظامية والحوكمة (50%)، وأدناها: الأهلية (0%). "
+        "الفجوات عالية الأهمية: 1، وتُعالج أولًا. "
+        "شروط لم تُقيَّم بعد ولم تدخل في الدرجة: 1."
+    )
+
+
+def test_summary_is_empty_while_in_progress(client, auth):
+    assert client.post("/assessments", headers=auth).json()["summary"] is None
+
+
+def test_report_keeps_the_documents_the_assessment_was_run_on(client, auth, db_factory):
+    first = assess(client, auth)
+    with db_factory() as db:
+        db.add(Document(company_id=1, document_type="articles_of_association",
+                        original_name="aoa.pdf", file_path="aoa.pdf"))
+        db.commit()
+
+    again = client.get(f"/assessments/{first['id']}", headers=auth).json()
+
+    assert again["documents"] == [
+        {"document_type": "commercial_registration", "original_name": "cr.pdf", "page_count": 0},
+    ]
+    assert len(assess(client, auth)["documents"]) == 2
+
+
+def test_report_lists_the_steps_after_hiring_advisors(client, auth):
+    body = assess(client, auth)
+
+    assert body["next_steps"] == [{
+        "checklist_id": "ADV-1",
+        "title": "Appoint a financial advisor",
+        "reference": "ROSCO Article 27",
+        "evidence_document": "advisor_documents",
+    }]
+    assert "ADV-1" not in statuses(body)
 
 
 def test_unknown_assessment_is_not_found(client, auth):

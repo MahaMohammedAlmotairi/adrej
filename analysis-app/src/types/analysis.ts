@@ -31,7 +31,7 @@ export interface AnalysisResult {
   cappedByCriticalItem: boolean
   criticalItems: CriticalItem[]
   groups: ScoreGroup[]
-  /** A short written summary for the report; the backend does not send one yet. */
+  /** A short written summary for the report, written by the backend from the results. */
   summary?: string
 }
 
@@ -50,6 +50,12 @@ export interface Recommendation {
   priority: Severity
 }
 
+export interface NextStep {
+  id: string
+  title: string
+  reference: string
+}
+
 export interface Analysis {
   /** Opaque identifier from the backend. Display it as-is; never parse it. */
   id: string
@@ -61,8 +67,10 @@ export interface Analysis {
   level: ReadinessLevel | null
   /** Only from getAnalysis, once completed. */
   result?: AnalysisResult
-  /** The documents the analysis was run on, for the report; the backend does not send them yet. */
+  /** The documents the analysis was run on, for the report (absent for analyses saved before this was kept). */
   files?: { slotId: string; name: string }[]
+  /** Requirements for the stage after the company hires its advisors: listed in the report, never scored. */
+  nextSteps?: NextStep[]
   gaps?: Gap[]
   recommendations?: Recommendation[]
 }

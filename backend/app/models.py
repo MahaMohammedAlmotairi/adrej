@@ -5,7 +5,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy import BigInteger, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, Numeric, String, Text
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
 from sqlalchemy.types import TypeDecorator
 
 from app.database import Base
@@ -199,6 +199,25 @@ class Assessment(Base):
 
     company: Mapped[Company] = relationship(back_populates="assessments")
     results: Mapped[list["AssessmentResult"]] = relationship(back_populates="assessment")
+    documents: Mapped[list["AssessmentDocument"]] = relationship(
+        back_populates="assessment",
+        cascade="all, delete-orphan",
+        order_by="AssessmentDocument.id",
+    )
+
+    @property
+    def summary(self) -> str | None:
+        """The report's written summary, built by code from the saved results (completed assessments only)."""
+        from app.services.report import summary_for
+
+        return summary_for(self)
+
+    @property
+    def next_steps(self) -> list:
+        """Requirements for the stage after hiring advisors: shown in the report as next steps, never scored."""
+        from app.services.report import next_steps
+
+        return next_steps(object_session(self))
 
     @property
     def capped_by_critical_item(self) -> bool:
@@ -220,6 +239,23 @@ class Assessment(Base):
         from app.services.scoring import score_results
 
         return score_results(self.results).groups
+
+
+class AssessmentDocument(Base):
+    """A document the company had uploaded when an assessment started, kept for that assessment's report.
+
+    Starting a new analysis replaces the company's documents, so the report cannot read them later.
+    """
+
+    __tablename__ = "assessment_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), index=True)
+    document_type: Mapped[str] = mapped_column(String(255))
+    original_name: Mapped[str] = mapped_column(String(255))
+    page_count: Mapped[int] = mapped_column(Integer)
+
+    assessment: Mapped[Assessment] = relationship(back_populates="documents")
 
 
 class AssessmentResult(Base):
