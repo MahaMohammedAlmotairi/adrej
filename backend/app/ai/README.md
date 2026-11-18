@@ -119,6 +119,29 @@ Offline tests (no API key): `python -m pytest -q tests`.
 
 Arabic PDF text extraction moves digits, brackets, punctuation and Latin words around on a line, so a quote copied in reading order is often not found character for character. When an Arabic quote fails the normal check, `_arabic_match` compares letters only: the quote is cut into runs of Arabic letters (or Latin letters); each run of 4 letters or more must appear in the page's letter skeleton, the longest run must have 15 letters or more, the runs must hold 80% of the quote's letters, and every number and negation word must appear within 20 characters of the text next to it. English quotes never use this fallback. Tested on 146 Arabic quotes: all accepted on their page; 0 accepted with one word replaced or a negation added; 6 of 228 accepted with a number changed (when the changed number appears next to the same text, as in dates).
 
+## Arabic output (`app/ai/arabic.py`, ar1)
+
+The evaluation stays in English (the measured system). After it, call:
+
+```python
+from app.ai.arabic import arabic_result
+ar = arabic_result(client, row.checklist_id, result)   # never changes `result`, never raises
+# ar = {"title_ar", "status_ar", "gap_ar", "recommendation_ar", "notes_ar": {element_id: note}, "arabic_version"}
+```
+
+Store these next to the English fields and show them in the Arabic interface. Any text whose translation failed
+its checks stays in English inside the Arabic fields (a gap line keeps its English note or regulation text).
+
+- **Official wording.** `data/arabic_glossary.json` lists 81 English terms with the CMA's official Arabic term,
+  each found in the CMA's official Arabic texts. Every translation must use them; `check_translation()` rejects a
+  text that drops or changes a number or uses another word for a listed term.
+- **Fixed texts** (item titles and regulation paragraphs) are translated once, with the official Arabic article
+  as a wording reference (`data/arabic_reference.json`): `python -m scripts.build_arabic_texts` writes
+  `data/arabic_texts.json`. Rerun it only when the checklist text changes.
+- **Notes** (one sentence per gap element) are translated per company in one call per item, `store=False`.
+  Measure on recorded runs with `python -m scripts.check_arabic_notes` (writes a CSV for review).
+- Quotes from the company's documents are never translated.
+
 ## Other models (comparison only, not used by the system)
 
 The system model stays `gpt-6.1-sol` (model comparison, 2026-11-14, in CLAUDE.md: `claude-fable-5-2` missed 18
