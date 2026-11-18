@@ -13,8 +13,9 @@ backend/uploads/ are never touched), then plays one company's journey through th
 AI modes:
   --ai off   (default, free) The OpenAI call is switched off, as in the unit tests, so MODEL items stay
              "Pending AI Review". Measures everything the backend does except the LLM.
-  --ai live  Calls the real OpenAI API (OPENAI_API_KEY in backend/.env). Each MODEL item is evaluated 3 times
-             (majority), so one company costs about USD 1-1.5. Also records the time and cost of every item.
+  --ai live  Calls the real OpenAI API (OPENAI_API_KEY in backend/.env). Each MODEL item is evaluated with one
+             call plus the re-check and the Arabic notes (v11.2). Records the time of every item and the tokens
+             and cost of every OpenAI request.
 
 The pass thresholds are fixed in THRESHOLDS below, BEFORE any run (the project's rule for every test).
 
@@ -56,6 +57,7 @@ from app import auth_models  # noqa: E402,F401  (registers the auth tables)
 from app import models  # noqa: E402,F401
 from app.database import BACKEND_DIR, Base, get_db, get_session_factory  # noqa: E402
 from app.main import app  # noqa: E402
+from app.ai.evaluator import estimate_cost  # noqa: E402
 from app.models import Requirement  # noqa: E402
 from app.services import ai_evaluation, storage  # noqa: E402
 from app.services.email_sender import ConsoleEmailBackend, get_email_backend  # noqa: E402
@@ -233,6 +235,32 @@ def page_count(data: bytes) -> int:
         return doc.page_count
 
 
+class CountingClient:
+    """Wraps the OpenAI client and records the tokens and cost of every responses.create call, so the cost
+    covers the evaluation, the re-check and the Arabic note translation, not only the first call."""
+
+    def __init__(self, client, log: list[dict]) -> None:
+        self._client = client
+        self._log = log
+        self.responses = self
+
+    def create(self, **kwargs):
+        response = self._client.responses.create(**kwargs)
+        usage = response.usage
+        cached = getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0
+        self._log.append({
+            "model": kwargs.get("model"),
+            "input_tokens": usage.input_tokens,
+            "cached_tokens": cached,
+            "output_tokens": usage.output_tokens,
+            "cost_usd": estimate_cost(kwargs.get("model"), usage.input_tokens, cached, usage.output_tokens),
+        })
+        return response
+
+    def __getattr__(self, name):
+        return getattr(self._client, name)
+
+
 # ---------------------------------------------------------------- the journey
 
 
@@ -318,22 +346,25 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
             other.close()
 
             # 5. The assessment.
-            calls: list[dict] = []
+            calls: list[dict] = []     # one row per MODEL item: time from start to finished result
+            api_calls: list[dict] = []  # every OpenAI request: evaluation, re-check, Arabic notes
             if args.ai == "off":
                 ai_evaluation.openai_client = lambda: None  # as in the unit tests: MODEL items stay pending
             else:
-                if ai_evaluation.openai_client() is None:
+                real_client = ai_evaluation.openai_client()
+                if real_client is None:
                     sys.exit("--ai live needs OPENAI_API_KEY in backend/.env")
-                real = ai_evaluation.evaluate_requirement_majority
+                ai_evaluation.openai_client = lambda: CountingClient(real_client, api_calls)
+                real_evaluate_one = ai_evaluation.evaluate_one
 
-                def recording(client_, *a, **kw):  # time and cost of every MODEL item (3 runs each)
+                def recording(client_, requirement, pages):  # the whole item, Arabic output included
                     start = time.perf_counter()
-                    result = real(client_, *a, **kw)
-                    calls.append({"item": kw.get("checklist_id"), "seconds": time.perf_counter() - start,
-                                  "cost_usd": result.cost_usd})
+                    result = real_evaluate_one(client_, requirement, pages)
+                    calls.append({"item": requirement.checklist_id, "seconds": time.perf_counter() - start,
+                                  "status": result.status})
                     return result
 
-                ai_evaluation.evaluate_requirement_majority = recording
+                ai_evaluation.evaluate_one = recording
 
             created = timed(rec, "POST /assessments (answer)", "start_assessment",
                             lambda: client.post("/assessments"), 202)
@@ -362,8 +393,9 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
                     timed(rec, f"GET {path}", "read", lambda: client.get(path), 200)
 
             if calls:
-                info["ai_items"] = calls
-                info["ai_cost_usd"] = sum(c["cost_usd"] for c in calls)
+                info["ai_items"] = sorted(calls, key=lambda c: -c["seconds"])
+                info["api_calls"] = api_calls
+                info["ai_cost_usd"] = sum(c["cost_usd"] for c in api_calls)
         finally:
             client.close()
             server.should_exit = True
@@ -405,10 +437,18 @@ def write_results(rec: Recorder, info: dict, args: argparse.Namespace) -> tuple[
     if "ai_cost_usd" in info:
         items = info["ai_items"]
         secs = [c["seconds"] for c in items]
+        api = info["api_calls"]
         lines += [
-            f"AI items: {len(items)}, per item mean {statistics.fmean(secs):.1f} s, max {max(secs):.1f} s; "
+            f"AI items: {len(items)}, per item mean {statistics.fmean(secs):.1f} s, median "
+            f"{statistics.median(secs):.1f} s, max {max(secs):.1f} s; OpenAI requests {len(api)} "
+            f"(input {sum(c['input_tokens'] for c in api):,} tokens of which cached "
+            f"{sum(c['cached_tokens'] for c in api):,}, output {sum(c['output_tokens'] for c in api):,}); "
             f"total cost USD {info['ai_cost_usd']:.3f} (limit {LIVE_COST_LIMIT_USD:.2f}): "
             f"{'Pass' if info['ai_cost_usd'] <= LIVE_COST_LIMIT_USD else 'Fail'}.",
+            "",
+            "| Item | Seconds | Status |",
+            "|---|---|---|",
+            *(f"| {c['item']} | {c['seconds']:.1f} | {c['status']} |" for c in items),
         ]
     summary = RESULTS_DIR / f"perf_{args.company}_ai-{args.ai}_{stamp}.md"
     summary.write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -427,7 +467,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     if args.ai == "live":
-        print("Live mode: real OpenAI calls, about USD 1-1.5 for one company.")
+        print("Live mode: real OpenAI calls for one company; the cost is measured and printed at the end.")
     rec, info = run(args)
     raw, summary = write_results(rec, info, args)
     print(summary.read_text(encoding="utf-8"))
