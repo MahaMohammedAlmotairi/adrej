@@ -122,6 +122,12 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
   analysis replaces the company's documents.
 - `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored.
+- Arabic output in the backend (2026-11-18): each result also has `title_ar` and `status_ar` (read from
+  `app/ai/arabic.py`, not stored), `gap_ar`, `recommendation_ar` and `arabic_version` (stored), and each element
+  `note_ar` (stored), next to the English, which is never changed. MODEL items get them from `arabic_result()`
+  after the evaluation (one more call per item with gaps); DOC and CODE items from Arabic texts in the rule engine
+  (LR-01/02 default texts checked with `check_translation`). Assessments saved before have null Arabic gaps: show
+  the English. The summary uses the same status names (`STATUS_AR`), e.g. «لا توجد أدلة كافية».
 
 ## Evaluation workflow for the AI module (always follow)
 
