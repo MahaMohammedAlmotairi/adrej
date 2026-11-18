@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-ARABIC_VERSION = "ar1"
+ARABIC_VERSION = "ar1.1"
 
 # Our own labels (not regulation text), approved by the team.
 STATUS_AR = {
@@ -85,7 +85,8 @@ def check_translation(english: str, arabic: str) -> list[str]:
         return ["no Arabic text"]
     ar = _norm_ar(arabic)
     ar_core = _core(arabic)
-    for number in re.findall(r"\d+(?:\.\d+)?", english):
+    # Internal item codes (POL-01, CHK-020) are not numbers of the regulation and need not appear in the Arabic.
+    for number in re.findall(r"\d+(?:\.\d+)?", re.sub(r"\b[A-Z]{2,4}-\d+\b", " ", english)):
         if not re.search(r"(?<!\d)" + re.escape(number) + r"(?!\d)", ar):
             problems.append(f"number {number} missing")
     for t in terms_in(english):

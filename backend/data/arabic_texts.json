@@ -76,15 +76,15 @@
   },
   "POL-01": {
    "en": "The company has a written disclosure policy and material-events procedure that covers every disclosure obligation listed under parent_check = POL-01.",
-   "ar": "لدى الشركة سياسة مكتوبة للإفصاح وإجراء خاص بالأحداث الجوهرية يغطيان جميع التزامات الإفصاح المدرجة ضمن parent_check = POL-01."
+   "ar": "لدى الشركة سياسة مكتوبة للإفصاح وإجراء خاص بالأحداث الجوهرية يغطيان جميع التزامات الإفصاح ضمن الالتزامات المستمرة."
   },
   "POL-02": {
    "en": "The company has an insider dealing / blackout-period policy for directors, senior executives and audit committee members covering the items under parent_check = POL-02.",
-   "ar": "لدى الشركة سياسة لتعاملات الشخص المطلع / فترات الحظر لأعضاء مجلس الإدارة وكبار التنفيذيين وأعضاء لجنة المراجعة، تغطي البنود الواردة تحت parent_check = POL-02."
+   "ar": "لدى الشركة سياسة لتعاملات الشخص المطلع / فترات الحظر لأعضاء مجلس الإدارة وكبار التنفيذيين وأعضاء لجنة المراجعة، تغطي جميع البنود المطلوبة."
   },
   "POL-03": {
    "en": "The company has procedures for substantial-shareholder notifications and lock-up of substantial shareholders' shares covering the items under parent_check = POL-03.",
-   "ar": "لدى الشركة إجراءات لإشعارات كبار المساهمين وحظر التصرف في أسهم كبار المساهمين تغطي البنود الواردة ضمن parent_check = POL-03."
+   "ar": "لدى الشركة إجراءات لإشعارات كبار المساهمين وحظر التصرف في أسهم كبار المساهمين تغطي جميع البنود المطلوبة."
   },
   "LR-01": {
    "en": "Expected aggregate market value of all shares at listing is at least SR 300 million",
@@ -104,7 +104,7 @@
   },
   "CG-02": {
    "en": "Independent directors: at least two or one third of the board, whichever is greater",
-   "ar": "العضو المستقل: عضوان على الأقل أو ثلث أعضاء مجلس الإدارة، أيهما أكثر."
+   "ar": "الأعضاء المستقلون: عضوان على الأقل أو ثلث أعضاء مجلس الإدارة، أيهما أكثر."
   },
   "CG-03": {
    "en": "Bylaws set the board size at no fewer than three members",
@@ -162,7 +162,7 @@
   },
   "CHK-050|23(6)": {
    "en": "Where the issuer has undergone material restructuring, an application for registration and offer of securities may not be submitted until one financial year has elapsed from the date of completion of that material restructuring. For the purposes of this paragraph, \"material restructuring\" shall mean: (a) disposing any of the issuer's asset that has contributed in generating (30%) or more of the issuer's revenue or net income as per the most recent annual financial statements; (b) acquiring assets with a value exceeding (30%) or more of the net asset value of the issuer as per the most recent annual financial statements; (c) acquiring a company with a shareholder equity constituting (30%) or more of the issuer's shareholder equity as per the most recent annual financial statements.",
-   "ar": "إذا أجرى المصدر أي تغييرات هيكلية جوهرية، فلا يجوز له تقديم طلب تسجيل الأوراق المالية وطرحها إلا بعد مضي سنة مالية واحدة من تاريخ انتهاء تنفيذ تلك التغييرات الهيكلية الجوهرية. ولأغراض هذه الفقرة، يقصد بالتغييرات الهيكلية الجوهرية أي من الآتي:\n(a) التصرف في أي من أصول المصدر يكون قد ساهم في تحقيق (30%) أو أكثر من إيرادات أو صافي دخل المصدر بناءً على أحدث القوائم المالية السنوية؛\n(b) الاستحواذ على أصول تزيد قيمتها عن (30%) أو أكثر من صافي قيمة أصول المصدر بناءً على أحدث القوائم المالية السنوية؛\n(c) الاستحواذ على شركة تمثل حقوق الملاك فيها (30%) أو أكثر من حقوق الملاك للمصدر بناءً على أحدث القوائم المالية السنوية."
+   "ar": "إذا أجرى المصدر أي تغييرات هيكلية جوهرية، فلا يجوز له تقديم طلب تسجيل الأوراق المالية وطرحها إلا بعد مضي سنة مالية واحدة من تاريخ انتهاء تنفيذ تلك التغييرات الهيكلية الجوهرية. ولأغراض هذه الفقرة، يقصد بالتغييرات الهيكلية الجوهرية أي من الآتي:\n(أ) التصرف في أي من أصول المصدر يكون قد ساهم في تحقيق (30%) أو أكثر من إيرادات أو صافي دخل المصدر بناءً على أحدث القوائم المالية السنوية؛\n(ب) الاستحواذ على أصول تزيد قيمتها عن (30%) أو أكثر من صافي قيمة أصول المصدر بناءً على أحدث القوائم المالية السنوية؛\n(ج) الاستحواذ على شركة تمثل حقوق الملاك فيها (30%) أو أكثر من حقوق الملاك للمصدر بناءً على أحدث القوائم المالية السنوية."
   },
   "CHK-051|23(7)": {
    "en": "The senior executives of the issuer must have an appropriate expertise and experience for the management of the issuer’s business.",
@@ -194,7 +194,7 @@
   },
   "POL-01|32(b)": {
    "en": "Except as permitted in paragraph (c) of this Article, information that is required to be disseminated pursuant to these Rules must not be given to a third party before the information has been filed with the Authority and has been published.",
-   "ar": "باستثناء ما تجيزه الفقرة (c) من هذه المادة، يجب عدم إعطاء المعلومات المطلوب نشرها بموجب هذه القواعد إلى طرف ثالث قبل تقديمها إلى الهيئة ونشرها."
+   "ar": "باستثناء ما تجيزه الفقرة (ج) من هذه المادة، يجب عدم إعطاء المعلومات المطلوب نشرها بموجب هذه القواعد إلى طرف ثالث قبل تقديمها إلى الهيئة ونشرها."
   },
   "POL-01|32(d)": {
    "en": "The issuer must advise the above mentioned persons in writing that the information is confidential and that they must not deal in the issuer’s securities (or any other related securities) before the information has been made available to the public.",
@@ -318,7 +318,7 @@
   },
   "POL-01|65(a)(24)": {
    "en": "Upon the issuance of the court’s decision in the objection referred to in paragraph (23) of paragraph (a) of this Article to affirm or reverse the Court decision and to adjudicate the case under the Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business;",
-   "ar": "صدور الحكم في الاعتراض المشار إليه في الفقرة (23) من الفقرة (a) من هذه المادة بتأييد حكم المحكمة أو نقضه والفصل في الدعوى بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+   "ar": "صدور الحكم في الاعتراض المشار إليه في الفقرة (23) من الفقرة (أ) من هذه المادة بتأييد حكم المحكمة أو نقضه والفصل في الدعوى بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
   },
   "POL-01|65(a)(25)": {
    "en": "Any material developments included in the reports the issuer provides during the commenced bankruptcy procedures in accordance with the Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business, unless the officeholder, the bankruptcy committee or the competent authority decides that such developments are confidential according the Implementing Regulation of the Bankruptcy Law;",
@@ -366,7 +366,7 @@
   },
   "POL-01|66(a)(1)": {
    "en": "interim financial statements are approved after being (a) approved by the board of directors and (b) signed by (i) a director authorised by the board of directors, (ii) by the CEO and (iii) the CFO; and",
-   "ar": "تُعتمد القوائم المالية الأولية بعد (a) موافقة مجلس الإدارة عليها و(b) توقيعها من (i) أحد أعضاء مجلس الإدارة المفوض من مجلس الإدارة، و(ii) الرئيس التنفيذي، و(iii) المدير المالي؛ و"
+   "ar": "تُعتمد القوائم المالية الأولية بعد (أ) موافقة مجلس الإدارة عليها و(ب) توقيعها من (ط) أحد أعضاء مجلس الإدارة المفوض من مجلس الإدارة، و(ii) الرئيس التنفيذي، و(iii) المدير المالي؛ و"
   },
   "POL-01|66(a)(2)": {
    "en": "annual financial statements are approved in accordance with the provisions of the Companies Law and the Corporate Governance Regulations.",
@@ -394,7 +394,7 @@
   },
   "POL-02|71(a)(1)": {
    "en": "during the (15) calendar days preceding the end of the financial quarter and until the date of the disclosure of the reviewed interim financial statement of the issuer that is required to be disclosed pursuant to paragraph (a) of Article (66) of these Rules; and",
-   "ar": "خلال الـ (15) يوماً تقويمياً التي تسبق نهاية ربع السنة المالية وحتى تاريخ الإفصاح عن القوائم المالية الأولية للمصدر بعد فحصها المطلوب الإفصاح عنها بموجب الفقرة (a) من المادة (66) من هذه القواعد؛ و"
+   "ar": "خلال الـ (15) يوماً تقويمياً التي تسبق نهاية ربع السنة المالية وحتى تاريخ الإفصاح عن القوائم المالية الأولية للمصدر بعد فحصها المطلوب الإفصاح عنها بموجب الفقرة (أ) من المادة (66) من هذه القواعد؛ و"
   },
   "POL-02|71(a)(2)": {
    "en": "during the (30) calendar days preceding the end of the financial year and until the date of disclosing the issuer’s audited annual financial statements, or the interim financial statements for the fourth quarter if the issuer has disclosed them after reviewing them and fulfilling the requirements of Article (66) of these Rules.",
@@ -402,11 +402,11 @@
   },
   "POL-02|71(b)": {
    "en": "The prohibition referred to in paragraph (a) of this Article shall not apply to exercising the subscription's right in rights issues and the sale of such rights.",
-   "ar": "يُستثنى من الحظر المشار إليه في الفقرة (a) من هذه المادة ممارسة حق الاكتتاب في حقوق الأولوية وبيعها."
+   "ar": "يُستثنى من الحظر المشار إليه في الفقرة (أ) من هذه المادة ممارسة حق الاكتتاب في حقوق الأولوية وبيعها."
   },
   "POL-02|71(c)": {
    "en": "Upon termination of a director's membership in the board of directors or director's dismissal from the board of directors, termination of any of the audit committee's membership, or resignation of any of senior executives of the issuer during any of the periods referred to in paragraph (a) of this Article, this period (where applicable) shall apply to the director, audit committee's member, or senior executive, and any of their associates.",
-   "ar": "عند انتهاء عضوية أحد أعضاء مجلس الإدارة أو عزله من مجلس الإدارة، أو انتهاء عضوية أي من أعضاء لجنة المراجعة، أو استقالة أي من كبار التنفيذيين من المصدر أثناء أي من الفترات المشار إليها في الفقرة (a) من هذه المادة، تسري هذه الفترة (حيثما ينطبق) على عضو مجلس الإدارة أو عضو لجنة المراجعة أو أي من كبار التنفيذيين، وأي شخص ذي علاقة بأي منهم."
+   "ar": "عند انتهاء عضوية أحد أعضاء مجلس الإدارة أو عزله من مجلس الإدارة، أو انتهاء عضوية أي من أعضاء لجنة المراجعة، أو استقالة أي من كبار التنفيذيين من المصدر أثناء أي من الفترات المشار إليها في الفقرة (أ) من هذه المادة، تسري هذه الفترة (حيثما ينطبق) على عضو مجلس الإدارة أو عضو لجنة المراجعة أو أي من كبار التنفيذيين، وأي شخص ذي علاقة بأي منهم."
   },
   "POL-03|70(a)": {
    "en": "Any person must notify the Exchange if such person becomes the owner of, or is interested in, (5%) or more of any class of voting shares or convertible debt instruments of the issuer at the end of the third trading day following the execution of the transaction or the occurrence of the event which results such ownership or interest; The person notification to the Authority shall also include a list of persons, in which those persons, have an interest in the shares or convertible debt instruments which they own or control\".",
@@ -414,7 +414,7 @@
   },
   "POL-03|70(b)": {
    "en": "The person referred to in paragraph (a) of this Article must notify the Exchange in the event of any change to the list of persons referred to in paragraph (a) of this Article including any event which requires the inclusion of a person to that list or the exclusion of any person who has been previously included in that list. Such notification must be made at the end of the third trading day following the occurrence of the relevant event.",
-   "ar": "يجب على الشخص المشار إليه في الفقرة (a) من هذه المادة أن يشعر السوق عند حدوث أي تغير على قائمة الأشخاص المشار إليها في الفقرة (a) من هذه المادة، بما في ذلك أي حدث يستلزم إضافة شخص لتلك القائمة أو استبعاد أي من الأشخاص الذين سبق تضمينهم فيها. ويجب أن يتم ذلك الإشعار في نهاية ثالث يوم تداول يلي وقوع الحدث ذي الصلة."
+   "ar": "يجب على الشخص المشار إليه في الفقرة (أ) من هذه المادة أن يشعر السوق عند حدوث أي تغير على قائمة الأشخاص المشار إليها في الفقرة (أ) من هذه المادة، بما في ذلك أي حدث يستلزم إضافة شخص لتلك القائمة أو استبعاد أي من الأشخاص الذين سبق تضمينهم فيها. ويجب أن يتم ذلك الإشعار في نهاية ثالث يوم تداول يلي وقوع الحدث ذي الصلة."
   },
   "POL-03|70(d)(1)": {
    "en": "a relative of that person;",
