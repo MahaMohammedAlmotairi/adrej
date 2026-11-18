@@ -171,6 +171,7 @@ class AssessmentElementOut(BaseModel):
     quote: str | None
     quote_verified: bool
     note: str | None
+    note_ar: str | None
 
 
 class AssessmentResultOut(BaseModel):
@@ -188,6 +189,13 @@ class AssessmentResultOut(BaseModel):
     evidence: str | None
     gap: str | None
     recommendation: str | None
+    # The same in Arabic, next to the English. gap_ar and recommendation_ar are null on assessments saved
+    # before the Arabic output; a text whose translation failed its checks is kept in English inside them.
+    title_ar: str | None
+    status_ar: str | None
+    gap_ar: str | None
+    recommendation_ar: str | None
+    arabic_version: str | None
     prompt_version: str | None
     elements: list[AssessmentElementOut]
 
@@ -222,6 +230,25 @@ class AssessmentSummaryOut(BaseModel):
     readiness_level: str | None
 
 
+class AssessmentDocumentOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    document_type: str
+    original_name: str
+    page_count: int
+
+
+class NextStepOut(BaseModel):
+    """A requirement for the stage after the company hires its advisors (not scored)."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    checklist_id: str
+    title: str | None = Field(validation_alias="condition_text")
+    reference: str | None
+    evidence_document: str | None
+
+
 class AssessmentOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -235,4 +262,9 @@ class AssessmentOut(BaseModel):
     capped_by_critical_item: bool
     critical_items: list[CriticalItemOut]
     groups: list[GroupScoreOut] = Field(validation_alias="group_scores")
+    # For the report: a summary written by code (null until completed), the documents the assessment
+    # was run on, and the requirements that come after hiring advisors (not scored).
+    summary: str | None
+    documents: list[AssessmentDocumentOut]
+    next_steps: list[NextStepOut]
     results: list[AssessmentResultOut]

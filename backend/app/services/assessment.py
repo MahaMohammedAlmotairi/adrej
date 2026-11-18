@@ -10,7 +10,7 @@ import logging
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.models import Assessment, AssessmentElement, AssessmentResult, Company, Requirement
+from app.models import Assessment, AssessmentDocument, AssessmentElement, AssessmentResult, Company, Requirement
 from app.services.ai_evaluation import PENDING_AI, AIResult, evaluate_model_requirements
 from app.services.rule_engine import evaluate_rule
 from app.services.scoring import score_results
@@ -57,6 +57,11 @@ def start_assessment(db: Session, company: Company) -> Assessment:
         raise AssessmentInProgressError(running)
 
     assessment = Assessment(company_id=company.id, status=IN_PROGRESS)
+    # The report lists the documents this assessment was run on, even after new uploads replace them.
+    assessment.documents = [
+        AssessmentDocument(document_type=d.document_type, original_name=d.original_name, page_count=len(d.pages))
+        for d in company.documents
+    ]
     db.add(assessment)
     db.commit()
     return assessment
@@ -91,7 +96,10 @@ def complete_assessment(db: Session, assessment: Assessment) -> None:
                 evidence=result.evidence,
                 gap=result.gap,
                 recommendation=result.recommendation,
+                gap_ar=result.gap_ar,
+                recommendation_ar=result.recommendation_ar,
                 prompt_version=result.prompt_version if ai else None,
+                arabic_version=result.arabic_version if ai else None,
                 elements=[AssessmentElement(**element) for element in result.elements] if ai else [],
             )
         )

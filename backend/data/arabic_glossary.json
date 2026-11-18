@@ -1,0 +1,828 @@
+{
+ "note": "Official Arabic terms checked against the CMA's official Arabic texts (OCR). The system must use these terms.",
+ "sources": [
+  "Glossary of Defined Terms (2026)",
+  "ROSCO (2024)",
+  "Corporate Governance Regulations",
+  "Listing Rules (2026)"
+ ],
+ "terms": [
+  {
+   "en": "issuer",
+   "ar": "المصدر",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "offeror",
+   "ar": "الطارح",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "Authority",
+   "ar": "الهيئة",
+   "case_sensitive": true,
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Exchange",
+   "ar": "السوق",
+   "case_sensitive": true,
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "securities",
+   "ar": "الأوراق المالية",
+   "also": [
+    "أوراق مالية"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "public offer",
+   "ar": "الطرح العام",
+   "also": [
+    "طرحا عاما",
+    "طرحاً عاماً"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "bylaws",
+   "ar": "النظام الأساسي",
+   "also": [
+    "النظام الأساس"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "Companies Law",
+   "ar": "نظام الشركات",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "implementing regulations",
+   "ar": "لوائحه التنفيذية",
+   "also": [
+    "اللوائح التنفيذية",
+    "لوائحهما التنفيذية"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Capital Market Law",
+   "ar": "نظام السوق المالية",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Listing Rules",
+   "ar": "قواعد الإدراج",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Corporate Governance Regulations",
+   "ar": "لائحة حوكمة الشركات",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Main Market",
+   "ar": "السوق الرئيسية",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "board of directors",
+   "ar": "مجلس الإدارة",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "board member",
+   "ar": "عضو مجلس الإدارة",
+   "also": [
+    "أعضاء مجلس الإدارة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "senior executives",
+   "ar": "كبار التنفيذيين",
+   "also": [
+    "كبير التنفيذيين"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "senior executive",
+   "ar": "كبار التنفيذيين",
+   "also": [
+    "كبير التنفيذيين"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "senior management",
+   "ar": "الإدارة العليا",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "executive management",
+   "ar": "الإدارة التنفيذية",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "chief executive officer",
+   "ar": "الرئيس التنفيذي",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "chairman",
+   "ar": "رئيس مجلس الإدارة",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "substantial shareholders",
+   "ar": "كبار المساهمين",
+   "also": [
+    "مساهم كبير"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "substantial shareholder",
+   "ar": "مساهم كبير",
+   "also": [
+    "كبار المساهمين"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)"
+   ]
+  },
+  {
+   "en": "extraordinary general assembly",
+   "ar": "الجمعية العامة غير العادية",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "ordinary general assembly",
+   "ar": "الجمعية العامة العادية",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "general assembly",
+   "ar": "الجمعية العامة",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "audit committee",
+   "ar": "لجنة المراجعة",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "nomination committee",
+   "ar": "لجنة الترشيحات",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "remuneration committee",
+   "ar": "لجنة المكافآت",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "independent director",
+   "ar": "العضو المستقل",
+   "also": [
+    "عضو مستقل",
+    "الأعضاء المستقلين",
+    "أعضاء مستقلين",
+    "الأعضاء المستقلون"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "independent member",
+   "ar": "العضو المستقل",
+   "also": [
+    "عضو مستقل",
+    "الأعضاء المستقلين",
+    "الأعضاء المستقلون"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "non-executive director",
+   "ar": "العضو غير التنفيذي",
+   "also": [
+    "الأعضاء غير التنفيذيين",
+    "غير التنفيذيين"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "executive director",
+   "ar": "العضو التنفيذي",
+   "also": [
+    "الأعضاء التنفيذيين"
+   ],
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "related party",
+   "ar": "طرف ذو علاقة",
+   "also": [
+    "الأطراف ذوو العلاقة",
+    "الأطراف ذوي العلاقة",
+    "طرف ذي علاقة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)"
+   ]
+  },
+  {
+   "en": "related parties",
+   "ar": "الأطراف ذوو العلاقة",
+   "also": [
+    "الأطراف ذوي العلاقة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "related person",
+   "ar": "شخص ذي علاقة",
+   "also": [
+    "شخص ذو علاقة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "relative",
+   "ar": "صلة قرابة",
+   "also": [
+    "أقارب",
+    "الأقارب"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "affiliate",
+   "ar": "تابع",
+   "also": [
+    "التابعين"
+   ],
+   "enforce": false,
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "conflict of interest",
+   "ar": "تعارض المصالح",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "internal control",
+   "ar": "الرقابة الداخلية",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "internal audit",
+   "ar": "المراجعة الداخلية",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "external auditor",
+   "ar": "مراجع الحسابات",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "stakeholders",
+   "ar": "أصحاب المصالح",
+   "found_in": [
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "insider",
+   "ar": "الشخص المطلع",
+   "also": [
+    "المطلعين"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)"
+   ]
+  },
+  {
+   "en": "inside information",
+   "ar": "معلومات داخلية",
+   "found_in": [
+    "Glossary of Defined Terms (2026)"
+   ]
+  },
+  {
+   "en": "representatives of the issuer",
+   "ar": "ممثلي المصدر",
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "special purposes entity",
+   "ar": "منشأة ذات أغراض خاصة",
+   "also": [
+    "المنشأة ذات الأغراض الخاصة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "sponsor",
+   "ar": "الراعي",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "financial statements",
+   "ar": "القوائم المالية",
+   "also": [
+    "قوائم مالية"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "audited financial statements",
+   "ar": "القوائم المالية المراجعة",
+   "also": [
+    "قوائم مالية مراجعة",
+    "قوائمه المالية المراجعة"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "annual financial statements",
+   "ar": "القوائم المالية السنوية",
+   "also": [
+    "قوائم مالية سنوية"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "interim financial statements",
+   "ar": "القوائم المالية الأولية",
+   "also": [
+    "قوائم مالية أولية"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "financial year",
+   "ar": "السنة المالية",
+   "also": [
+    "السنوات المالية",
+    "سنة مالية"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "accounting standards",
+   "ar": "معايير المحاسبة",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "Saudi Organization for Chartered and Professional Accountants",
+   "ar": "الهيئة السعودية للمراجعين والمحاسبين",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "SOCPA",
+   "ar": "الهيئة السعودية للمراجعين والمحاسبين",
+   "case_sensitive": true,
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "certified public accountant",
+   "ar": "المحاسب القانوني",
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "working capital",
+   "ar": "رأس مال عامل",
+   "also": [
+    "رأس المال العامل"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "material structural changes",
+   "ar": "التغييرات الهيكلية الجوهرية",
+   "also": [
+    "تغييرات هيكلية جوهرية"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "subsidiaries",
+   "ar": "الشركات التابعة",
+   "also": [
+    "شركاته التابعة",
+    "شركة تابعة"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "subsidiary",
+   "ar": "شركة تابعة",
+   "also": [
+    "الشركات التابعة"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations"
+   ]
+  },
+  {
+   "en": "joint stock company",
+   "ar": "شركة مساهمة",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "prospectus",
+   "ar": "نشرة الإصدار",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "registration document",
+   "ar": "مستند التسجيل",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "financial advisor",
+   "ar": "المستشار المالي",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "legal advisor",
+   "ar": "المستشار القانوني",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "employee share scheme",
+   "ar": "برامج أسهم الموظفين",
+   "also": [
+    "برنامج أسهم الموظفين"
+   ],
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "closed period",
+   "ar": "فترة الحظر",
+   "also": [
+    "فترات الحظر"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "material developments",
+   "ar": "التطورات الجوهرية",
+   "also": [
+    "تطورات جوهرية"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "calendar days",
+   "ar": "يوماً تقويمياً",
+   "also": [
+    "أيام تقويمية"
+   ],
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "rights issue",
+   "ar": "حقوق الأولوية",
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "beneficial owner",
+   "ar": "المالك النفعي",
+   "found_in": [
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "capital increase",
+   "ar": "زيادة رأس المال",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "bankruptcy",
+   "ar": "الإفلاس",
+   "also": [
+    "إفلاس"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "insolvency",
+   "ar": "إعسار",
+   "also": [
+    "الإعسار"
+   ],
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "liquidation",
+   "ar": "التصفية",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "net assets",
+   "ar": "صافي أصول",
+   "also": [
+    "صافي الأصول"
+   ],
+   "found_in": [
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "ordinary course of business",
+   "ar": "إطار النشاط العادي",
+   "found_in": [
+    "Glossary of Defined Terms (2026)",
+    "ROSCO (2024)"
+   ]
+  },
+  {
+   "en": "disclosure",
+   "ar": "الإفصاح",
+   "found_in": [
+    "ROSCO (2024)",
+    "Corporate Governance Regulations",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "without delay",
+   "ar": "دون تأخير",
+   "found_in": [
+    "ROSCO (2024)",
+    "Listing Rules (2026)"
+   ]
+  },
+  {
+   "en": "transferable",
+   "ar": "نقل الملكية",
+   "also": [
+    "قابلة لنقل الملكية"
+   ],
+   "enforce": false,
+   "found_in": [
+    "Listing Rules (2026)"
+   ]
+  }
+ ]
+}

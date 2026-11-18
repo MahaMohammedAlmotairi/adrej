@@ -5,7 +5,7 @@ from datetime import date, datetime, timezone
 from decimal import Decimal
 
 from sqlalchemy import BigInteger, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, Numeric, String, Text
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
 from sqlalchemy.types import TypeDecorator
 
 from app.database import Base
@@ -199,6 +199,25 @@ class Assessment(Base):
 
     company: Mapped[Company] = relationship(back_populates="assessments")
     results: Mapped[list["AssessmentResult"]] = relationship(back_populates="assessment")
+    documents: Mapped[list["AssessmentDocument"]] = relationship(
+        back_populates="assessment",
+        cascade="all, delete-orphan",
+        order_by="AssessmentDocument.id",
+    )
+
+    @property
+    def summary(self) -> str | None:
+        """The report's written summary, built by code from the saved results (completed assessments only)."""
+        from app.services.report import summary_for
+
+        return summary_for(self)
+
+    @property
+    def next_steps(self) -> list:
+        """Requirements for the stage after hiring advisors: shown in the report as next steps, never scored."""
+        from app.services.report import next_steps
+
+        return next_steps(object_session(self))
 
     @property
     def capped_by_critical_item(self) -> bool:
@@ -222,6 +241,23 @@ class Assessment(Base):
         return score_results(self.results).groups
 
 
+class AssessmentDocument(Base):
+    """A document the company had uploaded when an assessment started, kept for that assessment's report.
+
+    Starting a new analysis replaces the company's documents, so the report cannot read them later.
+    """
+
+    __tablename__ = "assessment_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), index=True)
+    document_type: Mapped[str] = mapped_column(String(255))
+    original_name: Mapped[str] = mapped_column(String(255))
+    page_count: Mapped[int] = mapped_column(Integer)
+
+    assessment: Mapped[Assessment] = relationship(back_populates="documents")
+
+
 class AssessmentResult(Base):
     """Evaluation outcome for one checklist item within one assessment."""
 
@@ -236,6 +272,11 @@ class AssessmentResult(Base):
     recommendation: Mapped[str | None] = mapped_column(Text)
     # MODEL items only: the evaluator's prompt version, so results of different versions are never mixed.
     prompt_version: Mapped[str | None] = mapped_column(String(10))
+    # The gap and recommendation in Arabic (app/ai/arabic.py for MODEL items, the rule engine for the
+    # others), and the version of the Arabic texts. Null on assessments saved before the Arabic output.
+    gap_ar: Mapped[str | None] = mapped_column(Text)
+    recommendation_ar: Mapped[str | None] = mapped_column(Text)
+    arabic_version: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="results")
     requirement: Mapped[Requirement] = relationship()
@@ -249,6 +290,18 @@ class AssessmentResult(Base):
     @property
     def title(self) -> str | None:
         return self.requirement.condition_text
+
+    @property
+    def title_ar(self) -> str | None:
+        from app.ai.arabic import item_title_ar  # the official Arabic text, translated once (data/arabic_texts.json)
+
+        return item_title_ar(self.checklist_id)
+
+    @property
+    def status_ar(self) -> str | None:
+        from app.ai.arabic import STATUS_AR
+
+        return STATUS_AR.get(self.status)
 
     @property
     def reference(self) -> str | None:
@@ -286,6 +339,8 @@ class AssessmentElement(Base):
     quote: Mapped[str | None] = mapped_column(Text)
     quote_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     note: Mapped[str | None] = mapped_column(Text)
+    # The note in Arabic; null when it was not translated or the translation failed its checks (show the English).
+    note_ar: Mapped[str | None] = mapped_column(Text)
     changed_by: Mapped[str | None] = mapped_column(String(20))
 
     result: Mapped[AssessmentResult] = relationship(back_populates="elements")

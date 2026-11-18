@@ -1,0 +1,102 @@
+import json
+from types import SimpleNamespace
+
+from app.ai import arabic
+from app.ai.arabic import arabic_gap, arabic_recommendation, check_translation, terms_in, translate_notes
+
+
+def test_glossary_terms_are_found_longest_first():
+    found = [t["en"] for t in terms_in("The extraordinary general assembly must approve it.")]
+    assert found == ["extraordinary general assembly"]  # not also 'general assembly'
+
+
+def test_authority_is_matched_only_with_a_capital():
+    assert [t["en"] for t in terms_in("approved by the Authority")] == ["Authority"]
+    assert terms_in("has the authority to sign") == []
+
+
+def test_official_term_and_numbers_pass():
+    english = "The issuer must have working capital for at least 12 months."
+    assert check_translation(english, "يجب أن يكون لدى المُصدر رأس مال عامل يكفي مدة 12 شهراً على الأقل.") == []
+
+
+def test_wrong_term_fails():
+    english = "The offeror must obtain all approvals."
+    problems = check_translation(english, "يجب على مقدم العرض الحصول على جميع الموافقات.")
+    assert any("offeror" in p for p in problems)
+
+
+def test_missing_or_changed_number_fails():
+    english = "Notice must be given 21 days before the meeting."
+    assert check_translation(english, "يجب الإشعار قبل الاجتماع بـ 14 يوماً.") == ["number 21 missing"]
+    assert check_translation(english, "يجب الإشعار قبل الاجتماع بـ ٢١ يوماً.") == []  # Arabic-Indic digits accepted
+
+
+def test_prefixed_and_unvowelled_terms_match():
+    english = "The policy of the issuer covers the audit committee."
+    assert check_translation(english, "تغطي سياسة المصدر لجنة المراجعة.") == []
+    assert check_translation(english, "وتغطي سياسةُ للمُصدِر ولجنةِ المراجعة.") == []
+
+
+def test_no_arabic_is_a_failure():
+    assert check_translation("The issuer.", "The issuer.") == ["no Arabic text"]
+
+
+class FakeClient:
+    def __init__(self, answer):
+        self.answer, self.calls = answer, []
+        self.responses = SimpleNamespace(create=self._create)
+
+    def _create(self, **kwargs):
+        self.calls.append(kwargs)
+        return SimpleNamespace(output_text=json.dumps(self.answer))
+
+
+def test_translate_notes_keeps_only_checked_translations():
+    notes = {"1": "The issuer has no audit committee.", "2": "Notice is 7 days, not 21."}
+    client = FakeClient({"notes": [{"id": "1", "arabic": "ليس لدى المُصدر لجنة مراجعة."},
+                                   {"id": "2", "arabic": "مدة الإشعار سبعة أيام."}]})  # numbers dropped
+    out = translate_notes(client, notes, model="gpt-6.1-sol")
+    assert out == {"1": "ليس لدى المُصدر لجنة مراجعة."}
+    call = client.calls[0]
+    assert call["store"] is False
+    assert "issuer = المصدر" in call["instructions"] and "audit committee = لجنة المراجعة" in call["instructions"]
+
+
+def test_arabic_gap_falls_back_to_english_text(monkeypatch):
+    monkeypatch.setattr(arabic, "fixed_texts", lambda: {"items": {}, "elements": {
+        "CG-09|81(1)": {"en": "x", "ar": "نص المادة بالعربي"}}})
+    elements = [SimpleNamespace(id="81(1)", verdict="partly", note="English note", text="English text"),
+                SimpleNamespace(id="81(2)", verdict="covered", note="", text="t"),
+                SimpleNamespace(id="81(3)", verdict="missing", note="Missing note", text="Other English text")]
+    gap = arabic_gap("CG-09", elements, {"81(1)": "ملاحظة"})
+    assert gap.splitlines() == [
+        "المادة 81(1) (مستوفاة جزئياً): ملاحظة نص النظام: «نص المادة بالعربي»",
+        "المادة 81(3) (غير مذكورة في المستند): Missing note نص النظام: «Other English text»",
+    ]
+
+
+def test_arabic_recommendation():
+    assert arabic_recommendation("Met", []) == ""
+    assert arabic_recommendation("Partially Met", ["81(1)", "81(3)"]).endswith("المادة 81(1)، المادة 81(3).")
+    assert arabic_recommendation("Insufficient Evidence", []).startswith("يُرجى تقديم")
+
+
+def test_arabic_result_does_not_change_the_evaluation_and_survives_api_errors():
+    from app.ai.arabic import arabic_result
+
+    class Broken:
+        responses = SimpleNamespace(create=lambda **_: (_ for _ in ()).throw(RuntimeError("quota")))
+
+    el = SimpleNamespace(id="1", verdict="missing", note="Not in the policy.", text="The policy must cover X.")
+    result = SimpleNamespace(status="Not Met", gap="Article 1 ...", recommendation="Amend ...", elements=[el])
+    before = dict(vars(result))
+    out = arabic_result(Broken(), "POL-01", result)
+    assert vars(result) == before
+    assert out["status_ar"] == "غير مستوفى" and out["notes_ar"] == {}
+    assert "Not in the policy." in out["gap_ar"]  # English note kept when translation fails
+
+
+def test_internal_item_codes_are_not_numbers_to_keep():
+    assert check_translation("Covers the items under parent_check = POL-02.", "تغطي جميع البنود المطلوبة.") == []
+    assert check_translation("Notice of 21 days (CHK-020).", "إشعار مدته 14 يوماً.") == ["number 21 missing"]

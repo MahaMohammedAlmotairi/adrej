@@ -1,0 +1,612 @@
+{
+ "version": "ar1",
+ "model": "gpt-6.1-sol",
+ "items": {
+  "CHK-020": {
+   "en": "An offeror may not offer securities to the public without obtaining all approvals required pursuant to the issuer's bylaws, the Companies Law and its implementing regulations. In case where securities are publicly offered by a special purposes entity, such securities may not be offered unless the approval of the special purposes entity's and the sponsor’s boards' approvals are obtained.",
+   "ar": "لا يجوز للطارح طرح أوراق مالية طرحاً عاماً إلا بعد الحصول على جميع الموافقات المطلوبة بموجب النظام الأساسي للمصدر ونظام الشركات ولوائحه التنفيذية. وفي حال طرح أوراق مالية طرحاً عاماً من قبل منشأة ذات أغراض خاصة، فلا يجوز طرح تلك الأوراق المالية إلا بعد الحصول على موافقة مجلس إدارة المنشأة ذات الأغراض الخاصة ومجلس إدارة الراعي."
+  },
+  "CHK-021": {
+   "en": "The issuer must appoint two representatives, one of whom must be a director and the other must be a senior executive, to act as its representatives before the Authority for all relevant purposes relating to the Capital Market Law, the Companies Law, their Implementing Regulations, other relevant laws and these Rules. In case where the offer is made by a special purposes entity, such entity and the sponsor shall appoint representatives for each of them, to attend before the authority in matters related to these Rules, provided that the entity's representatives shall be from the board members, while the sponsor's representatives are a board member and a senior executive.",
+   "ar": "يجب على المصدر تعيين ممثلين اثنين له أمام الهيئة لجميع الأغراض ذات العلاقة بنظام السوق المالية ونظام الشركات ولوائحه التنفيذية والأنظمة الأخرى ذات العلاقة وهذه القواعد؛ على أن يكون أحدهما عضو مجلس الإدارة والآخر من كبار التنفيذيين. وفي حال كان الطرح من قبل منشأة ذات أغراض خاصة، يجب على تلك المنشأة والراعي تعيين ممثلين لكل منهما للحضور أمام الهيئة في المسائل المتعلقة بهذه القواعد، على أن يكون ممثلو المنشأة من أعضاء مجلس الإدارة، بينما يكون ممثلو الراعي عضو مجلس الإدارة وأحد كبار التنفيذيين."
+  },
+  "CHK-022": {
+   "en": "The issuer must provide details in writing of how its representatives may be contacted including office, mobile number, and electronic mail address, in addition to written details regarding the methods of contacting the sponsor’s representatives if the offer was made by a special purposes entity.",
+   "ar": "يجب على المصدر تقديم تفاصيل كتابية عن كيفية الاتصال بممثليه، بما في ذلك أرقام هاتف المكتب، والجوال، وعنوان البريد الإلكتروني، بالإضافة إلى تفاصيل كتابية عن كيفية الاتصال بممثلي الراعي في حال كان الطرح من قبل منشأة ذات أغراض خاصة."
+  },
+  "CHK-047": {
+   "en": "When submitting an application for registration and offer of securities, the issuer must have been carrying on, either by itself or through one or more of its subsidiaries, the same main activity for at least the previous three years before submitting the application for registration and offer of securities.",
+   "ar": "عند تقديم طلب لتسجيل الأوراق المالية وطرحها، يجب أن يكون المصدر قد مارس النشاط الرئيس نفسه، بنفسه أو من خلال واحدة أو أكثر من الشركات التابعة له، خلال السنوات الثلاث السابقة على الأقل لتقديم طلب تسجيل الأوراق المالية وطرحها."
+  },
+  "CHK-048": {
+   "en": "When submitting an application for registration and offer of securities, the issuer must have audited financial statements that cover at least the previous three financial years and that were prepared in accordance with the accounting standards adopted by SOCPA.",
+   "ar": "عند تقديم طلب لتسجيل الأوراق المالية وطرحها، يجب أن يكون لدى المصدر قوائم مالية مراجعة تغطي السنوات المالية الثلاث السابقة على الأقل، وأن تكون قد أُعدّت وفقاً لمعايير المحاسبة المعتمدة من الهيئة السعودية للمراجعين والمحاسبين."
+  },
+  "CHK-049": {
+   "en": "If the period covered by the most recent audited financial statements has ended more than six months prior to the expected date of approval of the application for registration and offer of securities, it shall submit to the Authority a reviewed interim financial statements covering any period from the date of the end of the period covered by the latest audited financial statements until the expected date of approval of the application for registration and offer of securities, or submit audited annual financial statements (as applicable).In all cases, the period covered by the latest audited interim financial statements submitted to the Authority shall not have ended more than (6) months before the date of approval of the application for registration and offer of securities.",
+   "ar": "في حال كون الفترة المشمولة بأحدث القوائم المالية المراجعة قد انتهت قبل فترة تزيد على ستة أشهر من التاريخ المتوقع للموافقة على طلب تسجيل الأوراق المالية وطرحها، يجب تقديم القوائم المالية الأولية المفحوصة إلى الهيئة لأي فترة من تاريخ انتهاء الفترة المشمولة بأحدث القوائم المالية المراجعة إلى التاريخ المتوقع للموافقة على طلب تسجيل الأوراق المالية وطرحها، أو تقديم القوائم المالية السنوية المراجعة (حسبما ينطبق). وفي جميع الأحوال، يجب ألا تكون الفترة المشمولة بأحدث القوائم المالية الأولية المراجعة المقدمة للهيئة قد انتهت قبل ما يزيد على (6) أشهر من تاريخ الموافقة على طلب تسجيل الأوراق المالية وطرحها."
+  },
+  "CHK-050": {
+   "en": "Where the issuer has undergone material restructuring, an application for registration and offer of securities may not be submitted until one financial year has elapsed from the date of completion of that material restructuring. For the purposes of this paragraph, \"material restructuring\" shall mean:",
+   "ar": "إذا أجرى المصدر أي تغييرات هيكلية جوهرية، فلا يجوز له تقديم طلب تسجيل الأوراق المالية وطرحها إلا بعد مضي سنة مالية واحدة من تاريخ انتهاء تنفيذ تلك التغييرات الهيكلية الجوهرية. ولأغراض هذه الفقرة، يقصد بالتغييرات الهيكلية الجوهرية الآتي:"
+  },
+  "CHK-051": {
+   "en": "The senior executives of the issuer must have an appropriate expertise and experience for the management of the issuer’s business.",
+   "ar": "يجب أن يكون كبار التنفيذيين للمصدر مؤهلين من حيث الدراية اللازمة والخبرة المناسبة لإدارة أعمال المصدر."
+  },
+  "CHK-052": {
+   "en": "An issuer must, on its own or with its subsidiaries (if any) hold sufficient working capital to continue operating for at least the twelve months immediately following the date of publication of the prospectus.",
+   "ar": "يجب أن يكون لدى المصدر -منفرداً أو بالمشاركة مع الشركات التابعة له (إن وجدت)- رأس مال عامل يكفي لاستمرار أعماله مدة 12 شهراً على الأقل تلي مباشرة تاريخ نشر نشرة الإصدار."
+  },
+  "CHK-086": {
+   "en": "a list containing the names and civil registry numbers (or the equivalent to it for non-Saudi nationals) of the directors and their relatives, senior executives and their relatives and shareholders;",
+   "ar": "قائمة بأسماء أعضاء مجلس الإدارة ومن تربطهم بهم صلة قرابة، وكبار التنفيذيين ومن تربطهم بهم صلة قرابة، والمساهمين، وأرقام سجلاتهم المدنية (أو ما يعادل ذلك لغير السعوديين)؛"
+  },
+  "CHK-090": {
+   "en": "approvals required by the relevant governmental agencies, where applicable;",
+   "ar": "الموافقات المطلوبة من الجهات الحكومية ذات العلاقة (حيثما ينطبق)؛"
+  },
+  "CHK-093": {
+   "en": "the issuer’s certificate of commercial registration, or equivalent;",
+   "ar": "شهادة السجل التجاري للمصدر، أو ما يعادل ذلك؛"
+  },
+  "CHK-094": {
+   "en": "the issuer’s articles of association and bylaws and all amendments to date, and in case the issuer is a special purposes entity, the sponsor’s articles of association and bylaws and all amendments to date;",
+   "ar": "عقد التأسيس والنظام الأساسي للمصدر وجميع التعديلات التي أُدخلت عليهما حتى تاريخه، وفي حال كان المصدر منشأة ذات أغراض خاصة، عقد التأسيس والنظام الأساسي للراعي وجميع التعديلات التي أُدخلت عليهما حتى تاريخه؛"
+  },
+  "CHK-099": {
+   "en": "a presentation detailing the structure of the issuer and its subsidiaries, along with a detailed description of the most recent restructuring of the issuer (if applicable);",
+   "ar": "عرض يبين بالتفصيل هيكلة المصدر والشركات التابعة له ووصف تفصيلي لأحدث إعادة هيكلة للمصدر (حيثما ينطبق)؛"
+  },
+  "CHK-106": {
+   "en": "the issuer's internal governance regulations including the policies for conflict of interests, standards and procedures for board membership and the charters for the audit committee and the nomination and remuneration committee;",
+   "ar": "لوائح الحوكمة الداخلية للمصدر بما في ذلك سياسات تعارض المصالح، ومعايير وإجراءات العضوية في مجلس الإدارة، ولائحة لجنة المراجعة، ولائحة لجنة الترشيحات ولجنة المكافآت؛"
+  },
+  "CHK-205": {
+   "en": "Where an application for registration and offer of securities includes a distribution of shares which are not already listed to employees through an employee share scheme, the following requirements must be fulfilled:",
+   "ar": "إذا تضمن طلب تسجيل الأوراق المالية وطرحها توزيع أسهم لم يسبق إدراجها على الموظفين من خلال برامج أسهم الموظفين؛ فيجب استيفاء المتطلبات الآتية:"
+  },
+  "CHK-206": {
+   "en": "subscription to such shares is to be restricted to directors and employees of the issuer or its subsidiaries; and",
+   "ar": "أن يكون الاكتتاب في تلك الأسهم مقتصراً على أعضاء مجلس إدارة وموظفي المصدر أو الشركات التابعة له؛ و"
+  },
+  "CHK-207": {
+   "en": "the issuer must ensure that the total number of shares to be issued under the scheme does not exceed (15%) of the paid-up capital of the issuer at any time.",
+   "ar": "يجب أن يتأكد المصدر من أن إجمالي عدد الأسهم التي ستصدر بناءً على البرنامج لن يتجاوز في أي وقت من الأوقات (15%) من رأس المال المدفوع للمصدر."
+  },
+  "POL-01": {
+   "en": "The company has a written disclosure policy and material-events procedure that covers every disclosure obligation listed under parent_check = POL-01.",
+   "ar": "لدى الشركة سياسة مكتوبة للإفصاح وإجراء خاص بالأحداث الجوهرية يغطيان جميع التزامات الإفصاح ضمن الالتزامات المستمرة."
+  },
+  "POL-02": {
+   "en": "The company has an insider dealing / blackout-period policy for directors, senior executives and audit committee members covering the items under parent_check = POL-02.",
+   "ar": "لدى الشركة سياسة لتعاملات الشخص المطلع / فترات الحظر لأعضاء مجلس الإدارة وكبار التنفيذيين وأعضاء لجنة المراجعة، تغطي جميع البنود المطلوبة."
+  },
+  "POL-03": {
+   "en": "The company has procedures for substantial-shareholder notifications and lock-up of substantial shareholders' shares covering the items under parent_check = POL-03.",
+   "ar": "لدى الشركة إجراءات لإشعارات كبار المساهمين وحظر التصرف في أسهم كبار المساهمين تغطي جميع البنود المطلوبة."
+  },
+  "LR-01": {
+   "en": "Expected aggregate market value of all shares at listing is at least SR 300 million",
+   "ar": "ألا تقل القيمة السوقية الإجمالية المتوقعة لجميع الأسهم عند الإدراج عن 300 مليون ريال سعودي."
+  },
+  "LR-02": {
+   "en": "At least 30% of the share class owned by the public at listing",
+   "ar": "أن لا تقل ملكية الجمهور من فئة الأسهم عن 30% عند الإدراج."
+  },
+  "LR-04": {
+   "en": "Shares are freely transferable; any transfer restriction needs CMA approval",
+   "ar": "الأسهم قابلة لنقل الملكية بحرية؛ ويجب أن تكون أي قيود على نقل الملكية موافقاً عليها من الهيئة."
+  },
+  "CG-01": {
+   "en": "Majority of board members are non-executive directors",
+   "ar": "أن تكون أغلبية أعضاء مجلس الإدارة من الأعضاء غير التنفيذيين."
+  },
+  "CG-02": {
+   "en": "Independent directors: at least two or one third of the board, whichever is greater",
+   "ar": "الأعضاء المستقلون: عضوان على الأقل أو ثلث أعضاء مجلس الإدارة، أيهما أكثر."
+  },
+  "CG-03": {
+   "en": "Bylaws set the board size at no fewer than three members",
+   "ar": "يُحدد النظام الأساسي عدد أعضاء مجلس الإدارة، على ألا يقل عن 3 أعضاء."
+  },
+  "CG-04": {
+   "en": "Chairman does not hold any executive position (CEO, managing director, general manager)",
+   "ar": "لا يشغل رئيس مجلس الإدارة أي منصب تنفيذي (الرئيس التنفيذي، العضو المنتدب، المدير العام)."
+  },
+  "CG-05": {
+   "en": "Audit committee of 3 to 5 members, no executive director, one finance/accounting specialist, at least one independent director",
+   "ar": "لجنة المراجعة من 3 إلى 5 أعضاء، على ألا تضم أياً من الأعضاء التنفيذيين، وأن يكون من بينهم مختص بالشؤون المالية والمحاسبية، وعضو مستقل على الأقل."
+  },
+  "CG-06": {
+   "en": "Remuneration and nomination committees: no executive directors, at least one independent director each",
+   "ar": "لجنة المكافآت ولجنة الترشيحات: لا تضمّان أعضاء من فئة العضو التنفيذي، وتضمّ كلٌّ منهما عضواً واحداً على الأقل من فئة العضو المستقل."
+  },
+  "CG-07": {
+   "en": "Written remuneration policy for the board and executive management",
+   "ar": "سياسة مكتوبة لمكافآت مجلس الإدارة والإدارة التنفيذية"
+  },
+  "CG-08": {
+   "en": "Board-approved internal control system, risk and internal audit units, at least one internal auditor",
+   "ar": "نظام الرقابة الداخلية المعتمد من مجلس الإدارة، ووحدات المخاطر والمراجعة الداخلية، ومراجع داخلي واحد على الأقل"
+  },
+  "CG-09": {
+   "en": "Whistleblowing policy: procedures for stakeholders to report violations",
+   "ar": "سياسة الإبلاغ عن الممارسات المخالفة: إجراءات إبلاغ أصحاب المصالح عن المخالفات"
+  },
+  "CG-10": {
+   "en": "Professional conduct and ethics policy",
+   "ar": "سياسة السلوك المهني والقيم الأخلاقية"
+  }
+ },
+ "elements": {
+  "CHK-020|17": {
+   "en": "An offeror may not offer securities to the public without obtaining all approvals required pursuant to the issuer's bylaws, the Companies Law and its implementing regulations.",
+   "ar": "لا يجوز للطارح طرح الأوراق المالية طرحاً عاماً إلا بعد الحصول على جميع الموافقات المطلوبة بموجب النظام الأساسي للمصدر ونظام الشركات ولوائحه التنفيذية."
+  },
+  "CHK-021|18(a)": {
+   "en": "The issuer must appoint two representatives, one of whom must be a director and the other must be a senior executive, to act as its representatives before the Authority for all relevant purposes relating to the Capital Market Law, the Companies Law, their Implementing Regulations, other relevant laws and these Rules.",
+   "ar": "يجب على المصدر تعيين ممثلين اثنين له أمام الهيئة لجميع الأغراض ذات العلاقة بنظام السوق المالية ونظام الشركات ولوائحهما التنفيذية والأنظمة الأخرى ذات العلاقة وهذه القواعد؛ على أن يكون أحدهما عضو مجلس إدارة والآخر من كبار التنفيذيين."
+  },
+  "CHK-047|23(3)": {
+   "en": "When submitting an application for registration and offer of securities, the issuer must have been carrying on, either by itself or through one or more of its subsidiaries, the same main activity for at least the previous three years before submitting the application for registration and offer of securities.",
+   "ar": "عند تقديم طلب لتسجيل الأوراق المالية وطرحها، يجب أن يكون المصدر قد مارس النشاط الرئيس نفسه، بنفسه أو من خلال واحدة أو أكثر من الشركات التابعة له، خلال السنوات الثلاث السابقة على الأقل لتقديم طلب تسجيل الأوراق المالية وطرحها."
+  },
+  "CHK-048|23(4)": {
+   "en": "When submitting an application for registration and offer of securities, the issuer must have audited financial statements that cover at least the previous three financial years and that were prepared in accordance with the accounting standards adopted by SOCPA.",
+   "ar": "عند تقديم طلب لتسجيل الأوراق المالية وطرحها، يجب أن يكون لدى المصدر قوائم مالية مراجعة تغطي السنوات المالية الثلاث السابقة على الأقل، وأن تكون قد أُعدّت وفقاً لمعايير المحاسبة المعتمدة من الهيئة السعودية للمراجعين والمحاسبين."
+  },
+  "CHK-049|23(5)": {
+   "en": "If the period covered by the most recent audited financial statements has ended more than six months prior to the expected date of approval of the application for registration and offer of securities, it shall submit to the Authority a reviewed interim financial statements covering any period from the date of the end of the period covered by the latest audited financial statements until the expected date of approval of the application for registration and offer of securities, or submit audited annual financial statements (as applicable).In all cases, the period covered by the latest audited interim financial statements submitted to the Authority shall not have ended more than (6) months before the date of approval of the application for registration and offer of securities.",
+   "ar": "في حال كون الفترة المشمولة بأحدث القوائم المالية المراجعة قد انتهت قبل فترة تزيد على ستة أشهر من التاريخ المتوقع للموافقة على طلب تسجيل الأوراق المالية وطرحها، يجب تقديم قوائم مالية أولية مفحوصة إلى الهيئة تغطي أي فترة من تاريخ انتهاء الفترة المشمولة بأحدث القوائم المالية المراجعة إلى التاريخ المتوقع للموافقة على طلب تسجيل الأوراق المالية وطرحها، أو تقديم قوائم مالية سنوية مراجعة (حسبما ينطبق). وفي جميع الأحوال، يجب ألا تكون الفترة المشمولة بأحدث القوائم المالية الأولية المراجعة المقدمة للهيئة قد انتهت قبل ما يزيد على (6) أشهر من تاريخ الموافقة على طلب تسجيل الأوراق المالية وطرحها."
+  },
+  "CHK-050|23(6)": {
+   "en": "Where the issuer has undergone material restructuring, an application for registration and offer of securities may not be submitted until one financial year has elapsed from the date of completion of that material restructuring. For the purposes of this paragraph, \"material restructuring\" shall mean: (a) disposing any of the issuer's asset that has contributed in generating (30%) or more of the issuer's revenue or net income as per the most recent annual financial statements; (b) acquiring assets with a value exceeding (30%) or more of the net asset value of the issuer as per the most recent annual financial statements; (c) acquiring a company with a shareholder equity constituting (30%) or more of the issuer's shareholder equity as per the most recent annual financial statements.",
+   "ar": "إذا أجرى المصدر أي تغييرات هيكلية جوهرية، فلا يجوز له تقديم طلب تسجيل الأوراق المالية وطرحها إلا بعد مضي سنة مالية واحدة من تاريخ انتهاء تنفيذ تلك التغييرات الهيكلية الجوهرية. ولأغراض هذه الفقرة، يقصد بالتغييرات الهيكلية الجوهرية أي من الآتي:\n(أ) التصرف في أي من أصول المصدر يكون قد ساهم في تحقيق (30%) أو أكثر من إيرادات أو صافي دخل المصدر بناءً على أحدث القوائم المالية السنوية؛\n(ب) الاستحواذ على أصول تزيد قيمتها عن (30%) أو أكثر من صافي قيمة أصول المصدر بناءً على أحدث القوائم المالية السنوية؛\n(ج) الاستحواذ على شركة تمثل حقوق الملاك فيها (30%) أو أكثر من حقوق الملاك للمصدر بناءً على أحدث القوائم المالية السنوية."
+  },
+  "CHK-051|23(7)": {
+   "en": "The senior executives of the issuer must have an appropriate expertise and experience for the management of the issuer’s business.",
+   "ar": "يجب أن يكون كبار التنفيذيين لدى المصدر مؤهلين من حيث الدراية اللازمة والخبرة المناسبة لإدارة أعمال المصدر."
+  },
+  "CHK-052|23(8)": {
+   "en": "An issuer must, on its own or with its subsidiaries (if any) hold sufficient working capital to continue operating for at least the twelve months immediately following the date of publication of the prospectus.",
+   "ar": "يجب أن يكون لدى المصدر -منفرداً أو بالمشاركة مع الشركات التابعة له (إن وجدت)- رأس مال عامل يكفي لاستمرار أعماله مدة 12 شهراً على الأقل تلي مباشرة تاريخ نشر نشرة الإصدار."
+  },
+  "CHK-106|26(a)(24)": {
+   "en": "the issuer's internal governance regulations including the policies for conflict of interests, standards and procedures for board membership and the charters for the audit committee and the nomination and remuneration committee;",
+   "ar": "لوائح الحوكمة الداخلية للمصدر بما في ذلك سياسات تعارض المصالح، ومعايير وإجراءات العضوية في مجلس الإدارة، ولائحة لجنة المراجعة، ولائحة لجنة الترشيحات ولجنة المكافآت؛"
+  },
+  "CHK-205|33(a)(1)": {
+   "en": "subscription to such shares is to be restricted to directors and employees of the issuer or its subsidiaries; and",
+   "ar": "أن يكون الاكتتاب في تلك الأسهم مقتصراً على أعضاء مجلس إدارة وموظفي المصدر أو الشركات التابعة له؛ و"
+  },
+  "CHK-205|33(a)(2)": {
+   "en": "the issuer must ensure that the total number of shares to be issued under the scheme does not exceed (15%) of the paid-up capital of the issuer at any time.",
+   "ar": "أن يتأكد المصدر من أن إجمالي عدد الأسهم التي ستصدر بناءً على البرنامج لن يتجاوز في أي وقت من الأوقات (15%) من رأس المال المدفوع للمصدر."
+  },
+  "CHK-206|33(a)(1)": {
+   "en": "subscription to such shares is to be restricted to directors and employees of the issuer or its subsidiaries; and",
+   "ar": "أن يكون الاكتتاب في تلك الأسهم مقتصراً على أعضاء مجلس إدارة وموظفي المصدر أو الشركات التابعة له؛ و"
+  },
+  "CHK-207|33(a)(2)": {
+   "en": "the issuer must ensure that the total number of shares to be issued under the scheme does not exceed (15%) of the paid-up capital of the issuer at any time.",
+   "ar": "أن يتأكد المصدر من أن إجمالي عدد الأسهم التي ستصدر بناءً على البرنامج لن يتجاوز في أي وقت من الأوقات (15%) من رأس المال المدفوع للمصدر."
+  },
+  "POL-01|32(b)": {
+   "en": "Except as permitted in paragraph (c) of this Article, information that is required to be disseminated pursuant to these Rules must not be given to a third party before the information has been filed with the Authority and has been published.",
+   "ar": "باستثناء ما تجيزه الفقرة (ج) من هذه المادة، يجب عدم إعطاء المعلومات المطلوب نشرها بموجب هذه القواعد إلى طرف ثالث قبل تقديمها إلى الهيئة ونشرها."
+  },
+  "POL-01|32(d)": {
+   "en": "The issuer must advise the above mentioned persons in writing that the information is confidential and that they must not deal in the issuer’s securities (or any other related securities) before the information has been made available to the public.",
+   "ar": "يجب على المصدر إشعار الأشخاص المشار إليهم أعلاه كتابياً بأن المعلومات سرية وأنه يجب عليهم عدم التعامل في الأوراق المالية للمصدر (أو أي أوراق مالية أخرى ذات علاقة) قبل إتاحة المعلومات للجمهور."
+  },
+  "POL-01|63(a)": {
+   "en": "All disclosures made by an issuer must be complete, clear, accurate and not misleading and shall comply with the means of disclosure specified by the Exchange in the Listing Rules.",
+   "ar": "يجب أن يكون أي إفصاح يقوم به المصدر كاملاً وواضحاً وصحيحاً وغير مضلل، وأن يلتزم بوسائل الإفصاح التي تحددها السوق في قواعد الإدراج."
+  },
+  "POL-01|63(b)": {
+   "en": "Where, in the opinion of the issuer, disclosure of any matter required by these Rules would be unduly detrimental to the issuer, and omission is not likely to mislead investors with regard to facts and circumstances, knowledge of which is essential for the assessment of the securities in question, the issuer may apply for a waiver from the relevant requirement or otherwise request to delay the disclosure. The issuer must in that case provide to the Authority on a strictly confidential basis a statement of the requested waiver or delay together with the reasons why the issuer believes that the information should not be disclosed at that time. The Authority may approve or reject the application for a waiver or delay. If the Authority approves the application for a waiver or delay, the Authority may at any time require the issuer to disclose any information in relation to the waiver or delay.",
+   "ar": "إذا رأى المصدر أن الإفصاح عن مسألة يجب الإفصاح عنها بموجب هذه القواعد يمكن أن يؤدي إلى إلحاق ضرر غير مسوغ به وأنه من غير المرجح أن يؤدي عدم الإفصاح عن تلك المسألة إلى تضليل المستثمرين فيما يتعلق بالحقائق والظروف التي يكون العلم بها ضرورياً لتقويم الأوراق المالية ذات العلاقة، فإنه يجوز للمصدر أن يتقدم بطلب لإعفائه من المتطلب ذي العلاقة أو بطلب تأخير الإفصاح. ويجب في هذه الحالة أن يقدم المصدر إلى الهيئة بسرية تامة بياناً بالإعفاء أو التأخير المطلوب مع الأسباب التي تدعوه إلى الاعتقاد بأنه ينبغي عدم الإفصاح عن تلك المعلومات في ذلك الوقت. وللهيئة الموافقة على طلب الإعفاء أو التأخير أو رفضه. وإذا وافقت الهيئة على طلب الإعفاء أو التأخير، فيجوز للهيئة في أي وقت أن تلزم المصدر بالإفصاح عن أي معلومات تتعلق بالإعفاء أو التأخير."
+  },
+  "POL-01|63(c)": {
+   "en": "All information and material developments stated in this Chapter shall be deemed confidential until they are disclosed. Before disclosing such information and material developments, the issuer shall be prohibited from communicating such information to parties not bound by a confidentiality obligation and an obligation to protect such information. An issuer must also take all necessary steps to prevent the leakage of any information and material developments before disclosing them as described in the Listing Rules.",
+   "ar": "تُعَدّ جميع المعلومات والتطورات الجوهرية المنصوص عليها في هذا الباب معلومات سرية إلى أن يُفصح عنها. ويُحظر على المصدر -قبل الإفصاح عن هذه المعلومات والتطورات الجوهرية- إفشاء هذه المعلومات إلى جهات لا يقع على عاتقها التزام بالمحافظة على سرية المعلومات وحمايتها. كذلك يجب على المصدر اتخاذ جميع الخطوات اللازمة لضمان عدم تسرب أي من المعلومات والتطورات الجوهرية قبل الإفصاح عنها وفقاً لقواعد الإدراج."
+  },
+  "POL-01|63(d)": {
+   "en": "An issuer must determine the need to publish a disclosure to the public in response to rumours related to any material developments, and the Authority may require such publication to be made by the issuer as it sees appropriate.",
+   "ar": "يجب على المصدر تحديد مدى الحاجة إلى نشر الإفصاح للجمهور للرد على أي شائعات تتعلق بأي تطورات جوهرية؛ وللهيئة إلزام المصدر بذلك بحسب ما تراه مناسباً."
+  },
+  "POL-01|64(a)": {
+   "en": "An issuer must disclose to the Authority and the public without delay any material developments in its sphere of activity which are not public knowledge, and which may affect the assets and liabilities or financial position or the general course of business of the issuer or its subsidiaries and which may reasonably lead to movements in the price of the issuer's listed securities.",
+   "ar": "يجب على المصدر أن يفصح للهيئة والجمهور دون تأخير عن أي تطورات جوهرية تندرج في إطار نشاطه ولا تكون معرفتها متاحة لعامة الناس، وقد تؤثر في أصول المصدر أو الشركات التابعة له وخصومها أو وضعها المالي أو المسار العام لأعمالها، ويمكن بدرجة معقولة أن تؤدي إلى تغير في سعر الأوراق المالية المدرجة للمصدر."
+  },
+  "POL-01|64(c)": {
+   "en": "In determining whether a development falls within the scope of this Article, an issuer must assess whether a prudent investor would be likely to consider information about the development in making his investment decisions.",
+   "ar": "لتحديد ما إذا كان تطور ما يقع ضمن نطاق هذه المادة، يجب على المصدر أن يقدّر ما إذا كان من المحتمل لأي مستثمر حريص أن يأخذ في الاعتبار المعلومات المتعلقة بذلك التطور عند اتخاذ قراراته الاستثمارية."
+  },
+  "POL-01|65(a)(1)": {
+   "en": "any transaction to purchase, sell, lease or mortgage an asset at a price equal to or greater than (10%) of the net assets of the issuer according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "أي صفقة لشراء أصل أو بيعه أو تأجيره أو رهنه بسعر يساوي أو يزيد على (10%) من صافي أصول المصدر وفقاً لآخر قوائم مالية أولية مفحوصة أو قوائم مالية سنوية مراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(2)": {
+   "en": "any debt outside the issuer’s ordinary course of business, of a value equal to or greater than (10%) of the issuer’s net assets; according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "أي مديونية خارج إطار النشاط العادي للمصدر بمبلغ يساوي أو يزيد على (10%) من صافي أصول المصدر وفقاً لآخر القوائم المالية الأولية المفحوصة أو القوائم المالية السنوية المراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(3)": {
+   "en": "any losses equal to or greater than (10%) of the issuer’s net assets; according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "أي خسائر تساوي أو تزيد على (10%) من صافي أصول المصدر وفقاً لآخر القوائم المالية الأولية المفحوصة أو القوائم المالية السنوية المراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(4)": {
+   "en": "any significant change in the issuer’s production environment or activity including (but not limited to) the availability of resources and the possibility of obtaining them;",
+   "ar": "أي تغيير كبير في بيئة إنتاج المصدر أو نشاطه يشمل -على سبيل المثال لا الحصر- وفرة الموارد وإمكانية الحصول عليها؛"
+  },
+  "POL-01|65(a)(5)": {
+   "en": "any changes in the composition of the directors, the audit committee or to CEO’s position of the issuer;",
+   "ar": "أي تغيير في تشكيل أعضاء مجلس إدارة المصدر أو لجنة المراجعة أو في منصب الرئيس التنفيذي للمصدر؛"
+  },
+  "POL-01|65(a)(6)": {
+   "en": "any dispute including any litigation, arbitration, or mediation where the value involved is equal to or greater than (5%) of the net assets of the issuer according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "أي نزاع، بما في ذلك أي دعوى قضائية أو تحكيم أو وساطة، إذا كان مبلغ النزاع أو المطالبة يساوي أو يزيد على (5%) من صافي أصول المصدر وفقاً لآخر قوائم مالية أولية مفحوصة أو قوائم مالية سنوية مراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(7)": {
+   "en": "any judicial decision issued against the board or any of the directors where the subject of the decision involved relates to the business of the board or any of the directors in the issuer;",
+   "ar": "أي حكم قضائي صادر ضد مجلس الإدارة أو أحد أعضائه، إذا كان موضوع الحكم متعلقاً بأعمال مجلس الإدارة أو أحد أعضائه في المصدر؛"
+  },
+  "POL-01|65(a)(8)": {
+   "en": "the increase or decrease in the net assets of the issuer equal to or greater than (10%) according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "الزيادة أو النقصان في صافي أصول المصدر بما يساوي أو يزيد على (10%) وفقاً لآخر قوائم مالية أولية مفحوصة أو قوائم مالية سنوية مراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(9)": {
+   "en": "the increase or decrease in the gross profit of the issuer equal to or greater than 10% according to the latest audited financial statements;",
+   "ar": "الزيادة أو النقصان في إجمالي أرباح المصدر بما يساوي أو يزيد على 10% وفقاً لآخر القوائم المالية المراجعة؛"
+  },
+  "POL-01|65(a)(10)": {
+   "en": "the entering into, or the unexpected termination of, any contract with revenues equal to or greater than (5%) of the gross revenues of the issuer according to the latest audited annual financial statements;",
+   "ar": "الدخول في عقد إيراداته مساوية أو تزيد على (5%) من إجمالي إيرادات المصدر وفقاً لآخر القوائم المالية السنوية المراجعة، أو الإنهاء غير المتوقع لذلك العقد؛"
+  },
+  "POL-01|65(a)(11)": {
+   "en": "any transaction between the issuer and a related party or any arrangement through which the issuer and a related party invest in any project or asset or provide financing therefore if this transaction or arrangement is equal to or greater than (1%) of the gross revenues of the issuer according to the latest audited annual financial statements;",
+   "ar": "أي صفقة بين المصدر وطرف ذي علاقة أو أي ترتيب يستثمر بموجبه المصدر وطرف ذو علاقة في أي مشروع أو أصل أو يقدمان تمويلاً له، إذا كانت هذه الصفقة أو الترتيب مساوية أو تزيد على (1%) من إجمالي إيرادات المصدر وفقاً لآخر القوائم المالية السنوية المراجعة؛"
+  },
+  "POL-01|65(a)(12)": {
+   "en": "any interruption in the principal activities of the issuer or its subsidiaries equal to or greater than (5%) of the gross revenues according to the latest audited annual financial statements;",
+   "ar": "أي انقطاع في أي من النشاطات الرئيسة للمصدر أو الشركات التابعة له يساوي أو يزيد على (5%) من إجمالي الإيرادات وفقاً لآخر القوائم المالية السنوية المراجعة؛"
+  },
+  "POL-01|65(a)(13)": {
+   "en": "any changes in the issuer’s articles of association or the location of the issuer’s principal office;",
+   "ar": "أي تغيير في النظام الأساسي للمصدر أو موقع مقره الرئيس؛"
+  },
+  "POL-01|65(a)(14)": {
+   "en": "any change in its external auditors;",
+   "ar": "أي تغيير في مراجع الحسابات لديه؛"
+  },
+  "POL-01|65(a)(15)": {
+   "en": "the presentation of any winding-up petition, the making of any winding-up order or the appointment of a liquidator in respect of the issuer or its affiliates under the Companies Law including the commencement of any proceedings under the Bankruptcy Regulations;",
+   "ar": "تقديم أي عريضة تصفية أو صدور أي أمر تصفية أو تعيين مصفٍّ للمصدر أو أي من تابعيه بموجب نظام الشركات، بما في ذلك البدء بأي إجراءات بموجب أنظمة الإفلاس؛"
+  },
+  "POL-01|65(a)(16)": {
+   "en": "the passing of a resolution by the issuer or its affiliates that it be dissolved or liquidated, or the occurrence of an event or termination of a period of time which would require the issuer to be put into liquidation or dissolution;",
+   "ar": "صدور قرار من المصدر أو أي من تابعيه بحل الشركة أو تصفيتها، أو وقوع حدث أو انتهاء فترة زمنية توجب وضع المصدر تحت التصفية أو الحل؛"
+  },
+  "POL-01|65(a)(17)": {
+   "en": "Upon the issuance of any recommendation or a resolution by the person of authority in the issuer to submit an application to the court for commencing any of the bankruptcy procedures under the Bankruptcy Law, with a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "صدور أي توصية أو قرار من صاحب الصلاحية لدى المصدر بالتقدم إلى المحكمة بطلب افتتاح أي إجراء من إجراءات الإفلاس بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(18)": {
+   "en": "Upon receiving a notification from the court regarding others registering an application with the court for commencing a financial restructuring procedure or commencing the liquidation procedure or the administrative liquidation procedure for the issuer in accordance with the Bankruptcy Law, with a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "تلقي المصدر تبليغاً من المحكمة بقيد الغير لدى المحكمة طلب افتتاح إجراء إعادة التنظيم المالي أو افتتاح إجراء التصفية أو إجراء التصفية الإدارية للمصدر بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(19)": {
+   "en": "Upon registering an application with the court for commencing any of the bankruptcy procedures for the issuer in accordance with the Bankruptcy Law, with clarification of the subsequent steps and durations therefor and a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "قيد طلب افتتاح أي إجراء من إجراءات الإفلاس للمصدر لدى المحكمة بموجب نظام الإفلاس، مع إيضاح الخطوات المستقبلية ومددها الزمنية وبيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(20)": {
+   "en": "Upon the issuance of the court's decision (first instance or final) ordering the commencement of any of the bankruptcy procedures for the issuer in accordance with the Bankruptcy Law, with clarification of the subsequent steps and durations therefor and a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "صدور حكم المحكمة -الابتدائي أو النهائي- بافتتاح أي إجراء من إجراءات الإفلاس للمصدر بموجب نظام الإفلاس، مع إيضاح الخطوات المستقبلية ومددها الزمنية وبيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(21)": {
+   "en": "Upon the issuance of the court's decision (first instance or final) rejecting the application of commencing any bankruptcy procedures for the issuer in accordance with the Bankruptcy Law, or rejecting any of them and commencing the appropriate bankruptcy procedure, with a statement of the reasons for such rejection and a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "صدور حكم المحكمة -الابتدائي أو النهائي- برفض طلب افتتاح أي إجراء من إجراءات الإفلاس للمصدر بموجب نظام الإفلاس، أو رفض أي منها وافتتاح إجراء الإفلاس المناسب، مع بيان أسباب الرفض وبيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(22)": {
+   "en": "Upon the issuance of the court's decision (first instance or final) terminating the financial restructuring procedure or the protective settlement procedure for the issuer in accordance with the Bankruptcy Law, or terminating any of them and commencing the appropriate bankruptcy procedure in accordance with Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "عند صدور حكم المحكمة -الابتدائي أو النهائي- بإنهاء إجراء إعادة التنظيم المالي أو إجراء التسوية الوقائية للمصدر بموجب نظام الإفلاس، أو إنهاء أي منهما وافتتاح إجراء الإفلاس المناسب بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(23)": {
+   "en": "Objecting before the competent court regarding the commencing or rejecting of the commencement of any bankruptcy procedures under the Bankruptcy Law, or the termination or non-termination of the protective settlement procedure or the financial restructuring procedure under the Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "الاعتراض أمام المحكمة المختصة بشأن افتتاح أو رفض افتتاح أي من إجراءات الإفلاس بموجب نظام الإفلاس، أو إنهاء أو عدم إنهاء إجراء التسوية الوقائية أو إجراء إعادة التنظيم المالي بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(24)": {
+   "en": "Upon the issuance of the court’s decision in the objection referred to in paragraph (23) of paragraph (a) of this Article to affirm or reverse the Court decision and to adjudicate the case under the Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business;",
+   "ar": "صدور الحكم في الاعتراض المشار إليه في الفقرة (23) من الفقرة (أ) من هذه المادة بتأييد حكم المحكمة أو نقضه والفصل في الدعوى بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله؛"
+  },
+  "POL-01|65(a)(25)": {
+   "en": "Any material developments included in the reports the issuer provides during the commenced bankruptcy procedures in accordance with the Bankruptcy Law with a statement of its impact on the issuer's financial position or the general course of its business, unless the officeholder, the bankruptcy committee or the competent authority decides that such developments are confidential according the Implementing Regulation of the Bankruptcy Law;",
+   "ar": "أي تطورات جوهرية تتضمنها التقارير التي يقدمها المصدر خلال إجراءات الإفلاس المفتتحة بموجب نظام الإفلاس، مع بيان أثر ذلك في الوضع المالي للمصدر أو المسار العام لأعماله، ما لم يقرر الأمين أو لجنة الإفلاس أو الجهة المختصة أن تلك التطورات سرية بموجب اللائحة التنفيذية لنظام الإفلاس؛"
+  },
+  "POL-01|65(a)(26)": {
+   "en": "the making of any judgement, decision, order or declaration by a court or judicial body, whether at first instance or on appeal, which may adversely affect the issuer’s utilisation of any portion of its assets which in aggregate value represents a value in excess of (5%) or more of the net assets of the issuer according to the latest reviewed interim financial statements or audited annual financial statements, whichever is later;",
+   "ar": "صدور أي حكم أو قرار أو أمر أو إعلان من محكمة أو جهة قضائية، سواء في المرحلة الابتدائية أم الاستئنافية، يمكن أن يؤثر سلباً في استغلال المصدر لأي جزء من أصوله تزيد قيمته الإجمالية على (5%) أو أكثر من صافي أصول المصدر وفقاً لآخر القوائم المالية الأولية المفحوصة أو القوائم المالية السنوية المراجعة، أيهما أحدث؛"
+  },
+  "POL-01|65(a)(27)": {
+   "en": "the call for convening a general or special assembly and its agenda;",
+   "ar": "الدعوة لانعقاد الجمعية العامة أو الخاصة وجدول أعمالها؛"
+  },
+  "POL-01|65(a)(28)": {
+   "en": "the outcome of the general or special assembly;",
+   "ar": "نتائج اجتماع الجمعية العامة أو الخاصة؛"
+  },
+  "POL-01|65(a)(29)": {
+   "en": "any proposed change in the capital of the issuer, with a statement of its impact on the holders of convertible debt instruments (as applicable);",
+   "ar": "أي تغيير مقترح في رأس مال المصدر، مع بيان أثر ذلك على حاملي أدوات الدين القابلة للتحويل (حسبما ينطبق)؛"
+  },
+  "POL-01|65(a)(30)": {
+   "en": "any decision to declare, recommend to declare or pay dividends or to make any other distributions to the holders of its listed securities;",
+   "ar": "أي قرار بإعلان أرباح أو التوصية بإعلانها أو دفع حصص منها أو إجراء أي توزيعات أخرى على حاملي الأوراق المالية المدرجة الخاصة به؛"
+  },
+  "POL-01|65(a)(31)": {
+   "en": "any decision or a recommendation not to pay dividends which would otherwise have been expected to have been paid;",
+   "ar": "أي قرار أو توصية تقضي بعدم توزيع أرباح في الحالات التي يكون من المتوقع أن يوزع المصدر فيها أرباحاً؛"
+  },
+  "POL-01|65(a)(32)": {
+   "en": "any decision to call, repurchase, draw, redeem or propose to buy any of its securities and the total amount and value thereof;",
+   "ar": "أي قرار لاستدعاء أو إعادة شراء أو سحب أو استرداد أو عرض شراء أي من الأوراق المالية الخاصة به، والمبلغ الإجمالي وقيمتها؛"
+  },
+  "POL-01|65(a)(33)": {
+   "en": "any decision not to make payment in respect of debt instruments or convertible debt instruments; or",
+   "ar": "أي قرار بعدم الدفع فيما يتعلق بأدوات الدين أو أدوات الدين القابلة للتحويل؛ أو"
+  },
+  "POL-01|65(a)(34)": {
+   "en": "any change in the rights attaching to any class of listed shares or to the debt instruments convertible to such shares.",
+   "ar": "أي تغيير في الحقوق المرتبطة بأي فئة من فئات الأسهم المدرجة أو أدوات الدين القابلة للتحويل إلى تلك الأسهم."
+  },
+  "POL-01|66(a)": {
+   "en": "The annual financial statements and the first, second, and third interim financial statements of an issuer must be disclosed to the Authority and the public upon their approval and prior to their publication to shareholders or third parties. For the purposes of this Article:",
+   "ar": "يجب على المصدر أن يفصح للهيئة والجمهور عن القوائم المالية السنوية والقوائم المالية الأولية للفترات الأولى والثانية والثالثة فور اعتمادها وقبل نشرها للمساهمين أو الغير. ولأغراض هذه المادة:"
+  },
+  "POL-01|66(a)(1)": {
+   "en": "interim financial statements are approved after being (a) approved by the board of directors and (b) signed by (i) a director authorised by the board of directors, (ii) by the CEO and (iii) the CFO; and",
+   "ar": "تُعتمد القوائم المالية الأولية بعد (أ) موافقة مجلس الإدارة عليها و(ب) توقيعها من (ط) أحد أعضاء مجلس الإدارة المفوض من مجلس الإدارة، و(ii) الرئيس التنفيذي، و(iii) المدير المالي؛ و"
+  },
+  "POL-01|66(a)(2)": {
+   "en": "annual financial statements are approved in accordance with the provisions of the Companies Law and the Corporate Governance Regulations.",
+   "ar": "تُعتمد القوائم المالية السنوية وفقاً لأحكام نظام الشركات ولائحة حوكمة الشركات."
+  },
+  "POL-01|66(c)": {
+   "en": "The issuer must prepare its interim financial statements in accordance with the accounting and auditing standards adopted by SOCPA, and disclose them to the public within a period not exceeding (30) days after the end of the financial period included in such financial statements.",
+   "ar": "يجب على المصدر إعداد القوائم المالية الأولية وفقاً لمعايير المحاسبة والمراجعة المعتمدة من الهيئة السعودية للمراجعين والمحاسبين، والإفصاح عنها للجمهور خلال فترة لا تتجاوز (30) يوماً من نهاية الفترة المالية التي تشملها تلك القوائم المالية."
+  },
+  "POL-01|66(d)": {
+   "en": "The issuer must prepare its annual financial statements in accordance with the accounting and auditing standards adopted by SOCPA, and disclose them to the public within a period not exceeding three months after the end of the annual financial period included in such financial statements. The issuer must disclose these annual financial statements not less than (21) calendar days before the date of convening the issuer’s annual general assembly.",
+   "ar": "يجب على المصدر أن يعد القوائم المالية السنوية وفقاً لمعايير المحاسبة والمراجعة المعتمدة من الهيئة السعودية للمراجعين والمحاسبين، وأن يفصح عنها للجمهور خلال فترة لا تتجاوز ثلاثة أشهر من نهاية الفترة المالية السنوية التي تشملها تلك القوائم المالية. ويجب على المصدر أن يفصح عن هذه القوائم المالية السنوية قبل ما لا يقل عن (21) يوماً تقويمياً من تاريخ انعقاد الجمعية العامة السنوية للمصدر."
+  },
+  "POL-01|67": {
+   "en": "The issuer must provide the Authority with, and disclose to the shareholders, within three months from the end of the financial year, a report issued by the board of directors containing the required information pursuant to the Corporate Governance Regulations and including a review of the operations of the issuer during the last financial year and of all relevant factors affecting the issuer’s business which an investor requires to assess the assets, liabilities and financial position of the issuer.",
+   "ar": "يجب على المصدر أن يزود الهيئة ويفصح للمساهمين خلال فترة لا تتجاوز ثلاثة أشهر من نهاية السنة المالية بتقرير صادر عن مجلس الإدارة يشتمل على المعلومات المطلوبة بموجب لائحة حوكمة الشركات ويتضمن عرضاً لعمليات المصدر خلال السنة المالية الأخيرة، وجميع العوامل ذات العلاقة المؤثرة في أعمال المصدر التي يحتاج إليها المستثمر ليتمكن من تقويم أصول المصدر وخصومه ووضعه المالي."
+  },
+  "POL-01|68": {
+   "en": "The directors and senior executives of an issuer must exercise their powers and carry out their duties in such a way as to serve the interests of the issuer.",
+   "ar": "يجب على أعضاء مجلس إدارة المصدر وكبار التنفيذيين لديه ممارسة صلاحياتهم وتنفيذ واجباتهم بما يحقق مصلحة المصدر."
+  },
+  "POL-01|69": {
+   "en": "The issuer must send copies to the Authority of any notices, documents or information that are sent or otherwise made available to its shareholders, unless they were disclosed on the Exchange.",
+   "ar": "يجب على المصدر أن يزود الهيئة بنسخ من أي إخطارات أو مستندات أو معلومات ترسل إلى مساهميه أو تتاح لهم بأي طريقة أخرى، ما لم يفصح عنها من خلال السوق."
+  },
+  "POL-02|71(a)(1)": {
+   "en": "during the (15) calendar days preceding the end of the financial quarter and until the date of the disclosure of the reviewed interim financial statement of the issuer that is required to be disclosed pursuant to paragraph (a) of Article (66) of these Rules; and",
+   "ar": "خلال الـ (15) يوماً تقويمياً التي تسبق نهاية ربع السنة المالية وحتى تاريخ الإفصاح عن القوائم المالية الأولية للمصدر بعد فحصها المطلوب الإفصاح عنها بموجب الفقرة (أ) من المادة (66) من هذه القواعد؛ و"
+  },
+  "POL-02|71(a)(2)": {
+   "en": "during the (30) calendar days preceding the end of the financial year and until the date of disclosing the issuer’s audited annual financial statements, or the interim financial statements for the fourth quarter if the issuer has disclosed them after reviewing them and fulfilling the requirements of Article (66) of these Rules.",
+   "ar": "خلال الـ (30) يوماً تقويمياً التي تسبق نهاية السنة المالية حتى تاريخ الإفصاح عن القوائم المالية السنوية المراجعة للمصدر أو القوائم المالية الأولية للربع الرابع في حال قام المصدر بالإفصاح عنها بعد فحصها واستيفائه متطلبات المادة (66) من هذه القواعد."
+  },
+  "POL-02|71(b)": {
+   "en": "The prohibition referred to in paragraph (a) of this Article shall not apply to exercising the subscription's right in rights issues and the sale of such rights.",
+   "ar": "يُستثنى من الحظر المشار إليه في الفقرة (أ) من هذه المادة ممارسة حق الاكتتاب في حقوق الأولوية وبيعها."
+  },
+  "POL-02|71(c)": {
+   "en": "Upon termination of a director's membership in the board of directors or director's dismissal from the board of directors, termination of any of the audit committee's membership, or resignation of any of senior executives of the issuer during any of the periods referred to in paragraph (a) of this Article, this period (where applicable) shall apply to the director, audit committee's member, or senior executive, and any of their associates.",
+   "ar": "عند انتهاء عضوية أحد أعضاء مجلس الإدارة أو عزله من مجلس الإدارة، أو انتهاء عضوية أي من أعضاء لجنة المراجعة، أو استقالة أي من كبار التنفيذيين من المصدر أثناء أي من الفترات المشار إليها في الفقرة (أ) من هذه المادة، تسري هذه الفترة (حيثما ينطبق) على عضو مجلس الإدارة أو عضو لجنة المراجعة أو أي من كبار التنفيذيين، وأي شخص ذي علاقة بأي منهم."
+  },
+  "POL-03|70(a)": {
+   "en": "Any person must notify the Exchange if such person becomes the owner of, or is interested in, (5%) or more of any class of voting shares or convertible debt instruments of the issuer at the end of the third trading day following the execution of the transaction or the occurrence of the event which results such ownership or interest; The person notification to the Authority shall also include a list of persons, in which those persons, have an interest in the shares or convertible debt instruments which they own or control\".",
+   "ar": "يجب على أي شخص أن يُشعِر السوق عندما يصبح مالكاً أو له مصلحة في ما نسبته (5%) أو أكثر من أي فئة من فئات أسهم المصدر ذات الأحقية في التصويت أو أدوات الدين القابلة للتحويل الخاصة بالمصدر، في نهاية ثالث يوم تداول يلي تنفيذ الصفقة أو وقوع الحدث الذي أدى إلى تحقق هذه الملكية أو المصلحة؛ ويجب أن يتضمن إشعار الشخص للهيئة أيضاً قائمة بالأشخاص الذين يكون لهم مصلحة في الأسهم أو أدوات الدين القابلة للتحويل التي يملكونها أو يسيطرون عليها."
+  },
+  "POL-03|70(b)": {
+   "en": "The person referred to in paragraph (a) of this Article must notify the Exchange in the event of any change to the list of persons referred to in paragraph (a) of this Article including any event which requires the inclusion of a person to that list or the exclusion of any person who has been previously included in that list. Such notification must be made at the end of the third trading day following the occurrence of the relevant event.",
+   "ar": "يجب على الشخص المشار إليه في الفقرة (أ) من هذه المادة أن يشعر السوق عند حدوث أي تغير على قائمة الأشخاص المشار إليها في الفقرة (أ) من هذه المادة، بما في ذلك أي حدث يستلزم إضافة شخص لتلك القائمة أو استبعاد أي من الأشخاص الذين سبق تضمينهم فيها. ويجب أن يتم ذلك الإشعار في نهاية ثالث يوم تداول يلي وقوع الحدث ذي الصلة."
+  },
+  "POL-03|70(d)(1)": {
+   "en": "a relative of that person;",
+   "ar": "من له صلة قرابة بذلك الشخص؛"
+  },
+  "POL-03|70(d)(2)": {
+   "en": "a company controlled by that person; or",
+   "ar": "شركة يسيطر عليها ذلك الشخص؛ أو"
+  },
+  "POL-03|70(d)(3)": {
+   "en": "any other persons with which that person has agreed to act in concert to acquire an interest in or exercise voting rights in the shares or in the convertible debt instruments of the issuer.",
+   "ar": "أي أشخاص آخرين اتفق معهم ذلك الشخص على التصرف بالاتفاق للحصول على مصلحة أو ممارسة حقوق التصويت في أسهم المصدر أو أدوات الدين القابلة للتحويل الخاصة به."
+  },
+  "POL-03|70(e)(1)": {
+   "en": "the names of the persons who own or have the right to dispose of the subject shares or convertible debt instruments;",
+   "ar": "أسماء الأشخاص المالكين للأسهم أو أدوات الدين القابلة للتحويل محل الإشعار، أو ذوي الأحقية في التصرف فيها؛"
+  },
+  "POL-03|70(e)(2)": {
+   "en": "details of the ownership process; and",
+   "ar": "تفاصيل عملية التملك؛ و"
+  },
+  "POL-03|70(e)(3)": {
+   "en": "details of any loans or financial support for the ownership process that the person has received from any other persons.",
+   "ar": "تفاصيل أي قروض أو دعم مالي لعملية التملك تلقاه الشخص من أي أشخاص آخرين."
+  },
+  "POL-03|72(a)": {
+   "en": "The substantial shareholders in the issuer shown in the prospectus or registration document as owners of the issuer's shares must not dispose any of their shares during a period of six months from the date on which the issuers shares' trading first commences on the Exchange, except where the issuer states a longer lock up period in the prospectus or registration document.",
+   "ar": "يجب على كبار المساهمين في المصدر الذين تظهر نشرة الإصدار أو مستند التسجيل أنهم يملكون أسهماً في المصدر عدم التصرف في أي من أسهمهم خلال الأشهر الستة التالية لتاريخ بدء تداول أسهم المصدر في السوق، ما لم يحدد المصدر فترة حظر أطول في نشرة الإصدار أو في مستند التسجيل."
+  },
+  "POL-03|72(b)": {
+   "en": "If the registered owner specified in the prospectus or registration document is different to the beneficial owner, then the beneficial owner must undertake that the registered holder shall not dispose any of such shares for a period of six months from the date on which trading in the shares first commences on the Exchange. A person shall be treated as a beneficial owner of shares if he has the ultimate beneficial ownership or control of the shares, whether through a chain of companies or otherwise.",
+   "ar": "إذا كان المالك المسجل الذي تظهره نشرة الإصدار أو مستند التسجيل يختلف عن المالك النفعي؛ فيجب على المالك النفعي التعهد بأن المالك المسجل لن يتصرف في أي من تلك الأسهم خلال الأشهر الستة التالية لتاريخ بدء تداول الأسهم في السوق. ويُعَدّ الشخص مالكاً نفعياً للأسهم إذا كان حائزاً على الملكية النفعية الحقيقية النهائية أو السيطرة على الأسهم، سواء من خلال عدد من الشركات المتسلسلة أو غير ذلك."
+  },
+  "POL-03|72(c)": {
+   "en": "Shares granted to the persons described in paragraph (a) of this Article-during the lock-up period- as a result of a capital increase by way of a capitalisation issue must not be disposed until lock-up period described in paragraphs (a), and (b)of this Article is lifted.",
+   "ar": "يجب على الأشخاص المشار إليهم في الفقرة (أ) من هذه المادة عدم التصرف في الأسهم الممنوحة لهم خلال فترة الحظر نتيجة زيادة رأس المال عن طريق إصدار الرسملة إلى حين انقضاء فترة الحظر المنصوص عليها في الفقرتين (أ) و(ب) من هذه المادة."
+  },
+  "LR-04|6(a)(3)": {
+   "en": "without prejudice to paragraph (b) of this Article, be freely transferable and tradable.",
+   "ar": "مع عدم الإخلال بالفقرة (ب) من هذه المادة، أن تكون قابلة لنقل الملكية والتداول بحرية."
+  },
+  "LR-04|6(b)": {
+   "en": "Any restriction on transferability of securities must be approved by the Authority at the time of listing and all investors must be provided with appropriate information to enable dealings in such securities to take place on an open and fair basis.",
+   "ar": "يجب أن تكون أي قيود على نقل ملكية الأوراق المالية موافقاً عليها من الهيئة عند الإدراج، ويجب تزويد جميع المستثمرين بالمعلومات المناسبة لإتاحة التعامل في تلك الأوراق المالية بشفافية وعدالة."
+  },
+  "CG-01|16(2)": {
+   "en": "the majority of the Board members shall be of Non-Executive Directors.",
+   "ar": "أن تكون أغلبية أعضاء مجلس الإدارة من الأعضاء غير التنفيذيين."
+  },
+  "CG-02|16(3)": {
+   "en": "the number of Independent Directors shall not be less than two members or one-third of the Board members, whichever is greater.",
+   "ar": "يجب ألا يقل عدد الأعضاء المستقلين عن عضوين أو عن ثلث أعضاء مجلس الإدارة، أيهما أكثر."
+  },
+  "CG-03|17(a)": {
+   "en": "The Company’s bylaws shall specify the number of the Board members, provided that such number shall not be less than three.",
+   "ar": "يُحدد النظام الأساسي للشركة عدد أعضاء مجلس الإدارة، على ألا يقل عن ثلاثة."
+  },
+  "CG-04|23(b)": {
+   "en": "it is prohibited to hold, at the same time, the position of chairman of the Board and any other executive position in the Company, including the positions of the managing director, the Chief Executive Officer, or the general manager, even if the Company's bylaws provided for otherwise.",
+   "ar": "لا يجوز الجمع بين منصب رئيس مجلس الإدارة وأي منصب تنفيذي آخر في الشركة - بما في ذلك منصب العضو المنتدب أو الرئيس التنفيذي أو المدير العام - وإن نص النظام الأساسي للشركة على خلاف ذلك."
+  },
+  "CG-05|51(a)": {
+   "en": "An audit committee shall be formed by a resolution of the Company’s Board, and the members of the audit committee shall be from the shareholders or others, provided that no Executive Director is among its members. The number of the members of the audit committee shall not be less than three or more than five, provided that one of its members is specialised in finance and accounting.",
+   "ar": "تُشكَّل بقرار من مجلس إدارة الشركة لجنة المراجعة، ويكون أعضاء لجنة المراجعة من المساهمين أو من غيرهم، على ألا يكون العضو التنفيذي من بين أعضائها. ويجب ألا يقل عدد أعضاء لجنة المراجعة عن ثلاثة ولا يزيد على خمسة، وأن يكون من بينهم مختص بالشؤون المالية والمحاسبية."
+  },
+  "CG-05|51(b)": {
+   "en": "The audit committee shall have at least one Independent Director among its members.",
+   "ar": "يجب أن يكون من بين أعضاء لجنة المراجعة عضو مستقل على الأقل."
+  },
+  "CG-06|57(a)": {
+   "en": "The Company's Board shall, by resolution thereof, set up a committee to be named the “remuneration committee.” Members of the committee shall not be Executive Directors, provided that there shall be at least one Independent Director among them.",
+   "ar": "تُشكَّل بقرار من مجلس إدارة الشركة لجنة تسمى «لجنة المكافآت». ويُشترط ألا يكون أيٌّ من أعضاء اللجنة بصفة العضو التنفيذي، على أن يكون من بينهم عضو واحد على الأقل بصفة العضو المستقل."
+  },
+  "CG-06|61(a)": {
+   "en": "The Company's Board shall, by resolution thereof, form a committee to be named the “nomination committee,”. Members of the committee shall not be Executive Directors, provided that there shall be at least one Independent Director among them.",
+   "ar": "يشكل مجلس إدارة الشركة بقرار منه لجنة تسمى «لجنة الترشيحات». ويجب ألا يكون أعضاء اللجنة من الأعضاء التنفيذيين، على أن يكون من بينهم عضو مستقل على الأقل."
+  },
+  "CG-07|59(1)": {
+   "en": "be consistent with the Company's strategy and objectives;",
+   "ar": "انسجامها مع استراتيجية الشركة وأهدافها؛"
+  },
+  "CG-07|59(2)": {
+   "en": "provide remunerations with the aim of encouraging the Board members and Executive Management to achieve the success of the Company and its long-term development, by for example making the variable part of the remuneration linked to the long-term performance;",
+   "ar": "أن تُقدّم المكافآت بغرض حث أعضاء مجلس الإدارة والإدارة التنفيذية على إنجاح الشركة وتنميتها على المدى الطويل، كأن تربط الجزء المتغير من المكافآت بالأداء على المدى الطويل؛"
+  },
+  "CG-07|59(3)": {
+   "en": "determine remuneration based on job level, duties and responsibilities, educational qualifications, practical experience, skills and level of performance;",
+   "ar": "أن تحدّد المكافآت بناءً على مستوى الوظيفة، والمهام والمسؤوليات، والمؤهلات العلمية، والخبرات العملية، والمهارات، ومستوى الأداء؛"
+  },
+  "CG-07|59(4)": {
+   "en": "be consistent with the magnitude, nature and level of risks faced by the Company;",
+   "ar": "انسجامها مع حجم وطبيعة ودرجة المخاطر لدى الشركة."
+  },
+  "CG-07|59(5)": {
+   "en": "take into consideration the practices of other companies in respect of the determination of remunerations, and avoid the disadvantages of such comparisons in leading to unjustifiable increases in remunerations and compensations;",
+   "ar": "الأخذ في الاعتبار ممارسات الشركات الأخرى في تحديد المكافآت، مع تفادي سلبيات تلك المقارنات التي قد تؤدي إلى ارتفاع غير مبرر للمكافآت والتعويضات؛"
+  },
+  "CG-07|59(6)": {
+   "en": "attract talented professionals and retain and motivate them without exaggeration;",
+   "ar": "أن تستهدف استقطاب الكفاءات المهنية والمحافظة عليها وتحفيزها، مع عدم المبالغة فيها؛"
+  },
+  "CG-07|59(7)": {
+   "en": "be prepared in coordination with the nomination committee in respect of new appointments;",
+   "ar": "أن تعد بالتنسيق مع لجنة الترشيحات عند التعيينات الجديدة؛"
+  },
+  "CG-07|59(8)": {
+   "en": "take into consideration situations where remunerations should be suspended or reclaimed if it is determined that such remunerations were set based on inaccurate information provided by a member of the Board or the executive management, in order to prevent abuse of power to obtain unmerited remunerations; and",
+   "ar": "الأخذ في الاعتبار حالات إيقاف صرف المكافأة أو استردادها إذا تبين أنها تقررت بناءً على معلومات غير دقيقة قدمها عضو في مجلس الإدارة أو الإدارة التنفيذية؛ وذلك لمنع استغلال الوضع الوظيفي للحصول على مكافآت غير مستحقة؛ و"
+  },
+  "CG-07|59(9)": {
+   "en": "regulating the grant of Company's shares to the Board members and the Executive Management, whether newly issued or purchased by the Company.",
+   "ar": "تنظيم منح أسهم في الشركة لأعضاء مجلس الإدارة والإدارة التنفيذية سواء أكانت إصداراً جديداً أم أسهماً اشترتها الشركة."
+  },
+  "CG-08|70": {
+   "en": "The Board shall approve an internal control system for the Company in order to assess the policies and procedures relating to risk management, implementation of the provisions of the Company's governance rules approved by the Company and compliance with the relevant laws and regulations. Such system shall ensure compliance with clear accountability standards at all executive levels in the Company, and that Related Party transactions are implemented in accordance with the relevant provisions and controls.",
+   "ar": "يتعين على مجلس الإدارة اعتماد نظام الرقابة الداخلية للشركة لتقييم السياسات والإجراءات المتعلقة بإدارة المخاطر وتطبيق أحكام قواعد الحوكمة الخاصة بالشركة التي تعتمدها الشركة والتقيد بالأنظمة واللوائح ذات الصلة. ويجب أن يضمن هذا النظام التقيد بمعايير واضحة للمساءلة في جميع المستويات التنفيذية في الشركة، وأن التعاملات التي يكون فيها طرف ذو علاقة تتم وفقاً للأحكام والضوابط ذات الصلة."
+  },
+  "CG-08|71(a)": {
+   "en": "For purposes of implementing the approved internal control system, the Company shall establish units or departments for the assessment and management of risks and for internal auditing.",
+   "ar": "تنشئ الشركة - في سبيل تنفيذ نظام الرقابة الداخلية المعتمد - وحدات أو إدارات لتقييم وإدارة المخاطر، والمراجعة الداخلية."
+  },
+  "CG-08|73": {
+   "en": "The internal audit unit or department shall be composed of at least one internal auditor whose appointment is recommended by the audit committee. Such internal auditor shall be responsible before the audit committee. The formation and operation of the internal audit unit or department shall take into consideration the following:",
+   "ar": "تتكون وحدة أو إدارة المراجعة الداخلية من مراجع داخلي على الأقل توصي بتعيينه لجنة المراجعة. ويكون هذا المراجع الداخلي مسؤولاً أمام لجنة المراجعة. ويراعى في تكوين وحدة أو إدارة المراجعة الداخلية وعملها ما يلي:"
+  },
+  "CG-08|73(1)": {
+   "en": "employees of such department shall be competent, independent and adequately trained, and shall not be entrusted with any other functions that conflict with the goals of the internal audit duties or infringe upon its independence;",
+   "ar": "أن تتوافر في العاملين بتلك الإدارة الكفاءة والاستقلال والتدريب المناسب، وألا يكلفوا بأي أعمال أخرى تتعارض مع أهداف مهام المراجعة الداخلية أو تخل باستقلاليتها؛"
+  },
+  "CG-08|73(2)": {
+   "en": "the department shall report to the audit committee, and shall be subordinate and accountable to it;",
+   "ar": "أن ترفع الإدارة تقاريرها إلى لجنة المراجعة، وأن ترتبط بها وتكون مسؤولة أمامها؛"
+  },
+  "CG-08|73(3)": {
+   "en": "the remunerations of the manager of the audit unit or department shall be determined by a recommendation of the audit committee as per Company's policies; and",
+   "ar": "أن تُحدَّد مكافآت مدير وحدة أو إدارة المراجعة بناءً على توصية لجنة المراجعة وفقاً لسياسات الشركة؛ و"
+  },
+  "CG-08|73(4)": {
+   "en": "the department or unit shall be given access to information and documents, and shall be able to obtain the same without any restrictions.",
+   "ar": "أن تُمكّن الوحدة أو الإدارة من الاطلاع على المعلومات والمستندات والوثائق والحصول عليها دون قيد."
+  },
+  "CG-09|81": {
+   "en": "The Board shall, based upon a proposal from the audit committee, develop the necessary policies and procedures to be followed by Stakeholders when submitting complaints or reporting any violations, taking the following into consideration:",
+   "ar": "على مجلس الإدارة - بناءً على اقتراح لجنة المراجعة - وضع ما يلزم من سياسات وإجراءات يتبعها أصحاب المصالح عند تقديم شكاواهم أو الإبلاغ عن أي مخالفات، مع مراعاة ما يلي:"
+  },
+  "CG-09|81(1)": {
+   "en": "facilitating the method by which Stakeholders (including Company employees) report to the Board conducts and practices of the Executive Management's that violate applicable laws, regulations and rules or raising doubts as to the financial statements or the internal audit controls or others, whether such conducts or practices are against them or not, and conducting the necessary investigation in that regard;",
+   "ar": "تيسير طريقة إبلاغ أصحاب المصالح (بمن فيهم العاملون بالشركة) مجلس الإدارة بما يصدر عن الإدارة التنفيذية من تصرفات وممارسات تخالف الأنظمة واللوائح والقواعد المرعية أو تثير الريبة في القوائم المالية أو ضوابط المراجعة الداخلية أو غيرها، سواء أكانت تلك التصرفات أو الممارسات في مواجهتهم أم لم تكن، وإجراء التحقيق اللازم بشأنها؛"
+  },
+  "CG-09|81(2)": {
+   "en": "maintaining the confidentiality of reporting procedures through facilitating direct contact with an independent member of the audit committee or other specialised committees;",
+   "ar": "الحفاظ على سرية إجراءات الإبلاغ بتيسير الاتصال المباشر بالعضو المستقل في لجنة المراجعة أو غيرها من اللجان المختصة؛"
+  },
+  "CG-09|81(3)": {
+   "en": "appointing an employee to receive and address complaints or reports sent by Stakeholders;",
+   "ar": "تعيين موظف لتلقي شكاوى أصحاب المصالح أو بلاغاتهم والتعامل معها؛"
+  },
+  "CG-09|81(4)": {
+   "en": "dedicating a telephone number or an email address for receiving complaints; and",
+   "ar": "تخصيص رقم هاتف أو عنوان بريد إلكتروني لتلقي الشكاوى؛ و"
+  },
+  "CG-09|81(5)": {
+   "en": "providing the necessary protection to the Stakeholders.",
+   "ar": "توفير الحماية اللازمة لأصحاب المصالح."
+  },
+  "CG-10|83": {
+   "en": "The Board shall establish a policy for professional conduct and ethical values at the Company, which shall particularly take the following into consideration:",
+   "ar": "يضع مجلس الإدارة سياسة للسلوك المهني والقيم الأخلاقية في الشركة، تراعي بصفة خاصة ما يلي:"
+  },
+  "CG-10|83(1)": {
+   "en": "ensuring that each member of the Board or the Executive Management and employees perform his/her duties of loyalty and care to the Company, and undertake the measures that may protect the Company's interests and contribute to its development and increase its value, and shall not, at all times, prioritise his/her own interests over the interests of the Company;",
+   "ar": "التأكيد على كل عضو من أعضاء مجلس الإدارة أو الإدارة التنفيذية وموظفي الشركة بأداء واجبات الولاء والعناية تجاه الشركة، واتخاذ التدابير التي من شأنها صون مصالح الشركة والإسهام في تنميتها وزيادة قيمتها، وعدم تقديم مصلحته الشخصية على مصالح الشركة في جميع الأحوال؛"
+  },
+  "CG-10|83(2)": {
+   "en": "a Board member shall represent all shareholders of the Company and take all actions to achieve the best interests of the Company and its shareholders, while protecting the rights of the other Stakeholders rather than only the interests of the group that elected him;",
+   "ar": "يمثل عضو مجلس الإدارة جميع المساهمين في الشركة، ويلتزم باتخاذ جميع الإجراءات التي تحقق مصلحة الشركة ومصلحة المساهمين ومراعاة حقوق أصحاب المصالح الآخرين، وليس فقط مصلحة المجموعة التي انتخبته؛"
+  },
+  "CG-10|83(3)": {
+   "en": "entrench among the Board members and Senior Executives the principle of compliance with all relevant laws, regulations and instructions;",
+   "ar": "ترسيخ مبدأ التزام أعضاء مجلس الإدارة وكبار التنفيذيين بجميع الأنظمة واللوائح والتعليمات ذات الصلة؛"
+  },
+  "CG-10|83(4)": {
+   "en": "preventing the Board members or the Executive Management from abusing their positions with the aim of achieving benefits for himself/herself or a third party;",
+   "ar": "الحيلولة دون استغلال أعضاء مجلس الإدارة أو الإدارة التنفيذية لمناصبهم الوظيفية بهدف تحقيق منافع لأنفسهم أو لطرف ثالث؛"
+  },
+  "CG-10|83(5)": {
+   "en": "ensuring that the Company's assets and resources are only used to achieve the Company’s purposes and objectives, and not to achieve personal interests; and",
+   "ar": "التأكيد على قصر استعمال أصول الشركة ومواردها على تحقيق أغراض الشركة وأهدافها، وعدم استغلال تلك الأصول أو الموارد لتحقيق مصالح خاصة؛ و"
+  },
+  "CG-10|83(6)": {
+   "en": "establishing accurate, well-formed, and clear rules regulating the authority to access the Company's internal information and timing to access it, in a way that prevents the Board members, the Executive Management and others from making personal use or disclosing the same to any person, except within the prescribed limits or as permitted by law.",
+   "ar": "وضع قواعد دقيقة ومحكمة وواضحة تنظم صلاحية وتوقيت الاطلاع على المعلومات الداخلية الخاصة بالشركة بما يحول دون استفادة أعضاء مجلس الإدارة والإدارة التنفيذية وغيرهم منها لتحقيق مصالح شخصية أو الإفصاح عنها لأي شخص، إلا في الحدود المقررة أو الجائزة نظاماً."
+  }
+ }
+}
