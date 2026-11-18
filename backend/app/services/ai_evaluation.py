@@ -5,6 +5,10 @@ requirement's evidence type (app/ai/README.md, "Page selection": the simplest op
 page search exists). One requirement takes several seconds, so they are evaluated in
 parallel. The worker threads never touch the database: the pages are read before and the
 results are saved after.
+
+After the English evaluation (the measured system), each item gets its Arabic texts from
+app.ai.arabic.arabic_result (app/ai/README.md, "Arabic output"): one more call per item with
+gaps, to translate the notes. It never changes the English result and never raises.
 """
 
 import logging
@@ -15,10 +19,12 @@ from dataclasses import dataclass, field
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from app.ai.arabic import arabic_result
 from app.ai.elements import split_elements
 from app.ai.evaluator import evaluate_requirement, find_quote
 from app.ai.guidance import guidance_for
 from app.models import Document, Requirement
+from app.services.document_types import name_ar
 from app.services.rule_engine import INSUFFICIENT, RuleResult, label
 from app.settings import ENV_PATH
 
@@ -43,6 +49,7 @@ class AIResult(RuleResult):
     # One dict per regulation element, ready to be saved as an AssessmentElement row.
     elements: list[dict] = field(default_factory=list)
     prompt_version: str | None = None
+    arabic_version: str | None = None
 
 
 def openai_client() -> OpenAI | None:
@@ -84,6 +91,8 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
             INSUFFICIENT,
             gap=f'No "{label(doc_type)}" document with readable text was uploaded.',
             recommendation=f'Upload the company\'s "{label(doc_type)}" document as a text PDF.',
+            gap_ar=f"لم يُرفع مستند «{name_ar(doc_type)}» بنص قابل للقراءة.",
+            recommendation_ar=f"يُرجى رفع مستند «{name_ar(doc_type)}» الخاص بالشركة بصيغة PDF نصية.",
         )
 
     elements = split_elements(requirement.checklist_id, requirement.regulation_text)
@@ -106,6 +115,7 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
         logger.exception("AI evaluation of %s failed.", requirement.checklist_id)
         return AIResult(PENDING_AI, evidence=f"AI evaluation failed ({type(exc).__name__}).")
 
+    arabic = arabic_result(client, requirement.checklist_id, result)
     evidence = None
     if result.evidence_page is not None:
         document = document_of(result.evidence_quote, result.evidence_page, pages)
@@ -116,6 +126,9 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
         gap=result.gap or None,
         recommendation=result.recommendation or None,
         prompt_version=result.prompt_version,
+        gap_ar=arabic["gap_ar"],
+        recommendation_ar=arabic["recommendation_ar"],
+        arabic_version=arabic["arabic_version"],
         elements=[
             {
                 "element_id": e.id,
@@ -127,6 +140,7 @@ def evaluate_one(client: OpenAI, requirement: Requirement, pages: list[Page]) ->
                 "quote": e.quote or None,
                 "quote_verified": e.quote_verified,
                 "note": e.note or None,
+                "note_ar": arabic["notes_ar"].get(e.id),
                 "changed_by": e.changed_by or None,
             }
             for e in result.elements

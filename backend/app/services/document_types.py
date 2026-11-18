@@ -58,6 +58,11 @@ LABELS: dict[str, tuple[str, str, str]] = {
 }
 
 
+def name_ar(code: str) -> str:
+    """The Arabic name of a document type, as the upload screen shows it (its code when it has none)."""
+    return LABELS[code][1] if code in LABELS else code
+
+
 def describe_document_types(db: Session) -> list[DocumentTypeInfo]:
     """Every uploadable document type with its label and the requirements that depend on it."""
     scored = list(db.scalars(select(Requirement).where(Requirement.evaluated_by != "INFO")))

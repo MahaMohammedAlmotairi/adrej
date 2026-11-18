@@ -272,6 +272,11 @@ class AssessmentResult(Base):
     recommendation: Mapped[str | None] = mapped_column(Text)
     # MODEL items only: the evaluator's prompt version, so results of different versions are never mixed.
     prompt_version: Mapped[str | None] = mapped_column(String(10))
+    # The gap and recommendation in Arabic (app/ai/arabic.py for MODEL items, the rule engine for the
+    # others), and the version of the Arabic texts. Null on assessments saved before the Arabic output.
+    gap_ar: Mapped[str | None] = mapped_column(Text)
+    recommendation_ar: Mapped[str | None] = mapped_column(Text)
+    arabic_version: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="results")
     requirement: Mapped[Requirement] = relationship()
@@ -285,6 +290,18 @@ class AssessmentResult(Base):
     @property
     def title(self) -> str | None:
         return self.requirement.condition_text
+
+    @property
+    def title_ar(self) -> str | None:
+        from app.ai.arabic import item_title_ar  # the official Arabic text, translated once (data/arabic_texts.json)
+
+        return item_title_ar(self.checklist_id)
+
+    @property
+    def status_ar(self) -> str | None:
+        from app.ai.arabic import STATUS_AR
+
+        return STATUS_AR.get(self.status)
 
     @property
     def reference(self) -> str | None:
@@ -322,6 +339,8 @@ class AssessmentElement(Base):
     quote: Mapped[str | None] = mapped_column(Text)
     quote_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     note: Mapped[str | None] = mapped_column(Text)
+    # The note in Arabic; null when it was not translated or the translation failed its checks (show the English).
+    note_ar: Mapped[str | None] = mapped_column(Text)
     changed_by: Mapped[str | None] = mapped_column(String(20))
 
     result: Mapped[AssessmentResult] = relationship(back_populates="elements")

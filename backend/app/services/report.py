@@ -1,13 +1,13 @@
 """What the company's readiness report needs beyond the scores: a written summary and the next steps.
 
 The summary is written by code from the saved results, never by the model, so it always matches the
-numbers on the page. The report is in Arabic; the requirement titles and gaps stay as the checklist and
-the evaluator give them.
+numbers on the page. It uses the same Arabic status names as the results (app.ai.arabic.STATUS_AR).
 """
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.ai.arabic import STATUS_AR
 from app.models import Assessment, Requirement
 from app.services.scoring import STATUS_POINTS, score_results
 
@@ -44,7 +44,7 @@ def summary_for(assessment: Assessment) -> str | None:
     level = LEVEL_NAMES_AR.get(assessment.readiness_level, assessment.readiness_level)
     lines = [
         f"درجة الجاهزية {assessment.overall_score:g}% بمستوى {level}.",
-        f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة أو بلا دليل: {not_met}.",
+        f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة أو التي لا توجد لها أدلة كافية: {not_met}.",
     ]
     if len(counted) > 1 and best.score != worst.score:
         lines.append(
@@ -54,7 +54,9 @@ def summary_for(assessment: Assessment) -> str | None:
     if high_gaps:
         lines.append(f"الفجوات عالية الأهمية: {high_gaps}، وتُعالج أولًا.")
     for item in score.critical_items:
-        reason = "غير مستوفى" if item.status == "Not Met" else "لم يُعثر على دليل له في المستندات المرفوعة"
+        reason = f"حالته «{STATUS_AR[item.status]}»"
+        if item.status == "Insufficient Evidence":
+            reason += "، فتأكد من رفع المستند الصحيح"
         lines.append(f"المستوى محدود بـ«منخفض» لأن الشرط الحرج {item.checklist_id} {reason}.")
     if pending:
         lines.append(f"شروط لم تُقيَّم بعد ولم تدخل في الدرجة: {pending}.")

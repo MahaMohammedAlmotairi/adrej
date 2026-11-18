@@ -171,6 +171,7 @@ class AssessmentElementOut(BaseModel):
     quote: str | None
     quote_verified: bool
     note: str | None
+    note_ar: str | None
 
 
 class AssessmentResultOut(BaseModel):
@@ -188,6 +189,13 @@ class AssessmentResultOut(BaseModel):
     evidence: str | None
     gap: str | None
     recommendation: str | None
+    # The same in Arabic, next to the English. gap_ar and recommendation_ar are null on assessments saved
+    # before the Arabic output; a text whose translation failed its checks is kept in English inside them.
+    title_ar: str | None
+    status_ar: str | None
+    gap_ar: str | None
+    recommendation_ar: str | None
+    arabic_version: str | None
     prompt_version: str | None
     elements: list[AssessmentElementOut]
 

@@ -7,6 +7,7 @@ INFO requirements are never evaluated.
 from dataclasses import dataclass
 
 from app.models import Company, Requirement
+from app.services.document_types import name_ar
 
 MET = "Met"
 NOT_MET = "Not Met"
@@ -20,11 +21,35 @@ class RuleResult:
     evidence: str | None = None
     gap: str | None = None
     recommendation: str | None = None
+    # The same gap and recommendation in Arabic, for the Arabic report.
+    gap_ar: str | None = None
+    recommendation_ar: str | None = None
 
 
 def label(name: str) -> str:
     """Turn a column name such as expected_market_value into readable text."""
     return name.replace("_", " ")
+
+
+# Profile fields compared by CODE rows, as the profile form names them (analysis-app strings.ts).
+PROFILE_FIELDS_AR = {
+    "expected_market_value": "القيمة السوقية المتوقعة",
+    "public_ownership_percentage": "نسبة الأسهم المطروحة للجمهور",
+}
+
+# The checklist's default_gap / default_recommendation of the CODE rows, in Arabic, with the CMA's official
+# terms (data/arabic_glossary.json, checked with app.ai.arabic.check_translation in tests/test_arabic_backend.py).
+DEFAULT_TEXTS_AR = {
+    "LR-01": (
+        "القيمة السوقية الإجمالية المتوقعة للأسهم عند الإدراج أقل من 300 مليون ريال.",
+        "يُرجى مراجعة تقييم الطرح مع المستشار المالي. تجيز المادة 7(و) من قواعد الإدراج للسوق، بعد موافقة الهيئة، "
+        "قبول قيمة أقل إذا اقتنعت بوجود سوق ذات سيولة كافية.",
+    ),
+    "LR-02": (
+        "لا يبلغ الطرح المخطط له نسبة 30% من ملكية الجمهور لفئة الأسهم عند الإدراج.",
+        "يُرجى زيادة حجم الطرح المخطط له بحيث لا تقل ملكية الجمهور عن 30% من فئة الأسهم عند الإدراج.",
+    ),
+}
 
 
 def format_number(value: float) -> str:
@@ -54,6 +79,8 @@ def evaluate_code(requirement: Requirement, company: Company) -> RuleResult:
             INSUFFICIENT,
             gap=f"The company profile has no {label(field)}.",
             recommendation=f"Enter the {label(field)} in the company profile.",
+            gap_ar=f"لم تُدخَل {PROFILE_FIELDS_AR.get(field, label(field))} في ملف الشركة.",
+            recommendation_ar=f"يُرجى إدخال {PROFILE_FIELDS_AR.get(field, label(field))} في ملف الشركة.",
         )
 
     if requirement.operator == "greater_than_or_equal":
@@ -66,11 +93,14 @@ def evaluate_code(requirement: Requirement, company: Company) -> RuleResult:
     evidence = f"Company input: {label(field)} = {format_number(value)}"
     if passed:
         return RuleResult(MET, evidence=evidence)
+    gap_ar, recommendation_ar = DEFAULT_TEXTS_AR.get(requirement.checklist_id, (None, None))
     return RuleResult(
         NOT_MET,
         evidence=evidence,
         gap=requirement.default_gap,
         recommendation=requirement.default_recommendation,
+        gap_ar=gap_ar if requirement.default_gap else None,
+        recommendation_ar=recommendation_ar if requirement.default_recommendation else None,
     )
 
 
@@ -83,6 +113,8 @@ def evaluate_doc(requirement: Requirement, uploaded_types: set[str]) -> RuleResu
         INSUFFICIENT,
         gap=f'No "{label(doc_type)}" document was uploaded.',
         recommendation=f'Upload the company\'s "{label(doc_type)}" document.',
+        gap_ar=f"لم يُرفع مستند «{name_ar(doc_type)}».",
+        recommendation_ar=f"يُرجى رفع مستند «{name_ar(doc_type)}» الخاص بالشركة.",
     )
 
 

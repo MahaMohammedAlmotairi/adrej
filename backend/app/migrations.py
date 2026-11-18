@@ -81,6 +81,10 @@ ADDED_COLUMNS = [
     ("companies", "has_government_approvals", "BOOLEAN"),
     ("requirements", "regulation_text", "TEXT"),
     ("assessment_results", "prompt_version", "VARCHAR(10)"),
+    ("assessment_results", "gap_ar", "TEXT"),
+    ("assessment_results", "recommendation_ar", "TEXT"),
+    ("assessment_results", "arabic_version", "VARCHAR(10)"),
+    ("assessment_elements", "note_ar", "TEXT"),
     # Assessments saved before this column were evaluated in the request, so they are complete.
     ("assessments", "status", "VARCHAR(20) NOT NULL DEFAULT 'completed'"),
 ]

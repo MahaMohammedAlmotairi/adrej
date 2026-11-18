@@ -96,7 +96,10 @@ def complete_assessment(db: Session, assessment: Assessment) -> None:
                 evidence=result.evidence,
                 gap=result.gap,
                 recommendation=result.recommendation,
+                gap_ar=result.gap_ar,
+                recommendation_ar=result.recommendation_ar,
                 prompt_version=result.prompt_version if ai else None,
+                arabic_version=result.arabic_version if ai else None,
                 elements=[AssessmentElement(**element) for element in result.elements] if ai else [],
             )
         )

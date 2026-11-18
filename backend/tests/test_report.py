@@ -19,5 +19,5 @@ def test_summary_names_the_critical_item_that_caps_the_level():
     summary = summary_for(assessment)
 
     assert summary.startswith("درجة الجاهزية 85.7% بمستوى منخفض.")
-    assert "المستوى محدود بـ«منخفض» لأن الشرط الحرج CHK-048 لم يُعثر على دليل له في المستندات المرفوعة." in summary
+    assert "المستوى محدود بـ«منخفض» لأن الشرط الحرج CHK-048 حالته «لا توجد أدلة كافية»، فتأكد من رفع المستند الصحيح." in summary
     assert "شروط لم تُقيَّم" not in summary

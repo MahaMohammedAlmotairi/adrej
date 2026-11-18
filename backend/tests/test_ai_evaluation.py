@@ -2,6 +2,7 @@
 
 import pytest
 
+from app.ai.arabic import ARABIC_VERSION
 from app.ai.evaluator import ElementResult, ItemResult
 from app.models import Company, Document, DocumentPage, Requirement
 from app.services import ai_evaluation
@@ -136,4 +137,65 @@ def test_elements_are_returned_by_the_api(client, db_factory, calls):
 
     elements = body["results"][0]["elements"]
     assert elements[0]["element_id"] == "16(2)" and elements[0]["page"] == 3
+    assert elements[0]["note_ar"] is None  # covered: nothing to translate
+    result = body["results"][0]
+    assert (result["status_ar"], result["arabic_version"]) == ("مستوفى جزئياً", ARABIC_VERSION)
+    assert result["title_ar"] and result["gap_ar"] is not None
     assert body["groups"][1] == {"group": "DOCS_GOVERNANCE", "weight": 25, "earned": 0.5, "scoreable": 1, "score": 50.0}
+
+
+def partly_result():
+    """A Partially Met result with one gap element (partly), as the evaluator returns it."""
+    result = fake_result()
+    result.elements.append(ElementResult("16(3)", "the majority shall be independent.", "partly", "partly",
+                                         3, "two of the seven directors are independent", True,
+                                         "Only two directors are independent."))
+    return result
+
+
+def test_model_item_gets_its_arabic_texts(db_factory, calls, monkeypatch):
+    from app.ai import arabic
+
+    translated = []
+
+    def fake_translate(client, notes, model=None):
+        translated.append(notes)
+        return {"16(3)": "عضوان فقط من أعضاء مجلس الإدارة مستقلان."}
+
+    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", lambda client, **kwargs: partly_result())
+    monkeypatch.setattr(arabic, "translate_notes", fake_translate)
+    with db_factory() as db:
+        result = run_assessment(db, company_with(db, BOARD)).results[0]
+
+    assert translated == [{"16(3)": "Only two directors are independent."}]  # only the gap's note is sent
+    assert result.gap.startswith("Article 16(3)")  # the English is kept as it was
+    assert "عضوان فقط من أعضاء مجلس الإدارة مستقلان." in result.gap_ar
+    assert result.recommendation_ar.startswith("يُرجى تعديل المستندات")
+    assert result.arabic_version == arabic.ARABIC_VERSION
+    assert result.status_ar == "مستوفى جزئياً"
+    assert result.title_ar == arabic.item_title_ar("CG-01")
+    assert [e.note_ar for e in result.elements] == [None, "عضوان فقط من أعضاء مجلس الإدارة مستقلان."]
+
+
+def test_failed_translation_keeps_the_english_inside_the_arabic_fields(db_factory, calls, monkeypatch):
+    from app.ai import arabic
+
+    def broken(client, notes, model=None):
+        raise TimeoutError
+
+    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", lambda client, **kwargs: partly_result())
+    monkeypatch.setattr(arabic, "translate_notes", broken)
+    with db_factory() as db:
+        result = run_assessment(db, company_with(db, BOARD)).results[0]
+
+    assert result.status == "Partially Met"  # the evaluation is not affected
+    assert "Only two directors are independent." in result.gap_ar
+    assert [e.note_ar for e in result.elements] == [None, None]
+
+
+def test_model_item_without_its_document_has_an_arabic_gap(db_factory, calls):
+    with db_factory() as db:
+        result = run_assessment(db, company_with(db)).results[0]
+
+    assert result.gap_ar == "لم يُرفع مستند «معلومات المجلس والتنفيذيين» بنص قابل للقراءة."
+    assert result.status_ar == "لا توجد أدلة كافية"
