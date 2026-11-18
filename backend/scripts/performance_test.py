@@ -189,13 +189,15 @@ def start_server(factory: sessionmaker, upload_dir: Path, port: int) -> uvicorn.
 def load_company(name: str) -> tuple[dict, list[tuple[str, Path]]]:
     """The company's profile answers and its PDFs with their document types."""
     folder = TESTS_DIR / name
+    if not (folder / "content.json").exists() or not (folder / "index.json").exists():
+        sys.exit(f"data/tests/{name} has no content.json and index.json (a data room with document types).")
     content = json.loads((folder / "content.json").read_text(encoding="utf-8"))
     index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
     files = [(entry["document_type"], folder / f"{entry['document']}.pdf") for entry in index]
     return content["company"], files
 
 
-def profile_answers(company: dict) -> dict:
+def profile_answers(company: dict, name: str) -> dict:
     """The profile questions. Answers the data set does not give are filled with neutral values: they decide
     only which CODE rows apply, not how long anything takes."""
     answers = {
@@ -205,8 +207,10 @@ def profile_answers(company: dict) -> dict:
         "has_material_restructuring": False,
         "has_government_approvals": False,
     }
-    answers.update(company.get("profile", {}))
-    if answers["has_material_restructuring"]:
+    answers.update(company.get("profile") or {})
+    if answers["has_material_restructuring"] and "material_restructuring_completed_on" not in answers:
+        if name != "holdout3":
+            sys.exit(f"{name}: the profile says a material restructuring happened but gives no completion date.")
         # Rimaal (holdout3): the 2024 acquisition completed on 01/07/2024 (its financial statements, note 6).
         answers["material_restructuring_completed_on"] = "2024-07-01"
     return answers
@@ -298,7 +302,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
             company_id = session.json()["company"]["id"]
 
             # 2. Profile and the pages the frontend reads.
-            answers = profile_answers(company)
+            answers = profile_answers(company, args.company)
             for _ in range(args.repeat):
                 timed(rec, "PUT /profile", "profile_save", lambda: client.put("/profile", json=answers), 200)
             reads = ["/health", "/auth/me", "/profile", "/document-types", f"/companies/{company_id}/documents"]
