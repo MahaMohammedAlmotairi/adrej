@@ -326,8 +326,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
   systematic (a complete governance manual read as off-topic, which would hit most companies), while v11's
   (T06, 1/3 right) is run-to-run noise in a case the change did not touch. Use --effort medium.
-- Open finding: in v11 the re-check searched 217 elements, reported 2 found and accepted 0. At effort medium it
-  adds a call per item and changes nothing; decide whether to keep it on the step 4 run, not by more tuning.
+- RE-CHECK KEPT (decided 2026-11-19, Maha; closes the v11 open finding, which was measured with gpt-6-luna). With
+  gpt-6.1-sol the re-check does change verdicts, and almost always correctly: v11.2 six sets (1 run) 216 elements
+  searched again, 6 changed to covered, 5 right by the key, 1 not (Rafeef H12 72(b), key not_applicable/violated;
+  the item status was still right); v11.1 sol runs (3 runs) 698 searched, 14 changed, 14 right. It removes invented
+  gaps, it runs only on items with a missing/partly/not_shown element (56 of 143), and every reported number and cost
+  already includes it; removing it would be an unmeasured system change.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
