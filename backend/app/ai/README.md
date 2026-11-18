@@ -52,20 +52,27 @@ result = evaluate_requirement(
 )
 ```
 
-Pass `guidance=guidance_for(row.checklist_id)`. Four rows have guidance (CHK-047, CHK-049, CG-01, CG-02); the
-others get "". The hold-out numbers were measured with this guidance, so leaving it out is not the tested system.
+Pass `guidance=guidance_for(row.checklist_id)`. Five rows have guidance (CHK-020, CHK-047, CHK-049, CG-01, CG-02);
+the others get "". The test sets are run with this same text (`evaluate_test_set` calls `guidance_for`), so
+leaving it out is not the tested system. CHK-020 (v11.2) asks the model to look for approvals the pages state
+are still pending; like every guidance it names no status.
 
-In the backend, call `evaluate_requirement_majority()` from `app/ai/majority.py` with the same arguments: it runs
-`evaluate_requirement()` 3 times in parallel and returns the majority result (a tie goes to the more cautious
-status), the same rule the test sets are scored with. Its tokens and cost are the totals of the 3 runs.
+**One call per MODEL row (v11.2, decided 2026-11-14).** Call `evaluate_requirement()` once. The majority of 3
+(`evaluate_requirement_majority()` in `app/ai/majority.py`) is no longer used by the backend: on the six test sets
+one run gave 94.4% with 0 missed gaps, the same as the majority, at a third of the cost (about $0.5 per company).
+The module stays for the test runner's stability report (`--repeat 3`).
 
-Always go through `evaluate_requirement()` (directly or through the majority function). Do not call the OpenAI API directly from the backend: the quote check,
+Always go through `evaluate_requirement()`. Do not call the OpenAI API directly from the backend: the quote check,
 the scope check, the topic check and the re-check happen inside it. The topic check (v10): the model says whether
 the pages are the company's document on the requirement's topic; if not, "missing" becomes "not_shown", so a wrong
 upload gives Insufficient Evidence instead of Not Met. The re-check (v10) sees the first call's note and does not
 keep a gap that is only a detail fixed by the regulation, a power of the Authority or the Exchange, or resolution wording.
 
 Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
+
+**Data handling.** Every OpenAI call is sent with `store=False`, so OpenAI keeps no copy of the request or the answer
+as application state (nothing in Adrej reads a stored response back). API data is not used for training by
+default; OpenAI's abuse-monitoring logs (up to 30 days) still apply. Tested in `tests/test_evaluator.py`.
 
 ## Output: `ItemResult`
 
@@ -79,7 +86,7 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v11.1`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v11.2`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.
@@ -90,7 +97,7 @@ Offline tests (no API key): `python -m pytest -q tests`.
 - Group score = points earned / scoreable points in the group.
 - Overall = Eligibility 35% + Corporate documents & governance 25% + Post-listing readiness 20% + Readiness to engage advisors (SUBMISSION) 20%.
 - Levels: High >= 80%, Medium 50-79%, Low < 50%.
-- If CHK-047, CHK-048 or CHK-052 is `Not Met`, the level is capped at Low.
+- If CHK-047, CHK-048 or CHK-052 is `Not Met` or `Insufficient Evidence`, the level is capped at Low.
 - Not scored: rows with `evaluated_by = INFO`, conditional rows (`applies_if`) that do not apply, CHK-045.
 - Rows with `required_at = WITH_ADVISORS` are INFO too, but the report lists them as the company's next steps
   after it hires advisors (roadmap), not as gaps. Only MODEL rows are sent to the evaluator.
@@ -111,3 +118,11 @@ Offline tests (no API key): `python -m pytest -q tests`.
 ### Arabic quotes (v11.1)
 
 Arabic PDF text extraction moves digits, brackets, punctuation and Latin words around on a line, so a quote copied in reading order is often not found character for character. When an Arabic quote fails the normal check, `_arabic_match` compares letters only: the quote is cut into runs of Arabic letters (or Latin letters); each run of 4 letters or more must appear in the page's letter skeleton, the longest run must have 15 letters or more, the runs must hold 80% of the quote's letters, and every number and negation word must appear within 20 characters of the text next to it. English quotes never use this fallback. Tested on 146 Arabic quotes: all accepted on their page; 0 accepted with one word replaced or a negation added; 6 of 228 accepted with a number changed (when the changed number appears next to the same text, as in dates).
+
+## Other models (comparison only, not used by the system)
+
+The system model stays `gpt-6.1-sol` (model comparison, 2026-11-14, in CLAUDE.md: `claude-fable-5-2` missed 18
+gaps, `gpt-6-astra` tied with sol). `evaluate_requirement` can also run Claude models (`model="claude-fable-5-2"`): the same
+instructions, message and JSON schema go through the Anthropic Messages API (`output_config` with the effort and
+the schema). Create the client with `make_client(model)`; it reads `ANTHROPIC_API_KEY` from `backend/.env`.
+The OpenAI path is unchanged. Comparison runs: `python -m scripts.run_model_comparison --model <model> [--repeat 1]`.

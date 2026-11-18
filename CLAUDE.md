@@ -29,6 +29,28 @@ This directory **is the Adrej codebase**. The report and project reference docum
 ## Git conventions
 
 - Do NOT add `Co-Authored-By` trailers or any AI/Claude attribution to commit messages or PR descriptions. This is also enforced in `.claude/settings.json` (`attribution.commit` / `attribution.pr` set to empty).
+- Every commit Claude makes for Maha is authored and committed as her: `Maha Almotairi <m.almohammed256@gmail.com>`,
+  never as "Claude" or any other name. Set it in the repo (`git config user.name` / `user.email`), not per command.
+- Commits are NOT signed (`git config commit.gpgsign false`): a signature from a tool's own key is not linked to
+  her GitHub account and shows "Unverified". Her own unsigned commits show no badge; Claude's must look the same.
+- Past commits are not rewritten to fix authorship or signatures (no rebase, amend of pushed commits or force push).
+
+## Documentation rule
+
+- Every change to behaviour, an interface or a decision updates, in the same commit, the README that describes it
+  (`backend/app/ai/README.md` for the AI module, `README.md` for setup and structure) and the matching CLAUDE.md
+  section. A README that still describes the old behaviour is a bug.
+
+## Security measures (record for the report's Security section)
+
+- 2026-11-17: every OpenAI call is sent with `store=False` (app/ai/evaluator.py, tested): OpenAI keeps no copy of
+  company documents or answers as application state. API data is not used for training by default; abuse-monitoring
+  logs are kept up to 30 days (OpenAI "Your data" page). Zero data retention needs OpenAI's approval: not requested.
+- API keys live only in `backend/.env`, which is never committed; keys are never shared in chat or screenshots.
+- The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
+  committed to GitHub, deleted from the system after the evaluation; processed only by the system model
+  (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
+- Backend routes under /companies/{company_id}/ require the signed-in user's own company (2026-11-09).
 
 ## Scope (narrowed)
 
@@ -83,7 +105,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met or Insufficient Evidence, the overall level is capped at Low regardless of the percentage (Insufficient Evidence added 2026-11-09, Maha: no proof of a mandatory condition cannot be Medium). The message names the reason: not met, or no evidence found (check the right document was uploaded). Partially Met does not cap.
-- Every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
+- SUPERSEDED 2026-11-14 by the single run decision (v11.2, one call per MODEL row; see below). Was: every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
 
 ### Document classification
 
@@ -196,6 +218,77 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   board; literal-scope invented gap). Missed gaps 0. With the key's statuses the score would be about 81.4%, still
   High. The 11 DOC/CODE/not-applicable rows are as the profile and uploads say. Guidance moved to
   app/ai/guidance.py (guidance_for) so the backend sends the tested text; same text, checked against every test set.
+- CLAUDE MODEL COMPARISON: criteria written 2026-11-12 BEFORE any Claude run (Maha chose both models and all six sets).
+  Models: claude-sonnet-5-5 and claude-opus-5-5, effort medium, same prompt v11.1 text, same code checks, 3 runs,
+  against the recorded gpt-6.1-sol runs. Sets: Munjid, Barqan, Rimaal, Nibras, Rafeef, Murooj (about 140 cases).
+  No prompt change for Claude (the prompt was tuned with GPT models, so the comparison slightly favours sol; say so).
+  Decision, in this order: (1) missed gaps at the majority level must be 0 on every set to be eligible; single-run
+  missed gaps are the tie-breaker; (2) majority status accuracy over all cases, compared case by case (same cases,
+  same key) with an exact McNemar test on the cases where only one model is right: a model is better only if
+  p < 0.05 (two-sided), otherwise it is a tie (refined 2026-11-12, still before any run: a fixed "5 more cases" can
+  be chance, e.g. 5 vs 0 discordant cases gives p = 0.06); (3) fewer invented gaps; (4) more stable cases;
+  (5) cost per company and time. A tie keeps gpt-6.1-sol (already integrated and measured on more data).
+  Single run instead of majority of 3 (added 2026-11-12, before any run, Maha agreed): the backend may switch to one
+  run with the chosen model only if, over all six sets, EVERY single run has 0 missed gaps (about 420 answers) and
+  single-run status accuracy is >= 85%. Even then the report states the bound: 0 in n answers means the miss rate is
+  below about 3/n with 95% confidence (rule of three), not zero. One missed gap in any run keeps the majority of 3.
+  CHANGED 2026-11-14, still before any Claude run (Maha): the candidates are the most capable model of each
+  provider instead of Sonnet/Opus: claude-fable-5-2 (Anthropic, $8/$40 per MTok) and gpt-6-astra (OpenAI, $10/$50),
+  each at effort medium, against the recorded gpt-6.1-sol runs. Same sets, same prompt v11.1, same rules above. Each
+  candidate is compared with sol by McNemar; a candidate replaces sol only if it is eligible (rule 1) and better
+  (rule 2). If both qualify, they are compared with each other by McNemar; a tie between them goes to the cheaper.
+  Note for the real company: Fable 5.2 requires 30-day data retention at Anthropic (no zero retention by default).
+  These six sets are then selection data. The real company's files (received 2026-11-12, not opened) become the next
+  hold-out: answer key labelled blind before any run, run once with the chosen model, nothing changed after it.
+- MODEL COMPARISON RESULT (2026-11-14, v11.1, effort medium, 3 runs, 143 cases, rescored against the current keys):
+  gpt-6.1-sol: majority 136/143 = 95.1%, single 406/429, stable 139, missed gaps majority 0 / single 1 (Murooj H01
+  el 17, run 1), invented gaps 29 (majority) / 87 (single), cost $6.04.
+  claude-fable-5-2: NOT ELIGIBLE (rule 1). Majority 135/143 = 94.4%, stable 142, invented gaps 1 / 3, but missed
+  gaps at the majority level 18 (Munjid T19 POL-01 x11, Nibras H09 POL-01 x6, Murooj H01 el 17), 54 single, the
+  same elements in all 3 runs: it marks a disclosure item 'covered' while its own note says part is missing (for
+  example 65(a)(10) "does not separately name unexpected termination"). Systematically lenient, the dangerous
+  direction. Cost $54.50 (about 9x sol). McNemar vs sol: 2 vs 3 discordant, p = 1.0.
+  gpt-6-astra: Murooj incomplete (OpenAI credit ran out: 51 of 75 answers are errors). On the 5 complete sets
+  (118 cases) its majority answers are wrong on exactly the same 5 cases as sol: 0 discordant. Missed gaps 0 in
+  all 357 completed answers, invented gaps 29 / 87 on the complete sets. Even if Astra got every Murooj case right,
+  at most 2 discordant cases (sol's Murooj errors H05, H23) give p = 0.5: it cannot be better by rule 2.
+  DECISION (rules written before the runs): neither candidate replaces sol; the system model stays gpt-6.1-sol at
+  effort medium. The single-run rule applies to the chosen model, and sol had 1 single-run missed gap, so the
+  backend keeps the majority of 3. Next: the real company's files as the hold-out.
+- SINGLE RUN DECISION (2026-11-14, team): three runs per item triple the cost and time, and on the recorded sol
+  runs they add almost nothing. Each sol run on its own: run 1 134/143 = 93.7% with 1 missed gap, runs 2 and 3
+  136/143 = 95.1% with 0; the majority of 3 is 136/143 = 95.1%. The only thing the majority removed is one missed
+  gap in 429 answers (Murooj H01 CHK-020 el 17, the element the two reviewers split on). The team decided to go
+  back to ONE run and to treat that miss as an error class instead of repeating calls: an approval the documents
+  state is still pending (here the employee share plan awaiting the extraordinary general assembly). This replaces
+  the earlier majority-of-3 decision and the single-run rule above; it is a design change made after seeing the
+  comparison data, so its result is measured again below, not taken from the old runs.
+  Change (v11.2): (1) one run per item; (2) guidance for CHK-020 in app/ai/guidance.py that tells the model to look
+  for approvals stated to be pending; like the other guidance it names no status. evaluate_test_set now sends
+  guidance_for(checklist_id), the backend's text, instead of the copy stored in the test set (identical for every
+  existing item, checked 2026-11-09).
+  Criteria, written before any v11.2 run: regression on all six sets, ONE run each (the six sets are development
+  data for this change): (a) missed gaps = 0 over all keyed elements; (b) status accuracy >= 93% (v11.1 single runs
+  gave 93.7-95.1%); (c) Barqan H01 (CHK-020, key Met, no pending approval) stays Met: the guidance must not invent
+  a gap. If any fails, the change is not adopted and the result is reported as it is, without tuning on these sets.
+  If all pass, the reportable number is the real company hold-out, run ONCE with v11.2 and one run per item:
+  pass = 0 missed gaps and accuracy >= 85%.
+- v11.2 REGRESSION RESULT (2026-11-14, gpt-6.1-sol, effort medium, ONE run, six sets, 143 cases): (a) missed gaps
+  0 over 637 keyed elements: PASS; (b) status 135/143 = 94.4%: PASS; (c) Barqan H01 came out Partially Met, not Met:
+  FAILS as written. Murooj H01 (the target miss) is now Partially Met as keyed. The other 7 mismatches are the same
+  cases sol always missed (Nibras H05, H20; Rafeef H14, H16, H23; Murooj H05, H23). Invented gaps 30, elements exact
+  599/637 = 94.0%, cost $3.15 (about $0.5 per company instead of $1.3 with 3 runs).
+  Why (c) failed: the criterion assumed Barqan has no pending approval, without checking the key. The model quoted
+  page 50, "Remuneration Policy ... (to be submitted to the General Assembly after conversion)", and noted that
+  board-member plan awards still need General Assembly approval: both are in Barqan's documents. The element key
+  for H01 el 17, labelled blind by two reviewers on 2026-11-07, already accepts 'covered/partly', so Partially Met
+  is an accepted second reading (counted as in Nibras and Murooj). The key is not changed; the prompt is not tuned.
+  DECISION (2026-11-14, Maha): v11.2 is adopted with this recorded: (c) failed as written because its premise was
+  wrong, shown by the key written before the run. The system runs ONE call per MODEL row (evaluate_requirement,
+  not evaluate_requirement_majority) with the CHK-020 guidance. Effect of the guidance on a company with a pending
+  approval: CHK-020 becomes Partially Met, the cautious direction (at most 0.5 of 13+ DOCS_GOVERNANCE items, under
+  1 point of the overall score); it cannot cause a missed gap. Reportable number: the real company hold-out, run
+  ONCE with v11.2, one run per item: pass = 0 missed gaps and accuracy >= 85%.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is

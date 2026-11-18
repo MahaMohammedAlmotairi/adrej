@@ -27,15 +27,16 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
 
+import anthropic
 import openai
 import openpyxl
 import pandas as pd
 import pymupdf
 from dotenv import load_dotenv
-from openai import OpenAI
 
 from app.ai.elements import split_elements
-from app.ai.evaluator import DEFAULT_EFFORT, DEFAULT_MODEL, evaluate_requirement
+from app.ai.guidance import guidance_for
+from app.ai.evaluator import DEFAULT_EFFORT, DEFAULT_MODEL, evaluate_requirement, make_client
 from app.ai.majority import majority_status
 from app.ai.prompts import PROMPT_VERSION, STATUSES
 
@@ -130,7 +131,7 @@ def main() -> None:
     verdicts = load_verdicts(args.verdicts) if args.verdicts else {}
     pages = load_pages(args.pdf)
     checklist = load_checklist()
-    client = OpenAI()
+    client = make_client(args.model)
 
     repeat = max(args.repeat, 1)
     print(f"Test set: {set_name} | Model: {args.model} | effort: {args.effort} | prompt {PROMPT_VERSION} | "
@@ -141,7 +142,7 @@ def main() -> None:
         fed = [(n, pages[n - 1]) for n in case["pages_fed"] if 1 <= n <= len(pages)]
         return evaluate_requirement(client, case["checklist_id"], title, split_elements(case["checklist_id"], regulation),
                                     case["document_type"], fed, model=args.model, reasoning_effort=args.effort,
-                                    guidance=case.get("guidance", ""))
+                                    guidance=guidance_for(case["checklist_id"]))
 
     # Every (case, run) is independent, so they run in parallel; each call and its checks are unchanged.
     # Results are then reported in the test set's order, as before.
@@ -156,7 +157,7 @@ def main() -> None:
         for run in range(1, repeat + 1):
             try:
                 result = futures[(case["test_id"], run)].result()
-            except openai.OpenAIError as exc:
+            except (openai.OpenAIError, anthropic.AnthropicError, RuntimeError) as exc:
                 answers.append("ERROR")
                 rows.append({"test_id": case["test_id"], "run": run, "kind": case["kind"],
                              "expected": expected, "final": "ERROR", "correct": False, "error": str(exc)})
