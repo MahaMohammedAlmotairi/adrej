@@ -36,6 +36,9 @@ interface AssessmentResultDto {
 
 /** GET /assessments/{id} and POST /assessments. */
 interface AssessmentDto extends AssessmentSummaryDto {
+  summary: string | null
+  documents: { document_type: string; original_name: string }[]
+  next_steps: { checklist_id: string; title: string | null; reference: string | null }[]
   capped_by_critical_item: boolean
   critical_items: { checklist_id: string; status: string }[]
   groups: { group: ScoreGroupId; weight: number; score: number | null }[]
@@ -74,6 +77,7 @@ function toResult(dto: AssessmentDto): AnalysisResult | undefined {
       reason: item.status === 'Not Met' ? 'not_met' : 'no_evidence',
     })),
     groups: dto.groups.map((g) => ({ id: g.group, name: strings.analysis.groups[g.group], weight: g.weight, score: g.score })),
+    summary: dto.summary ?? undefined,
   }
 }
 
@@ -108,7 +112,21 @@ function toRecommendations(dto: AssessmentDto): Recommendation[] {
 function toAnalysis(dto: AssessmentDto): Analysis {
   const analysis = toSummary(dto)
   if (dto.status !== 'completed') return analysis
-  return { ...analysis, result: toResult(dto), gaps: toGaps(dto), recommendations: toRecommendations(dto) }
+  return {
+    ...analysis,
+    result: toResult(dto),
+    gaps: toGaps(dto),
+    recommendations: toRecommendations(dto),
+    // Analyses saved before the document list was kept have none: the report then hides the section.
+    files: dto.documents.length
+      ? dto.documents.map((d) => ({ slotId: d.document_type, name: d.original_name }))
+      : undefined,
+    nextSteps: dto.next_steps.map((s) => ({
+      id: s.checklist_id,
+      title: s.title ?? s.checklist_id,
+      reference: s.reference ?? s.checklist_id,
+    })),
+  }
 }
 
 async function currentCompanyId(): Promise<string> {
