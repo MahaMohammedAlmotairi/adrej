@@ -141,6 +141,8 @@ its checks stays in English inside the Arabic fields (a gap line keeps its Engli
 - **Notes** (one sentence per gap element) are translated per company in one call per item, `store=False`.
   Measure on recorded runs with `python -m scripts.check_arabic_notes` (writes a CSV for review).
 - Quotes from the company's documents are never translated.
+- Internal item codes such as POL-01 are not treated as numbers by the check. Paragraph letters in the Arabic
+  regulation text use the official Arabic letters ((أ), (ب), ...).
 
 ## Other models (comparison only, not used by the system)
 

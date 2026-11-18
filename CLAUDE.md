@@ -313,6 +313,14 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   to fix after the review: the POL-02 title carries the internal text "parent_check = POL-02" (in the English too);
   paragraph references inside regulation text keep Latin letters ("الفقرة (a)") instead of the official (أ); the
   CG-02 title reads "العضو المستقل" where the plural fits. (4) pending: Maha's review of 20 fixed texts + 20 notes.
+- ARABIC REVIEW WAIVED (2026-11-19, Maha): criterion (4), the human review of 40 samples, is dropped. The Arabic
+  rests on the code checks of (2) and (3) only; the report must not say the translations were reviewed by a person.
+  Fixes applied (ar1.1), display text only, all 151 texts still pass the checks: POL-01/02/03 Arabic titles no longer
+  carry "parent_check = POL-0x"; Latin paragraph letters in the Arabic regulation text are the official Arabic
+  letters ((a) -> (أ), (b) -> (ب) ...); CG-02 title "الأعضاء المستقلون" (glossary accepts this form). The ENGLISH
+  POL titles still carry "parent_check": they are left as they are because the title is part of the model's input
+  (build_user_message), so changing it is a system change that needs a regression run first.
+  check_translation now ignores internal item codes (POL-01, CHK-020) when it compares numbers.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is

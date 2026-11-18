@@ -95,3 +95,8 @@ def test_arabic_result_does_not_change_the_evaluation_and_survives_api_errors():
     assert vars(result) == before
     assert out["status_ar"] == "غير مستوفى" and out["notes_ar"] == {}
     assert "Not in the policy." in out["gap_ar"]  # English note kept when translation fails
+
+
+def test_internal_item_codes_are_not_numbers_to_keep():
+    assert check_translation("Covers the items under parent_check = POL-02.", "تغطي جميع البنود المطلوبة.") == []
+    assert check_translation("Notice of 21 days (CHK-020).", "إشعار مدته 14 يوماً.") == ["number 21 missing"]
