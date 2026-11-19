@@ -25,6 +25,12 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Install deps: `pip install -r requirements.txt`
 - Import checklist (idempotent upsert by checklist_id): `python -m scripts.import_checklist`
 - Run server: `uvicorn app.main:app --reload` (Swagger UI at http://127.0.0.1:8000/docs)
+- System test: `python -m scripts.system_test` (`--ai live` for ST-01a with the real model). Black-box over HTTP,
+  ST-01..ST-07 mapped to FR1-FR7 / NFR3; criteria written in the script before the first run (2026-11-19).
+  The free mode stubs `evaluate_requirement` with Rimaal's answer-key statuses; the expected score is computed in
+  the test from the scoring rules below, never with app code. First free run 2026-11-19: PASS, 8/8 scenarios
+  (Rimaal 80.9 High; empty market value/float 72.2 Medium). `--ai live` is a check on development data, not the
+  report's accuracy number. Shared server set-up for it and `performance_test.py`: `scripts/test_server.py`.
 
 ## Git conventions
 
