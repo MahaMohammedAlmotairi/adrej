@@ -40,7 +40,7 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
       </header>
 
       <section className="report-meta report-unit" aria-label="بيانات التقرير">
-        <div><span>اسم الشركة</span><strong>{companyName}</strong></div>
+        <div><span>اسم الشركة</span><strong dir="auto">{companyName}</strong></div>
         <div><span>رقم التحليل</span><strong dir="ltr" className="report-ltr">{analysis.id}</strong></div>
         <div><span>تاريخ التحليل</span><strong>{createdOn}</strong></div>
         <div><span>تاريخ إصدار التقرير</span><strong>{generatedOn}</strong></div>
@@ -86,8 +86,8 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
         <div className="report-heading"><span className="report-heading-mark"/><h2 id="report-gaps-title">الفجوات المحددة <span className="report-count">{gaps.length}</span></h2></div>
         {gaps.length ? <div className="report-findings">{gaps.map((gap, index) => (
           <article className="report-finding" key={gap.id}>
-            <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3>{gap.title}</h3><span className={`report-severity report-severity-${gap.severity}`}>{severityLabel[gap.severity]}</span></div>
-            <p>{gap.description}</p><div className="report-reference">المرجع: {gap.reference}</div>
+            <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3 dir="auto">{gap.titleAr ?? gap.title}</h3><span className={`report-severity report-severity-${gap.severity}`}>{severityLabel[gap.severity]}</span></div>
+            <p dir="auto">{gap.descriptionAr ?? gap.description}</p><div className="report-reference">المرجع: <span dir="auto">{gap.reference}</span></div>
           </article>
         ))}</div> : <p className="report-empty">لا توجد فجوات مسجلة لهذه النتيجة.</p>}
       </section>
@@ -96,8 +96,8 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
         <div className="report-heading"><span className="report-heading-mark"/><h2 id="report-recs-title">التوصيات وخطوات المعالجة <span className="report-count">{recommendations.length}</span></h2></div>
         {recommendations.length ? <div className="report-findings">{recommendations.map((rec, index) => (
           <article className="report-finding report-recommendation" key={rec.id}>
-            <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3>{rec.title}</h3><span className={`report-severity report-severity-${rec.priority}`}>أولوية {severityLabel[rec.priority]}</span></div>
-            <p>{rec.description}</p>
+            <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3 dir="auto">{rec.titleAr ?? rec.title}</h3><span className={`report-severity report-severity-${rec.priority}`}>أولوية {severityLabel[rec.priority]}</span></div>
+            <p dir="auto">{rec.descriptionAr ?? rec.description}</p>
           </article>
         ))}</div> : <p className="report-empty">لا توجد توصيات مسجلة لهذه النتيجة.</p>}
       </section>
@@ -109,7 +109,7 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
           <div className="report-findings">{analysis.nextSteps.map((step, index) => (
             <article className="report-finding report-next-step" key={step.id}>
               <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3 dir="auto">{step.titleAr ?? step.title}</h3><span className="report-not-scored">{strings.report.notScored}</span></div>
-              <div className="report-reference">{strings.report.reference(step.reference)}</div>
+              <div className="report-reference">{strings.report.referenceLabel} <span dir="auto">{step.reference}</span></div>
             </article>
           ))}</div>
         </section>

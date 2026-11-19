@@ -291,7 +291,7 @@ export const strings = {
     nextStepsNote:
       'متطلبات مرحلة ما بعد تعيين المستشار المالي والمستشار القانوني. تُعرض للتخطيط فقط: لم تُقيَّم، ولا تدخل في درجة الجاهزية.',
     notScored: 'غير مُقيَّم',
-    reference: (reference: string) => `المرجع: ${reference}`,
+    referenceLabel: 'المرجع:',
   },
 
   results: {
