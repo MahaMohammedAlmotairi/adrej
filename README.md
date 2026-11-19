@@ -85,10 +85,12 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
 ## Tests
 
 - Unit and integration tests: `python -m pytest`
-- System test (black-box, end to end over HTTP, scenarios ST-01..ST-07 mapped to the report's FR1-FR7 and NFR3):
+- System test (black-box, end to end over HTTP, scenarios ST-01..ST-08 mapped to the report's FR1-FR7 and NFR3;
+  ST-08 checks that nothing can be saved before the privacy policy is accepted):
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
+- Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
 
 Both scripts start the app on their own port (8766 and 8765) with a temporary database and upload folder, so
 `adrej.db`, `uploads/` and your servers on 8000/5173 are not touched. Their shared set-up is

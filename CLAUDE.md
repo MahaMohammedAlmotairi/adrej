@@ -31,6 +31,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   the test from the scoring rules below, never with app code. First free run 2026-11-19: PASS, 8/8 scenarios
   (Rimaal 80.9 High; empty market value/float 72.2 Medium). `--ai live` is a check on development data, not the
   report's accuracy number. Shared server set-up for it and `performance_test.py`: `scripts/test_server.py`.
+  Policy consent (2026-11-19): every account the scripts create accepts the policy first
+  (`test_server.accept_policy`, called in `Harness.sign_up` and for both performance_test accounts). ST-08 (added
+  with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
+  upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
+  9/9 scenarios; performance_test --ai off: PASS, 26/26.
 
 ## Git conventions
 
