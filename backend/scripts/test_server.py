@@ -3,6 +3,8 @@
 Starts the real FastAPI app on a local port with a temporary SQLite database (loaded with the real checklist) and
 a temporary upload folder, so adrej.db and backend/uploads/ are never touched. Emails go to the console backend;
 OtpInbox collects the one-time codes from its log lines, so a script can sign up and sign in like a user.
+accept_policy() accepts the terms of use and privacy policy for a signed-in client, as the consent modal does:
+without it the app refuses PUT /profile, uploads and POST /assessments (403 policy_not_accepted).
 
 Import this module BEFORE anything from `app`: it sets the email backend and the OTP key the app reads at start-up.
 """
@@ -97,6 +99,17 @@ def stop_server(server: uvicorn.Server) -> None:
     server.should_exit = True
     time.sleep(0.5)
     app.dependency_overrides.clear()
+
+
+def accept_policy(client):
+    """Accept the current policy for the signed-in client (an httpx.Client with its bearer token).
+
+    Reads current_policy_version from GET /auth/me and sends it back to POST /auth/accept-policy, as the frontend
+    does; returns that response (200 with the account, policy_accepted true). Call it once per account, before its
+    first PUT /profile, upload or POST /assessments. Consent belongs to the user, so later sign-ins need no new call.
+    """
+    version = client.get("/auth/me").json()["user"]["current_policy_version"]
+    return client.post("/auth/accept-policy", json={"policy_version": version})
 
 
 # ---------------------------------------------------------------- data

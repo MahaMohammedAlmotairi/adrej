@@ -2,11 +2,13 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, s
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.auth_models import User
 from app.database import get_db
 from app.models import Company, Document, DocumentPage
 from app.routes.companies import get_company_or_404
 from app.schemas import DocumentOut, DocumentPageOut, DocumentUploadOut
 from app.services import documents as document_service
+from app.services.auth import require_policy_consent
 from app.services.storage import MAX_UPLOAD_MB, FileTooLargeError
 
 router = APIRouter(prefix="/companies/{company_id}/documents", tags=["documents"])
@@ -19,10 +21,11 @@ async def upload_documents(
     file: list[UploadFile] = File(...),
     company: Company = Depends(get_company_or_404),
     db: Session = Depends(get_db),
+    _consent: User = Depends(require_policy_consent),
 ) -> list[DocumentUploadOut]:
     """Upload one or more PDFs of the same document type, extract their text, and store them.
 
-    All or nothing: if any file is rejected, none are saved.
+    All or nothing: if any file is rejected, none are saved. Needs the current policy accepted.
     """
     try:
         results = await document_service.upload_documents(db, company.id, document_type, file)

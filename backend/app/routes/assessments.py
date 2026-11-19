@@ -9,7 +9,7 @@ from app.database import get_db, get_session_factory
 from app.models import Assessment
 from app.schemas import AssessmentOut, AssessmentSummaryOut
 from app.services import assessment as assessment_service
-from app.services.auth import auth_error, get_current_user
+from app.services.auth import auth_error, get_current_user, require_policy_consent
 
 router = APIRouter(prefix="/assessments", tags=["assessments"])
 
@@ -17,14 +17,15 @@ router = APIRouter(prefix="/assessments", tags=["assessments"])
 @router.post("", response_model=AssessmentOut, status_code=status.HTTP_202_ACCEPTED)
 def create_assessment(
     background: BackgroundTasks,
-    user: User = Depends(get_current_user),
+    user: User = Depends(require_policy_consent),
     db: Session = Depends(get_db),
     session_factory: sessionmaker = Depends(get_session_factory),
 ) -> Assessment:
     """Start evaluating the company's readiness with its current profile answers and uploaded documents.
 
     Answers at once with status in_progress; the evaluation runs in the background. Poll
-    GET /assessments/{id} until the status is completed (or failed).
+    GET /assessments/{id} until the status is completed (or failed). Needs the current policy
+    accepted (403 policy_not_accepted), because it sends the documents' text to the AI model.
     """
     try:
         assessment = assessment_service.start_assessment(db, user.company)

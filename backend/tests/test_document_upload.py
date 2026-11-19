@@ -1,7 +1,8 @@
 import pymupdf
 import pytest
 
-from app.auth_models import User
+from app import policy
+from app.auth_models import PolicyAcceptance, User
 from app.models import Company, Document, Requirement
 from app.services import storage
 from app.services.auth import create_session, hash_password
@@ -24,6 +25,8 @@ def signed_in_company(db_factory, email: str) -> tuple[int, str]:
         db.flush()
         user = User(email=email, password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
+        # Shared helper: the user has accepted the current policy (tests/test_policy_consent.py covers the rest).
+        db.add(PolicyAcceptance(user=user, policy_version=policy.CURRENT_POLICY_VERSION))
         db.flush()
         token, _ = create_session(db, user)
         db.commit()

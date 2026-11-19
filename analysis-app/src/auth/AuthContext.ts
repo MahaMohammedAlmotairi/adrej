@@ -28,6 +28,11 @@ export interface AuthContextValue {
   /** Sets the new password with the stored reset token, then signs in. */
   completePasswordReset: (newPassword: string) => Promise<void>
   signOut: () => Promise<void>
+  /**
+   * Accepts the terms of use and privacy policy in the version the backend sent (account.user.currentPolicyVersion).
+   * If the policy changed meanwhile, the account is refreshed (so the new version is shown) and the error is rethrown.
+   */
+  acceptPolicy: () => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

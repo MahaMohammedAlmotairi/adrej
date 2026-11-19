@@ -11,6 +11,9 @@ export type ApiErrorCode =
   | 'email_send_failed'
   | 'invalid_reset_token'
   | 'unauthorized'
+  // Terms of use and privacy policy
+  | 'policy_not_accepted'
+  | 'policy_version_mismatch'
   // Backend assessment errors
   | 'company_incomplete'
   | 'assessment_in_progress'
@@ -28,6 +31,8 @@ export interface ApiErrorExtra {
   fieldErrors?: Record<string, string>
   /** With assessment_in_progress: the assessment that is still running. */
   assessmentId?: string
+  /** With policy_not_accepted / policy_version_mismatch: the version the user must accept. */
+  currentPolicyVersion?: string
 }
 
 /** Error thrown by every service function. Screens map `code` to a message. */

@@ -120,13 +120,16 @@ def test_item_without_regulation_text_is_not_sent(db_factory, calls):
 
 
 def test_elements_are_returned_by_the_api(client, db_factory, calls):
-    from app.auth_models import User
+    from app import policy
+    from app.auth_models import PolicyAcceptance, User
     from app.services.auth import create_session, hash_password
 
     with db_factory() as db:
         company = company_with(db, BOARD)
         user = User(email="r@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
+        # Shared helper: the user has accepted the current policy (tests/test_policy_consent.py covers the rest).
+        db.add(PolicyAcceptance(user=user, policy_version=policy.CURRENT_POLICY_VERSION))
         db.flush()
         token, _ = create_session(db, user)
         db.commit()

@@ -31,6 +31,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   the test from the scoring rules below, never with app code. First free run 2026-11-19: PASS, 8/8 scenarios
   (Rimaal 80.9 High; empty market value/float 72.2 Medium). `--ai live` is a check on development data, not the
   report's accuracy number. Shared server set-up for it and `performance_test.py`: `scripts/test_server.py`.
+  Policy consent (2026-11-19): every account the scripts create accepts the policy first
+  (`test_server.accept_policy`, called in `Harness.sign_up` and for both performance_test accounts). ST-08 (added
+  with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
+  upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
+  9/9 scenarios; performance_test --ai off: PASS, 26/26.
 
 ## Git conventions
 
@@ -60,6 +65,14 @@ This directory **is the Adrej codebase**. The report and project reference docum
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
 - Backend routes under /companies/{company_id}/ require the signed-in user's own company (2026-11-09).
+- 2026-11-19: terms of use and privacy policy consent. Shown after login and required before any use of the app;
+  the backend refuses POST /companies/{id}/documents, POST /assessments and PUT /profile (403 policy_not_accepted)
+  until the CURRENT_POLICY_VERSION in app/policy.py is accepted. GETs and deleting documents stay open, so a user
+  who has not accepted a new version can still delete their data. Every acceptance is kept in policy_acceptances
+  (user_id, policy_version, accepted_at), never changed, to show which version was accepted before files were sent
+  to OpenAI. The client sends back the version the backend gave it; another version is refused (409). A new version
+  asks every user again. The text (strings.policy in the frontend) states only what the code does; open TODOs, not
+  yet decided: retention period, data deletion, hosting location, privacy contact, the OpenAI policy link.
 
 ## Scope (narrowed)
 
@@ -73,6 +86,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - The "issuer must be a joint stock company" condition is a mandatory first-step prerequisite shown to every LLC applicant. It is NOT scored as a normal pass/fail checklist item.
 - No AI module for the LLC-to-JSC legal conversion (it falls under Saudi Companies Law via the Ministry of Commerce, not CMA/ROSCO). Instead: a static informational page, and it will be listed as Future Work in the report.
 - No vector database. Filtering requirements by market type uses plain SQL, not semantic search.
+- The IPO readiness questions are step 1 of a new analysis (questions -> upload documents -> analysis), no longer on
+  the profile page (2026-11-19). The answers are still saved on the company (PUT /profile), where the rule engine
+  reads them (applies_if, profile_field) when an assessment runs; each new analysis shows them pre-filled. A saved
+  assessment never rereads them (its results store the statuses), but it also does not keep a copy of the answers
+  it was run with: if they change later, an old report cannot show them.
 
 ## Tech stack
 

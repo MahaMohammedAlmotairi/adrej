@@ -3,7 +3,8 @@ import { strings } from '../config/strings'
 import { cn } from '../utils/cn'
 import { Spinner } from './Spinner'
 
-export type StepState = 'pending' | 'active' | 'done' | 'failed'
+/** 'current' is a step the user is on (a form); 'active' is work in progress (shows a spinner). */
+export type StepState = 'pending' | 'current' | 'active' | 'done' | 'failed'
 
 export interface Step {
   label: string
@@ -12,6 +13,7 @@ export interface Step {
 
 const markerClasses: Record<StepState, string> = {
   pending: 'border-border bg-surface text-muted',
+  current: 'border-primary bg-primary text-on-primary',
   active: 'border-primary bg-primary-soft text-primary',
   done: 'border-success bg-success text-on-primary',
   failed: 'border-danger bg-danger text-on-primary',
@@ -19,6 +21,7 @@ const markerClasses: Record<StepState, string> = {
 
 const stateTextClasses: Record<StepState, string> = {
   pending: 'text-muted',
+  current: 'text-primary',
   active: 'text-primary',
   done: 'text-success',
   failed: 'text-danger',
@@ -35,12 +38,14 @@ function Marker({ state, number }: { state: StepState; number: number }) {
       {state === 'done' && <Check aria-hidden className="size-4" />}
       {state === 'failed' && <X aria-hidden className="size-4" />}
       {state === 'active' && <Spinner />}
-      {state === 'pending' && number}
+      {(state === 'pending' || state === 'current') && number}
     </span>
   )
 }
 
-export function StepProgress({ steps }: { steps: Step[] }) {
+/** The steps of an analysis. Vertical while it runs; horizontal (compact) above the new-analysis form. */
+export function StepProgress({ steps, orientation = 'vertical' }: { steps: Step[]; orientation?: 'vertical' | 'horizontal' }) {
+  if (orientation === 'horizontal') return <HorizontalSteps steps={steps} />
   return (
     <ol className="flex flex-col">
       {steps.map((step, index) => {
@@ -48,7 +53,7 @@ export function StepProgress({ steps }: { steps: Step[] }) {
         return (
           <li
             key={step.label}
-            aria-current={step.state === 'active' ? 'step' : undefined}
+            aria-current={step.state === 'active' || step.state === 'current' ? 'step' : undefined}
             className="relative flex gap-4 pb-8 last:pb-0"
           >
             {!last && (
@@ -69,6 +74,40 @@ export function StepProgress({ steps }: { steps: Step[] }) {
                 {strings.analysis.stepState[step.state]}
               </p>
             </div>
+          </li>
+        )
+      })}
+    </ol>
+  )
+}
+
+function HorizontalSteps({ steps }: { steps: Step[] }) {
+  return (
+    <ol className="flex items-center gap-2 sm:gap-3">
+      {steps.map((step, index) => {
+        const last = index === steps.length - 1
+        return (
+          <li
+            key={step.label}
+            aria-current={step.state === 'active' || step.state === 'current' ? 'step' : undefined}
+            className={cn('flex items-center gap-2 sm:gap-3', !last && 'flex-1')}
+          >
+            <Marker state={step.state} number={index + 1} />
+            <span
+              className={cn(
+                'text-sm font-medium whitespace-nowrap',
+                step.state === 'pending' ? 'text-muted' : stateTextClasses[step.state],
+              )}
+            >
+              {step.label}
+              <span className="sr-only"> ({strings.analysis.stepState[step.state]})</span>
+            </span>
+            {!last && (
+              <span
+                aria-hidden
+                className={cn('h-0.5 min-w-4 flex-1 rounded-full', step.state === 'done' ? 'bg-success' : 'bg-border')}
+              />
+            )}
           </li>
         )
       })}

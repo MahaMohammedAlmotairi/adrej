@@ -7,6 +7,12 @@ export interface User {
   email: string
   isActive: boolean
   createdAt: string
+  /** True when the user accepted the current version of the terms of use and privacy policy. */
+  policyAccepted: boolean
+  /** When the current version was accepted; null until then. */
+  policyAcceptedAt: string | null
+  /** The version the backend asks for; sent back as-is when the user accepts. */
+  currentPolicyVersion: string
 }
 
 export interface Company extends ProfileAnswers, ProfileStatus {

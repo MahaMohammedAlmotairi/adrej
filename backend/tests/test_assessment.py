@@ -3,7 +3,8 @@
 import pytest
 from sqlalchemy import select
 
-from app.auth_models import User
+from app import policy
+from app.auth_models import PolicyAcceptance, User
 from app.models import Assessment, Company, Document, Requirement
 from app.services.assessment import PENDING_AI, fail_unfinished_assessments
 from app.services.auth import create_session, hash_password
@@ -56,6 +57,8 @@ def sign_in(db_factory, **profile) -> dict[str, str]:
                         original_name="cr.pdf", file_path="cr.pdf", extracted_text="CR"))
         user = User(email="raghad@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
+        # Shared helper: the user has accepted the current policy (tests/test_policy_consent.py covers the rest).
+        db.add(PolicyAcceptance(user=user, policy_version=policy.CURRENT_POLICY_VERSION))
         db.flush()
         token, _ = create_session(db, user)
         db.commit()
@@ -70,6 +73,8 @@ def sign_in_other_company(db_factory) -> dict[str, str]:
         db.flush()
         user = User(email="other@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
+        # Shared helper: the user has accepted the current policy (tests/test_policy_consent.py covers the rest).
+        db.add(PolicyAcceptance(user=user, policy_version=policy.CURRENT_POLICY_VERSION))
         db.flush()
         token, _ = create_session(db, user)
         db.commit()

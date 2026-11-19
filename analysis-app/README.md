@@ -57,11 +57,17 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
 
 - `/register`, `/login`: create an account or sign in; both lead to `/verify`.
 - `/verify`: enter the emailed 6-digit code. The pending challenge is kept in memory only, so a reload returns to `/login`.
-- `/analysis/new`: upload screen.
+- After login, every signed-in page shows only the terms of use and privacy policy modal (`PolicyConsentModal`,
+  text in `strings.policy`) until the user accepts the current version. It cannot be closed; "لا أوافق" logs out.
+  The version comes from `/auth/me` (`current_policy_version`) and is sent back as-is to `POST /auth/accept-policy`.
+  Changing the text needs a new `CURRENT_POLICY_VERSION` in `backend/app/policy.py`.
+- `/analysis/new`: two steps on one page. (1) The IPO readiness questions, pre-filled with the company's saved
+  answers; "التالي" saves them with `PUT /profile` and opens step 2 only when the backend returns
+  `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة".
 - `/analysis/:id`: step progress while running, then the score, group scores, summary and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
 - `/history`: all of the company's analyses.
-- `/profile`: company ID and name (read-only; the backend has no edit endpoint yet), email, logout.
+- `/profile`: company ID and name (read-only), email, logout. The readiness questions are no longer here: they are step 1 of `/analysis/new`.
 
 ## Mock behaviour
 

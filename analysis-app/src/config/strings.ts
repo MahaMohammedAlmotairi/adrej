@@ -227,7 +227,7 @@ export const strings = {
     companyRequiredText: 'لا يوجد اسم لشركتك في بيانات الحساب. راجع الملف الشخصي.',
     goToProfile: 'الانتقال إلى الملف الشخصي',
     companyLoadError: 'تعذّر تحميل بيانات الشركة.',
-    profileIncomplete: 'يجب إكمال الملف الشخصي قبل البدء',
+    backToQuestions: 'رجوع إلى الأسئلة',
   },
 
   analysis: {
@@ -237,11 +237,13 @@ export const strings = {
     inProgressTitle: 'جارٍ تحليل الملفات',
     inProgressText: 'قد يستغرق التحليل عدة دقائق. يمكنك مغادرة هذه الصفحة؛ سيستمر التحليل ويظهر في السجل.',
     steps: {
+      questions: 'أسئلة الجاهزية',
       upload: 'رفع المستندات',
       fileAnalysis: 'تحليل المستندات',
     },
     stepState: {
       pending: 'بانتظار البدء',
+      current: 'الخطوة الحالية',
       active: 'قيد التنفيذ',
       done: 'مكتمل',
       failed: 'فشل',
@@ -313,7 +315,7 @@ export const strings = {
 
   profile: {
     title: 'الملف الشخصي',
-    subtitle: 'بيانات الشركة وإجابات أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
+    subtitle: 'بيانات الشركة والحساب. أسئلة الجاهزية تُطرح في أول خطوة من كل تحليل جديد.',
     companyTitle: 'بيانات الشركة',
     companyName: 'اسم الشركة',
     companyId: 'رقم الشركة',
@@ -321,21 +323,25 @@ export const strings = {
     accountTitle: 'الحساب',
     email: 'البريد الإلكتروني',
     logout: 'تسجيل الخروج',
+  },
 
-    questionsTitle: 'أسئلة الجاهزية للطرح',
+  /** The IPO readiness questions: the first step of a new analysis, before the upload. */
+  questions: {
+    title: 'أسئلة الجاهزية للطرح',
+    intro: 'أجب عن الأسئلة التالية قبل رفع المستندات. تحدد الإجابات الشروط التي تنطبق على شركتك، وتُحفظ لشركتك فتظهر معبأة في التحليل القادم.',
     optional: '(اختياري)',
     choose: 'اختر',
-    save: 'حفظ البيانات',
-    saved: 'تم حفظ البيانات.',
-    saveError: 'تعذّر حفظ البيانات.',
-    fixErrors: 'صحّح الحقول المظللة ثم احفظ مرة أخرى.',
+    next: 'التالي: رفع المستندات',
+    saveError: 'تعذّر حفظ الإجابات.',
+    fixErrors: 'صحّح الحقول المظللة ثم حاول مرة أخرى.',
+    answerRequired: 'أجب عن الأسئلة المطلوبة للمتابعة إلى رفع المستندات.',
 
-    progressLabel: 'اكتمال الملف الشخصي',
+    progressLabel: 'اكتمال الإجابات',
     progress: (done: number, total: number) => `أكملت ${done} من ${total}`,
-    complete: 'اكتمل الملف الشخصي، ويمكنك بدء التحليل.',
+    complete: 'اكتملت الإجابات المطلوبة.',
     missingTitle: 'أسئلة تحتاج إلى إجابة:',
     // Shown on a field the backend reports as missing (from the last save).
-    missingField: 'مطلوب لإكمال الملف الشخصي',
+    missingField: 'مطلوب للمتابعة',
 
     sections: {
       company: {
@@ -402,6 +408,64 @@ export const strings = {
     nameField: 'اسم الشركة',
   },
 
+  /**
+   * Terms of use and privacy policy, shown after login until accepted.
+   *
+   * ANY change to this text needs a new CURRENT_POLICY_VERSION in backend/app/policy.py:
+   * the backend decides which version is current, and every user must accept the new one.
+   * The frontend never keeps its own version number; it sends back the one /auth/me returned.
+   *
+   * Every statement here is checked against the code (2026-11-19). Open TODOs, for the team to decide,
+   * not to be filled in with guesses:
+   * - TODO(retention): how long documents, extracted text, results and accounts are kept. The code sets no limit.
+   * - TODO(deletion): how a user deletes their account and all their data. No feature exists yet.
+   * - TODO(hosting): where the production server and database are hosted.
+   * - TODO(contact): who to contact about privacy questions.
+   * - TODO(openai-link): confirm openAiPolicyUrl is OpenAI's current API data usage page.
+   */
+  policy: {
+    title: 'شروط الاستخدام وسياسة الخصوصية',
+    intro: 'اقرأ الشروط التالية قبل استخدام أدرِج. لا يمكن استخدام النظام دون الموافقة عليها.',
+    sections: [
+      {
+        title: 'قراءة المستندات',
+        text: 'يقرأ النظام ملفات PDF التي ترفعها ويستخرج النص منها لتحليله.',
+      },
+      {
+        title: 'التحليل بنموذج ذكاء اصطناعي خارجي',
+        text:
+          'يُرسَل النص المستخرج إلى نموذج ذكاء اصطناعي خارجي عبر واجهة OpenAI البرمجية (OpenAI API) لتحليله ومقارنته بمتطلبات هيئة السوق المالية. ' +
+          'تُعالَج البيانات وفق سياسة OpenAI لاستخدام بيانات الواجهة البرمجية. ' +
+          'ويُرسل النظام الطلبات مع خيار عدم الحفظ (store=false) حتى لا تُحفظ في حساب التطبيق لدى OpenAI. ' +
+          'قد تحتفظ OpenAI ببعض البيانات لفترة محدودة وفق سياستها المرتبطة أدناه.',
+      },
+      {
+        title: 'البيانات التي نحفظها',
+        text:
+          'يحفظ النظام على خادمه: ملفات PDF المرفوعة، والنص المستخرج من كل صفحة، وإجابات أسئلة الجاهزية، ونتائج التقييم والتقارير، وأسماء المستندات التي بُني عليها كل تقييم. ' +
+          'عند بدء تحليل جديد تُحذف مستندات التحليل السابق، وتبقى نتائجه في سجل حسابك.',
+        // TODO(retention), TODO(deletion), TODO(hosting): add once the team decides; see the comment above.
+      },
+      {
+        title: 'طبيعة النتيجة',
+        text:
+          'نتيجة أدرِج تقييم مبدئي استرشادي. ليست موافقة رسمية على الطرح أو الإدراج، ولا تصدر عن هيئة السوق المالية، ولا تغني عن مراجعة المستشارين المرخّصين والمختصين.',
+      },
+      {
+        title: 'التفويض برفع المستندات',
+        text: 'بالموافقة تقرّ بأنك مخوّل من الشركة برفع مستنداتها ومشاركتها لهذا الغرض.',
+      },
+    ],
+    // TODO(openai-link): confirm before release. This is the "Your data" page cited in CLAUDE.md (Security measures).
+    openAiPolicyUrl: 'https://platform.openai.com/docs/guides/your-data',
+    openAiPolicyLink: 'سياسة OpenAI لاستخدام بيانات الواجهة البرمجية',
+    // TODO(contact): privacy contact, once decided.
+    accept: 'أوافق',
+    decline: 'لا أوافق',
+    acceptError: 'تعذّر حفظ موافقتك.',
+    declineError: 'تعذّر تسجيل الخروج من الخادم، وأُنهيت الجلسة على هذا الجهاز.',
+  },
+
   settings: {
     title: 'الإعدادات',
     emptyTitle: 'لا توجد إعدادات حاليًا',
@@ -432,10 +496,12 @@ export const strings = {
     email_send_failed: 'تعذر إرسال البريد، حاول مرة أخرى',
     invalid_reset_token: 'انتهت صلاحية الطلب، ابدأ من جديد',
     unauthorized: 'انتهت الجلسة. سجّل الدخول مرة أخرى.',
+    policy_not_accepted: 'يجب الموافقة على شروط الاستخدام وسياسة الخصوصية أولًا.',
+    policy_version_mismatch: 'تغيّرت شروط الاستخدام وسياسة الخصوصية. اقرأ النسخة الحالية ثم وافق عليها.',
     validation_error: 'البيانات المدخلة غير صالحة.',
     network: 'تعذر الاتصال بالخادم',
     not_found: 'العنصر المطلوب غير موجود.',
-    company_incomplete: 'يجب إكمال بيانات الشركة قبل بدء التحليل.',
+    company_incomplete: 'أجب عن جميع أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
     assessment_in_progress: 'يوجد تحليل قيد التنفيذ. انتظر حتى يكتمل ثم ابدأ تحليلًا جديدًا.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },

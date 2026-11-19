@@ -18,14 +18,18 @@ class Base(DeclarativeBase):
     pass
 
 
-def init_db() -> None:
-    """Upgrade older tables, then create all tables that do not exist yet."""
-    from app import models  # noqa: F401  (registers models on Base.metadata)
+def init_db(bind=None) -> None:
+    """Upgrade older tables, then create all tables that do not exist yet (e.g. policy_acceptances).
+
+    bind defaults to the app's adrej.db engine; tests pass their own.
+    """
+    from app import auth_models, models  # noqa: F401  (registers the models on Base.metadata)
     from app.migrations import add_missing_columns, upgrade_companies_table
 
-    upgrade_companies_table(engine)
-    add_missing_columns(engine)
-    Base.metadata.create_all(bind=engine)
+    bind = bind or engine
+    upgrade_companies_table(bind)
+    add_missing_columns(bind)
+    Base.metadata.create_all(bind=bind)
 
 
 def get_session_factory() -> sessionmaker:

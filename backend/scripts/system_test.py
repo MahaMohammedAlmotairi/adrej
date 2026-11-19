@@ -17,6 +17,7 @@ numbers them without IDs, so FR1-FR7 and NFR1-NFR4 follow its order):
   ST-05  Second assessment of one company                                FR3, FR7 (and the FR2 observation)
   ST-06  Password reset in the middle of the journey                     NFR3 (sign-in has no FR in the report)
   ST-07  Evaluation requested with an incomplete profile                 FR1, FR3
+  ST-08  Data entry before accepting the privacy policy                  NFR3 (consent: no FR in the report)
   Not covered here: NFR1 (scripts/performance_test.py), NFR2 usability (needs the UI or user testing),
   NFR4 accuracy (hold-outs with scripts/evaluate_test_set.py; --ai live adds an end-to-end check).
 
@@ -33,6 +34,9 @@ AI modes:
              NOT the accuracy number for the report (that comes from the real company's hold-out).
 
 PASS CRITERIA (written 2026-11-19 BEFORE the first run; see PASS_CRITERIA below for the exact text per scenario).
+ST-08 was added 2026-11-19 with the consent check, its criterion written before its first run.
+Every account accepts the terms of use and privacy policy right after signing up (Harness.sign_up, through
+test_server.accept_policy), as the consent modal does; ST-08 alone signs up without accepting.
 A scenario passes only if every one of its checks passes; the run passes only if every scenario passes.
 A failed check is reported as it is: never change the app or the expected value to make a test pass.
 
@@ -136,6 +140,11 @@ PASS_CRITERIA = {
              "(with OTP); the new session sees the same profile, documents and assessments.",
     "ST-07": "POST /assessments with an empty and with a partly answered profile: 409 company_incomplete with "
              "missing_fields = the unanswered fields; no assessment created; market 'Nomu' rejected with 422.",
+    "ST-08": "A signed-in account that has not accepted the policy: GET /auth/me shows policy_accepted false, no "
+             "policy_accepted_at and a current_policy_version; upload, PUT /profile and POST /assessments each 403 "
+             "policy_not_accepted naming that version; nothing saved (no documents, no assessment, profile still "
+             "incomplete). After POST /auth/accept-policy with that version: 200, policy_accepted true with a time; "
+             "the same upload 201 and listed.",
     "live": "ST-01a's checks with the expected score computed from the statuses the system returned; missed gaps "
             "(key Not Met / Partially Met, system Met) = 0; status agreement with the key >= 85%; cost printed "
             "(limit USD 2.00). End-to-end check on development data, not the report's accuracy number.",
@@ -403,7 +412,9 @@ class Harness:
         self.clients.append(client)
         return client
 
-    def sign_up(self, s: Scenario, email: str, company_name: str | None = None) -> Account:
+    def sign_up(self, s: Scenario, email: str, company_name: str | None = None, accept_policy: bool = True) -> Account:
+        """Register and verify the code. Then accept the policy, as the consent modal makes every user do before
+        anything else (accept_policy=False only for ST-08)."""
         name = company_name or self.company["name"]
         reg = s.http("register", self.anon.post(
             "/auth/register", json={"email": email, "password": PASSWORD, "company_name": name}), 201)
@@ -411,7 +422,11 @@ class Harness:
         session = s.http("verify-otp", self.anon.post(
             "/auth/verify-otp", json={"challenge_id": reg.json()["challenge_id"], "code": self.inbox.codes[-1]}), 200)
         body = session.json()
-        return Account(email, self.new_client(body["token"]), body["company"]["id"], body["token"])
+        account = Account(email, self.new_client(body["token"]), body["company"]["id"], body["token"])
+        if accept_policy:
+            accepted = s.http("accept policy", test_server.accept_policy(account.client), 200).json()
+            s.check("policy accepted", True, accepted["user"]["policy_accepted"])
+        return account
 
     def sign_in(self, s: Scenario, email: str, password: str, expect: int = 200) -> str | None:
         login = s.http(f"login {email}", self.anon.post(
@@ -743,6 +758,41 @@ def st07(h: Harness, s: Scenario) -> None:
         "/profile", json={**h.profile(), "market": "Nomu"}).status_code)
 
 
+def st08(h: Harness, s: Scenario) -> None:
+    account = h.sign_up(s, "no-consent@example.com", "No Consent Co", accept_policy=False)
+    user = s.http("GET /auth/me", account.client.get("/auth/me"), 200).json()["user"]
+    version = user["current_policy_version"]
+    s.check("not accepted yet", False, user["policy_accepted"])
+    s.check("no acceptance time yet", None, user["policy_accepted_at"])
+    s.check("a current policy version is given", True, bool(version), bool(version))
+
+    blob = next(p for t, p in h.files if t == "commercial_registration").read_bytes()
+    upload = lambda: account.client.post(  # noqa: E731
+        f"/companies/{account.company_id}/documents", data={"document_type": "commercial_registration"},
+        files=[("file", ("cr.pdf", blob, "application/pdf"))])
+    for what, send in (
+        ("upload", upload),
+        ("PUT /profile", lambda: account.client.put("/profile", json=h.profile())),
+        ("POST /assessments", lambda: account.client.post("/assessments")),
+    ):
+        refused = s.http(f"{what} without consent", send(), 403, abort=False)
+        detail = refused.json().get("detail", {}) if refused.status_code == 403 else {}
+        s.check(f"{what}: refused as policy_not_accepted", "policy_not_accepted", detail.get("code"))
+        s.check(f"{what}: refusal names the current version", version, detail.get("current_policy_version"))
+    s.check("no document saved", [], account.client.get(f"/companies/{account.company_id}/documents").json())
+    s.check("no assessment created", [], account.client.get("/assessments").json())
+    s.check("profile not saved (still incomplete)", False, account.client.get("/profile").json()["profile_complete"])
+
+    accepted = s.http("accept the policy", account.client.post(
+        "/auth/accept-policy", json={"policy_version": version}), 200).json()["user"]
+    s.check("accepted", True, accepted["policy_accepted"])
+    s.check("acceptance time recorded", True, bool(accepted["policy_accepted_at"]), bool(accepted["policy_accepted_at"]))
+    s.check("GET /auth/me shows it", True, account.client.get("/auth/me").json()["user"]["policy_accepted"])
+    s.http("the same upload after accepting", upload(), 201)
+    s.check("the document is listed", ["cr.pdf"],
+            [d["original_name"] for d in account.client.get(f"/companies/{account.company_id}/documents").json()])
+
+
 SCENARIOS = [
     ("ST-01a", "Ready company (Rimaal), market value and public float entered", "FR1-FR7",
      "Register, verify OTP, complete profile (300,000,000 SAR, 30%), upload the 13-file data room, request an "
@@ -764,6 +814,9 @@ SCENARIOS = [
     ("ST-07", "Evaluation requested with an incomplete profile", "FR1, FR3",
      "Request an assessment with no answers and with partial answers; save market 'Nomu'",
      lambda h, s, stub: st07(h, s)),
+    ("ST-08", "Data entry before accepting the privacy policy", "NFR3 (consent: no FR in the report)",
+     "Sign up without accepting the policy; upload, save the profile and request an assessment; accept; upload again",
+     lambda h, s, stub: st08(h, s)),
 ]
 
 

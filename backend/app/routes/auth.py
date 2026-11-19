@@ -11,8 +11,9 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.auth_models import AuthSession, OtpChallenge, User
+from app.auth_models import AuthSession, OtpChallenge, PolicyAcceptance, User
 from app.auth_schemas import (
+    AcceptPolicyIn,
     ChallengeOut,
     ForgotPasswordIn,
     LoginIn,
@@ -27,6 +28,7 @@ from app.auth_schemas import (
     VerifyOtpIn,
 )
 from app.database import get_db
+from app import policy
 from app.models import Company, utc_now
 from app.schemas import CompanyOut
 from app.services import otp
@@ -223,7 +225,34 @@ def logout(session: AuthSession = Depends(get_current_session), db: Session = De
 
 @router.get("/me", response_model=MeOut)
 def me(user: User = Depends(get_current_user)) -> MeOut:
-    """The signed-in user and their company."""
+    """The signed-in user (with the policy consent status) and their company."""
+    return _me_out(user)
+
+
+@router.post("/accept-policy", response_model=MeOut)
+def accept_policy(
+    payload: AcceptPolicyIn, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+) -> MeOut:
+    """Record that the user accepted the terms of use and privacy policy.
+
+    policy_version must be the current_policy_version the client received (and showed); an
+    older one is refused, so nobody is recorded as accepting a text they were not shown.
+    Accepting a version already accepted adds no second row.
+    """
+    if payload.policy_version != policy.CURRENT_POLICY_VERSION:
+        raise auth_error(
+            status.HTTP_409_CONFLICT,
+            "policy_version_mismatch",
+            "The policy has changed. Reload the page and read the current version.",
+            current_policy_version=policy.CURRENT_POLICY_VERSION,
+        )
+    if not user.policy_accepted:
+        db.add(PolicyAcceptance(user=user, policy_version=payload.policy_version))
+        db.commit()
+    return _me_out(user)
+
+
+def _me_out(user: User) -> MeOut:
     return MeOut(user=UserOut.model_validate(user), company=CompanyOut.model_validate(user.company))
 
 

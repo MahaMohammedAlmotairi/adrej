@@ -3,7 +3,8 @@ from datetime import timedelta
 import pytest
 from sqlalchemy import create_engine, text
 
-from app.auth_models import User
+from app import policy
+from app.auth_models import PolicyAcceptance, User
 from app.database import Base
 from app.migrations import upgrade_companies_table
 from app.models import Company
@@ -30,6 +31,8 @@ def auth(db_factory):
         db.flush()
         user = User(email="sara@example.com", password_hash=hash_password("x" * 8), company_id=company.id, is_active=True)
         db.add(user)
+        # Shared helper: the user has accepted the current policy (tests/test_policy_consent.py covers the rest).
+        db.add(PolicyAcceptance(user=user, policy_version=policy.CURRENT_POLICY_VERSION))
         db.flush()
         token, _ = create_session(db, user)
         db.commit()

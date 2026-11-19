@@ -16,7 +16,7 @@ export interface ProfileFormState {
 /** Error messages keyed like the backend's field errors (camelCase ProfileAnswers keys). */
 export type ProfileFormErrors = Partial<Record<keyof ProfileAnswers, string>>
 
-const t = strings.profile
+const t = strings.questions
 
 export function toFormState(profile: CompanyProfile): ProfileFormState {
   return {
@@ -96,4 +96,4 @@ export function validateProfileForm(form: ProfileFormState): { answers?: Profile
 }
 
 /** DOM id of a field's wrapper, used by the "jump to" links in the progress panel. */
-export const profileFieldId = (field: ProfileField) => `profile-field-${field}`
+export const questionFieldId = (field: ProfileField) => `question-field-${field}`

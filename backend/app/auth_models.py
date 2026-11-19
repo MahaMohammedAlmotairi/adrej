@@ -1,10 +1,11 @@
-"""ORM models for accounts, login sessions, and email OTP challenges."""
+"""ORM models for accounts, policy acceptances, login sessions, and email OTP challenges."""
 
 from datetime import datetime
 
 from sqlalchemy import Boolean, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app import policy
 from app.database import Base
 from app.models import Company, UTCDateTime, utc_now
 
@@ -23,6 +24,46 @@ class User(Base):
     verified_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
 
     company: Mapped[Company] = relationship()
+    policy_acceptances: Mapped[list["PolicyAcceptance"]] = relationship(
+        back_populates="user", order_by="PolicyAcceptance.accepted_at"
+    )
+
+    @property
+    def current_policy_acceptance(self) -> "PolicyAcceptance | None":
+        """The user's acceptance of the current policy version, if any."""
+        return next(
+            (a for a in self.policy_acceptances if a.policy_version == policy.CURRENT_POLICY_VERSION), None
+        )
+
+    @property
+    def policy_accepted(self) -> bool:
+        return self.current_policy_acceptance is not None
+
+    @property
+    def policy_accepted_at(self) -> datetime | None:
+        acceptance = self.current_policy_acceptance
+        return acceptance.accepted_at if acceptance else None
+
+    @property
+    def current_policy_version(self) -> str:
+        return policy.CURRENT_POLICY_VERSION
+
+
+class PolicyAcceptance(Base):
+    """One acceptance of one version of the terms of use and privacy policy.
+
+    Rows are only added, never changed or deleted, so they show which version a user had
+    accepted before their documents were uploaded and sent to the AI model.
+    """
+
+    __tablename__ = "policy_acceptances"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    policy_version: Mapped[str] = mapped_column(String(32))
+    accepted_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
+
+    user: Mapped[User] = relationship(back_populates="policy_acceptances")
 
 
 class AuthSession(Base):

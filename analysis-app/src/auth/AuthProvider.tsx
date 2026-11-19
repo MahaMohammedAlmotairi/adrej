@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
+  acceptPolicy as acceptPolicyRequest,
   ApiError,
   forgotPassword,
   hasStoredSession,
   login,
   logout,
   me,
+  onPolicyRequired,
   onUnauthorized,
   register,
   resendOtp,
@@ -51,6 +53,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   // Any 401 on an authenticated call signs the user out; RequireAuth then redirects to /login.
   useEffect(() => onUnauthorized(() => setSession({ status: 'ready', account: null })), [])
+
+  // A request refused for a missing consent (the policy changed during the session) shows the consent modal again.
+  useEffect(
+    () =>
+      onPolicyRequired((currentPolicyVersion) =>
+        setSession((prev) =>
+          prev.account
+            ? {
+                ...prev,
+                account: {
+                  ...prev.account,
+                  user: { ...prev.account.user, policyAccepted: false, policyAcceptedAt: null, currentPolicyVersion },
+                },
+              }
+            : prev,
+        ),
+      ),
+    [],
+  )
 
   const retry = useCallback(() => {
     setSession({ status: 'loading', account: null })
@@ -102,6 +123,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           await logout()
         } finally {
           setSession({ status: 'ready', account: null, signedOutByUser: true })
+        }
+      },
+      acceptPolicy: async () => {
+        if (!session.account) throw new ApiError('unauthorized')
+        try {
+          const account = await acceptPolicyRequest(session.account.user.currentPolicyVersion)
+          setSession({ status: 'ready', account })
+        } catch (error) {
+          if (error instanceof ApiError && error.code === 'policy_version_mismatch') {
+            setSession({ status: 'ready', account: await me() })
+          }
+          throw error
         }
       },
     }),

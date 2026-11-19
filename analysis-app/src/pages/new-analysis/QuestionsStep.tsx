@@ -11,15 +11,15 @@ import type { CompanyProfile, LegalForm, Market, ProfileField } from '../../type
 import { cn } from '../../utils/cn'
 import { errorMessage } from '../../utils/errors'
 import {
-  profileFieldId,
+  questionFieldId,
   toFormState,
   todayInRiyadh,
   validateProfileForm,
   type ProfileFormErrors,
   type ProfileFormState,
-} from './profileForm'
+} from './questionsForm'
 
-const t = strings.profile
+const t = strings.questions
 
 const legalFormOptions = (Object.keys(t.legalForm.options) as LegalForm[]).map((value) => ({
   value,
@@ -82,20 +82,31 @@ function isUnanswered(form: ProfileFormState, field: ProfileField): boolean {
 }
 
 function jumpTo(field: ProfileField) {
-  const target = document.getElementById(profileFieldId(field))
+  const target = document.getElementById(questionFieldId(field))
   if (!target) return
   target.scrollIntoView({ behavior: 'smooth', block: 'center' })
   const focusable = target.matches('input, select') ? target : target.querySelector<HTMLElement>('input, select')
   focusable?.focus({ preventScroll: true })
 }
 
-/** The IPO readiness questions. Completeness comes from the backend after each save. */
-export function ProfileQuestionsForm({ initial }: { initial: CompanyProfile }) {
+interface QuestionsStepProps {
+  /** The company's saved answers, shown pre-filled. */
+  initial: CompanyProfile
+  /** Called after a save that the backend reports as complete; the analysis then moves to the upload step. */
+  onComplete: (profile: CompanyProfile) => void
+}
+
+/**
+ * First step of a new analysis: the IPO readiness questions. "Next" saves the answers on the
+ * company (PUT /profile, where the rule engine reads them) and moves on only when the backend
+ * says the profile is complete (profile_complete); the rule is never repeated here.
+ */
+export function QuestionsStep({ initial, onComplete }: QuestionsStepProps) {
   const [profile, setProfile] = useState(initial)
   const [form, setForm] = useState<ProfileFormState>(() => toFormState(initial))
   const [errors, setErrors] = useState<ProfileFormErrors>({})
   const [saving, setSaving] = useState(false)
-  const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null)
+  const [message, setMessage] = useState<string | null>(null)
 
   const isMissing = (field: ProfileField) => profile.missingFields.includes(field) && isUnanswered(form, field)
 
@@ -109,7 +120,7 @@ export function ProfileQuestionsForm({ initial }: { initial: CompanyProfile }) {
     const { answers, errors: found } = validateProfileForm(form)
     setErrors(found)
     if (!answers) {
-      setMessage({ tone: 'danger', text: t.fixErrors })
+      setMessage(t.fixErrors)
       return
     }
     setSaving(true)
@@ -118,18 +129,19 @@ export function ProfileQuestionsForm({ initial }: { initial: CompanyProfile }) {
       const saved = await updateCompanyProfile(answers)
       setProfile(saved)
       setForm(toFormState(saved))
-      setMessage({ tone: 'success', text: t.saved })
+      setSaving(false)
+      if (saved.profileComplete) onComplete(saved)
+      else setMessage(t.answerRequired)
     } catch (error) {
       const fieldErrors = error instanceof ApiError ? error.extra.fieldErrors : undefined
       if (fieldErrors) setErrors(fieldErrors as ProfileFormErrors)
-      setMessage({ tone: 'danger', text: fieldErrors ? t.fixErrors : `${t.saveError} ${errorMessage(error)}` })
-    } finally {
+      setMessage(fieldErrors ? t.fixErrors : `${t.saveError} ${errorMessage(error)}`)
       setSaving(false)
     }
   }
 
   return (
-    <Card title={t.questionsTitle}>
+    <Card title={t.title}>
       <ProfileProgress profile={profile} />
       <form onSubmit={handleSubmit} noValidate className="mt-6 flex flex-col gap-8">
         <Section title={t.sections.company.title} description={t.sections.company.description}>
@@ -245,19 +257,13 @@ export function ProfileQuestionsForm({ initial }: { initial: CompanyProfile }) {
 
         <div className="flex flex-col gap-3 border-t border-border pt-5">
           {message && (
-            <p
-              role={message.tone === 'danger' ? 'alert' : 'status'}
-              className={cn(
-                'rounded-lg px-3 py-2 text-sm',
-                message.tone === 'danger' ? 'bg-danger/10 text-danger' : 'bg-success/10 text-success',
-              )}
-            >
-              {message.text}
+            <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
+              {message}
             </p>
           )}
           <div>
             <Button type="submit" loading={saving}>
-              {t.save}
+              {t.next}
             </Button>
           </div>
         </div>
@@ -282,7 +288,7 @@ function Section({ title, description, children }: { title: string; description:
 function FieldFrame({ field, missing, children }: { field: ProfileField; missing: boolean; children: ReactNode }) {
   return (
     <div
-      id={profileFieldId(field)}
+      id={questionFieldId(field)}
       className={cn(
         'min-w-0 scroll-mt-24 rounded-lg',
         missing && 'border-s-4 border-warning bg-warning/5 p-3',

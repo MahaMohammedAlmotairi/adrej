@@ -146,6 +146,13 @@ def make_heavy_pdf(megabytes: int) -> bytes:
     return doc.tobytes()
 
 
+def require_policy(client: httpx.Client) -> None:
+    """Accept the policy for this account (test_server.accept_policy), or stop: without it nothing can be saved."""
+    response = test_server.accept_policy(client)
+    if response.status_code != 200 or not response.json()["user"]["policy_accepted"]:
+        sys.exit(f"Accepting the policy failed: HTTP {response.status_code} {response.text}")
+
+
 # ---------------------------------------------------------------- the journey
 
 
@@ -179,6 +186,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
                                               "code": inbox.codes[-1]}), 200)
             client.headers["Authorization"] = f"Bearer {session.json()['token']}"
             company_id = session.json()["company"]["id"]
+            require_policy(client)  # not timed: a one-time step, before the first PUT /profile
 
             # 2. Profile and the pages the frontend reads.
             answers = profile_answers(company, args.company)
@@ -214,6 +222,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
                                                         "code": inbox.codes[-1]})
             other.headers["Authorization"] = f"Bearer {sess.json()['token']}"
             other_id = sess.json()["company"]["id"]
+            require_policy(other)
             for pages in LARGE_DOC_PAGES:
                 blob = make_large_pdf(pages)
                 group = "upload_300_pages" if pages == 300 else "upload_request"
