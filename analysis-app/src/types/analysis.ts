@@ -35,10 +35,16 @@ export interface AnalysisResult {
   summary?: string
 }
 
+/**
+ * Results keep the English from the API and the Arabic next to it. Screens show the Arabic (titleAr,
+ * descriptionAr) and fall back to the English only when the Arabic is missing (older assessments).
+ */
 export interface Gap {
   id: string
   title: string
+  titleAr?: string
   description: string
+  descriptionAr?: string
   severity: Severity
   reference: string
 }
@@ -46,7 +52,9 @@ export interface Gap {
 export interface Recommendation {
   id: string
   title: string
+  titleAr?: string
   description: string
+  descriptionAr?: string
   priority: Severity
 }
 

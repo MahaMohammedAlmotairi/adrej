@@ -158,6 +158,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   after the evaluation (one more call per item with gaps); DOC and CODE items from Arabic texts in the rule engine
   (LR-01/02 default texts checked with `check_translation`). Assessments saved before have null Arabic gaps: show
   the English. The summary uses the same status names (`STATUS_AR`), e.g. «لا توجد أدلة كافية».
+- Arabic output in the frontend (2026-11-19): the gaps and recommendations pages and the report (screen and print)
+  show `title_ar`, `gap_ar` (or `status_ar` when there is no gap text) and `recommendation_ar`; the English is kept
+  in the types and shown only when the Arabic is missing (assessments saved before ar1). Every text that can be
+  English (fallbacks, references, company and file names) has `dir="auto"`. The report uses "IBM Plex Sans Arabic"
+  first (Tahoma/Arial have no Arabic glyphs on Linux). Display only: no change to scores, statuses or the English.
 
 ## Evaluation workflow for the AI module (always follow)
 

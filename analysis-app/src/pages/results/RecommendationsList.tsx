@@ -27,10 +27,14 @@ export function RecommendationsList({ recommendations }: { recommendations: Reco
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <h3 className="font-semibold text-text">{rec.title}</h3>
+                <h3 className="font-semibold text-text" dir="auto">
+                  {rec.titleAr ?? rec.title}
+                </h3>
                 <SeverityBadge severity={rec.priority} />
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-text">{rec.description}</p>
+              <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-text" dir="auto">
+                {rec.descriptionAr ?? rec.description}
+              </p>
             </div>
           </Card>
         </li>

@@ -32,7 +32,16 @@ interface AssessmentResultDto {
   severity: Severity | null
   gap: string | null
   recommendation: string | null
+  // The same texts in Arabic (ar1.1), next to the English. null on assessments saved before the Arabic output;
+  // a text whose translation failed its checks is kept in English inside them.
+  title_ar: string | null
+  status_ar: string | null
+  gap_ar: string | null
+  recommendation_ar: string | null
 }
+
+/** An Arabic text from the API, or undefined when it is missing or blank (the screens then show the English). */
+const arabic = (text: string | null | undefined): string | undefined => (text?.trim() ? text : undefined)
 
 /** GET /assessments/{id} and POST /assessments. */
 interface AssessmentDto extends AssessmentSummaryDto {
@@ -93,7 +102,10 @@ function toGaps(dto: AssessmentDto): Gap[] {
   return gapResults(dto).map((r) => ({
     id: r.checklist_id,
     title: r.title ?? r.checklist_id,
+    titleAr: arabic(r.title_ar),
     description: r.gap ?? r.status ?? '',
+    // Without a gap text the status is shown, as in English.
+    descriptionAr: arabic(r.gap_ar) ?? (r.gap ? undefined : arabic(r.status_ar)),
     severity: r.severity,
     reference: r.reference ?? r.checklist_id,
   }))
@@ -101,11 +113,13 @@ function toGaps(dto: AssessmentDto): Gap[] {
 
 function toRecommendations(dto: AssessmentDto): Recommendation[] {
   return gapResults(dto)
-    .filter((r) => r.recommendation)
+    .filter((r) => r.recommendation || arabic(r.recommendation_ar))
     .map((r) => ({
       id: r.checklist_id,
       title: r.title ?? r.checklist_id,
+      titleAr: arabic(r.title_ar),
       description: r.recommendation ?? '',
+      descriptionAr: arabic(r.recommendation_ar),
       priority: r.severity,
     }))
 }
@@ -125,7 +139,7 @@ function toAnalysis(dto: AssessmentDto): Analysis {
     nextSteps: dto.next_steps.map((s) => ({
       id: s.checklist_id,
       title: s.title ?? s.checklist_id,
-      titleAr: s.title_ar ?? undefined,
+      titleAr: arabic(s.title_ar),
       reference: s.reference ?? s.checklist_id,
     })),
   }

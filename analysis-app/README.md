@@ -68,6 +68,8 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   hires its advisors is not uploaded here, it stays in the report as next steps.
 - `/analysis/:id`: step progress while running, then the score, group scores, summary and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
+  Results are shown in Arabic (`title_ar`, `gap_ar`, `recommendation_ar` from the API); the English is kept and shown
+  only when the Arabic is missing. Texts that can be English carry `dir="auto"`.
 - `/history`: all of the company's analyses.
 - `/reports/:id`: the readiness report (also printed / saved as PDF). Besides the score, gaps and recommendations it
   lists the next steps after the company hires its advisors (`next_steps`, the WITH_ADVISORS rows), each marked
