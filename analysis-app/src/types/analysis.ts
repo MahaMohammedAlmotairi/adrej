@@ -50,9 +50,13 @@ export interface Recommendation {
   priority: Severity
 }
 
+/** A requirement for the stage after the company hires its advisors (WITH_ADVISORS): listed, never scored. */
 export interface NextStep {
   id: string
+  /** The requirement as stored in the checklist (English). */
   title: string
+  /** The official Arabic title, when the backend sends one; the report shows `title` otherwise. */
+  titleAr?: string
   reference: string
 }
 

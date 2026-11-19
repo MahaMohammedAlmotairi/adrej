@@ -198,7 +198,6 @@ export const strings = {
     subtitle:
       'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير. الملفات المرفوعة هنا تحل محل مستندات التحليل السابق.',
     checklistLabel: 'مستندات الشركة',
-    afterAdvisorsTitle: 'مستندات مرحلة ما بعد تعيين المستشارين (اختيارية)',
     // `name` is the document type's Arabic name, e.g. "القوائم المالية".
     requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
     documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
@@ -284,6 +283,15 @@ export const strings = {
     noGapsText: 'لم يُعثر على فجوات في الملفات المرفوعة.',
     noRecommendationsTitle: 'لا توجد توصيات',
     noRecommendationsText: 'لا توجد توصيات لهذا التحليل.',
+  },
+
+  /** The readiness report (ReportPage), also printed / saved as PDF. */
+  report: {
+    nextStepsTitle: 'الخطوات التالية بعد تعيين المستشارين',
+    nextStepsNote:
+      'متطلبات مرحلة ما بعد تعيين المستشار المالي والمستشار القانوني. تُعرض للتخطيط فقط: لم تُقيَّم، ولا تدخل في درجة الجاهزية.',
+    notScored: 'غير مُقيَّم',
+    reference: (reference: string) => `المرجع: ${reference}`,
   },
 
   results: {

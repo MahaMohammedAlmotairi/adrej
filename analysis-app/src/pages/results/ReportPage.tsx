@@ -5,6 +5,7 @@ import { Card } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { ROUTES } from '../../config/routes'
+import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCurrentAccount } from '../../services/accountCache'
 import { getAnalysis } from '../../services/analyses'
@@ -100,6 +101,19 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
           </article>
         ))}</div> : <p className="report-empty">لا توجد توصيات مسجلة لهذه النتيجة.</p>}
       </section>
+
+      {analysis.nextSteps && analysis.nextSteps.length > 0 && (
+        <section className="report-section" aria-labelledby="report-next-title">
+          <div className="report-heading"><span className="report-heading-mark"/><h2 id="report-next-title">{strings.report.nextStepsTitle} <span className="report-count">{analysis.nextSteps.length}</span></h2></div>
+          <p className="report-section-note">{strings.report.nextStepsNote}</p>
+          <div className="report-findings">{analysis.nextSteps.map((step, index) => (
+            <article className="report-finding report-next-step" key={step.id}>
+              <div className="report-finding-head"><span className="report-finding-number">{String(index + 1).padStart(2, '0')}</span><h3 dir="auto">{step.titleAr ?? step.title}</h3><span className="report-not-scored">{strings.report.notScored}</span></div>
+              <div className="report-reference">{strings.report.reference(step.reference)}</div>
+            </article>
+          ))}</div>
+        </section>
+      )}
 
       {analysis.files && (
         <section className="report-section report-unit" aria-labelledby="report-files-title">

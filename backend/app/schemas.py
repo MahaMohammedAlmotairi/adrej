@@ -120,7 +120,6 @@ class DocumentTypeOut(BaseModel):
     condition_count: int
     critical_count: int
     required: bool
-    after_advisors: bool
     allow_multiple: bool
 
 

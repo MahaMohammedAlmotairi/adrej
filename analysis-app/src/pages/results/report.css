@@ -60,6 +60,9 @@
 .report-severity-medium { background:#fff0d6; color:#9f6b1d; }
 .report-severity-low { background:#e5f2eb; color:#317753; }
 .report-recommendation { border-right-color:#4d9380; background:#fcfefd; }
+/* Next steps after the advisors: listed for planning, never scored (neutral grey, no severity colour). */
+.report-next-step { border-right-color:#9aa8b8; background:#fbfcfd; }
+.report-not-scored { font-size:10px; font-weight:700; color:#5f6f82; border:1px dashed #b3becb; border-radius:999px; padding:2px 9px; white-space:nowrap; }
 .report-documents { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .report-documents li { display:flex; gap:8px; align-items:center; padding:9px 11px; background:#f5f8fa; border:1px solid #e6ecf1; border-radius:7px; font-size:11px; min-width:0; overflow-wrap:anywhere; }
 .report-file-icon { color:#275a78; background:#e0edf5; font-size:9px; padding:3px 6px; border-radius:4px; font-weight:800; }

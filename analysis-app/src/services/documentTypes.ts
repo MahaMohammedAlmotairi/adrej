@@ -11,11 +11,13 @@ interface DocumentTypeDto {
   condition_count: number
   critical_count: number
   required: boolean
-  after_advisors: boolean
   allow_multiple: boolean
 }
 
-/** The documents the company can upload, with the checklist conditions that depend on each. */
+/**
+ * The documents the company can upload, with the checklist conditions that depend on each. Only the
+ * pre-advisor documents: the stage after the advisors is shown as next steps in the report, not uploaded.
+ */
 export async function getDocumentTypes(): Promise<DocumentType[]> {
   const types = await apiRequest<DocumentTypeDto[]>('/document-types')
   return types.map((t) => ({
@@ -28,6 +30,5 @@ export async function getDocumentTypes(): Promise<DocumentType[]> {
     displayOrder: t.display_order,
     allowMultiple: t.allow_multiple,
     required: t.required,
-    afterAdvisors: t.after_advisors,
   }))
 }

@@ -14,6 +14,4 @@ export interface DocumentType {
   allowMultiple: boolean
   /** An analysis cannot start without at least one file of this type. */
   required: boolean
-  /** For the stage after the company hires its advisors; no condition is scored on it yet. */
-  afterAdvisors: boolean
 }

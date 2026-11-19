@@ -172,8 +172,6 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
   const hasFiles = (code: string) => (slots[code]?.files.length ?? 0) > 0
   const missingRequired = documentTypes.filter((type) => type.required && !hasFiles(type.code))
   const showRequiredMissing = requiredChecked && missingRequired.length > 0
-  const mainTypes = documentTypes.filter((type) => !type.afterAdvisors)
-  const afterAdvisorsTypes = documentTypes.filter((type) => type.afterAdvisors)
 
   function selectFiles(slotId: string, incoming: File[]) {
     setSlots((prev) => ({ ...prev, [slotId]: addFiles(prev[slotId] ?? EMPTY_SLOT, incoming) }))
@@ -268,17 +266,8 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
     <form onSubmit={handleSubmit} noValidate>
       <Card>
         <ul aria-label={strings.upload.checklistLabel} className="flex flex-col divide-y divide-border">
-          {mainTypes.map(renderItem)}
+          {documentTypes.map(renderItem)}
         </ul>
-
-        {afterAdvisorsTypes.length > 0 && (
-          <section className="mt-6 border-t border-border pt-6">
-            <h2 className="mb-2 text-base font-semibold text-heading">{strings.upload.afterAdvisorsTitle}</h2>
-            <ul aria-label={strings.upload.afterAdvisorsTitle} className="flex flex-col divide-y divide-border">
-              {afterAdvisorsTypes.map(renderItem)}
-            </ul>
-          </section>
-        )}
 
         <div className="mt-8 flex flex-col gap-4 border-t border-border pt-6">
           {showRequiredMissing &&
