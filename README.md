@@ -19,7 +19,7 @@ backend/
     routes/          API endpoints
     services/        Business logic (upload, storage, text extraction)
   data/              CMA readiness checklist (Excel)
-  scripts/           One-off scripts (checklist import)
+  scripts/           Scripts (checklist import, AI evaluation, system and performance tests)
   requirements.txt   Python dependencies
 ```
 
@@ -80,6 +80,19 @@ uvicorn app.main:app --reload
 ### 7. Open the API docs
 
 Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger UI.
+
+## Tests
+
+- Unit and integration tests: `python -m pytest`
+- System test (black-box, end to end over HTTP, scenarios ST-01..ST-07 mapped to the report's FR1-FR7 and NFR3):
+  `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
+  `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
+- Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
+
+Both scripts start the app on their own port (8766 and 8765) with a temporary database and upload folder, so
+`adrej.db`, `uploads/` and your servers on 8000/5173 are not touched. Their shared set-up is
+`scripts/test_server.py`. Results are saved to `backend/results/system/` and `backend/results/performance/`
+(not committed).
 
 ## Notes
 
