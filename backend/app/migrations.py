@@ -6,10 +6,13 @@ older table up to date and does nothing when it already is.
 """
 
 import logging
+import os
+from pathlib import Path
 
 from sqlalchemy import Engine, MetaData, inspect, text
 
 from app.models import Company, LegalForm, Market
+from app.services import crypto
 
 logger = logging.getLogger(__name__)
 
@@ -101,3 +104,78 @@ def add_missing_columns(engine: Engine) -> None:
                 continue
             conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {sql_type}"))
             logger.warning("Added the %s.%s column.", table, column)
+
+
+# Columns that hold company document content and are stored encrypted (app.models, EncryptedText).
+ENCRYPTED_COLUMNS = [
+    ("documents", "extracted_text"),
+    ("document_pages", "text"),
+    ("assessment_results", "evidence"),
+    ("assessment_results", "gap"),
+    ("assessment_results", "recommendation"),
+    ("assessment_results", "gap_ar"),
+    ("assessment_results", "recommendation_ar"),
+    ("assessment_elements", "quote"),
+    ("assessment_elements", "note"),
+    ("assessment_elements", "note_ar"),
+]
+
+
+def encrypt_existing_rows(engine: Engine) -> None:
+    """Encrypt the ENCRYPTED_COLUMNS values saved before encryption at rest. Running it again changes nothing.
+
+    Works on the raw stored text (not through the ORM). A value that decrypts with the current key is left as it
+    is. A value that has the form of a Fernet token but does not decrypt (another key, or modified) is also left
+    as it is and only counted, so it is never encrypted twice; reading it later gives the decryption error.
+    Anything else is plaintext and is encrypted. Only counts are logged, never values.
+    """
+    # The schema is read before the transaction: an inspector used inside it can roll it back on a shared connection.
+    inspector = inspect(engine)
+    present = [
+        (table, column) for table, column in ENCRYPTED_COLUMNS
+        if inspector.has_table(table) and column in {c["name"] for c in inspector.get_columns(table)}
+    ]
+    encrypted = unreadable = 0
+    with engine.begin() as conn:
+        for table, column in present:
+            rows = conn.execute(text(f"SELECT id, {column} FROM {table} WHERE {column} IS NOT NULL")).all()
+            for row_id, value in rows:
+                if crypto.looks_encrypted(value):
+                    try:
+                        crypto.decrypt_text(value)
+                    except crypto.DecryptionError:
+                        unreadable += 1
+                    continue
+                conn.execute(
+                    text(f"UPDATE {table} SET {column} = :value WHERE id = :id"),
+                    {"value": crypto.encrypt_text(value), "id": row_id},
+                )
+                encrypted += 1
+    if encrypted:
+        logger.warning("Encrypted %d stored value(s) saved before encryption at rest.", encrypted)
+    if unreadable:
+        logger.error("%d stored value(s) cannot be decrypted with the current FILE_ENCRYPTION_KEY.", unreadable)
+
+
+def encrypt_existing_files(upload_dir: Path) -> None:
+    """Encrypt in place the uploaded PDFs written before encryption at rest. Running it again changes nothing.
+
+    A plaintext file is recognised by the PDF magic bytes. The ciphertext is written to a temporary file next to
+    it and then swapped in with os.replace, so a crash never leaves a half-written file and no decrypted copy is
+    written anywhere. The file keeps its name, so documents.file_path stays valid.
+    """
+    if not upload_dir.is_dir():
+        return
+    count = 0
+    for path in upload_dir.rglob("*"):
+        if not path.is_file():
+            continue
+        with path.open("rb") as f:
+            if f.read(5) != b"%PDF-":
+                continue
+        temporary = path.with_name(path.name + ".tmp")
+        temporary.write_bytes(crypto.encrypt_bytes(path.read_bytes()))
+        os.replace(temporary, path)
+        count += 1
+    if count:
+        logger.warning("Encrypted %d uploaded file(s) saved before encryption at rest.", count)

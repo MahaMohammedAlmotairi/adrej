@@ -8,6 +8,8 @@ __pycache__/
 backend/uploads/
 backend/email_previews/
 *.db
+# Database backups hold the same data (and older ones plaintext document text)
+*.db.bak
 
 # Secrets
 .env

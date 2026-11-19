@@ -1,4 +1,8 @@
-"""Storage of uploaded PDF files on disk."""
+"""Storage of uploaded PDF files on disk, encrypted (app/services/crypto.py).
+
+The bytes are encrypted in memory before they are written; no decrypted copy is ever written to disk.
+The text is extracted from the in-memory upload before saving, so the analysis never reads these files.
+"""
 
 import uuid
 from pathlib import Path
@@ -6,6 +10,7 @@ from pathlib import Path
 from fastapi import UploadFile
 
 from app.database import BACKEND_DIR
+from app.services import crypto
 
 UPLOAD_DIR = BACKEND_DIR / "uploads"
 # Per-file upload limit. The single place to change it on the backend.
@@ -36,12 +41,17 @@ def is_pdf(data: bytes) -> bool:
 
 
 def save_pdf(company_id: int, data: bytes) -> Path:
-    """Write the PDF under a random name; the original file name is never used in the path."""
+    """Encrypt the PDF and write it under a random name; the original file name is never used in the path."""
     company_dir = UPLOAD_DIR / str(company_id)
     company_dir.mkdir(parents=True, exist_ok=True)
-    path = company_dir / f"{uuid.uuid4().hex}.pdf"
-    path.write_bytes(data)
+    path = company_dir / f"{uuid.uuid4().hex}.pdf.enc"
+    path.write_bytes(crypto.encrypt_bytes(data))
     return path
+
+
+def load_pdf(path: str | Path) -> bytes:
+    """The original PDF bytes, decrypted in memory. Raises crypto.DecryptionError on a modified file or wrong key."""
+    return crypto.decrypt_bytes(Path(path).read_bytes())
 
 
 def delete_file(path: str | Path) -> None:

@@ -36,6 +36,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
   upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
   9/9 scenarios; performance_test --ai off: PASS, 26/26.
+  Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
+  in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
+  performance_test --ai off PASS 26/26.
 
 ## Git conventions
 
@@ -61,6 +64,16 @@ This directory **is the Adrej codebase**. The report and project reference docum
   company documents or answers as application state. API data is not used for training by default; abuse-monitoring
   logs are kept up to 30 days (OpenAI "Your data" page). Zero data retention needs OpenAI's approval: not requested.
 - API keys live only in `backend/.env`, which is never committed; keys are never shared in chat or screenshots.
+- 2026-11-19: encryption at rest (branch feature/encryption-at-rest). `app/services/crypto.py` is the only module
+  that uses the key: Fernet (cryptography library), key in FILE_ENCRYPTION_KEY (backend/.env, each teammate their
+  own, never shared; the server refuses to start without a valid one and never prints it). Encrypted: uploaded PDFs
+  (`.pdf.enc`; text extracted in memory, no decrypted copy on disk) and the DB columns with document content or
+  model text about it (documents.extracted_text, document_pages.text, assessment_results.evidence/gap/
+  recommendation/gap_ar/recommendation_ar, assessment_elements.quote/note/note_ar), via the EncryptedText column
+  type (still TEXT). Older plaintext data is encrypted at start-up (idempotent). Decryption failure -> 500
+  decryption_failed, server keeps running; delete never decrypts. Not encrypted (known limitation): original_name,
+  company name and profile answers, user emails. One key for all data; losing it loses the data; future work:
+  envelope encryption. Text is still sent decrypted to OpenAI during analysis (store=False). No HTTPS (localhost).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).

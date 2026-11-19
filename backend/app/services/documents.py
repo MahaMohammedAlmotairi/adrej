@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 from fastapi import UploadFile
 from fastapi.concurrency import run_in_threadpool
+from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
 from app.models import Document, DocumentPage
@@ -109,8 +110,13 @@ async def _validate_and_save(company_id: int, file: UploadFile, name: str):
 
 
 def delete_document(db: Session, document: Document) -> None:
-    """Delete the database row first, then the file on disk."""
+    """Delete the database rows first, then the file on disk.
+
+    SQL deletes instead of db.delete(): the ORM cascade would load the pages and decrypt their text, so a document
+    whose stored text cannot be decrypted (modified, or another key) could never be deleted.
+    """
     path = document.file_path
-    db.delete(document)
+    db.execute(delete(DocumentPage).where(DocumentPage.document_id == document.id))
+    db.execute(delete(Document).where(Document.id == document.id))
     db.commit()
     storage.delete_file(path)

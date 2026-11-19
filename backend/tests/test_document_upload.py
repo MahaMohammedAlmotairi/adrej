@@ -56,7 +56,7 @@ def upload(client, company_id, files):
 def stored(db_factory, tmp_path):
     with db_factory() as db:
         rows = db.query(Document).count()
-    return rows, list(tmp_path.rglob("*.pdf"))
+    return rows, [p for p in tmp_path.rglob("*") if p.is_file()]  # stored encrypted as .pdf.enc
 
 
 def test_several_files_in_one_request_are_all_saved(client, company_id, db_factory, tmp_path):

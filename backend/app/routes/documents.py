@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth_models import User
@@ -59,19 +59,32 @@ async def upload_documents(
 def list_documents(
     company: Company = Depends(get_company_or_404), db: Session = Depends(get_db)
 ) -> list[DocumentOut]:
-    """List the company's documents without their extracted text."""
+    """List the company's documents without their extracted text.
+
+    extracted_text is encrypted, so SQL LENGTH() would measure the ciphertext: the text is decrypted in memory
+    and measured here instead.
+    """
     stmt = (
         select(
             Document.id,
             Document.document_type,
             Document.original_name,
             Document.uploaded_at,
-            func.coalesce(func.length(Document.extracted_text), 0).label("text_length"),
+            Document.extracted_text,
         )
         .where(Document.company_id == company.id)
         .order_by(Document.uploaded_at, Document.id)
     )
-    return [DocumentOut(**row._mapping) for row in db.execute(stmt)]
+    return [
+        DocumentOut(
+            id=row.id,
+            document_type=row.document_type,
+            original_name=row.original_name,
+            uploaded_at=row.uploaded_at,
+            text_length=len(row.extracted_text or ""),
+        )
+        for row in db.execute(stmt)
+    ]
 
 
 @router.get("/{document_id}/pages", response_model=list[DocumentPageOut])
