@@ -1,4 +1,4 @@
-import { BarChart3, ClipboardList, FilePlus2, History, Lightbulb, Menu, Settings, User } from 'lucide-react'
+import { BarChart3, ClipboardList, FilePlus2, FileText, History, Lightbulb, Menu, Settings, User } from 'lucide-react'
 import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Sidebar } from '../components/Sidebar'
@@ -24,6 +24,13 @@ export function AppLayout() {
       icon: Lightbulb,
       label: strings.nav.recommendations,
       active: pathname === ROUTES.recommendations,
+    },
+    {
+      to: ROUTES.reportView,
+      icon: FileText,
+      label: strings.nav.report,
+      // A report opened from a result or analysis page (/reports/:id) belongs here too.
+      active: pathname === ROUTES.reportView || pathname.startsWith('/reports/'),
     },
   ]
 

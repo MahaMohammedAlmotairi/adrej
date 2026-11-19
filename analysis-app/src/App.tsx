@@ -44,6 +44,7 @@ export default function App() {
             <Route path={ROUTES.result} element={<ResultsPage key="result" view="result" />} />
             <Route path={ROUTES.gaps} element={<ResultsPage key="gaps" view="gaps" />} />
             <Route path={ROUTES.recommendations} element={<ResultsPage key="recommendations" view="recommendations" />} />
+            <Route path={ROUTES.reportView} element={<ResultsPage key="report" view="report" />} />
             <Route path={ROUTES.history} element={<HistoryPage />} />
             <Route path={ROUTES.profile} element={<ProfilePage />} />
             <Route path={ROUTES.settings} element={<SettingsPage />} />

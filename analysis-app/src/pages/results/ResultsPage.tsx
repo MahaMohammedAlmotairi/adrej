@@ -1,11 +1,11 @@
 import { AlertTriangle, Clock, SearchX, type LucideIcon } from 'lucide-react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { PageHeader } from '../../components/PageHeader'
+import { ReportButton } from '../../components/ReportButton'
 import { ROUTES, type ResultView as View } from '../../config/routes'
 import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
@@ -15,6 +15,7 @@ import { errorMessage, isNotFound } from '../../utils/errors'
 import { AnalysisSelector } from './AnalysisSelector'
 import { GapsList } from './GapsList'
 import { RecommendationsList } from './RecommendationsList'
+import { PrintableReport } from './ReportPage'
 import { ResultView } from './ResultView'
 
 const notReady: Record<
@@ -50,6 +51,10 @@ function ViewContent({
     return <GapsList gaps={analysis.gaps ?? []} />
   }
 
+  if (view === 'report') {
+    return <PrintableReport analysis={analysis} />
+  }
+
   return (
     <RecommendationsList
       recommendations={analysis.recommendations ?? []}
@@ -58,8 +63,8 @@ function ViewContent({
 }
 
 /**
- * Displays completed analysis results,
- * identified gaps, and recommendations.
+ * Displays one part of a completed analysis: the result, the gaps, the recommendations or the report.
+ * Defaults to the latest completed analysis; ?id= and the selector pick another.
  */
 export function ResultsPage({ view }: { view: View }) {
   const navigate = useNavigate()
@@ -185,25 +190,16 @@ export function ResultsPage({ view }: { view: View }) {
       )}
 
       {analysis?.status === 'completed' && (
-        <div className="flex flex-col gap-4">
-
-          {/* IPO Readiness Report */}
-          {analysis.result && (
-            <div>
-              <Button
-                to={ROUTES.report(analysis.id)}
-                variant="secondary"
-              >
-                عرض التقرير / حفظ PDF
-              </Button>
-            </div>
-          )}
-
+        <div className="flex flex-col gap-6">
           <ViewContent
             view={view}
             analysis={analysis}
           />
 
+          {/* At the end of the results; the report view is the report itself. */}
+          {analysis.result && view !== 'report' && (
+            <ReportButton analysisId={analysis.id} />
+          )}
         </div>
       )}
     </>
