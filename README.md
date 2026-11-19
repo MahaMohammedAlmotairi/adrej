@@ -91,6 +91,9 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
 - Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
+- Upload list: only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are
+  the evidence of a scored requirement, and an upload of any other type (e.g. advisor letters, the prospectus draft,
+  underwriting agreements) is refused with 422. The stage after the advisors stays in the report as next steps.
 
 Both scripts start the app on their own port (8766 and 8765) with a temporary database and upload folder, so
 `adrej.db`, `uploads/` and your servers on 8000/5173 are not touched. Their shared set-up is

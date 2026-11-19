@@ -63,10 +63,16 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   Changing the text needs a new `CURRENT_POLICY_VERSION` in `backend/app/policy.py`.
 - `/analysis/new`: two steps on one page. (1) The IPO readiness questions, pre-filled with the company's saved
   answers; "التالي" saves them with `PUT /profile` and opens step 2 only when the backend returns
-  `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة".
+  `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة". It lists only the pre-advisor documents
+  that `GET /document-types` returns (each is the evidence of a scored requirement); the stage after the company
+  hires its advisors is not uploaded here, it stays in the report as next steps.
 - `/analysis/:id`: step progress while running, then the score, group scores, summary and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
 - `/history`: all of the company's analyses.
+- `/reports/:id`: the readiness report (also printed / saved as PDF). Besides the score, gaps and recommendations it
+  lists the next steps after the company hires its advisors (`next_steps`, the WITH_ADVISORS rows), each marked
+  "غير مُقيَّم": not scored and not counted in the readiness score. A next step shows `title_ar` when the backend
+  sends one, otherwise the stored (English) checklist text.
 - `/profile`: company ID and name (read-only), email, logout. The readiness questions are no longer here: they are step 1 of `/analysis/new`.
 
 ## Mock behaviour

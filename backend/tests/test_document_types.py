@@ -17,7 +17,8 @@ def test_document_types_describe_what_depends_on_them(client, db_factory):
 
     types = {t["code"]: t for t in client.get("/document-types").json()}
 
-    assert list(types) == ["financial_statements", "advisor_documents", "commercial_registration"]
+    # advisor_documents: only an INFO row points to it (the stage after the advisors), so it is not uploadable.
+    assert list(types) == ["financial_statements", "commercial_registration"]
     assert types["financial_statements"] == {
         "code": "financial_statements",
         "name_ar": "القوائم المالية",
@@ -27,8 +28,6 @@ def test_document_types_describe_what_depends_on_them(client, db_factory):
         "condition_count": 2,
         "critical_count": 1,
         "required": True,
-        "after_advisors": False,
         "allow_multiple": True,
     }
     assert types["commercial_registration"]["required"] is False
-    assert types["advisor_documents"]["after_advisors"] is True

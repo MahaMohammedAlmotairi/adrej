@@ -117,3 +117,25 @@ def test_another_companys_documents_are_not_found(client, company_id, db_factory
     assert client.get(f"/companies/{other_id}/documents").status_code == 404
     rows, files = stored(db_factory, tmp_path)
     assert rows == 0 and files == []
+
+
+@pytest.mark.parametrize("after_advisors_type", ["advisor_documents", "prospectus", "underwriting_agreements"])
+def test_after_advisor_types_are_not_listed_and_their_upload_is_refused(
+    client, company_id, db_factory, tmp_path, after_advisors_type
+):
+    """A type only INFO rows use (the stage after the advisors, shown as next steps) is not uploadable."""
+    with db_factory() as db:
+        db.add(Requirement(checklist_id="ADV-1", evaluated_by="INFO", required_at="WITH_ADVISORS",
+                           evidence_document=after_advisors_type))
+        db.commit()
+
+    assert [t["code"] for t in client.get("/document-types").json()] == [DOC_TYPE]
+
+    response = client.post(
+        f"/companies/{company_id}/documents",
+        data={"document_type": after_advisors_type},
+        files=[("file", ("x.pdf", make_pdf("Advisor letter"), "application/pdf"))],
+    )
+    assert response.status_code == 422
+    assert after_advisors_type in response.json()["detail"]
+    assert stored(db_factory, tmp_path) == (0, [])

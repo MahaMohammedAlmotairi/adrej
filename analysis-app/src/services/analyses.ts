@@ -38,7 +38,8 @@ interface AssessmentResultDto {
 interface AssessmentDto extends AssessmentSummaryDto {
   summary: string | null
   documents: { document_type: string; original_name: string }[]
-  next_steps: { checklist_id: string; title: string | null; reference: string | null }[]
+  // title_ar: read when the backend sends it; next_steps has no Arabic title yet.
+  next_steps: { checklist_id: string; title: string | null; title_ar?: string | null; reference: string | null }[]
   capped_by_critical_item: boolean
   critical_items: { checklist_id: string; status: string }[]
   groups: { group: ScoreGroupId; weight: number; score: number | null }[]
@@ -124,6 +125,7 @@ function toAnalysis(dto: AssessmentDto): Analysis {
     nextSteps: dto.next_steps.map((s) => ({
       id: s.checklist_id,
       title: s.title ?? s.checklist_id,
+      titleAr: s.title_ar ?? undefined,
       reference: s.reference ?? s.checklist_id,
     })),
   }

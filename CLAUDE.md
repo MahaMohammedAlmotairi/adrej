@@ -137,6 +137,12 @@ This directory **is the Adrej codebase**. The report and project reference docum
 ### Document classification
 
 - On upload, the user selects the document type from a dropdown using the evidence_document values (excluding "none").
+- Only pre-advisor documents can be uploaded (2026-11-19): a type is offered by GET /document-types and accepted by
+  the upload only when at least one scored requirement (MODEL/DOC/CODE) uses it as evidence_document
+  (`get_allowed_document_types`, the one list). The after-advisor types (advisor_documents, prospectus,
+  underwriting_agreements) are evidence only of INFO rows, so they are not listed and their upload gets 422 like any
+  unknown type. That stage stays in the report as next steps, read from the WITH_ADVISORS requirements, not from
+  uploads. The checklist, the requirements rows and the scoring are unchanged.
 - Automatic document classification by AI is listed as Future Work.
 
 ### Readiness report (backend side)
