@@ -30,41 +30,34 @@ summary for the report).
 
 import argparse
 import csv
-import json
-import logging
 import os
-import re
 import statistics
 import sys
 import tempfile
-import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
-# Before the app loads its settings: console email (codes go to the log) and a fixed OTP key.
-os.environ["EMAIL_BACKEND"] = "console"
-os.environ.setdefault("OTP_SECRET", "performance-test-secret")
+# Before anything from `app`: the shared set-up sets the console email backend and the OTP key.
+from scripts import test_server  # noqa: I001
+from scripts.test_server import (
+    CountingClient,
+    OtpInbox,
+    load_company,
+    page_count,
+    profile_answers,
+    start_server,
+    stop_server,
+    temporary_database,
+)
 
 import httpx2 as httpx  # noqa: E402  (the project pins httpx2; same API)
 import pymupdf  # noqa: E402
-import uvicorn  # noqa: E402
-from sqlalchemy import create_engine  # noqa: E402
-from sqlalchemy.orm import sessionmaker  # noqa: E402
 
-from app import auth_models  # noqa: E402,F401  (registers the auth tables)
-from app import models  # noqa: E402,F401
-from app.database import BACKEND_DIR, Base, get_db, get_session_factory  # noqa: E402
-from app.main import app  # noqa: E402
-from app.ai.evaluator import estimate_cost  # noqa: E402
-from app.models import Requirement  # noqa: E402
-from app.services import ai_evaluation, storage  # noqa: E402
-from app.services.email_sender import ConsoleEmailBackend, get_email_backend  # noqa: E402
-from scripts.import_checklist import load_rows  # noqa: E402
+from app.services import ai_evaluation  # noqa: E402
 
-TESTS_DIR = BACKEND_DIR / "data" / "tests"
-RESULTS_DIR = BACKEND_DIR / "results" / "performance"
+RESULTS_DIR = test_server.RESULTS_DIR / "performance"
 
 # Pass thresholds in milliseconds, decided before the first run. The 1 s and 10 s limits are the classic
 # response-time limits (Nielsen, Usability Engineering, 1993): about 1 s keeps the user's flow of thought,
@@ -132,88 +125,7 @@ def timed(recorder: Recorder, name: str, group: str, send, expect: int, note: st
     return response
 
 
-# ---------------------------------------------------------------- server set-up
-
-
-class OtpInbox(logging.Handler):
-    """Collects the one-time codes the console email backend writes to the log."""
-
-    def __init__(self) -> None:
-        super().__init__(logging.WARNING)
-        self.codes: list[str] = []
-
-    def emit(self, record: logging.LogRecord) -> None:
-        message = record.getMessage()
-        if "[console email]" in message:
-            # Emails show the code as two groups ("482 913").
-            self.codes.append("".join(re.search(r"\b(\d{3}) ?(\d{3})\b", message).groups()))
-
-
-def temporary_database(folder: Path) -> sessionmaker:
-    engine = create_engine(f"sqlite:///{(folder / 'perf.db').as_posix()}", connect_args={"check_same_thread": False})
-    Base.metadata.create_all(engine)
-    factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
-    with factory() as db:  # the real checklist, as `python -m scripts.import_checklist` loads it
-        db.add_all(Requirement(**row) for row in load_rows())
-        db.commit()
-    return factory
-
-
-def start_server(factory: sessionmaker, upload_dir: Path, port: int) -> uvicorn.Server:
-    def override_get_db():
-        db = factory()
-        try:
-            yield db
-        finally:
-            db.close()
-
-    app.dependency_overrides[get_db] = override_get_db
-    app.dependency_overrides[get_session_factory] = lambda: factory
-    app.dependency_overrides[get_email_backend] = ConsoleEmailBackend
-    storage.UPLOAD_DIR = upload_dir
-
-    # lifespan="off": the app's start-up opens adrej.db, which this test must not touch.
-    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, lifespan="off", log_level="error"))
-    threading.Thread(target=server.run, daemon=True).start()
-    deadline = time.time() + 15
-    while not server.started:
-        if time.time() > deadline:
-            sys.exit(f"The server did not start on port {port}.")
-        time.sleep(0.05)
-    return server
-
-
 # ---------------------------------------------------------------- data
-
-
-def load_company(name: str) -> tuple[dict, list[tuple[str, Path]]]:
-    """The company's profile answers and its PDFs with their document types."""
-    folder = TESTS_DIR / name
-    if not (folder / "content.json").exists() or not (folder / "index.json").exists():
-        sys.exit(f"data/tests/{name} has no content.json and index.json (a data room with document types).")
-    content = json.loads((folder / "content.json").read_text(encoding="utf-8"))
-    index = json.loads((folder / "index.json").read_text(encoding="utf-8"))
-    files = [(entry["document_type"], folder / f"{entry['document']}.pdf") for entry in index]
-    return content["company"], files
-
-
-def profile_answers(company: dict, name: str) -> dict:
-    """The profile questions. Answers the data set does not give are filled with neutral values: they decide
-    only which CODE rows apply, not how long anything takes."""
-    answers = {
-        "legal_form": "LLC",
-        "market": "Main",
-        "has_employee_share_plan": False,
-        "has_material_restructuring": False,
-        "has_government_approvals": False,
-    }
-    answers.update(company.get("profile") or {})
-    if answers["has_material_restructuring"] and "material_restructuring_completed_on" not in answers:
-        if name != "holdout3":
-            sys.exit(f"{name}: the profile says a material restructuring happened but gives no completion date.")
-        # Rimaal (holdout3): the 2024 acquisition completed on 01/07/2024 (its financial statements, note 6).
-        answers["material_restructuring_completed_on"] = "2024-07-01"
-    return answers
 
 
 def make_large_pdf(pages: int) -> bytes:
@@ -234,37 +146,6 @@ def make_heavy_pdf(megabytes: int) -> bytes:
     return doc.tobytes()
 
 
-def page_count(data: bytes) -> int:
-    with pymupdf.open(stream=data, filetype="pdf") as doc:
-        return doc.page_count
-
-
-class CountingClient:
-    """Wraps the OpenAI client and records the tokens and cost of every responses.create call, so the cost
-    covers the evaluation, the re-check and the Arabic note translation, not only the first call."""
-
-    def __init__(self, client, log: list[dict]) -> None:
-        self._client = client
-        self._log = log
-        self.responses = self
-
-    def create(self, **kwargs):
-        response = self._client.responses.create(**kwargs)
-        usage = response.usage
-        cached = getattr(getattr(usage, "input_tokens_details", None), "cached_tokens", 0) or 0
-        self._log.append({
-            "model": kwargs.get("model"),
-            "input_tokens": usage.input_tokens,
-            "cached_tokens": cached,
-            "output_tokens": usage.output_tokens,
-            "cost_usd": estimate_cost(kwargs.get("model"), usage.input_tokens, cached, usage.output_tokens),
-        })
-        return response
-
-    def __getattr__(self, name):
-        return getattr(self._client, name)
-
-
 # ---------------------------------------------------------------- the journey
 
 
@@ -277,9 +158,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
         tmp = Path(tmp)
         factory = temporary_database(tmp)
         (tmp / "uploads").mkdir()
-        inbox = OtpInbox()
-        logging.getLogger("app.services.email_sender").addHandler(inbox)
-        logging.getLogger("app.services.email_sender").propagate = False  # keep the console quiet
+        inbox = OtpInbox().attach()
         server = start_server(factory, tmp / "uploads", args.port)
         client = httpx.Client(base_url=f"http://127.0.0.1:{args.port}", timeout=None)
 
@@ -402,9 +281,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
                 info["ai_cost_usd"] = sum(c["cost_usd"] for c in api_calls)
         finally:
             client.close()
-            server.should_exit = True
-            time.sleep(0.5)
-            app.dependency_overrides.clear()
+            stop_server(server)
     return rec, info
 
 
