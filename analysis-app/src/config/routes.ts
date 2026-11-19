@@ -1,6 +1,6 @@
 
-/** The three standalone pages that show one part of a completed analysis. */
-export type ResultView = 'result' | 'gaps' | 'recommendations'
+/** The standalone pages that show one part of a completed analysis (sidebar: النتيجة، الفجوات، التوصيات، التقرير). */
+export type ResultView = 'result' | 'gaps' | 'recommendations' | 'report'
 
 export const ROUTES = {
   login: '/login',
@@ -26,6 +26,8 @@ export const ROUTES = {
   result: '/result',
   gaps: '/gaps',
   recommendations: '/recommendations',
+  /** The report of the latest completed analysis (or ?id=), with the analysis selector. /reports/:id stays as it is. */
+  reportView: '/report',
 
   /** A result page, optionally pinned to one analysis with ?id=. */
   resultView: (view: ResultView, id?: string) =>

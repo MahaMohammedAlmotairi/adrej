@@ -131,23 +131,34 @@ export function ReportDocument({ analysis, previewCompanyName }: { analysis: Ana
   )
 }
 
+/** Shown instead of the report when the analysis is not completed or has no result. */
+export function ReportUnavailable() {
+  return <Card><p>لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.</p><Button to={ROUTES.home} variant="secondary" className="mt-4">العودة للرئيسية</Button></Card>
+}
+
+/**
+ * The report with its print bar, used by /reports/:id and by the sidebar's report view (/report). In print only the
+ * report itself is visible (report.css): the bar, the page header, the analysis selector and the sidebar are hidden.
+ */
+export function PrintableReport({ analysis, title }: { analysis: Analysis; title?: string }) {
+  if (analysis.status !== 'completed' || !analysis.result) return <ReportUnavailable />
+  return (
+    <div className="report-page">
+      <div className="report-actions">
+        <div>{title && <h1>{title}</h1>}<p>لحفظ نسخة PDF: اختاري «Save as PDF» وألغِي خيار «Headers and footers» من إعدادات الطباعة.</p></div>
+        <Button onClick={() => window.print()} icon={<Printer className="size-4" />}>طباعة / حفظ PDF</Button>
+      </div>
+      <ReportDocument analysis={analysis} />
+    </div>
+  )
+}
+
 export function ReportPage() {
   const { id = '' } = useParams()
   const state = useAsync(() => getAnalysis(id), id)
 
   if (state.status === 'loading') return <LoadingState />
   if (state.status === 'error') return <Card><ErrorState text={errorMessage(state.error)} onRetry={state.reload} /></Card>
-  const analysis = state.data
-  if (!analysis || analysis.status !== 'completed' || !analysis.result) {
-    return <Card><p>لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.</p><Button to={ROUTES.home} variant="secondary" className="mt-4">العودة للرئيسية</Button></Card>
-  }
-  return (
-    <div className="report-page">
-      <div className="report-actions">
-        <div><h1>تقرير الجاهزية</h1><p>لحفظ نسخة PDF: اختاري «Save as PDF» وألغِي خيار «Headers and footers» من إعدادات الطباعة.</p></div>
-        <Button onClick={() => window.print()} icon={<Printer className="size-4" />}>طباعة / حفظ PDF</Button>
-      </div>
-      <ReportDocument analysis={analysis} />
-    </div>
-  )
+  if (!state.data) return <ReportUnavailable />
+  return <PrintableReport analysis={state.data} title="تقرير الجاهزية" />
 }

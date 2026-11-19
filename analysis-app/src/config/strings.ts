@@ -27,6 +27,7 @@ export const strings = {
     result: 'النتيجة',
     gaps: 'الفجوات',
     recommendations: 'التوصيات',
+    report: 'التقرير',
     history: 'السجل',
     profile: 'الملف الشخصي',
     settings: 'الإعدادات',
@@ -292,6 +293,8 @@ export const strings = {
       'متطلبات مرحلة ما بعد تعيين المستشار المالي والمستشار القانوني. تُعرض للتخطيط فقط: لم تُقيَّم، ولا تدخل في درجة الجاهزية.',
     notScored: 'غير مُقيَّم',
     referenceLabel: 'المرجع:',
+    // The button under the results and on a completed analysis page; printing / saving as PDF is on the report page.
+    open: 'عرض التقرير',
   },
 
   results: {
@@ -299,6 +302,7 @@ export const strings = {
       result: 'درجة الجاهزية وتفصيلها حسب المجموعة.',
       gaps: 'فجوات الامتثال التي ظهرت في الملفات، مرتبة حسب الأهمية.',
       recommendations: 'الخطوات المقترحة لسد الفجوات.',
+      report: 'تقرير الجاهزية للتحليل المختار، للعرض أو للطباعة وحفظه بصيغة PDF.',
     },
     selectorLabel: 'التحليل',
     selectorOption: (id: string, date: string) => `${id} — ${date}`,

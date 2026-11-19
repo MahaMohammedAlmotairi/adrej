@@ -8,6 +8,7 @@ import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { PageHeader } from '../../components/PageHeader'
+import { ReportButton } from '../../components/ReportButton'
 import { StatusBadge } from '../../components/StatusBadge'
 import { StepProgress } from '../../components/StepProgress'
 import { ROUTES } from '../../config/routes'
@@ -150,6 +151,7 @@ export function AnalysisPage() {
               />
             </ul>
           </Card>
+          {analysis.result && <ReportButton analysisId={analysis.id} />}
         </div>
       )}
     </>

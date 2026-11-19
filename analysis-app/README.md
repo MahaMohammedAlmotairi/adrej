@@ -71,6 +71,10 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   Results are shown in Arabic (`title_ar`, `gap_ar`, `recommendation_ar` from the API); the English is kept and shown
   only when the Arabic is missing. Texts that can be English carry `dir="auto"`.
 - `/history`: all of the company's analyses.
+- `/report` (sidebar «التقرير», after «التوصيات»): the report of the latest completed analysis, with the same analysis
+  selector and `?id=` as `/result`, `/gaps` and `/recommendations` (one `ResultsPage`). In print only the report shows.
+- «عرض التقرير» (`ReportButton`): at the end of `/result`, `/gaps`, `/recommendations` and of a completed `/analysis/:id`;
+  hidden while an analysis is in progress or failed. It opens `/reports/:id`.
 - `/reports/:id`: the readiness report (also printed / saved as PDF). Besides the score, gaps and recommendations it
   lists the next steps after the company hires its advisors (`next_steps`, the WITH_ADVISORS rows), each marked
   "غير مُقيَّم": not scored and not counted in the readiness score. A next step shows `title_ar` when the backend
