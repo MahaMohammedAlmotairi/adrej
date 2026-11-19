@@ -7,7 +7,7 @@ from app.auth_models import User
 from app.database import get_db
 from app.models import Company
 from app.schemas import CompanyOut, CompanyProfileUpdate
-from app.services.auth import get_current_user
+from app.services.auth import get_current_user, require_policy_consent
 
 router = APIRouter(prefix="/profile", tags=["profile"])
 
@@ -21,12 +21,12 @@ def get_profile(user: User = Depends(get_current_user)) -> Company:
 @router.put("", response_model=CompanyOut)
 def update_profile(
     payload: CompanyProfileUpdate,
-    user: User = Depends(get_current_user),
+    user: User = Depends(require_policy_consent),
     db: Session = Depends(get_db),
 ) -> Company:
     """Replace the readiness answers. Omitted fields are cleared (set to null).
 
-    The company name is not edited here; it is set at registration.
+    The company name is not edited here; it is set at registration. Needs the current policy accepted.
     """
     company = user.company
     for field, value in payload.model_dump().items():

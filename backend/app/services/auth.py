@@ -127,3 +127,19 @@ def get_current_session(
 def get_current_user(session: AuthSession = Depends(get_current_session)) -> User:
     """Dependency for protected endpoints."""
     return session.user
+
+
+def require_policy_consent(user: User = Depends(get_current_user)) -> User:
+    """Dependency for endpoints that take company data or send it to the AI model: the current
+    version of the terms of use and privacy policy must be accepted, or 403 policy_not_accepted.
+
+    Reading and deleting stay open, so a user who has not accepted a new version can still delete their data.
+    """
+    if not user.policy_accepted:
+        raise auth_error(
+            status.HTTP_403_FORBIDDEN,
+            "policy_not_accepted",
+            "Accept the current terms of use and privacy policy first.",
+            current_policy_version=user.current_policy_version,
+        )
+    return user

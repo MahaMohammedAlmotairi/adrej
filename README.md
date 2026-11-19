@@ -16,6 +16,7 @@ backend/
     main.py          FastAPI entry point
     models.py        Database tables
     schemas.py       API request/response shapes
+    policy.py        Current version of the terms of use and privacy policy
     routes/          API endpoints
     services/        Business logic (upload, storage, text extraction)
   data/              CMA readiness checklist (Excel)
@@ -86,3 +87,10 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Terms of use and privacy policy: after login the user must accept the current version (`app/policy.py`,
+  `CURRENT_POLICY_VERSION`) before uploading documents, saving the readiness answers (`PUT /profile`) or starting
+  an analysis; the backend refuses these with 403 `policy_not_accepted` otherwise. Reading and deleting stay open.
+  Each acceptance is a row in `policy_acceptances` (user, version, time), never changed or deleted.
+  `POST /auth/accept-policy {"policy_version"}` records it; `/auth/me` returns `policy_accepted`,
+  `policy_accepted_at` and `current_policy_version`. The text is in `analysis-app/src/config/strings.ts`
+  (`strings.policy`): any change to it needs a new version, and every user is asked again.

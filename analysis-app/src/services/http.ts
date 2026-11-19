@@ -15,6 +15,20 @@ export function onUnauthorized(listener: UnauthorizedListener): () => void {
   }
 }
 
+type PolicyRequiredListener = (currentPolicyVersion: string) => void
+const policyRequiredListeners = new Set<PolicyRequiredListener>()
+
+/**
+ * Called when the backend refuses a request because the current policy is not accepted
+ * (e.g. the version changed during the session), so the consent modal can show again.
+ */
+export function onPolicyRequired(listener: PolicyRequiredListener): () => void {
+  policyRequiredListeners.add(listener)
+  return () => {
+    policyRequiredListeners.delete(listener)
+  }
+}
+
 interface RequestOptions {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE'
   /** Sent as JSON, or as multipart/form-data when it is a FormData (file uploads). */
@@ -51,6 +65,7 @@ function toExtra(detail: Record<string, unknown>): ApiErrorExtra {
   if (typeof detail.remaining_attempts === 'number') extra.remainingAttempts = detail.remaining_attempts
   if (typeof detail.resend_available_at === 'string') extra.resendAvailableAt = detail.resend_available_at
   if (typeof detail.assessment_id === 'number') extra.assessmentId = String(detail.assessment_id)
+  if (typeof detail.current_policy_version === 'string') extra.currentPolicyVersion = detail.current_policy_version
   return extra
 }
 
@@ -102,6 +117,10 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, auth =
     if (auth && response.status === 401) {
       clearToken()
       unauthorizedListeners.forEach((listener) => listener())
+    }
+    if (auth && error.code === 'policy_not_accepted' && error.extra.currentPolicyVersion) {
+      const version = error.extra.currentPolicyVersion
+      policyRequiredListeners.forEach((listener) => listener(version))
     }
     throw error
   }

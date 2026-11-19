@@ -11,6 +11,9 @@ interface UserDto {
   email: string
   is_active: boolean
   created_at: string
+  policy_accepted: boolean
+  policy_accepted_at: string | null
+  current_policy_version: string
 }
 
 interface MeDto {
@@ -47,6 +50,9 @@ const toUser = (dto: UserDto): User => ({
   email: dto.email,
   isActive: dto.is_active,
   createdAt: dto.created_at,
+  policyAccepted: dto.policy_accepted,
+  policyAcceptedAt: dto.policy_accepted_at,
+  currentPolicyVersion: dto.current_policy_version,
 })
 
 const toAccount = (dto: MeDto): Account => ({ user: toUser(dto.user), company: toCompany(dto.company) })
@@ -132,6 +138,18 @@ export async function logout(): Promise<void> {
 
 export async function me(): Promise<Account> {
   const account = toAccount(await apiRequest<MeDto>('/auth/me', { auth: true }))
+  setCurrentAccount(account)
+  return account
+}
+
+/**
+ * Records that the user accepted the terms of use and privacy policy. `version` must be the
+ * currentPolicyVersion the backend sent (the one shown), never a constant kept in the frontend.
+ */
+export async function acceptPolicy(version: string): Promise<Account> {
+  const account = toAccount(
+    await apiRequest<MeDto>('/auth/accept-policy', { method: 'POST', body: { policy_version: version }, auth: true }),
+  )
   setCurrentAccount(account)
   return account
 }

@@ -1,6 +1,7 @@
 /** The only module screens import for data. Every service calls the real backend. */
 export { createAnalysis, getAnalysis, getLatestAnalysis, listAnalyses } from './analyses'
 export {
+  acceptPolicy,
   forgotPassword,
   hasStoredSession,
   login,
@@ -15,4 +16,4 @@ export {
 export { getCompanyProfile, updateCompanyProfile } from './company'
 export { getDocumentTypes } from './documentTypes'
 export { ApiError, type ApiErrorCode, type ApiErrorExtra } from './errors'
-export { onUnauthorized } from './http'
+export { onPolicyRequired, onUnauthorized } from './http'

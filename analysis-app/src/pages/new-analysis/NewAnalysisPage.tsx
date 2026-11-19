@@ -9,16 +9,20 @@ import { ErrorState } from '../../components/ErrorState'
 import { FileUploadSlot, type UploadSlotState } from '../../components/FileUploadSlot'
 import { LoadingState } from '../../components/LoadingState'
 import { PageHeader } from '../../components/PageHeader'
+import { StepProgress } from '../../components/StepProgress'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { createAnalysis, getCompanyProfile, getDocumentTypes } from '../../services'
 import type { AnalysisUpload } from '../../types/analysis'
+import type { CompanyProfile } from '../../types/company'
 import type { DocumentType } from '../../types/documentType'
 import { errorMessage } from '../../utils/errors'
 import { FILE_ACCEPT_ATTRIBUTE, validateFile, type FileValidationError } from '../../utils/files'
 import { cn } from '../../utils/cn'
 import { isolate } from '../../utils/format'
+import { newAnalysisSteps, type FormStep } from '../analysis/steps'
+import { QuestionsStep } from './QuestionsStep'
 
 interface SlotValue {
   files: File[]
@@ -72,41 +76,76 @@ function sortDocumentTypes(types: DocumentType[]): DocumentType[] {
 }
 
 /**
- * Upload screen. The page needs a company name to show the form at all; starting
- * the analysis also needs a complete profile (checked when the user submits).
+ * A new analysis in two steps on one page: the readiness questions (pre-filled with the company's
+ * saved answers), then the upload. The page needs a company name to show either step.
  */
 export function NewAnalysisPage() {
   const navigate = useNavigate()
   const company = useAsync(getCompanyProfile)
 
+  if (company.status === 'success' && company.data.companyName) return <NewAnalysisSteps initial={company.data} />
+
   return (
     <>
-      <PageHeader title={strings.upload.title} subtitle={strings.upload.subtitle} />
+      <PageHeader title={strings.upload.title} />
       {company.status === 'loading' && <LoadingState />}
       {company.status === 'error' && (
         <Card>
           <ErrorState text={strings.upload.companyLoadError} onRetry={company.reload} />
         </Card>
       )}
-      {company.status === 'success' &&
-        (company.data.companyName ? (
-          <DocumentChecklist profileComplete={company.data.profileComplete} />
-        ) : (
-          <Card>
-            <EmptyState
-              icon={Building2}
-              title={strings.upload.companyRequiredTitle}
-              text={strings.upload.companyRequiredText}
-              action={{ label: strings.upload.goToProfile, onClick: () => navigate(ROUTES.profile) }}
-            />
-          </Card>
-        ))}
+      {company.status === 'success' && (
+        <Card>
+          <EmptyState
+            icon={Building2}
+            title={strings.upload.companyRequiredTitle}
+            text={strings.upload.companyRequiredText}
+            action={{ label: strings.upload.goToProfile, onClick: () => navigate(ROUTES.profile) }}
+          />
+        </Card>
+      )}
+    </>
+  )
+}
+
+/**
+ * The questions step, then the upload step. The upload step opens only after the backend
+ * accepted the answers as complete. Both steps stay mounted once shown, so going back to the
+ * questions keeps the chosen files, and going forward again keeps the answers as typed.
+ */
+function NewAnalysisSteps({ initial }: { initial: CompanyProfile }) {
+  const [step, setStep] = useState<FormStep>('questions')
+  const [uploadOpened, setUploadOpened] = useState(false)
+
+  function goTo(next: FormStep) {
+    if (next === 'upload') setUploadOpened(true)
+    setStep(next)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <>
+      <PageHeader
+        title={strings.upload.title}
+        subtitle={step === 'questions' ? strings.questions.intro : strings.upload.subtitle}
+      />
+      <Card className="mb-5">
+        <StepProgress steps={newAnalysisSteps(step)} orientation="horizontal" />
+      </Card>
+      <div hidden={step !== 'questions'}>
+        <QuestionsStep initial={initial} onComplete={() => goTo('upload')} />
+      </div>
+      {uploadOpened && (
+        <div hidden={step !== 'upload'}>
+          <DocumentChecklist onBack={() => goTo('questions')} />
+        </div>
+      )}
     </>
   )
 }
 
 /** Loads the document types, then shows the upload form. */
-function DocumentChecklist({ profileComplete }: { profileComplete: boolean }) {
+function DocumentChecklist({ onBack }: { onBack: () => void }) {
   const documentTypes = useAsync(getDocumentTypes)
 
   if (documentTypes.status === 'loading') return <LoadingState />
@@ -117,15 +156,14 @@ function DocumentChecklist({ profileComplete }: { profileComplete: boolean }) {
       </Card>
     )
   }
-  return <UploadForm documentTypes={sortDocumentTypes(documentTypes.data)} profileComplete={profileComplete} />
+  return <UploadForm documentTypes={sortDocumentTypes(documentTypes.data)} onBack={onBack} />
 }
 
-function UploadForm({ documentTypes, profileComplete }: { documentTypes: DocumentType[]; profileComplete: boolean }) {
+function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; onBack: () => void }) {
   const navigate = useNavigate()
   const [slots, setSlots] = useState<Record<string, SlotValue>>({})
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
-  const [showProfileRequired, setShowProfileRequired] = useState(false)
   // Set on the first submit; afterwards missing required documents are flagged live.
   const [requiredChecked, setRequiredChecked] = useState(false)
 
@@ -157,11 +195,9 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
   async function handleSubmit(event: FormEvent) {
     event.preventDefault()
     if (!canSubmit) return
-    // Both checks run so that, when both fail, both messages show (documents first).
     setRequiredChecked(true)
-    // profile_complete comes from the backend; the rule itself is not repeated here.
-    if (!profileComplete) setShowProfileRequired(true)
-    if (missingRequired.length > 0 || !profileComplete) return
+    // The answers were accepted as complete before this step opened; the backend checks them again on start.
+    if (missingRequired.length > 0) return
     // The slot id is the document type code, so each file is already tagged with its type.
     const uploads: AnalysisUpload[] = documentTypes.flatMap((type) =>
       (slots[type.code]?.files ?? []).map((file) => ({ slotId: type.code, file })),
@@ -251,25 +287,17 @@ function UploadForm({ documentTypes, profileComplete }: { documentTypes: Documen
                 {strings.upload.requiredDocumentMissing(type.nameAr)}
               </p>
             ))}
-          {showProfileRequired && (
-            <div
-              role="alert"
-              className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger"
-            >
-              <span>{strings.upload.profileIncomplete}</span>
-              <Button variant="secondary" size="sm" to={ROUTES.profile}>
-                {strings.upload.goToProfile}
-              </Button>
-            </div>
-          )}
           {submitError && (
             <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
               {submitError}
             </p>
           )}
-          <div>
+          <div className="flex flex-wrap gap-3">
             <Button type="submit" disabled={!canSubmit} loading={submitting}>
               {strings.upload.submit}
+            </Button>
+            <Button type="button" variant="secondary" onClick={onBack} disabled={submitting}>
+              {strings.upload.backToQuestions}
             </Button>
           </div>
         </div>

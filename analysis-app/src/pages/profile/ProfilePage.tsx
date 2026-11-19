@@ -12,8 +12,6 @@ import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCompanyProfile } from '../../services'
 import { errorMessage } from '../../utils/errors'
-import { profileFieldId } from './profileForm'
-import { ProfileQuestionsForm } from './ProfileQuestionsForm'
 
 export function ProfilePage() {
   const { account, signOut } = useAuth()
@@ -44,7 +42,6 @@ export function ProfilePage() {
             {company.status === 'success' && (
               <div className="flex flex-col gap-4">
                 <Input
-                  id={profileFieldId('name')}
                   label={strings.profile.companyName}
                   value={company.data.companyName}
                   readOnly
@@ -78,8 +75,6 @@ export function ProfilePage() {
             </div>
           </Card>
         </div>
-
-        {company.status === 'success' && <ProfileQuestionsForm key={company.data.companyId} initial={company.data} />}
       </div>
     </div>
   )

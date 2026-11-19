@@ -70,6 +70,15 @@ class UserOut(BaseModel):
     email: str
     is_active: bool
     created_at: datetime
+    # Terms of use and privacy policy: accepted means accepted in its current version.
+    policy_accepted: bool
+    policy_accepted_at: datetime | None
+    current_policy_version: str
+
+
+class AcceptPolicyIn(BaseModel):
+    # The current_policy_version the client received from the backend and showed to the user.
+    policy_version: str = Field(min_length=1, max_length=32)
 
 
 class MeOut(BaseModel):
