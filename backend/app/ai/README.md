@@ -140,6 +140,9 @@ its checks stays in English inside the Arabic fields (a gap line keeps its Engli
   `data/arabic_texts.json`. Rerun it only when the checklist text changes.
 - **Notes** (one sentence per gap element) are translated per company in one call per item, `store=False`.
   Measure on recorded runs with `python -m scripts.check_arabic_notes` (writes a CSV for review).
+- An Arabic report of a recorded test run, built with `arabic_result` exactly as the backend does (the evaluation is
+  not rerun): `python -m scripts.arabic_report --run results/<stem>.csv --test-set data/tests/<name>_test_set.json`
+  writes `results/<stem>_arabic.html` and prints how many Arabic texts passed the checks.
 - Quotes from the company's documents are never translated.
 - Internal item codes such as POL-01 are not treated as numbers by the check. Paragraph letters in the Arabic
   regulation text use the official Arabic letters ((أ), (ب), ...).

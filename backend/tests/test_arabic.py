@@ -100,3 +100,35 @@ def test_arabic_result_does_not_change_the_evaluation_and_survives_api_errors():
 def test_internal_item_codes_are_not_numbers_to_keep():
     assert check_translation("Covers the items under parent_check = POL-02.", "تغطي جميع البنود المطلوبة.") == []
     assert check_translation("Notice of 21 days (CHK-020).", "إشعار مدته 14 يوماً.") == ["number 21 missing"]
+
+
+def test_arabic_report_builds_from_recorded_run(tmp_path, monkeypatch):
+    import csv
+    import sys
+
+    import scripts.arabic_report as report
+
+    test_set = json.loads((report.BACKEND / "data" / "tests" / "holdout5_test_set.json").read_text(encoding="utf-8"))
+    case = test_set["cases"][0]
+    element = next(iter(case["expected_elements"]))
+    run = tmp_path / "run.csv"
+    with run.open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["test_id", "run", "checklist_id", "expected", "final", "correct", "gap",
+                                          "recommendation"])
+        w.writeheader()
+        w.writerow({"test_id": case["test_id"], "run": 1, "checklist_id": case["checklist_id"],
+                    "expected": "Partially Met", "final": "Partially Met", "correct": "True", "gap": "Article ...",
+                    "recommendation": "Amend ..."})
+    with run.with_name("run_elements.csv").open("w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, fieldnames=["test_id", "run", "element", "final", "note"])
+        w.writeheader()
+        w.writerow({"test_id": case["test_id"], "run": 1, "element": element, "final": "partly",
+                    "note": "The issuer has no audit committee."})
+    client = FakeClient({"notes": [{"id": element, "arabic": "ليس لدى المُصدر لجنة مراجعة."}]})
+    monkeypatch.setattr(report, "make_client", lambda model: client)
+    monkeypatch.setattr(sys, "argv", ["x", "--run", str(run), "--test-set", str(tmp_path / "set.json")])
+    (tmp_path / "set.json").write_text(json.dumps({"source": "test"}), encoding="utf-8")
+    report.main()
+    page = run.with_name("run_arabic.html").read_text(encoding="utf-8")
+    assert "مستوفى جزئياً" in page and "ليس لدى المُصدر لجنة مراجعة." in page
+    assert client.calls[0]["store"] is False
