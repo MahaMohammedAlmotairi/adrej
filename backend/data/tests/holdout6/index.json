@@ -1,0 +1,80 @@
+[
+  {
+    "document": "01_commercial_registration",
+    "document_type": "commercial_registration",
+    "first_page": 1,
+    "last_page": 2
+  },
+  {
+    "document": "02_articles_of_association",
+    "document_type": "articles_of_association",
+    "first_page": 3,
+    "last_page": 7
+  },
+  {
+    "document": "03a_financial_statements_2023",
+    "document_type": "financial_statements",
+    "first_page": 8,
+    "last_page": 14
+  },
+  {
+    "document": "03b_financial_statements_2024",
+    "document_type": "financial_statements",
+    "first_page": 15,
+    "last_page": 21
+  },
+  {
+    "document": "03c_financial_statements_2025",
+    "document_type": "financial_statements",
+    "first_page": 22,
+    "last_page": 29
+  },
+  {
+    "document": "03d_interim_financial_information_h1_2026",
+    "document_type": "financial_statements",
+    "first_page": 30,
+    "last_page": 33
+  },
+  {
+    "document": "03e_working_capital_declaration",
+    "document_type": "financial_statements",
+    "first_page": 34,
+    "last_page": 35
+  },
+  {
+    "document": "04_board_and_management_information",
+    "document_type": "board_information",
+    "first_page": 36,
+    "last_page": 39
+  },
+  {
+    "document": "05_governance_manual",
+    "document_type": "governance_documents",
+    "first_page": 40,
+    "last_page": 46
+  },
+  {
+    "document": "06_corporate_approvals",
+    "document_type": "corporate_approvals",
+    "first_page": 47,
+    "last_page": 50
+  },
+  {
+    "document": "07_disclosure_policy",
+    "document_type": "disclosure_and_insider_policies",
+    "first_page": 51,
+    "last_page": 52
+  },
+  {
+    "document": "08_ownership_records",
+    "document_type": "ownership_records",
+    "first_page": 53,
+    "last_page": 54
+  },
+  {
+    "document": "09_group_structure_presentation",
+    "document_type": "filing_documents",
+    "first_page": 55,
+    "last_page": 56
+  }
+]
