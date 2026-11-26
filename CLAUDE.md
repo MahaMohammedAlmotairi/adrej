@@ -462,8 +462,8 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
 - v11.3 RESULT (2026-11-26, gpt-6.1-sol, effort medium, ONE run, seven sets, run by Maha): criteria MET.
   (1) Offline replay of (B) on every recorded element CSV available here (sol v11/v11.1 x3 on the six sets, the
   hold-out 6 v11.2 run, the luna runs): 38 not_applicable verdicts, 1 changed (Madarij H13 LR-04 6(b), key
-  not_applicable/covered), 0 changed without "Any", 0 new missed gaps. The v11.2 x1 six-set CSVs are on Maha's
-  machine and were not replayed (python -m scripts.replay_scope_check "results/*_v11.2_x1_*_elements.csv").
+  not_applicable/covered), 0 changed without "Any", 0 new missed gaps. The v11.2 x1 six-set CSVs, replayed by Maha
+  on her machine: 6 not_applicable verdicts, 0 changed, 0 new missed gaps.
   (2) Missed gaps 0 over 750 keyed elements: PASS. Six older sets 135/143 = 94.4% (Munjid 25/25, Barqan 24/25,
   Nibras 20/22, Rimaal 23/23, Rafeef 20/23, Murooj 23/25), equal to v11.2: PASS. CHK-049 keyed Not Met stay Not Met
   (Munjid T03, Barqan H05, Rimaal H05, Rafeef H05): PASS. The six-set misses are the same 8 cases as v11.2 (Barqan
