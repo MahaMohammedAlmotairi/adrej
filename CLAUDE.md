@@ -460,5 +460,16 @@ Several people work on this repo at the same time. The goal is that nobody's wor
 - Never merge a Pull Request, force push, `git reset --hard`, or delete a branch unless the user asks for that exact action.
 - After pushing, report: the branch name, the commit hash, and any files left uncommitted. If the branch is built on another unmerged branch, say which PR must be merged first.
 
+### Code owners
+- `.github/CODEOWNERS` (2026-11-26) makes Dhuha (@DhuhaAlghamdi) the owner of the email, OTP and auth code, with
+  Maha (@MahaMohammedAlmotairi) as backup owner on every line: an approval from either is enough (so a PR is not
+  stuck while one is unavailable, and each can approve the other's PRs). Owned: backend auth routes and services,
+  otp.py, email_sender.py, email_templates.py, auth models and schemas, settings.py, their tests and
+  preview_email.py; frontend src/auth/, the login, register, verify, forgot-password and reset-password pages,
+  services/auth.ts, types/auth.ts, AuthLayout.tsx, passwordRules.ts; and CODEOWNERS itself. A PR touching them
+  asks for their review. It blocks the merge only once main has a ruleset (or branch protection) with "Require
+  review from Code Owners", which the repo owner (Maha) must enable; not enabled yet. routes/auth.py also holds
+  /auth/me and /auth/accept-policy (policy consent).
+
 ### Local servers
 - Don't stop or restart anything already running on ports 8000 or 5173; those are the developer's own servers. Use other ports for your own tests.

@@ -130,6 +130,9 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Code owners: `.github/CODEOWNERS` makes Dhuha (@DhuhaAlghamdi) the owner of the email, OTP and authentication
+  files (listed in that file), with Maha (@MahaMohammedAlmotairi) as backup: once `main` requires code owner review,
+  a PR changing those files needs an approval from either of them to merge.
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the
