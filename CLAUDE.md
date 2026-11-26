@@ -24,6 +24,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Activate venv: `.venv\Scripts\Activate.ps1` (PowerShell)
 - Install deps: `pip install -r requirements.txt`
 - Import checklist (idempotent upsert by checklist_id): `python -m scripts.import_checklist`
+- Older databases (2026-11-26): `add_missing_columns` adds every model column an existing table lacks (not only the
+  ADDED_COLUMNS list), as nullable columns. Found when a requirements table made before checklist v6 broke the
+  import and GET /document-types ("no such column: requirements.source_article_2026"); tested in test_migrations.
 - Run server: `uvicorn app.main:app --reload` (Swagger UI at http://127.0.0.1:8000/docs)
 - System test: `python -m scripts.system_test` (`--ai live` for ST-01a with the real model). Black-box over HTTP,
   ST-01..ST-07 mapped to FR1-FR7 / NFR3; criteria written in the script before the first run (2026-11-19).

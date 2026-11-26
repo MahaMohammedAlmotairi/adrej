@@ -94,16 +94,37 @@ ADDED_COLUMNS = [
 
 
 def add_missing_columns(engine: Engine) -> None:
-    """Add the ADDED_COLUMNS that an older adrej.db does not have yet."""
+    """Add the columns an older adrej.db does not have yet.
+
+    First the ADDED_COLUMNS, which need a specific type or default. Then every other column of the current models
+    that an existing table lacks (found 2026-11-26: a requirements table made before checklist v6 had no
+    source_article_2026, score_group, evaluated_by and 12 more, so GET /document-types and the checklist import
+    failed). These are added as nullable columns: SQLite cannot add a NOT NULL column without a default, and
+    `python -m scripts.import_checklist` fills the requirements columns.
+    """
+    from app.database import Base  # imported here: app.database imports this module in init_db()
+
     inspector = inspect(engine)
+    existing = {
+        table: {c["name"] for c in inspector.get_columns(table)}
+        for table in inspector.get_table_names()
+    }
     with engine.begin() as conn:
         for table, column, sql_type in ADDED_COLUMNS:
-            if not inspector.has_table(table):
-                continue
-            if column in {c["name"] for c in inspector.get_columns(table)}:
+            if table not in existing or column in existing[table]:
                 continue
             conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {column} {sql_type}"))
+            existing[table].add(column)
             logger.warning("Added the %s.%s column.", table, column)
+        for model_table in Base.metadata.sorted_tables:
+            if model_table.name not in existing:
+                continue  # create_all() creates it with every column
+            for column in model_table.columns:
+                if column.name in existing[model_table.name]:
+                    continue
+                sql_type = column.type.compile(dialect=engine.dialect)
+                conn.execute(text(f"ALTER TABLE {model_table.name} ADD COLUMN {column.name} {sql_type}"))
+                logger.warning("Added the %s.%s column.", model_table.name, column.name)
 
 
 # Columns that hold company document content and are stored encrypted (app.models, EncryptedText).
