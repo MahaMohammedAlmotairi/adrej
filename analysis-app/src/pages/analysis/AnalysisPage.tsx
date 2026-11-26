@@ -134,7 +134,7 @@ export function AnalysisPage() {
 
       {analysis.status === 'completed' && (
         <div className="flex flex-col gap-5">
-          {analysis.result && <ResultView analysis={analysis} />}
+          {analysis.result && <ResultView result={analysis.result} />}
           <Card title={strings.analysis.findingsTitle}>
             <ul className="-my-3 divide-y divide-border">
               <FindingRow

@@ -66,7 +66,9 @@ playwright install chromium
 ```
 
 The second command downloads the headless Chromium (about 150 MB, once) that makes the readiness report PDF on the
-server. Without it the app works, but "تنزيل التقرير (PDF)" answers `503 report_engine_unavailable`.
+server. Without it, or when `playwright` itself is missing from the venv (an old venv: run
+`pip install -r requirements.txt` again), the app works but "تنزيل التقرير (PDF)" answers
+`503 report_engine_unavailable`.
 On Linux, Playwright also needs the system library `libatomic` (Fedora: `sudo dnf install libatomic`).
 
 ### 5. Create your encryption key
@@ -139,7 +141,7 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
-- Browser checks of the results pages, gaps list, PDF download and sidebar (42 PASS/FAIL checks, synthetic Rimaal
+- Browser checks of the results pages, gaps list, PDF download and sidebar (37 PASS/FAIL checks, synthetic Rimaal
   test data only), in two terminals from `backend/`:
   1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
      statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and keeps serving until Ctrl+C.
@@ -172,12 +174,14 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   Known limit: text extraction tools (PyMuPDF, and the search of Chrome's PDF viewer, PDFium) misorder the letters
   inside some joined Arabic letter pairs (e.g. شر، ين، لى); measured 2026-11-27 on the same sentence: Chromium 4/7
   words found by PDFium search, WeasyPrint 1/7. The text itself is correct and the font is embedded.
-- Results pages: the dashboard (score donut, how the score is calculated, status of every requirement, axes x
-  statuses, gaps by severity, the first 3 gaps) and the gaps list (rows under axis headings, filters, accordion
-  with each article's verdict, regulation text and evidence) are computed from the analysis data
-  (`analysis-app/src/pages/results/dashboard.ts`), as the PDF is (`report_pdf.dashboard`). "غير مستوفى" (Not Met)
-  and "معلومات غير كافية" (Insufficient Evidence) are always shown apart. The font is self-hosted
-  (`analysis-app/src/assets/fonts`), so the app works offline.
+- Results pages: the result page shows the score, the readiness level and one bar per axis; the report starts with
+  the executive summary (score gauge, the summary text written by the backend, counts). The summary counts "غير
+  مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (rows under axis
+  headings, filters, accordion with each article's verdict, regulation text and evidence) is ordered by
+  `analysis-app/src/pages/results/dashboard.ts`. The server PDF keeps its own dashboard (`report_pdf.dashboard`).
+  The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
+- A server answer that is not the backend's JSON error (for example a bare 500 page) shows «أعاد الخادم استجابة غير
+  متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the

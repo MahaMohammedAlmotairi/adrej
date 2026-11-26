@@ -69,6 +69,15 @@ function toExtra(detail: Record<string, unknown>): ApiErrorExtra {
   return extra
 }
 
+/**
+ * A response that is not the backend's JSON error. Only the status code is logged, never the body: it may hold
+ * company data or a server trace.
+ */
+function unexpectedResponse(response: Response): ApiError {
+  console.error(`Adrej API: unexpected response, HTTP ${response.status}`)
+  return new ApiError('unexpected_response', { status: response.status })
+}
+
 async function toApiError(response: Response): Promise<ApiError> {
   const text = await response.text()
   // An empty 5xx means no backend answered (e.g. the dev proxy couldn't connect).
@@ -78,8 +87,9 @@ async function toApiError(response: Response): Promise<ApiError> {
   try {
     body = JSON.parse(text)
   } catch {
-    return new ApiError('unknown')
+    return unexpectedResponse(response)
   }
+  if (!body || typeof body !== 'object') return unexpectedResponse(response)
   const detail = (body as { detail?: unknown }).detail
 
   if (response.status === 422 && Array.isArray(detail)) {

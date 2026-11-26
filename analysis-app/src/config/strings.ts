@@ -300,7 +300,7 @@ export const strings = {
     downloadError: 'تعذّر تنزيل التقرير. حاول مرة أخرى.',
   },
 
-  /** Labels for a requirement's status, the same in the dashboard, the gaps list and the PDF. */
+  /** Labels for a requirement's status, the same in the gaps list and the PDF. */
   requirementStatus: {
     met: 'مستوفى',
     partially_met: 'مستوفى جزئيًا',
@@ -318,29 +318,6 @@ export const strings = {
     missing: 'غير مذكورة في المستند',
     not_shown: 'لم تظهر في الصفحات المرفوعة',
     not_applicable: 'لا تنطبق',
-  },
-
-  dashboard: {
-    executiveSummary: 'الملخص التنفيذي',
-    howCalculated: 'كيف حُسبت الدرجة؟',
-    hideCalculation: 'إخفاء طريقة الحساب',
-    axis: 'المحور',
-    axisResult: 'نتيجة المحور',
-    weight: 'الوزن',
-    contribution: 'المساهمة في الدرجة',
-    weightedSum: 'مجموع (نتيجة المحور × وزنه)',
-    totalWeight: 'مجموع أوزان المحاور المحتسبة',
-    scoreEquals: 'الدرجة',
-    notScoredAxes: 'محاور لا تنطبق ولا تدخل في الحساب:',
-    capNote: 'لا يتأثر الرقم بهذا القيد: المستوى وحده يصبح «منخفض».',
-    statusTitle: 'حالة المتطلبات',
-    statusTotal: (total: number) => `إجمالي المتطلبات ${total}`,
-    statusOthers: 'غير محتسبة:',
-    heatmapTitle: 'المحاور والحالات',
-    heatmapCell: (axis: string, status: string, count: number) => `${axis}، ${status}: ${count}`,
-    severityTitle: 'الفجوات حسب الأهمية',
-    startTitle: 'ابدأ بهذه',
-    startEmpty: 'لا توجد فجوات.',
   },
 
   gapsList: {
@@ -572,6 +549,8 @@ export const strings = {
     report_not_ready: 'لا يمكن إصدار التقرير قبل اكتمال التحليل.',
     report_engine_unavailable: 'تعذّر إنشاء ملف PDF على الخادم. تواصل مع فريق الدعم.',
     decryption_failed: 'تعذّر قراءة البيانات المحفوظة. تواصل مع فريق الدعم.',
+    // {status} is replaced with the HTTP status code (utils/errors.ts).
+    unexpected_response: 'أعاد الخادم استجابة غير متوقعة (رمز {status}). حاول مرة أخرى، وإن تكرر الخطأ فتواصل مع فريق الدعم.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 } as const

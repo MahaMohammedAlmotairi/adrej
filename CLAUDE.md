@@ -43,6 +43,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
   default, `--ai live` for real output) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
   Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
   redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
+  After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
+  with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -189,7 +191,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   Chromium) prints HTML built from the saved assessment (app/services/report_pdf.py). Chosen over WeasyPrint because
   the team works on Windows (WeasyPrint needs the GTK/Pango runtime there; Playwright needs only
   `playwright install chromium`). Owner only (404), completed only (409 report_not_ready), 503
-  report_engine_unavailable without Chromium. In memory only (no file, Cache-Control: no-store), nothing of the
+  report_engine_unavailable without Chromium or without the playwright package (2026-11-27: Dhuha's venv had no
+  playwright, so the lazy import raised ModuleNotFoundError, a bare 500 the client showed as "unknown"; fixed by
+  pip install -r requirements.txt, and an ImportError is now the same 503). In memory only (no file, Cache-Control: no-store), nothing of the
   content logged, JavaScript off and network blocked in Chromium. Font embedded from app/assets/fonts. The print
   button (window.print) is gone. No html2canvas/html2pdf. Known limit: PyMuPDF and PDFium (Chrome's viewer) misorder
   letters inside some Arabic joined pairs when extracting or searching; WeasyPrint measured worse (1/7 vs 4/7 words).
@@ -199,12 +203,15 @@ This directory **is the Adrej codebase**. The report and project reference docum
   stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
   step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
 - The dashboard numbers (status counts, axes x statuses, severity, the score formula, the first 3 gaps) are computed
-  from the results and group scores, in the frontend (pages/results/dashboard.ts) and the PDF (report_pdf.dashboard)
-  the same way. The formula uses Python's rounding (round half to even on exact ties), so it equals overall_score.
-  Not Met and Insufficient Evidence are never merged (they were not merged in the data either).
+  from the results and group scores in the PDF only (report_pdf.dashboard). The formula uses Python's rounding
+  (round half to even on exact ties), so it equals overall_score. Not Met and Insufficient Evidence are never merged.
+  Frontend (2026-11-27, Dhuha): the old design is back on النتيجة, the analysis page and the report page (score,
+  level and axis bars; the report's executive summary with gauge, summary text and counts); the new frontend
+  dashboard (ReadinessDashboard) was removed. dashboard.ts keeps only the gaps-list ordering.
 
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
-  model, so it always matches the scores. It names the critical item that caps the level and why.
+  model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
+  and Insufficient Evidence as two numbers (2026-11-27; before, one number for both).
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
   analysis replaces the company's documents.
 - `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored. Each next

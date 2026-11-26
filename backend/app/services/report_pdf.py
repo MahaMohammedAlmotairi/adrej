@@ -482,7 +482,12 @@ FOOTER = (
 
 def render_pdf(report_html: str) -> bytes:
     """Print the HTML with headless Chromium and return the PDF bytes. Nothing is written to disk."""
-    from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    try:
+        from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    except ImportError:
+        # The package is missing from the server's venv (pip install -r requirements.txt): a 503 with a code, not a
+        # bare 500 that the client cannot read.
+        raise ReportEngineError("playwright is not installed (pip install -r requirements.txt)") from None
 
     try:
         with sync_playwright() as p:

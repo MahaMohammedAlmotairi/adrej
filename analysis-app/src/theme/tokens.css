@@ -33,7 +33,7 @@
   /* Navy wash over the auth background image. */
   --color-auth-overlay: rgb(30 58 138 / 0.35);
 
-  /* A requirement's status, the same in the dashboard, the gaps list and the PDF (report_pdf.py). "Insufficient
+  /* A requirement's status, the same in the gaps list and the PDF (report_pdf.py). "Insufficient
      evidence" is grey, not red: missing evidence is not proof of non-compliance. */
   --color-status-met: #15803d;
   --color-status-partial: #d97706;

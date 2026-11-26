@@ -43,7 +43,7 @@ function ViewContent({
 }) {
   if (view === 'result') {
     return analysis.result
-      ? <ResultView analysis={analysis} />
+      ? <ResultView result={analysis.result} />
       : null
   }
 

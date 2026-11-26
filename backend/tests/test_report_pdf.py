@@ -3,6 +3,7 @@
 The PDF tests need Chromium (`playwright install chromium`); they are skipped, with the reason, where it is missing.
 """
 
+import sys
 from datetime import datetime, timezone
 
 import pymupdf
@@ -190,6 +191,14 @@ def test_missing_chromium_gives_a_clear_error(client, db_factory, monkeypatch):
     monkeypatch.setattr("app.routes.assessments.render_pdf", no_browser)
     response = client.get(f"/assessments/{assessment_id}/report.pdf", headers={"Authorization": f"Bearer {token}"})
     assert response.status_code == 503 and response.json()["detail"]["code"] == "report_engine_unavailable"
+
+
+def test_missing_playwright_package_gives_the_engine_error(monkeypatch):
+    # sys.modules[name] = None makes "import name" raise ImportError, as in a venv without the package.
+    for name in ("playwright", "playwright.sync_api"):
+        monkeypatch.setitem(sys.modules, name, None)
+    with pytest.raises(report_pdf.ReportEngineError, match="playwright is not installed"):
+        report_pdf.render_pdf("<p>x</p>")
 
 
 @needs_chromium
