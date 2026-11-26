@@ -90,6 +90,10 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
+- Check a real analysis against an answer key: after analysing a test company's documents in the app (for example
+  Rimaal, `data/tests/holdout3/`), `python -m scripts.compare_with_key` compares the latest assessment in `adrej.db`
+  with `data/tests/holdout3_test_set.json`: every MODEL status, missed gaps (must be 0) and invented gaps. It reads
+  only; `--assessment N` and `--test-set` choose another one. DOC and CODE rows are listed to check by hand.
 - Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
 - Upload list: only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are
   the evidence of a scored requirement, and an upload of any other type (e.g. advisor letters, the prospectus draft,

@@ -36,6 +36,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
   upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
   9/9 scenarios; performance_test --ai off: PASS, 26/26.
+- Compare a saved assessment with an answer key: `python -m scripts.compare_with_key` (latest assessment, default
+  Rimaal holdout3; `--assessment N`, `--test-set`). Reads adrej.db only; same missed / invented gap rules as
+  evaluate_test_set.py. A backend run on a test company is development data, not the report's accuracy number.
 
 ## Git conventions
 
