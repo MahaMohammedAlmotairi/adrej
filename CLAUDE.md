@@ -415,6 +415,17 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   the item status was still right); v11.1 sol runs (3 runs) 698 searched, 14 changed, 14 right. It removes invented
   gaps, it runs only on items with a missing/partly/not_shown element (56 of 143), and every reported number and cost
   already includes it; removing it would be an unmeasured system change.
+- HOLD-OUT 6 (third ARABIC company, synthetic group with subsidiaries and a recent material restructuring, so
+  CHK-050 applies; asked for by Maha 2026-11-21): criteria written 2026-11-22 BEFORE the company exists. Built like
+  hold-out 5: documents written by an agent that never saw the prompt, code, test sets or results; element key
+  labelled blind by two reviewers, disagreements settled by two arbiters against the regulation text. Run ONCE with
+  the current system: v11.2, gpt-6.1-sol, effort medium, ONE run per MODEL row (as the backend runs it):
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout6/Holdout_data_room.pdf --test-set data/tests/holdout6_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status accuracy >= 85% (accepted second readings counted as in
+  hold-outs 2-5). Arabic output (ar1.1, read from data/arabic_texts.json, notes by translate_notes): every Arabic text
+  shown passes check_translation (a failed one stays English, as designed); reported as a count, no pass bar. No change
+  to the prompt, guidance or checks based on its result; if one is made anyway, this set becomes development data.
+  It does not replace the real company hold-out as the reportable number.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.

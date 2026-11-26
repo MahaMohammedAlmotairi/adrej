@@ -1,0 +1,2230 @@
+{
+ "note": "Element-level answer key for the hold-out company Madarij Al-Ma'rifa for Education (synthetic education group with subsidiaries and a 2025 acquisition, documents in Arabic). Two reviewers labelled every element independently from the verbatim regulation text, the verdict definitions and the pages only; they never saw the model's answers, the evaluator code or the document writer's notes. They agreed on 113 of 113 elements; the 0 disagreements were resolved by two independent arbiters against the regulation text (see 'resolution'). 'accept' lists the verdicts counted as right; the first is the primary reading.",
+ "checklist_ids": {
+  "H01": "CHK-020",
+  "H02": "CHK-021",
+  "H03": "CHK-047",
+  "H04": "CHK-048",
+  "H05": "CHK-049",
+  "H06": "CHK-050",
+  "H07": "CHK-051",
+  "H08": "CHK-052",
+  "H09": "CHK-106",
+  "H10": "POL-01",
+  "H11": "POL-02",
+  "H12": "POL-03",
+  "H13": "LR-04",
+  "H14": "CG-01",
+  "H15": "CG-02",
+  "H16": "CG-03",
+  "H17": "CG-04",
+  "H18": "CG-05",
+  "H19": "CG-06",
+  "H20": "CG-07",
+  "H21": "CG-08",
+  "H22": "CG-09",
+  "H23": "CG-10"
+ },
+ "cases": {
+  "H01": {
+   "17": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 48,
+     "quote": "ويقر الشركاء بأن الموافقة على الطرح الواردة في البند (ثالث ًا) موافقة مبدئية بصفتهم شركاء في شركة ذات مسؤولية محدودة، وأن الموافقة النهائية على الطرح واإلدراج ستصدر عن الجمعية العامة غير العادية للشركة بعد قيد تحولها إلى .شركة مساهمة، وفق ًا لنظامها األساس ونظام الشركات",
+     "reason": "All approvals required by the bylaws and Companies Law must be obtained before the offer. The partners approved the offer only in principle; the final approval must come from the extraordinary general assembly after conversion, and the Ministry of Commerce conversion approval is still pending (page 49), so required approvals are stated as not yet obtained.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 48,
+     "quote": "ويقر الشركاء بأن الموافقة على الطرح الواردة في البند (ثالث ًا) موافقة مبدئية بصفتهم شركاء في شركة ذات مسؤولية محدودة، وأن الموافقة النهائية على الطرح واإلدراج ستصدر عن الجمعية العامة غير العادية للشركة بعد قيد تحولها إلى .شركة مساهمة، وفق ًا لنظامها األساس ونظام الشركات",
+     "reason": "Requires all approvals under the bylaws and Companies Law before the offer. The partners approved conversion and the offer only in principle; the Ministry of Commerce conversion is still pending (p49) and the final offer/listing approval by the extraordinary general assembly is expressly still to come after conversion. Bank no-objection obtained.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H02": {
+   "18(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 49,
+     "quote": "إرجاء تسمية ممثلي الشركة أمام هيئة السوق المالية إلى ما بعد قيد التحول وانعقاد أول اجتماع لمجلس اإلدارة .الجديد، حيث س ُيتخذ القرار بالتشاور مع المستشار المالي",
+     "reason": "Two representatives (a director and a senior executive) must be appointed. The managers' board explicitly deferred naming the company's representatives before the CMA until after conversion, so no representatives exist.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 49,
+     "quote": "إرجاء تسمية ممثلي الشركة أمام هيئة السوق المالية إلى ما بعد قيد التحول وانعقاد أول اجتماع لمجلس اإلدارة .الجديد، حيث س ُيتخذ القرار بالتشاور مع المستشار المالي",
+     "reason": "Requires two appointed representatives before the CMA (a director and a senior executive). The board of managers expressly postponed naming the representatives until after conversion, so none is appointed.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H03": {
+   "23(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 27,
+     "quote": "الرئيس للمجموعة في إدارة وتشغيل المدارس األهلية والعالمية ومعاهد التدريب، وتزاول المجموعة هذا النشاط بصورة :. وتعمل الشركة بشكل رئيس من خالل الشركات التابعة التالية2009/2010 متصلة منذ العام الدراسي",
+     "reason": "Requires the same main activity for at least three years. The notes state the group has run private and international schools and training institutes continuously since the 2009/2010 school year, through subsidiaries; the 2025 acquisition is in the same activity.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 27,
+     "quote": "الرئيس للمجموعة في إدارة وتشغيل المدارس األهلية والعالمية ومعاهد التدريب، وتزاول المجموعة هذا النشاط بصورة :. وتعمل الشركة بشكل رئيس من خالل الشركات التابعة التالية2009/2010 متصلة منذ العام الدراسي",
+     "reason": "Requires the same main activity for at least three years. Notes state the group has run private and international schools and training institutes continuously since the 2009/2010 school year, through subsidiaries started 2009, 2014, 2017.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H04": {
+   "23(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 22,
+     "quote": "،، وأداءها المالي الموحد وتدفقاتها النقدية الموحدة للسنة المنتهية في ذلك التاريخ2025 ديسمبر31 للمجموعة كما في وفق ًا للمعايير الدولية للتقرير المالي المعتمدة في المملكة العربية السعودية، والمعايير واإلصدارات األخرى المعتمدة من .الهيئة السعودية للمراجعين والمحاسبين",
+     "reason": "Requires audited statements for the last three financial years under SOCPA-endorsed standards. Audited consolidated statements with unmodified opinions are given for 2023 (p.8), 2024 (p.15) and 2025 (p.22), prepared under IFRS as endorsed in KSA and other SOCPA standards.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 22,
+     "quote": "،، وأداءها المالي الموحد وتدفقاتها النقدية الموحدة للسنة المنتهية في ذلك التاريخ2025  ديسمبر31 للمجموعة كما في وفق ًا للمعايير الدولية للتقرير المالي المعتمدة في المملكة العربية السعودية، والمعايير واإلصدارات األخرى المعتمدة من .الهيئة السعودية للمراجعين والمحاسبين",
+     "reason": "Requires audited financial statements for the last three financial years under SOCPA-endorsed standards. Audited consolidated statements for 2023, 2024 and 2025 each carry an unmodified opinion under IFRS as endorsed in KSA and other SOCPA-endorsed standards.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H05": {
+   "23(5)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 35,
+     "quote": "القوائم المالية األولية الموجزة لفترة التسعة أشهر المنتهية 2026 سبتمبر30 في أعدتها اإلدارة واعتمدها المجلس؛ لم ُيستكمل فحص المراجع بعد",
+     "reason": "Latest audited statements end 31/12/2025 and expected CMA approval is 31/03/2027, so reviewed interims are needed and must not be older than six months. Reviewed H1 2026 interims exist (p.30), but they would be nine months old at that date; the nine-month 2026 interims are prepared but the auditor's review is not yet complete (expected 15/12/2026).",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 35,
+     "quote": "القوائم المالية األولية الموجزة لفترة التسعة أشهر المنتهية 2026  سبتمبر30 في أعدتها اإلدارة واعتمدها المجلس؛ لم ُيستكمل فحص المراجع بعد م05/11/2026",
+     "reason": "Latest audited statements end 31/12/2025; expected CMA approval is 31/03/2027, so reviewed interims are needed with a period ending no more than 6 months before approval. H1 2026 is reviewed but ends 9 months before; the 9-month 2026 interim (ending exactly 6 months before) is prepared but its auditor review is not yet completed (expected 15/12/2026).",
+     "also_defensible": null
+    }
+   }
+  },
+  "H06": {
+   "23(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 27,
+     "quote": "هـ) أتمت الشركة الستحواذ على كامل الحصص في شركة مدارس األفق05/01/1447 م (الموافق30/06/2025 بتاريخ",
+     "reason": "Acquisition of Al-Ufuq Al-Rahb (equity 32.3% of group equity, p.28) is a material restructuring completed 30/06/2025. The application is planned for 15/01/2027 (p.35), after one full financial year (2026) has elapsed since completion, so the condition is met.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 27,
+     "quote": "هـ) أتمت الشركة الستحواذ على كامل الحصص في شركة مدارس األفق05/01/1447 م (الموافق30/06/2025 بتاريخ",
+     "reason": "The 2025 acquisition of Al-Ufuq Al-Rahb Schools (equity 32.3% of group equity) is a material restructuring, completed 30/06/2025. The targeted submission date 15/01/2027 (p35) is after a full financial year (FY2026) has elapsed, so the timing condition is met.",
+     "also_defensible": "partly"
+    }
+   }
+  },
+  "H07": {
+   "23(7)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "سنة17 ، ويمتلك فريق اإلدارة التنفيذية متوسط خبرة يزيد على2009 تعمل المجموعة في قطاع التعليم األهلي منذ عام في إدارة المؤسسات التعليمية والتدريبية والمالية، وقد أدار الفريق الحالي عملية الستحواذ على مدارس األفق الرحب .2025 ودمجها تشغيلي ًا خالل",
+     "reason": "Requires senior executives with appropriate expertise. Pages list each executive (CEO, CFO, COO, academic director, institute director, HR, legal) with qualifications, years of experience and prior roles in education and finance.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 38,
+     "quote": "أحمد بن حسن الغامدي المدير المالي بكالوريوس محاسبة؛ زمالة الهيئة السعودية للمراجعين )؛SOCPA( والمحاسبين CMA سنة17مدير مالي لمجموعة صحية خاصة )؛ مراجع أول في مكتب2020-2013( )؛ المدير المالي2013-2009( مراجعة 2020 منذ",
+     "reason": "Requires senior executives with appropriate expertise. Pages give names, qualifications and years of relevant experience for the CEO, CFO (SOCPA fellowship, 17 years), COO, academic director, institute and HR managers and legal head, all in education or their functions.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H08": {
+   "23(8)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 34,
+     "quote": ") بنا ًء على ما تقدم، يقر مجلس المديرين بأن رأس المال العامل المتاح للمجموعة (الشركة وشركاتها التابعة:اإلقرار ٍف لتغطية متطلباتها لمدة اثني عشر شهر ًا على األقل تلي مباشر ًة تاريخ نشر نشرة اإلصدار، وذلك دون العتماد على كا",
+     "reason": "Requires sufficient working capital for 12 months after prospectus publication. The managers' board declaration is based on a monthly cash-flow forecast for the 12 months after the expected prospectus date (minimum balance SAR 12.4m, unused SAR 30m facility) and confirms sufficiency without offer proceeds.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 34,
+     "quote": ") بنا ًء على ما تقدم، يقر مجلس المديرين بأن رأس المال العامل المتاح للمجموعة (الشركة وشركاتها التابعة:اإلقرار ٍف لتغطية متطلباتها لمدة اثني عشر شهر ًا على األقل تلي مباشر ًة تاريخ نشر نشرة اإلصدار، وذلك دون العتماد على",
+     "reason": "Requires sufficient working capital for 12 months after prospectus publication. The board of managers declares working capital sufficient for at least 12 months after publication, supported by a monthly cash-flow forecast (closing cash 42.1m, minimum 12.4m) without the unused 30m facility or offer proceeds.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H09": {
+   "26(a)(24)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 40,
+     "quote": "3معايير وإجراءات العضوية في مجلس اإلدارة 4سياسة تعارض المصالح 5الئحة عمل لجنة المراجعة وتشكيلها 6الئحة عمل لجنة الترشيحات والمكافآت وتشكيلها",
+     "reason": "Requires internal governance regulations incl. conflict-of-interest policy, board membership standards and procedures, audit committee charter and nomination/remuneration committee charter. The governance manual, approved by the partners, contains all four as chapters 3-6.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 40,
+     "quote": "2ميثاق مجلس اإلدارة 3معايير وإجراءات العضوية في مجلس اإلدارة 4سياسة تعارض المصالح 5الئحة عمل لجنة المراجعة وتشكيلها 6الئحة عمل لجنة الترشيحات والمكافآت وتشكيلها",
+     "reason": "Requires internal governance regulations including conflict of interest policy, board membership standards and procedures, and audit and nomination/remuneration committee charters. The governance manual contains all of these chapters (combined nomination and remuneration committee).",
+     "also_defensible": null
+    }
+   }
+  },
+  "H10": {
+   "32(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "ال يجوز إعطاء أي معلومات يتعين اإلفصاح عنها ألي طرف ثالث قبل اإلفصاح عنها للجمهور",
+     "reason": "Information that must be disclosed must not be given to a third party first. The policy forbids giving such information to any third party before public disclosure.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": ".ال يجوز إعطاء أي معلومات يتعين اإلفصاح عنها ألي طرف ثالث قبل اإلفصاح عنها للجمهور",
+     "reason": "Requires that disclosable information not be given to a third party before it is published. The policy states this principle directly.",
+     "also_defensible": null
+    }
+   },
+   "32(d)": {
+    "accept": [
+     "partly",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 51,
+     "quote": "ُتعد جميع المعلومات والتطورات الجوهرية سرية إلى حين اإلفصاح عنها. وال يجوز إطالع أي جهة عليها قبل اإلفصاح إال إذا كانت ملتزمة بالسرية بموجب عقد أو التزام مهني (مثل المستشارين والمراجع الخارجي والبنوك الممولة). وتتخذ الشركة",
+     "reason": "The issuer must advise recipients in writing that the information is confidential and that they must not deal. The policy only allows sharing with parties bound by confidentiality; written notice that they must not deal in the securities is absent.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 51,
+     "quote": "ُتعد جميع المعلومات والتطورات الجوهرية سرية إلى حين اإلفصاح عنها. وال يجوز إطالع أي جهة عليها قبل اإلفصاح إال إذا كانت ملتزمة بالسرية بموجب عقد أو التزام مهني (مثل المستشارين والمراجع الخارجي والبنوك الممولة). وتتخذ الشركة",
+     "reason": "Requires written notice to recipients that the information is confidential and that they must not deal in the securities. The policy limits pre-disclosure access to parties bound by confidentiality and keeps an insider list, but has no written notice and no warning against dealing.",
+     "also_defensible": "missing"
+    }
+   },
+   "63(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "أن تكون جميع اإلفصاحات كاملة وواضحة وصحيحة وغير مضللة أن يتم اإلفصاح من خالل الوسائل التي تحددها السوق، وبخاصة موقع تداول السعودية اإللكتروني، قبل نشره في أي .وسيلة أخرى بما فيها موقع الشركة",
+     "reason": "Disclosures complete, clear, accurate, not misleading, via the Exchange's means. Both stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": ".أن تكون جميع اإلفصاحات كاملة وواضحة وصحيحة وغير مضللة أن يتم اإلفصاح من خالل الوسائل التي تحددها السوق، وبخاصة موقع تداول السعودية اإللكتروني، قبل نشره في أي .وسيلة أخرى بما فيها موقع الشركة",
+     "reason": "Requires complete, clear, accurate, not misleading disclosures via the Exchange's means. Both are stated.",
+     "also_defensible": null
+    }
+   },
+   "63(b)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Waiver or delay request to the Authority on a confidential basis; the disclosure policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires the procedure to apply to the CMA confidentially for a waiver or delay of disclosure. The policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "63(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "كانت ملتزمة بالسرية بموجب عقد أو التزام مهني (مثل المستشارين والمراجع الخارجي والبنوك الممولة). وتتخذ الشركة التدابير الالزمة لمنع تسرب المعلومات، ومنها تقييد الطالع على من تقتضي مهامهم ذلك، وحفظ قائمة باألشخاص .المطلعين على كل معلومة جوهرية قبل إعالنها",
+     "reason": "Information confidential until disclosed, no communication to parties not bound by confidentiality, steps against leakage. All stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "ُتعد جميع المعلومات والتطورات الجوهرية سرية إلى حين اإلفصاح عنها. وال يجوز إطالع أي جهة عليها قبل اإلفصاح إال إذا كانت ملتزمة بالسرية بموجب عقد أو التزام مهني (مثل المستشارين والمراجع الخارجي والبنوك الممولة). وتتخذ الشركة",
+     "reason": "Requires information to be confidential until disclosed, not communicated to parties not bound by confidentiality, and steps to prevent leakage. All three are stated.",
+     "also_defensible": null
+    }
+   },
+   "63(d)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تراقب إدارة عالقات المستثمرين ما ُيتداول في وسائل اإلعالم ووسائل التواصل الجتماعي عن الشركة. وفي حال انتشار شائعة تتعلق بتطورات جوهرية، تق ّيم لجنة اإلفصاح الحاجة إلى إصدار إعالن للجمهور، مع اللتزام بما قد تطلبه الهيئة في .هذا الشأن",
+     "reason": "Determine the need to respond to rumours; the disclosure committee assesses the need for an announcement and complies with CMA requests.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تراقب إدارة عالقات المستثمرين ما ُيتداول في وسائل اإلعالم ووسائل التواصل الجتماعي عن الشركة. وفي حال انتشار شائعة تتعلق بتطورات جوهرية، تق ّيم لجنة اإلفصاح الحاجة إلى إصدار إعالن للجمهور، مع اللتزام بما قد تطلبه الهيئة في .هذا الشأن",
+     "reason": "Requires assessing the need to disclose in response to rumours, and CMA may require it. The policy assigns monitoring and assessment to the disclosure committee and complies with CMA requests.",
+     "also_defensible": null
+    }
+   },
+   "64(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تفصح الشركة للهيئة والجمهور دون تأخير عن أي تطورات جوهرية تندرج في إطار نشاطها وال تكون معرفتها متاحة للعامة، وقد تؤثر في أصولها أو خصومها أو مركزها المالي أو المسار العام ألعمالها أو أعمال شركاتها التابعة، ويمكن أن",
+     "reason": "Disclose material developments without delay to the Authority and public; stated in substance.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تفصح الشركة للهيئة والجمهور دون تأخير عن أي تطورات جوهرية تندرج في إطار نشاطها وال تكون معرفتها متاحة للعامة، وقد تؤثر في أصولها أو خصومها أو مركزها المالي أو المسار العام ألعمالها أو أعمال شركاتها التابعة، ويمكن أن",
+     "reason": "Requires disclosure without delay of non-public material developments affecting the issuer or subsidiaries and the share price. Stated almost verbatim.",
+     "also_defensible": null
+    }
+   },
+   "64(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تؤدي إلى تغير في سعر السهم. وعند تقدير ما إذا كان التطور جوهري ًا، تنظر لجنة اإلفصاح فيما إذا كان المستثمر .الحصيف سيأخذ هذه المعلومات في العتبار عند اتخاذ قراره الستثماريً",
+     "reason": "Prudent investor test; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "تؤدي إلى تغير في سعر السهم. وعند تقدير ما إذا كان التطور جوهري ًا، تنظر لجنة اإلفصاح فيما إذا كان المستثمر .الحصيف سيأخذ هذه المعلومات في العتبار عند اتخاذ قراره الستثماريً",
+     "reason": "Requires the prudent investor test. Stated.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "صفقة شراء أو بيع أو تأجير أو رهن أصل أو أكثر من صافي األصول10%",
+     "reason": "Asset purchase/sale/lease/mortgage >= 10% of net assets; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "صفقة شراء أو بيع أو تأجير أو رهن أصل أو أكثر من صافي األصول10%",
+     "reason": "Asset purchase, sale, lease or mortgage at 10% or more of net assets is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "أي مديونية خارج نطاق النشاط العادي أو أكثر من صافي األصول10%",
+     "reason": "Debt outside ordinary course >= 10% of net assets; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 51,
+     "quote": "أي مديونية خارج نطاق النشاط العادي أو أكثر من صافي األصول10%",
+     "reason": "Debt outside the ordinary course at 10% or more of net assets is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي خسائر أو أكثر من صافي األصول10%",
+     "reason": "Losses >= 10% of net assets; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي خسائر أو أكثر من صافي األصول10%",
+     "reason": "Losses at 10% or more of net assets are listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(4)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Significant change in production environment or activity; not in the policy's list.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Significant change in the production environment or activity, including resource availability, is not listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في تشكيل مجلس اإلدارة أو لجنة المراجعة أو في منصب الرئيس التنفيذي",
+     "reason": "Changes in the board, audit committee or CEO position; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في تشكيل مجلس اإلدارة أو لجنة المراجعة أو في منصب الرئيس التنفيذي أي تغيير",
+     "reason": "Any change in the board, audit committee or CEO position is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي دعوى قضائية أو تحكيم أو وساطة أو أكثر من صافي األصول5%",
+     "reason": "Litigation, arbitration or mediation >= 5% of net assets; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي دعوى قضائية أو تحكيم أو وساطة أو أكثر من صافي األصول5%",
+     "reason": "Litigation, arbitration or mediation at 5% or more of net assets is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(7)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Judicial decisions against the board or directors; not listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Judicial decisions against the board or directors are not listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(8)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Increase or decrease in net assets >= 10%; not listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Increase or decrease of 10% or more in net assets is not listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(9)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Increase or decrease in gross profit >= 10%; not listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Increase or decrease of 10% or more in gross profit is not listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(10)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 52,
+     "quote": "الدخول في عقد تبلغ إيراداته أو أكثر من إجمالي اإليرادات5%",
+     "reason": "Entering into or unexpected termination of a contract >= 5% of revenues. Entering into is listed; unexpected termination is absent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 52,
+     "quote": "الدخول في عقد تبلغ إيراداته أو أكثر من إجمالي اإليرادات5%",
+     "reason": "Entering into a contract with revenues of 5% or more of revenues is listed, but the unexpected termination of such a contract is not.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(11)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تعامل مع طرف ذي عالقة أو أكثر من إجمالي اإليرادات1%",
+     "reason": "Related party transactions >= 1% of revenues; listed as any dealing with a related party.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تعامل مع طرف ذي عالقة أو أكثر من إجمالي اإليرادات1%",
+     "reason": "Any related-party dealing at 1% or more of gross revenues is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(12)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي توقف في أي من األنشطة الرئيسة للشركة أو شركاتها التابعة أو أكثر من إجمالي اإليرادات5%",
+     "reason": "Interruption in principal activities of issuer or subsidiaries >= 5% of revenues; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي توقف في أي من األنشطة الرئيسة للشركة أو شركاتها التابعة أو أكثر من إجمالي اإليرادات5%",
+     "reason": "Any interruption in the principal activities of the company or its subsidiaries at 5% or more of revenues is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(13)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في النظام األساس أو في موقع المركز الرئيس",
+     "reason": "Changes to articles or principal office location; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في النظام األساس أو في موقع المركز الرئيس أي تغيير",
+     "reason": "Any change in the bylaws or head office location is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(14)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في مراجع الحسابات",
+     "reason": "Change in external auditor; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير في مراجع الحسابات أي تغيير",
+     "reason": "Any change of external auditor is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(15)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Winding-up petition/order or liquidator appointment; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Winding-up petitions, orders, liquidator appointment or bankruptcy proceedings are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(16)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Resolution to dissolve or liquidate; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Resolutions or events requiring dissolution or liquidation are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(17)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Recommendations or resolutions to apply for bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(18)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court notifications of applications by others for bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(19)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Registering an application for bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(20)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court decisions commencing bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(21)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court decisions rejecting bankruptcy applications are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(22)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court decisions terminating restructuring or protective settlement procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(23)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Objections before the court on bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(24)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court decisions on such objections are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(25)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Bankruptcy-procedure event under the Bankruptcy Law; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Material developments in reports during bankruptcy procedures are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(26)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Court judgment affecting use of assets > 5% of net assets; the policy's list of immediate disclosures does not include it.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Judgments adversely affecting use of assets above 5% of net assets are not among the events the policy lists; the policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(27)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "الدعوة النعقاد الجمعية العامة وجدول أعمالها، ونتائج الجمعية-",
+     "reason": "Call for a general assembly and its agenda; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "الدعوة النعقاد الجمعية العامة وجدول أعمالها، ونتائج الجمعية-",
+     "reason": "The call for a general assembly and its agenda is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(28)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "الدعوة النعقاد الجمعية العامة وجدول أعمالها، ونتائج الجمعية-",
+     "reason": "Outcome of the general assembly; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "الدعوة النعقاد الجمعية العامة وجدول أعمالها، ونتائج الجمعية-",
+     "reason": "The results of the general assembly are listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(29)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير مقترح في رأس المال-",
+     "reason": "Proposed change in capital; listed (no convertible debt instruments).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي تغيير مقترح في رأس المال-",
+     "reason": "Any proposed change in capital is listed (the convertible-debt statement does not apply).",
+     "also_defensible": null
+    }
+   },
+   "65(a)(30)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار أو توصية بتوزيع أرباح أو عدم توزيعها-",
+     "reason": "Decision or recommendation to declare dividends; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار أو توصية بتوزيع أرباح أو عدم توزيعها-",
+     "reason": "Any decision or recommendation to distribute dividends is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(31)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار أو توصية بتوزيع أرباح أو عدم توزيعها-",
+     "reason": "Decision or recommendation not to pay dividends; listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار أو توصية بتوزيع أرباح أو عدم توزيعها-",
+     "reason": "Any decision or recommendation not to distribute dividends is listed.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(32)": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار بشراء الشركة ألسهمها-",
+     "reason": "Decision to repurchase its securities; the policy lists any decision to buy back its shares (its only listed securities). The total amount and value are not spelled out.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "أي قرار بشراء الشركة ألسهمها-",
+     "reason": "Any decision by the company to buy its own shares is listed; the company has only shares, so call/redemption of other securities does not arise. The total amount and value are not mentioned.",
+     "also_defensible": "partly"
+    }
+   },
+   "65(a)(33)": {
+    "accept": [
+     "not_applicable"
+    ],
+    "reviewer_A": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "Concerns non-payment on debt instruments, outside this assessment.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "Concerns only debt and convertible debt instruments, outside this assessment.",
+     "also_defensible": null
+    }
+   },
+   "65(a)(34)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Change in rights attaching to a class of listed shares; not listed.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Change in the rights attaching to any class of listed shares is not listed.",
+     "also_defensible": null
+    }
+   },
+   "66(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيفصح عن القوائم المالية للهيئة والجمهور فور اعتمادها وقبل نشرها للمساهمين أو للغيرً",
+     "reason": "Financial statements disclosed to the Authority and public upon approval and before publication to shareholders or others; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": ".ُيفصح عن القوائم المالية للهيئة والجمهور فور اعتمادها وقبل نشرها للمساهمين أو للغيرً",
+     "reason": "Requires annual and interim statements to be disclosed to the CMA and public on approval and before release to shareholders or third parties. Stated.",
+     "also_defensible": null
+    }
+   },
+   "66(a)(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "يوم ًا من نهاية الفترة المالية، بعد اعتمادها من30 ُيفصح عن القوائم المالية األولية المفحوصة خالل مدة ال تتجاوز .مجلس اإلدارة وتوقيعها من عضو مفوض والرئيس التنفيذي والمدير المالي",
+     "reason": "Interims approved by the board and signed by an authorised director, CEO and CFO; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "يوم ًا من نهاية الفترة المالية، بعد اعتمادها من30 ُيفصح عن القوائم المالية األولية المفحوصة خالل مدة ال تتجاوز .مجلس اإلدارة وتوقيعها من عضو مفوض والرئيس التنفيذي والمدير المالي",
+     "reason": "Requires interim approval by the board and signature by an authorised director, the CEO and the CFO. Stated.",
+     "also_defensible": null
+    }
+   },
+   "66(a)(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيفصح عن القوائم المالية للهيئة والجمهور فور اعتمادها وقبل نشرها للمساهمين أو للغيرً",
+     "reason": "Annual statements approved under the Companies Law and CG Regulations; the policy ties disclosure to approval, and the approval route is fixed by the law itself.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": ".ُيفصح عن القوائم المالية للهيئة والجمهور فور اعتمادها وقبل نشرها للمساهمين أو للغيرً",
+     "reason": "Annual statements approved per the Companies Law and CG Regulations; the policy discloses them upon approval, and the approval process is fixed by law.",
+     "also_defensible": "missing"
+    }
+   },
+   "66(c)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُتعد القوائم المالية األولية والسنوية وفق ًا للمعايير المحاسبية المعتمدة من الهيئة السعودية للمراجعين والمحاسبين يوم ًا من نهاية الفترة المالية، بعد اعتمادها من30 ُيفصح عن القوائم المالية األولية المفحوصة خالل مدة ال تتجاوز",
+     "reason": "Interims under SOCPA standards, disclosed within 30 days; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": ".ُتعد القوائم المالية األولية والسنوية وفق ًا للمعايير المحاسبية المعتمدة من الهيئة السعودية للمراجعين والمحاسبين يوم ًا من نهاية الفترة المالية، بعد اعتمادها من30 ُيفصح عن القوائم المالية األولية المفحوصة خالل مدة ال تتجاوز .مجلس اإلدارة وتوقيعها من عضو مفوض والرئيس التنفيذي والمدير المالي",
+     "reason": "Requires interims under SOCPA standards disclosed within 30 days. Both stated.",
+     "also_defensible": null
+    }
+   },
+   "66(d)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيفصح عن القوائم المالية السنوية المراجعة خالل مدة ال تتجاوز ثالثة أشهر من نهاية السنة المالية، وقبل موعد انعقاد .الجمعية العامة السنوية بواحد وعشرين يوم ًا على األقل",
+     "reason": "Annuals within three months and at least 21 days before the AGM; SOCPA standards stated on the line above (p.52).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيفصح عن القوائم المالية السنوية المراجعة خالل مدة ال تتجاوز ثالثة أشهر من نهاية السنة المالية، وقبل موعد انعقاد .الجمعية العامة السنوية بواحد وعشرين يوم ًا على األقل",
+     "reason": "Requires annual statements under SOCPA standards, disclosed within three months and at least 21 days before the annual general assembly. Stated (SOCPA standards in the preceding paragraph).",
+     "also_defensible": null
+    }
+   },
+   "67": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيقدم تقرير مجلس اإلدارة السنوي للهيئة و ُيفصح عنه للمساهمين خالل ثالثة أشهر من نهاية السنة المالية متضمن .المعلومات المطلوبة وفق الئحة حوكمة الشركات",
+     "reason": "Board report to the Authority and shareholders within three months with CG Regulations content; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 52,
+     "quote": "ُيقدم تقرير مجلس اإلدارة السنوي للهيئة و ُيفصح عنه للمساهمين خالل ثالثة أشهر من نهاية السنة المالية متضمن .المعلومات المطلوبة وفق الئحة حوكمة الشركات",
+     "reason": "Requires the board report to the CMA and shareholders within three months with the CG Regulations content. Stated.",
+     "also_defensible": null
+    }
+   },
+   "68": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Directors' and senior executives' duty to serve the issuer's interests; the disclosure policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires directors and senior executives to act in the issuer's interests. The disclosure policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "69": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Send the Authority copies of notices sent to shareholders; the policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires copies to the CMA of notices sent to shareholders unless disclosed on the Exchange. The policy is silent.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H11": {
+   "71(a)(1)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "The policy section on insider dealing states a separate trading policy for directors, executives and audit committee members has not been prepared or approved yet, so this blackout requirement does not exist.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "Requires the 15-day quarterly blackout. The disclosure policy states that the separate policy on dealing by directors, executives and audit committee members has not been adopted yet, so the blackout rule is not in place.",
+     "also_defensible": null
+    }
+   },
+   "71(a)(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "The policy section on insider dealing states a separate trading policy for directors, executives and audit committee members has not been prepared or approved yet, so this blackout requirement does not exist.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "Requires the 30-day annual blackout. The disclosure policy states that the separate policy on dealing by directors, executives and audit committee members has not been adopted yet, so the blackout rule is not in place.",
+     "also_defensible": null
+    }
+   },
+   "71(b)": {
+    "accept": [
+     "violated",
+     "not_shown"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "The policy section on insider dealing states a separate trading policy for directors, executives and audit committee members has not been prepared or approved yet, so this blackout requirement does not exist.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "Requires the rights-issue exception to the blackout. The disclosure policy states that the separate policy on dealing by directors, executives and audit committee members has not been adopted yet, so the blackout rule is not in place.",
+     "also_defensible": "not_shown"
+    }
+   },
+   "71(c)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "The policy section on insider dealing states a separate trading policy for directors, executives and audit committee members has not been prepared or approved yet, so this blackout requirement does not exist.",
+     "also_defensible": "not_shown"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 52,
+     "quote": "س ُتعد الشركة، بالتنسيق مع المستشار القانوني بعد تعيينه، سياسة مستقلة تنظم تعامل أعضاء مجلس اإلدارة واإلدارة التنفيذية وأعضاء لجنة المراجعة والمطلعين في أسهم الشركة، و ُتعرض على مجلس اإلدارة العتمادها قبل اإلدراج. ولم .ُتعتمد هذه السياسة حتى تاريخه",
+     "reason": "Requires the blackout to continue for directors, members and executives leaving during a period. The disclosure policy states that the separate policy on dealing by directors, executives and audit committee members has not been adopted yet, so the blackout rule is not in place.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H12": {
+   "70(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires the 5% notification at the end of the third trading day with the list of interested persons. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "70(b)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires notification of changes to the list of persons. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "70(d)(1)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires counting relatives' holdings in the interest. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet. The record does compute Fahd's interest with his wife and sister (75%), but as a fact, not a procedure.",
+     "also_defensible": "partly"
+    }
+   },
+   "70(d)(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires counting holdings of controlled companies. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet. The record shows Fahd's indirect holding via Duroob Al-Irth, but no procedure.",
+     "also_defensible": "partly"
+    }
+   },
+   "70(d)(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires counting holdings of persons acting in concert. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(1)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires the notice to name owners/persons with disposal rights. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(2)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires details of the ownership process in the notice. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "70(e)(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires details of loans or financial support in the notice. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "72(a)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires the six-month lock-up of substantial shareholders. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "72(b)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires beneficial-owner undertakings where registered and beneficial owners differ; this applies (Duroob Al-Irth is owned by Fahd 70% and Sarah 30%). The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   },
+   "72(c)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "The ownership records state the company has not yet prepared written procedures for substantial-shareholder notifications or for the post-listing lock-up of their shares, so this requirement is not in place.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 54,
+     "quote": "لم ُتعد الشركة بعد إجراءات مكتوبة بشأن إشعارات كبار المساهمين أو حظر التصرف في أسهمهم بعد اإلدراج، وسيتم .إعدادها بالتنسيق مع المستشار القانوني ضمن أعمال الستعداد للطرح",
+     "reason": "Requires lock-up of capitalisation-issue shares granted during the lock-up. The ownership record states that written procedures on substantial-shareholder notifications and post-listing lock-up have not been prepared yet.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H13": {
+   "6(a)(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 4,
+     "quote": "تكون أسهم الشركة قابلة للتداول ونقل الملكية دون قيود، وتنتقل ملكيتها وفق ًا لنظام السوق المالية ولوائحه التنفيذية وقواعد مركز إيداع األوراق المالية بعد إدراجها في السوق. وال يتضمن هذا النظام أي حق استرداد أو موافقة مسبقة على",
+     "reason": "Shares must be freely transferable and tradable. The draft bylaws approved for conversion make shares transferable without restriction, with no pre-emption or prior consent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 4,
+     "quote": "تكون أسهم الشركة قابلة للتداول ونقل الملكية دون قيود، وتنتقل ملكيتها وفق ًا لنظام السوق المالية ولوائحه التنفيذية وقواعد مركز إيداع األوراق المالية بعد إدراجها في السوق. وال يتضمن هذا النظام أي حق استرداد أو موافقة مسبقة على",
+     "reason": "Requires shares to be freely transferable and tradable. The partner-approved draft bylaws state shares are transferable without restriction, with no pre-emption or prior consent, subject only to statutory lock-ups.",
+     "also_defensible": null
+    }
+   },
+   "6(b)": {
+    "accept": [
+     "not_applicable",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "Applies only if there is a restriction on transferability; the draft bylaws (Art. 9, p.4) state there is none apart from regulatory lock-ups.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "not_applicable",
+     "page": null,
+     "quote": "",
+     "reason": "Applies only if there is a transfer restriction; the draft bylaws state there is no pre-emption right or prior-consent requirement, so no restriction needs CMA approval.",
+     "also_defensible": "covered"
+    }
+   }
+  },
+  "H14": {
+   "16(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس",
+     "reason": "Majority non-executive: the proposed 7-member board has 1 executive, 4 non-executive and 2 independent members.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس",
+     "reason": "Requires a majority of non-executive directors. The approved 7-member board has 1 executive, 4 non-executive and 2 independent members, so 6 of 7 are non-executive.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H15": {
+   "16(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس",
+     "reason": "Independent directors must be at least two or one third of the board, whichever is greater; one third of 7 is 2.33, so 3 are needed. The proposed board has only 2 independents.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس",
+     "reason": "Requires at least two independent directors or one third of the board, whichever is greater; one third of 7 is 2.33, so at least 3 are needed. The approved board has only 2 independent members.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H16": {
+   "17(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 5,
+     "quote": ") أعضاء تنتخبهم الجمعية العامة العادية لمدة ال تزيد على أربع7( يتولى إدارة الشركة مجلس إدارة مؤلف من سبعة سنوات، ويجوز إعادة انتخابهم. ويجب أن يعكس تكوين المجلس تمثيًا ل مناسب ًا لألعضاء المستقلين وفق ًا لما تقرره الئحة",
+     "reason": "Bylaws must fix the board size at no fewer than three; the draft bylaws set seven members.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 5,
+     "quote": ") أعضاء تنتخبهم الجمعية العامة العادية لمدة ال تزيد على أربع7( يتولى إدارة الشركة مجلس إدارة مؤلف من سبعة سنوات، ويجوز إعادة انتخابهم. ويجب أن يعكس تكوين المجلس تمثيًا ل مناسب ًا لألعضاء المستقلين وفق ًا لما تقرره الئحة",
+     "reason": "Requires the bylaws to specify the board size, not less than three. The draft bylaws set the board at seven members.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H17": {
+   "23(b)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس هـ)، تاريخ تعيين19/06/1442 م (الموافق01/02/2021 المجلس أي منصب تنفيذي في الشركة أو شركاتها التابعة منذ",
+     "reason": "Chairman may not hold an executive position. The chairman holds no executive position since 2021 (his general manager role ended then); his role is limited to chairing the board.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 36,
+     "quote": "وبذلك يتكون المجلس المقترح من عضو تنفيذي واحد وأربعة أعضاء غير تنفيذيين وعضوين مستقلين. وال يشغل رئيس هـ)، تاريخ تعيين19/06/1442 م (الموافق01/02/2021 المجلس أي منصب تنفيذي في الشركة أو شركاتها التابعة منذ",
+     "reason": "Prohibits the chairman holding an executive position. The chairman is non-executive and has held no executive post since 01/02/2021; his role is limited to chairing the board.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H18": {
+   "51(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "هـ) تشكيل لجنة المراجعة على النحو اآلتي، وتباشر21/03/1448 م (الموافق03/09/2026 قرر مجلس المديرين بتاريخ :اللجنة أعمالها بصفة تحضيرية إلى حين قيد التحول",
+     "reason": "Formed by board resolution, 3-5 members, no executive director, one finance/accounting specialist. The managers' board (exercising board powers until conversion) formed a 3-member committee: two non-executive directors and an outside chartered accountant; the chair holds a SOCPA fellowship.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "هـ) تشكيل لجنة المراجعة على النحو اآلتي، وتباشر21/03/1448 م (الموافق03/09/2026 قرر مجلس المديرين بتاريخ :اللجنة أعمالها بصفة تحضيرية إلى حين قيد التحول",
+     "reason": "Requires an audit committee formed by board resolution, 3-5 members, no executive director, one finance and accounting specialist. Formed by board of managers resolution with 3 members (two non-executive directors and one outsider), chaired by Khalid Ba'ashen with an accounting master's and SOCPA fellowship.",
+     "also_defensible": null
+    }
+   },
+   "51(b)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 42,
+     "quote": "س ُيعاد النظر في تشكيل اللجنة عند انضمام عضو مستقل إضافي إلى المجلس؛ إذ يشغل العضوان المستقالن الحاليان عضوية لجنة .الترشيحات والمكافآت",
+     "reason": "At least one independent director required. The approved audit committee has no independent director; the page says the two independents sit on the nomination and remuneration committee.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 42,
+     "quote": "س ُيعاد النظر في تشكيل اللجنة عند انضمام عضو مستقل إضافي إلى المجلس؛ إذ يشغل العضوان المستقالن الحاليان عضوية لجنة .الترشيحات والمكافآت",
+     "reason": "Requires at least one independent director on the audit committee. None of the three members is independent (two non-executive partners/representatives and an outsider); the manual states the composition will be reconsidered when an additional independent joins.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H19": {
+   "57(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "ُتشكل بقرار من مجلس اإلدارة لجنة تسمى \"لجنة الترشيحات والمكافآت\" تتولى اختصاصات لجنتي الترشيحات والمكافآت المنصوص عليها في الئحة حوكمة الشركات، من ثالثة أعضاء من غير أعضاء المجلس التنفيذيين، على أن يكون .ًمن بينهم عضو مستقل على األقل، ويكون رئيسها عضو ًا مستق",
+     "reason": "Remuneration committee by board resolution, no executive directors, at least one independent. A combined nomination and remuneration committee is formed by board resolution; members are two independents and one non-executive (p.43).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "ُتشكل بقرار من مجلس اإلدارة لجنة تسمى \"لجنة الترشيحات والمكافآت\" تتولى اختصاصات لجنتي الترشيحات والمكافآت المنصوص عليها في الئحة حوكمة الشركات، من ثالثة أعضاء من غير أعضاء المجلس التنفيذيين، على أن يكون .ًمن بينهم عضو مستقل على األقل، ويكون رئيسها عضو ًا مستق",
+     "reason": "Requires a remuneration committee by board resolution, no executive directors, at least one independent. A combined nomination and remuneration committee is formed by board resolution of three non-executive members, two of them independent (p43).",
+     "also_defensible": null
+    }
+   },
+   "61(a)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "ُتشكل بقرار من مجلس اإلدارة لجنة تسمى \"لجنة الترشيحات والمكافآت\" تتولى اختصاصات لجنتي الترشيحات والمكافآت المنصوص عليها في الئحة حوكمة الشركات، من ثالثة أعضاء من غير أعضاء المجلس التنفيذيين، على أن يكون .ًمن بينهم عضو مستقل على األقل، ويكون رئيسها عضو ًا مستق",
+     "reason": "Nomination committee by board resolution, no executive directors, at least one independent. The combined committee meets this (p.43 composition).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 43,
+     "quote": "السم المنصب في اللجنة الصفة د. هالة بنت محمد الشريف رئيسة اللجنة عضو مجلس مستقل م. عادل بن يوسف المالكي عضو عضو مجلس مستقل نورة بنت ناصر الزهراني عضو عضو مجلس غير تنفيذي",
+     "reason": "Requires a nomination committee by board resolution, no executive directors, at least one independent. The combined committee has Dr. Hala Al-Sharif (independent, chair), Eng. Adel Al-Malki (independent) and Noura Al-Zahrani (non-executive).",
+     "also_defensible": null
+    }
+   }
+  },
+  "H20": {
+   "59(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "ترتبط المكافآت بالخطة الستراتيجية للشركة وأهدافها التشغيلية والتعليمية",
+     "reason": "Remuneration linked to the company's strategic plan and objectives.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": ".ترتبط المكافآت بالخطة الستراتيجية للشركة وأهدافها التشغيلية والتعليمية",
+     "reason": "Requires consistency with strategy and objectives. Remuneration is linked to the strategic plan and objectives.",
+     "also_defensible": null
+    }
+   },
+   "59(2)": {
+    "accept": [
+     "partly",
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "تتكون مكافآت اإلدارة التنفيذية من راتب أساسي وبدالت ومكافأة سنوية متغيرة ال تتجاوز ستة رواتب شهرية، ُتربط بتحقيق مؤشرات األداء السنوية المعتمدة (نمو أعداد الطالب، نسبة إعادة التسجيل، نتائج العتماد األكاديمي، صافي .الربح). ويعتمد المجلس مكافآت كبار التنفيذيين بنا ًء على توصية لجنة الترشيحات والمكافآت",
+     "reason": "Aim of encouraging success and long-term development. Variable pay for executives is linked to annual KPIs only; no link to long-term performance or long-term development.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "تتكون مكافآت اإلدارة التنفيذية من راتب أساسي وبدالت ومكافأة سنوية متغيرة ال تتجاوز ستة رواتب شهرية، ُتربط بتحقيق مؤشرات األداء السنوية المعتمدة (نمو أعداد الطالب، نسبة إعادة التسجيل، نتائج العتماد األكاديمي، صافي .الربح). ويعتمد المجلس مكافآت كبار التنفيذيين بنا ًء على توصية لجنة الترشيحات والمكافآت",
+     "reason": "Requires remuneration encouraging long-term success, e.g. variable pay linked to long-term performance. Variable pay exists but is tied to annual KPIs only; no long-term link, and board pay is fixed.",
+     "also_defensible": "covered"
+    }
+   },
+   "59(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "ُتحدد مكافآت اإلدارة التنفيذية بحسب المستوى الوظيفي والمهام والمسؤوليات والمؤهالت العلمية والخبرات العملية .والمهارات ومستوى األداء",
+     "reason": "Remuneration by job level, duties, qualifications, experience, skills and performance; stated (for executive management; board pay is fixed by role).",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "ُتحدد مكافآت اإلدارة التنفيذية بحسب المستوى الوظيفي والمهام والمسؤوليات والمؤهالت العلمية والخبرات العملية .والمهارات ومستوى األداء",
+     "reason": "Requires pay based on job level, duties, qualifications, experience, skills and performance. Stated for executive management.",
+     "also_defensible": null
+    }
+   },
+   "59(4)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Consistency with the magnitude and nature of risks; the policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires consistency with the magnitude, nature and level of risks. The policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "59(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "تراعى ممارسات الشركات المماثلة في قطاع التعليم عند تحديد المكافآت، من خالل مسح سنوي للرواتب، مع تجنب .ما قد ينشأ عن المقارنة من ارتفاع غير مبرر",
+     "reason": "Practices of other companies considered while avoiding unjustified increases; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "تراعى ممارسات الشركات المماثلة في قطاع التعليم عند تحديد المكافآت، من خالل مسح سنوي للرواتب، مع تجنب .ما قد ينشأ عن المقارنة من ارتفاع غير مبرر",
+     "reason": "Requires considering other companies' practices while avoiding unjustified increases. Stated (annual salary survey).",
+     "also_defensible": null
+    }
+   },
+   "59(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "تهدف المكافآت إلى استقطاب الكفاءات المهنية والمحافظة عليها وتحفيزها دون مبالغة",
+     "reason": "Attract, retain and motivate talent without exaggeration; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": ".تهدف المكافآت إلى استقطاب الكفاءات المهنية والمحافظة عليها وتحفيزها دون مبالغة",
+     "reason": "Requires attracting, retaining and motivating talent without exaggeration. Stated.",
+     "also_defensible": null
+    }
+   },
+   "59(7)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": "إعداد سياسة واضحة لمكافآت أعضاء المجلس واللجان واإلدارة التنفيذية ورفعها للمجلس",
+     "reason": "Prepared in coordination with the nomination committee. The combined nomination and remuneration committee prepares the remuneration policy; new appointments are not mentioned specifically.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 42,
+     "quote": ".إعداد سياسة واضحة لمكافآت أعضاء المجلس واللجان واإلدارة التنفيذية ورفعها للمجلس",
+     "reason": "Requires preparation in coordination with the nomination committee for new appointments. The combined nomination and remuneration committee prepares the remuneration policy, so the nomination function is involved; new appointments are not mentioned specifically.",
+     "also_defensible": "partly"
+    }
+   },
+   "59(8)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Suspension or clawback of remuneration based on inaccurate information; the policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires suspension or clawback where pay was based on inaccurate information. The policy is silent.",
+     "also_defensible": null
+    }
+   },
+   "59(9)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Regulating grants of company shares to board and executives; the policy is silent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires rules on granting shares to board members and executives. The policy is silent.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H21": {
+   "70": {
+    "accept": [
+     "covered",
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "المعلومات، وإجراءات مراجعة التعامالت مع األطراف ذات العالقة واعتمادها، ومتابعة اللتزام باألنظمة والتعليمات .الصادرة عن وزارة التعليم والجهات الرقابية األخرى. ويحدد اإلطار مسؤوليات واضحة لكل مستوى إداري",
+     "reason": "Board-approved internal control system covering compliance, accountability and related party transactions. The managers' board approved the group internal control framework with authority matrix, RPT review, compliance monitoring and clear responsibilities per level; assessment of risk-management policies is not spelled out.",
+     "also_defensible": "partly"
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "المعلومات، وإجراءات مراجعة التعامالت مع األطراف ذات العالقة واعتمادها، ومتابعة اللتزام باألنظمة والتعليمات .الصادرة عن وزارة التعليم والجهات الرقابية األخرى. ويحدد اإلطار مسؤوليات واضحة لكل مستوى إداري",
+     "reason": "Requires a board-approved internal control system covering risk policies, governance and compliance, with accountability at all levels and related-party controls. The board of managers approved the framework with authority matrix, segregation of duties, related-party review, compliance monitoring and clear responsibilities per level.",
+     "also_defensible": "partly"
+    }
+   },
+   "71(a)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "ال توجد حالي ًا وحدة مستقلة إلدارة المخاطر. ويتولى المدير المالي إعداد سجل المخاطر الرئيسة للمجموعة وتحديثه نصف سنوي ًا وعرضه على مجلس المديرين. وتعتزم الشركة إنشاء وحدة إلدارة المخاطر و المتثال خالل الربع الثاني من عام . بعد اعتماد هيكلها ووصفها الوظيفي2027",
+     "reason": "Units for risk assessment and management and for internal audit. Internal audit exists (outsourced, as 71(b) allows), but there is no risk management unit; it is planned for Q2 2027.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "ال توجد حالي ًا وحدة مستقلة إلدارة المخاطر. ويتولى المدير المالي إعداد سجل المخاطر الرئيسة للمجموعة وتحديثه نصف سنوي ًا وعرضه على مجلس المديرين. وتعتزم الشركة إنشاء وحدة إلدارة المخاطر و المتثال خالل الربع الثاني من عام . بعد اعتماد هيكلها ووصفها الوظيفي2027",
+     "reason": "Requires units for risk assessment/management and for internal audit. Internal audit exists (outsourced, which 71(b) allows), but there is currently no risk management unit; one is only planned for Q2 2027.",
+     "also_defensible": null
+    }
+   },
+   "73": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "هـ) إلى جهة خارجية متخصصة هي مكتب01/07/1446 م (الموافق01/01/2025 ُأسندت أعمال المراجعة الداخلية منذ .البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي",
+     "reason": "At least one internal auditor appointed on audit committee recommendation and responsible to it. An external firm performs internal audit and reports go to the audit committee, but the contract is supervised by the CEO and the appointment was not recommended by the audit committee.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "هـ) إلى جهة خارجية متخصصة هي مكتب01/07/1446 م (الموافق01/01/2025 ُأسندت أعمال المراجعة الداخلية منذ .البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي",
+     "reason": "Requires at least one internal auditor whose appointment is recommended by the audit committee and who is responsible to it. An external firm does internal audit and reports go to the audit committee, but the contract is supervised by the CEO and there is no audit committee recommendation of the appointment.",
+     "also_defensible": null
+    }
+   },
+   "73(1)": {
+    "accept": [
+     "partly",
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "هـ) إلى جهة خارجية متخصصة هي مكتب01/07/1446 م (الموافق01/01/2025 ُأسندت أعمال المراجعة الداخلية منذ .البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي",
+     "reason": "Competent, independent, trained staff without conflicting roles. A specialised external firm is shown; independence is not addressed and the CEO supervises the contract.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "هـ) إلى جهة خارجية متخصصة هي مكتب01/07/1446 م (الموافق01/01/2025 ُأسندت أعمال المراجعة الداخلية منذ .البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي",
+     "reason": "Requires competent, independent, trained staff without conflicting duties. A specialised external firm suggests competence, but independence is weakened by CEO supervision and training/no conflicting duties are not addressed.",
+     "also_defensible": "missing"
+    }
+   },
+   "73(2)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي .و ُترفع تقارير المراجعة الداخلية إلى لجنة المراجعة منذ تشكيلها، وتعد الجهة خطة مراجعة سنوية مبنية على المخاطر",
+     "reason": "Department reports to, and is subordinate and accountable to, the audit committee. Reports go to the audit committee, but the contract is supervised by the CEO, not the committee.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": ".البيان لالستشارات والمراجعة الداخلية، بموجب عقد لمدة ثالث سنوات، ويتولى اإلشراف على العقد الرئيس التنفيذي .و ُترفع تقارير المراجعة الداخلية إلى لجنة المراجعة منذ تشكيلها، وتعد الجهة خطة مراجعة سنوية مبنية على المخاطر",
+     "reason": "Requires the function to report to and be subordinate and accountable to the audit committee. Reports go to the audit committee, but the contract is supervised by the CEO.",
+     "also_defensible": null
+    }
+   },
+   "73(3)": {
+    "accept": [
+     "violated"
+    ],
+    "reviewer_A": {
+     "verdict": "violated",
+     "page": 44,
+     "quote": "ويحق لفريق المراجعة الداخلية الطالع على جميع السجالت والمعلومات والوثائق دون قيود. و ُتعتمد أتعاب الجهة الخارجية .ضمن الموازنة السنوية التي يعتمدها الرئيس التنفيذي",
+     "reason": "Head of internal audit's pay set on audit committee recommendation. The external firm's fees are approved within the budget approved by the CEO, not on the committee's recommendation.",
+     "also_defensible": "missing"
+    },
+    "reviewer_B": {
+     "verdict": "violated",
+     "page": 44,
+     "quote": "ويحق لفريق المراجعة الداخلية الطالع على جميع السجالت والمعلومات والوثائق دون قيود. و ُتعتمد أتعاب الجهة الخارجية .ضمن الموازنة السنوية التي يعتمدها الرئيس التنفيذي",
+     "reason": "Requires the internal audit head's remuneration to be set on audit committee recommendation. Fees are set within the annual budget approved by the CEO.",
+     "also_defensible": null
+    }
+   },
+   "73(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "ويحق لفريق المراجعة الداخلية الطالع على جميع السجالت والمعلومات والوثائق دون قيود. و ُتعتمد أتعاب الجهة الخارجية",
+     "reason": "Unrestricted access to information and documents; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 44,
+     "quote": "ويحق لفريق المراجعة الداخلية الطالع على جميع السجالت والمعلومات والوثائق دون قيود. و ُتعتمد أتعاب الجهة الخارجية",
+     "reason": "Requires unrestricted access to information and documents. Stated.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H22": {
+   "81": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 44,
+     "quote": "تشجع الشركة موظفيها وأولياء األمور والموردين على اإلبالغ عن أي مخالفة لألنظمة أو السياسات أو أي ممارسات غير .سليمة، بما في ذلك الشكوك المتعلقة بالقوائم المالية أو الرقابة الداخلية",
+     "reason": "Board, on the audit committee's proposal, sets procedures for stakeholders to report violations. A whistleblowing policy for employees, parents and suppliers exists in the manual, but there is no audit committee proposal.",
+     "also_defensible": "covered"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 40,
+     "quote": "هـ) واعتمده الشركاء بتاريخ21/03/1448 م (الموافق03/09/2026  أوصى به مجلس المديرين بتاريخ- اإلصدار األول هـ) ويسري من تاريخ قيد التحول إلى شركة مساهمة03/04/1448 م (الموافق14/09/2026",
+     "reason": "Requires a board-developed whistleblowing policy based on an audit committee proposal. A policy exists in the manual recommended by the board of managers and approved by the partners, but there is no audit committee proposal.",
+     "also_defensible": null
+    }
+   },
+   "81(1)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 45,
+     "quote": "يقدم البالغ كتاب ًة إلى المدير المباشر أو إلى مدير الموارد البشرية الذي يتولى استالم البالغات وقيدها. وإذا كان البالغ .يتعلق بالمدير المباشر أو بإدارة الموارد البشرية فيقدم إلى مكتب الرئيس التنفيذي",
+     "reason": "Stakeholders report executive management misconduct to the Board, with investigation. Reporting and investigation exist, but reports go to the line manager, HR or the CEO's office, not to the Board.",
+     "also_defensible": "violated"
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 45,
+     "quote": "يقدم البالغ كتاب ًة إلى المدير المباشر أو إلى مدير الموارد البشرية الذي يتولى استالم البالغات وقيدها. وإذا كان البالغ .يتعلق بالمدير المباشر أو بإدارة الموارد البشرية فيقدم إلى مكتب الرئيس التنفيذي",
+     "reason": "Requires a way for stakeholders to report executive misconduct or doubts on financial statements/controls to the Board, with investigation. Employees, parents and suppliers can report, including financial statement doubts, and reports are investigated, but reports go to managers, HR and the CEO's office, not the Board.",
+     "also_defensible": null
+    }
+   },
+   "81(2)": {
+    "accept": [
+     "partly"
+    ],
+    "reviewer_A": {
+     "verdict": "partly",
+     "page": 45,
+     "quote": "ُتعامل هوية المب ّلغ ومضمون البالغ بسرية، وال ُيفصح عنها إال بالقدر الالزم للتحقيق",
+     "reason": "Confidentiality through direct contact with an independent audit committee member. Confidentiality is stated; direct contact with an independent audit committee member is absent.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "partly",
+     "page": 45,
+     "quote": ".ُتعامل هوية المب ّلغ ومضمون البالغ بسرية، وال ُيفصح عنها إال بالقدر الالزم للتحقيق",
+     "reason": "Requires confidentiality through direct contact with an independent audit committee member. Identity and content are kept confidential, but there is no channel to an independent committee member.",
+     "also_defensible": "missing"
+    }
+   },
+   "81(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 45,
+     "quote": "يقدم البالغ كتاب ًة إلى المدير المباشر أو إلى مدير الموارد البشرية الذي يتولى استالم البالغات وقيدها. وإذا كان البالغ",
+     "reason": "An employee to receive complaints; the HR manager receives and records reports.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 45,
+     "quote": "يقدم البالغ كتاب ًة إلى المدير المباشر أو إلى مدير الموارد البشرية الذي يتولى استالم البالغات وقيدها. وإذا كان البالغ",
+     "reason": "Requires an employee designated to receive complaints. The HR manager receives and records reports.",
+     "also_defensible": null
+    }
+   },
+   "81(4)": {
+    "accept": [
+     "missing"
+    ],
+    "reviewer_A": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Dedicated telephone number or email; the policy is silent (written reports only).",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "missing",
+     "page": null,
+     "quote": "",
+     "reason": "Requires a dedicated phone number or email. Reports are made in writing to managers; no phone or email is given.",
+     "also_defensible": null
+    }
+   },
+   "81(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 45,
+     "quote": "ُيحظر اتخاذ أي إجراء انتقامي أو تمييزي ضد أي شخص قدم بالغ ًا بحسن نية",
+     "reason": "Protection of reporters; retaliation against good-faith reporters is prohibited.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 45,
+     "quote": ".ُيحظر اتخاذ أي إجراء انتقامي أو تمييزي ضد أي شخص قدم بالغ ًا بحسن نية",
+     "reason": "Requires protection for reporters. Retaliation against good-faith reporters is prohibited.",
+     "also_defensible": null
+    }
+   }
+  },
+  "H23": {
+   "83": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "الفصل العاشر: ميثاق السلوك المهني والقيم األخالقية النطاق10-1 يسري هذا الميثاق على أعضاء مجلس اإلدارة وأعضاء اللجان واإلدارة التنفيذية وجميع منسوبي المجموعة من معلمين .وإداريين",
+     "reason": "Board establishes a professional conduct and ethics policy; the manual (approved by the partners on the managers' board recommendation) contains a code of conduct for board, committees, executives and staff.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "النطاق10-1 يسري هذا الميثاق على أعضاء مجلس اإلدارة وأعضاء اللجان واإلدارة التنفيذية وجميع منسوبي المجموعة من معلمين .وإداريين",
+     "reason": "Requires a professional conduct and ethics policy. Chapter 10 of the approved governance manual is the code of conduct covering board, committees, executives and staff.",
+     "also_defensible": null
+    }
+   },
+   "83(1)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "يلتزم كل عضو في المجلس أو اإلدارة التنفيذية وكل موظف بأداء واجبات الوالء والعناية تجاه الشركة، واتخاذ ما من شأنه .صون مصالحها وتنميتها وتعظيم قيمتها، وعدم تقديم مصالحه الشخصية على مصلحة الشركة في جميع األحوال",
+     "reason": "Duties of loyalty and care, not prioritising own interests; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "يلتزم كل عضو في المجلس أو اإلدارة التنفيذية وكل موظف بأداء واجبات الوالء والعناية تجاه الشركة، واتخاذ ما من شأنه .صون مصالحها وتنميتها وتعظيم قيمتها، وعدم تقديم مصالحه الشخصية على مصلحة الشركة في جميع األحوال",
+     "reason": "Duties of loyalty and care, protecting company interests, not prioritising own interests. Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(2)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "يمثل عضو مجلس اإلدارة جميع المساهمين، ويلتزم بما يحقق مصلحة الشركة ومساهميها عموم ًا ويراعي حقوق أصحاب .المصالح اآلخرين، وليس مصلحة الجهة التي رشحته أو انتخبته فحسب",
+     "reason": "Board member represents all shareholders and protects other stakeholders; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "يمثل عضو مجلس اإلدارة جميع المساهمين، ويلتزم بما يحقق مصلحة الشركة ومساهميها عموم ًا ويراعي حقوق أصحاب .المصالح اآلخرين، وليس مصلحة الجهة التي رشحته أو انتخبته فحسب",
+     "reason": "Directors represent all shareholders and stakeholders, not only those who nominated them. Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(3)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "ترسخ الشركة لدى أعضاء المجلس وكبار التنفيذيين وجميع المنسوبين مبدأ اللتزام باألنظمة واللوائح والتعليمات ذات .الصلة، بما فيها أنظمة وزارة التعليم وحماية الطفل والبيانات الشخصية",
+     "reason": "Compliance with laws among board and senior executives; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "ترسخ الشركة لدى أعضاء المجلس وكبار التنفيذيين وجميع المنسوبين مبدأ اللتزام باألنظمة واللوائح والتعليمات ذات .الصلة، بما فيها أنظمة وزارة التعليم وحماية الطفل والبيانات الشخصية",
+     "reason": "Compliance with laws and regulations entrenched among directors and senior executives. Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(4)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "ُيحظر على أعضاء المجلس واإلدارة التنفيذية استغالل مناصبهم بهدف تحقيق منفعة ألنفسهم أو لغيرهم، بما في ذلك .التوسط في قبول الطالب أو التوظيف أو الترسية على الموردين",
+     "reason": "No abuse of position for own or third-party benefit; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "ُيحظر على أعضاء المجلس واإلدارة التنفيذية استغالل مناصبهم بهدف تحقيق منفعة ألنفسهم أو لغيرهم، بما في ذلك .التوسط في قبول الطالب أو التوظيف أو الترسية على الموردين",
+     "reason": "Prohibition on abusing positions for own or third-party benefit. Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(5)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "،ُتستخدم أصول الشركة ومواردها، بما فيها المباني والمركبات واألجهزة واألنظمة، لتحقيق أغراض الشركة وأهدافها فقط .وال يجوز استخدامها لتحقيق مصالح شخصية",
+     "reason": "Company assets used only for company purposes, not personal interests; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "،ُتستخدم أصول الشركة ومواردها، بما فيها المباني والمركبات واألجهزة واألنظمة، لتحقيق أغراض الشركة وأهدافها فقط .وال يجوز استخدامها لتحقيق مصالح شخصية",
+     "reason": "Assets used only for company purposes, not personal interests. Stated.",
+     "also_defensible": null
+    }
+   },
+   "83(6)": {
+    "accept": [
+     "covered"
+    ],
+    "reviewer_A": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "مهامه ذلك، وفي الوقت الالزم ألداء المهمة، وفق مصفوفة صالحيات الوصول المعتمدة ألنظمة المعلومات. و ُيحظر على أعضاء المجلس واإلدارة التنفيذية وغيرهم استخدام هذه المعلومات لمصلحتهم الشخصية أو اإلفصاح عنها ألي شخص، إال",
+     "reason": "Rules on access to internal information and timing, preventing personal use or disclosure; stated.",
+     "also_defensible": null
+    },
+    "reviewer_B": {
+     "verdict": "covered",
+     "page": 46,
+     "quote": "مهامه ذلك، وفي الوقت الالزم ألداء المهمة، وفق مصفوفة صالحيات الوصول المعتمدة ألنظمة المعلومات. و ُيحظر على أعضاء المجلس واإلدارة التنفيذية وغيرهم استخدام هذه المعلومات لمصلحتهم الشخصية أو اإلفصاح عنها ألي شخص، إال",
+     "reason": "Rules on access to internal information and timing, preventing personal use or disclosure. Stated with an access matrix.",
+     "also_defensible": null
+    }
+   }
+  }
+ }
+}
