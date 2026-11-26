@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-ARABIC_VERSION = "ar1.1"
+ARABIC_VERSION = "ar1.2"
 
 # Our own labels (not regulation text), approved by the team.
 STATUS_AR = {
