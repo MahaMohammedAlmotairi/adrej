@@ -426,6 +426,39 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   shown passes check_translation (a failed one stays English, as designed); reported as a count, no pass bar. No change
   to the prompt, guidance or checks based on its result; if one is made anyway, this set becomes development data.
   It does not replace the real company hold-out as the reportable number.
+- HOLD-OUT 6 RESULT (Madarij Al-Ma'rifa, Arabic education group; run ONCE by Rifal 2026-11-26 17:11, the first and
+  only run, v11.2, gpt-6.1-sol, effort medium, 1 run): FAIL on the 85% criterion. Status 19/23 = 83% (none of the 4
+  misses is an accepted second reading: no model verdict is in the key's accept list); missed gaps 0 over 113 keyed
+  elements: PASS; elements exact 100/113 = 88%, gap/no-gap right 104/113 = 92%, invented gaps 9; quote check
+  overruled the model 0 times; cost $0.61. Arabic (ar1.2 file): fixed texts shown 89/89, gap notes 66/66 pass
+  check_translation. The 4 misses, all stricter than the key or the same points: H04 CHK-048 Met -> Partially Met
+  (the model counts the three years from the stated application date, 15 Jan 2027, and asks for FY2026; the key
+  counts the three audited years held now); H05 CHK-049 Partially Met -> Not Met (the September 2026 interim review
+  is stated to be in progress; the model reads it as a breach, the key as a part not yet shown; same row and
+  direction as Nibras H05 and Murooj H05, where the key also accepted Not Met); H11 POL-02 Not Met -> Insufficient
+  Evidence (the disclosure policy says the insider policy is separate and not yet approved; the model says not
+  shown, the key violated; both 0 points); H13 LR-04 Met -> Partially Met: the MODEL answered 6(b) not_applicable,
+  an accepted reading, and the SCOPE CHECK changed it to not_shown, because 6(b) ("Any restriction on transferability
+  ... must be approved") has none of the condition words. Without that code change the case is Met (20/23 = 87%).
+  Recorded as it is; the key is not changed. Hold-out 6 is development data from now on.
+- v11.3 (two changes, each tied to an error class confirmed on recorded runs): criteria written 2026-11-26 BEFORE
+  any code change or run (Maha agreed).
+  (A) Guidance for CHK-049 (app/ai/guidance.py): interim statements whose auditor review the pages say is still in
+  progress are a part not yet shown, not a breach; figures stated to be neither audited nor reviewed still break it.
+  Like all guidance it names no status. Error class: a review stated to be in progress read as a breach (Nibras H05,
+  Murooj H05, Madarij H05; the keys say partly).
+  (B) Scope check (app/ai/elements.py): an element whose text starts with "Any <thing> ... must" applies only if such
+  a thing exists, so it counts as conditional and not_applicable is accepted for it. Policy rows (POL-*) are
+  unchanged (scope words only). Error class: a condition stated as "Any X must" (LR-04 6(b); no other scored
+  element starts with "Any").
+  Pass criteria, all required: (1) offline replay of (B) on every recorded element CSV (no API): only elements whose
+  model verdict is not_applicable and whose text starts with "Any" may change, and no change creates a missed gap
+  against the key. (2) ONE run of v11.3 on the seven sets (Munjid, Barqan, Rimaal, Nibras, Rafeef, Murooj, Madarij,
+  all development data): missed gaps 0 over all keyed elements; status on the six older sets not below v11.2's
+  135/143; every CHK-049 case keyed Not Met (Munjid T03, Barqan H05, Rimaal H05, Rafeef H05) stays Not Met (the
+  guidance must not soften a real breach). (3) If any criterion fails, v11.3 is not adopted, the system stays v11.2,
+  and the result is reported as it is, with no tuning on these sets. (4) The reportable number then comes from a
+  NEW hold-out 7, built like hold-out 6 and run ONCE with v11.3: pass = 0 missed gaps and status >= 85%.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
