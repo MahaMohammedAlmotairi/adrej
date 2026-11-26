@@ -78,8 +78,16 @@ FILE_ENCRYPTION_KEY=<the printed key>
 ```
 
 Each teammate generates their **own** key for their own local database and uploads: keys are never shared, sent in
-chat or committed. Keep a copy somewhere safe: without the key, the documents and results already stored can no
-longer be read (start again with a new key and an empty `adrej.db` and `uploads/`).
+chat or committed (`.env` is git-ignored; `.env.example` holds only a placeholder).
+
+> **Warning:** encrypted data can only be read with the **same key** that encrypted it. If the key is lost or
+> changed, the stored documents and results can no longer be read (the app answers `decryption_failed`, and only
+> deleting still works); the same holds for a database or `uploads/` folder copied from a teammate. Keep a copy of
+> your key somewhere safe. Without it, start again with a new key and an empty `adrej.db` and `uploads/`.
+
+Data you saved before this change is encrypted automatically the first time the server starts with a key (the log
+says how many values and files). Make a copy of `adrej.db` and `uploads/` first if you want a fallback, and delete
+that copy afterwards: it still holds the text unencrypted.
 
 ### 6. Import the checklist
 

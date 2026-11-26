@@ -74,6 +74,13 @@ This directory **is the Adrej codebase**. The report and project reference docum
   decryption_failed, server keeps running; delete never decrypts. Not encrypted (known limitation): original_name,
   company name and profile answers, user emails. One key for all data; losing it loses the data; future work:
   envelope encryption. Text is still sent decrypted to OpenAI during analysis (store=False). No HTTPS (localhost).
+  Old data check (2026-11-26): a database and uploads made with the pre-encryption code (origin/main f51f624), then
+  the branch started in the same folder with a key (port 8791): first start encrypted 131 values and 1 file; the
+  old document, its pages and the old assessment (gaps, gap_ar, quotes, notes) read back equal to the originals;
+  the file decrypts to the original bytes; a second start encrypts nothing. With another key: pages and document
+  list give 500 decryption_failed, delete works (204, file removed), server keeps running. Open issue: GET
+  /assessments/{id} with another key gives a bare 500 "Internal Server Error" (Pydantic wraps the DecryptionError
+  in a ResponseValidationError while the results load lazily), not decryption_failed. No data is exposed.
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
