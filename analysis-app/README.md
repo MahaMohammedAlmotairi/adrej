@@ -1,8 +1,8 @@
 # Adrej frontend (analysis-app)
 
 React + Vite + TypeScript + Tailwind CSS + React Router. Arabic, right-to-left UI.
-Sign-up and login (email + one-time code) use the real FastAPI backend. Analyses, history and
-results still come from a mock layer in `src/services/`.
+Every screen uses the real FastAPI backend: sign-up and login (email + one-time code), the readiness
+questions, document upload, analyses, results and the report. There is no mock data.
 
 ## Run
 
@@ -33,7 +33,7 @@ src/
   components/   shared UI pieces (Button, Input, FileUploadSlot, Tabs, ...)
   layouts/      AppLayout (sidebar + content)
   pages/        one folder per screen
-  services/     API functions; mock now, real later
+  services/     API functions, all calling the backend
   types/        Analysis, User, ...
   theme/        tokens.css, the only place colors and fonts are defined
   config/       strings.ts (all UI text), upload.ts (slot labels, file types, max size),
@@ -45,16 +45,17 @@ src/
 
 Screens import data only from `src/services/index.ts`.
 
-- `auth.ts` and `company.ts` already call the backend through `http.ts`, which adds the bearer token,
-  turns `{"detail": {"code", ...}}` and 422 errors into `ApiError`, and signs the user out on any 401.
-- `analyses.ts` is still a mock. Replace its bodies with real calls that keep the same signatures, then
-  delete `src/services/mock/`. No screen needs to change.
+- Every service (`auth.ts`, `company.ts`, `documentTypes.ts`, `analyses.ts`) calls the backend through `http.ts`,
+  which adds the bearer token, sends JSON or `FormData` (uploads), turns `{"detail": {"code", ...}}` and 422 errors
+  into `ApiError`, and signs the user out on any 401.
 - snake_case from the backend is converted to camelCase inside the services; screens never see it.
 
 Analysis and company IDs are opaque strings: the UI displays them as-is and never parses them.
 
 ## Pages
 
+- `/`: the landing page. `/dashboard`: the home page after login.
+- `/forgot-password`, `/reset-password`: reset a forgotten password with an emailed code.
 - `/register`, `/login`: create an account or sign in; both lead to `/verify`.
 - `/verify`: enter the emailed 6-digit code. The pending challenge is kept in memory only, so a reload returns to `/login`.
 - After login, every signed-in page shows only the terms of use and privacy policy modal (`PolicyConsentModal`,
@@ -80,11 +81,17 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   "غير مُقيَّم": not scored and not counted in the readiness score. A next step shows `title_ar` when the backend
   sends one, otherwise the stored (English) checklist text.
 - `/profile`: company ID and name (read-only), email, logout. The readiness questions are no longer here: they are step 1 of `/analysis/new`.
+- `/settings`: a placeholder page (no settings yet).
 
-## Mock behaviour
+## How an analysis runs
 
-- Mock analyses are kept in memory and in `localStorage`, scoped to the real company ID from `/auth/me`.
-- Analysis IDs are `AN-0001`, `AN-0002`, … in creation order.
-- Step 1 (company type check) takes ~3 s, step 2 (file analysis) ~5 s.
-- In development, every page shows a banner saying analyses are mock data, and the upload screen shows "محاكاة الرفض (للتجربة)" to make step 1 fail.
-- To reset, clear the site's localStorage in the browser dev tools.
+`createAnalysis` in `src/services/analyses.ts`:
+
+1. Refuses to start while the company's latest analysis is still `in_progress`.
+2. Deletes the company's current documents, so the result reflects exactly the files on the screen. Past
+   analyses keep their own list of documents (`documents` in `GET /assessments/{id}`).
+3. Uploads the chosen files, one `POST /companies/{id}/documents` per document type.
+4. Starts the analysis with `POST /assessments`. It answers at once with `in_progress`, and the backend
+   evaluates in the background.
+
+`/analysis/:id` then polls `GET /assessments/{id}` every second until the status is `completed` or `failed`.
