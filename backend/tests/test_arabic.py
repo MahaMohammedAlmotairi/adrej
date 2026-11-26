@@ -100,3 +100,31 @@ def test_arabic_result_does_not_change_the_evaluation_and_survives_api_errors():
 def test_internal_item_codes_are_not_numbers_to_keep():
     assert check_translation("Covers the items under parent_check = POL-02.", "تغطي جميع البنود المطلوبة.") == []
     assert check_translation("Notice of 21 days (CHK-020).", "إشعار مدته 14 يوماً.") == ["number 21 missing"]
+
+
+def test_next_steps_rows_are_the_21_with_advisors_titles_and_all_have_a_reference():
+    from scripts.build_arabic_texts import rows
+
+    steps = list(rows(next_steps=True))
+    references = json.loads((arabic.DATA / "arabic_reference.json").read_text(encoding="utf-8"))["items"]
+
+    assert len(steps) == 21
+    assert {r["required_at"] for r in steps} == {"WITH_ADVISORS"}
+    assert all(references.get(r["Checklist ID"]) for r in steps)
+    assert not {r["Checklist ID"] for r in steps} & {r["Checklist ID"] for r in rows()}
+
+
+def test_merge_next_steps_adds_titles_and_never_changes_existing_texts():
+    import pytest
+
+    from scripts.build_arabic_texts import merge_next_steps
+
+    existing = {"version": "ar1", "model": "m", "items": {"CHK-020": {"en": "a", "ar": "أ"}},
+                "elements": {"CHK-020|35(a)": {"en": "b", "ar": "ب"}}}
+    merged = merge_next_steps(existing, {"CHK-026": {"en": "c", "ar": "ج"}}, "ar1.2")
+
+    assert merged["items"] == {"CHK-020": {"en": "a", "ar": "أ"}, "CHK-026": {"en": "c", "ar": "ج"}}
+    assert merged["elements"] == existing["elements"]
+    assert merged["version"] == "ar1.2" and existing["version"] == "ar1"
+    with pytest.raises(ValueError):
+        merge_next_steps(existing, {"CHK-020": {"en": "a", "ar": "غير"}}, "ar1.2")

@@ -264,13 +264,35 @@ def test_report_lists_the_steps_after_hiring_advisors(client, auth):
     assert body["next_steps"] == [{
         "checklist_id": "ADV-1",
         "title": "Appoint a financial advisor",
+        "title_ar": None,
         "reference": "ROSCO Article 27",
         "evidence_document": "advisor_documents",
     }]
     assert "ADV-1" not in statuses(body)
 
 
+def test_next_step_has_its_arabic_title_when_translated(client, auth, monkeypatch):
+    from app.ai import arabic
+
+    monkeypatch.setattr(arabic, "fixed_texts", lambda: {"items": {
+        "ADV-1": {"en": "Appoint a financial advisor", "ar": "تعيين مستشار مالي"}}, "elements": {}})
+
+    step = assess(client, auth)["next_steps"][0]
+
+    assert step["title_ar"] == "تعيين مستشار مالي"
+    assert step["title"] == "Appoint a financial advisor"
+
+
 def test_unknown_assessment_is_not_found(client, auth):
     response = client.get("/assessments/999", headers=auth)
 
     assert response.status_code == 404
+
+
+def test_no_company_can_be_created_without_registering(client, db_factory):
+    """Companies are created only by POST /auth/register; there is no open POST /companies."""
+    response = client.post("/companies", json={"name": "شركة وهمية"})
+
+    assert response.status_code in (404, 405)
+    with db_factory() as db:
+        assert db.scalars(select(Company)).all() == []

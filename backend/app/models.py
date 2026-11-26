@@ -134,6 +134,13 @@ class Requirement(Base):
 
     # CODE items only: compare a company profile field with a threshold.
     profile_field: Mapped[str | None] = mapped_column(String(50))
+
+    @property
+    def title_ar(self) -> str | None:
+        """The Arabic title from data/arabic_texts.json, or None (then the English condition_text is shown)."""
+        from app.ai.arabic import item_title_ar
+
+        return item_title_ar(self.checklist_id)
     operator: Mapped[str | None] = mapped_column(String(30))
     expected_value: Mapped[float | None] = mapped_column(Float)
     default_gap: Mapped[str | None] = mapped_column(Text)

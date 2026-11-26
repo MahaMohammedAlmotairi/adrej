@@ -100,10 +100,17 @@ def start_server(factory: sessionmaker, upload_dir: Path, port: int) -> uvicorn.
     return server
 
 
-def stop_server(server: uvicorn.Server) -> None:
+def stop_server(server: uvicorn.Server, factory: sessionmaker | None = None) -> None:
+    """Stop the server, then close the temporary database's connections.
+
+    On Windows a file that is still open cannot be deleted, so without dispose() the temporary folder's
+    clean-up fails on test.db ("being used by another process") and the script stops before saving its results.
+    """
     server.should_exit = True
     time.sleep(0.5)
     app.dependency_overrides.clear()
+    if factory is not None:
+        factory.kw["bind"].dispose()
 
 
 def accept_policy(client):

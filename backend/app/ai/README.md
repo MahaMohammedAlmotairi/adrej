@@ -122,7 +122,7 @@ Offline tests (no API key): `python -m pytest -q tests`.
 
 Arabic PDF text extraction moves digits, brackets, punctuation and Latin words around on a line, so a quote copied in reading order is often not found character for character. When an Arabic quote fails the normal check, `_arabic_match` compares letters only: the quote is cut into runs of Arabic letters (or Latin letters); each run of 4 letters or more must appear in the page's letter skeleton, the longest run must have 15 letters or more, the runs must hold 80% of the quote's letters, and every number and negation word must appear within 20 characters of the text next to it. English quotes never use this fallback. Tested on 146 Arabic quotes: all accepted on their page; 0 accepted with one word replaced or a negation added; 6 of 228 accepted with a number changed (when the changed number appears next to the same text, as in dates).
 
-## Arabic output (`app/ai/arabic.py`, ar1)
+## Arabic output (`app/ai/arabic.py`, ar1.2)
 
 The evaluation stays in English (the measured system). After it, call:
 
@@ -141,6 +141,10 @@ its checks stays in English inside the Arabic fields (a gap line keeps its Engli
 - **Fixed texts** (item titles and regulation paragraphs) are translated once, with the official Arabic article
   as a wording reference (`data/arabic_reference.json`): `python -m scripts.build_arabic_texts` writes
   `data/arabic_texts.json`. Rerun it only when the checklist text changes.
+- **Next steps** (ar1.2): the 21 `WITH_ADVISORS` titles shown as next steps in the report are translated with
+  `python -m scripts.build_arabic_texts --next-steps`. It sends only titles not yet in `data/arabic_texts.json` and
+  merges them in; the existing texts are never sent again or changed. The API returns them as `title_ar` on each
+  next step (null when a title is not translated, so the English is shown).
 - **Notes** (one sentence per gap element) are translated per company in one call per item, `store=False`.
   Measure on recorded runs with `python -m scripts.check_arabic_notes` (writes a CSV for review).
 - Quotes from the company's documents are never translated.

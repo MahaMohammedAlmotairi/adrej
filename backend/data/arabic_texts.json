@@ -1,5 +1,5 @@
 {
- "version": "ar1",
+ "version": "ar1.2",
  "model": "gpt-6.1-sol",
  "items": {
   "CHK-020": {
@@ -137,6 +137,90 @@
   "CG-10": {
    "en": "Professional conduct and ethics policy",
    "ar": "سياسة السلوك المهني والقيم الأخلاقية"
+  },
+  "CHK-026": {
+   "en": "Where an issuer makes an application for registration and offer of its securities that requires the production of a prospectus or a shareholders' circular (as applicable), the issuer must appoint financial advisor and legal advisor.",
+   "ar": "إذا قدم المصدر طلباً لتسجيل الأوراق المالية الخاصة به وطرحها وكان يتطلب إعداد نشرة الإصدار أو تعميم مساهمين (حسبما ينطبق)؛ فيجب على المصدر تعيين المستشار المالي والمستشار القانوني."
+  },
+  "CHK-031": {
+   "en": "The financial advisor must be authorised by the Authority to carry out arranging activities and any other securities business related to the services which the financial advisor agreed with the issuer to provide.",
+   "ar": "يجب أن يكون المستشار المالي مرخصاً له من الهيئة في ممارسة أعمال الترتيب وكذلك في ممارسة أي أعمال أوراق مالية أخرى تكون ذات صلة بالخدمات التي اتفق المستشار المالي مع المصدر على تقديمها."
+  },
+  "CHK-043": {
+   "en": "The legal advisor must be licensed to practise law in the Kingdom.",
+   "ar": "يجب أن يكون المستشار القانوني حاصلاً على ترخيص لممارسة المهنة في المملكة."
+  },
+  "CHK-071": {
+   "en": "The offer of securities must be fully underwritten by one or more Capital Market Institutions licensed to carry out underwriting activities, and that Capital Market Institution must comply with the Prudential Rules.",
+   "ar": "يجب التعهد بتغطية طرح الأوراق المالية بشكل كامل من مؤسسة سوق مالية أو أكثر مرخص لها في ممارسة أعمال التعهد بالتغطية؛ وعلى مؤسسة السوق المالية تلك التقيد بقواعد الكفاية المالية."
+  },
+  "CHK-082": {
+   "en": "the letter of appointment of the financial advisor;",
+   "ar": "خطاب تعيين المستشار المالي؛"
+  },
+  "CHK-083": {
+   "en": "the letter of appointment of the legal advisor;",
+   "ar": "خطاب تعيين المستشار القانوني؛"
+  },
+  "CHK-084": {
+   "en": "the authorisation letters or powers of attorney of the representatives of the issuer empowering them to sign the prospectus or the shareholders' circular (as applicable);",
+   "ar": "خطابات التفويض أو الوكالات الصادرة لممثلي المصدر التي تخولهم التوقيع على نشرة الإصدار أو تعميم المساهمين (حسبما ينطبق)؛"
+  },
+  "CHK-085": {
+   "en": "the issuer's employees list providing the contact details involved with the application at the issuer, in addition to the details of the financial advisor and the legal advisor;",
+   "ar": "قائمة توضح بيانات الاتصال بموظفي المصدر الذين لهم علاقة بالطلب لدى المصدر، بالإضافة إلى بيانات المستشار المالي والمستشار القانوني؛"
+  },
+  "CHK-087": {
+   "en": "a formal letter of application for registration and offer, signed by a representative of the issuer that contains the applicable information as required by Annex (8) of these Rules;",
+   "ar": "خطاب طلب رسمي للموافقة على تسجيل الأوراق المالية وطرحها موقع من ممثل للمصدر يتضمن المعلومات المنطبقة المطلوبة في الملحق (8) من هذه القواعد؛"
+  },
+  "CHK-088": {
+   "en": "a declaration by the issuer in the form set out in Annex (9) of these Rules, and in case the issuer is a special purposes entity, a declaration by the sponsor in the form set out in Annex (9)(a) of these Rules;",
+   "ar": "إقرار من المصدر بالصيغة الواردة في الملحق (9) من هذه القواعد، وفي حال كان المصدر منشأة ذات أغراض خاصة، إقرار من الراعي بالصيغة الواردة في الملحق (9)(أ) من هذه القواعد؛"
+  },
+  "CHK-089": {
+   "en": "a declaration and undertaking signed by the directors of the issuer and by each proposed director of the issuer in the form set out in Annex (10) of these Rules, and in case the issuer is a special purposes entity, a declaration and undertaking signed by the directors of the sponsor and by each proposed director of the sponsor in the form set out in Annex (10)(a) of these Rules;",
+   "ar": "إقرار وتعهد موقع من أعضاء مجلس إدارة المصدر وكل عضو مجلس إدارة مقترح من المصدر بالصيغة الواردة في الملحق (10) من هذه القواعد، وفي حال كان المصدر منشأة ذات أغراض خاصة، إقرار وتعهد موقع من أعضاء مجلس إدارة الراعي وكل عضو مجلس إدارة مقترح من الراعي بالصيغة الواردة في الملحق (10)(أ) من هذه القواعد؛"
+  },
+  "CHK-092": {
+   "en": "the draft prospectus or shareholders' circular (as applicable) in Arabic;",
+   "ar": "مسودة نشرة الإصدار أو تعميم المساهمين (حسبما ينطبق) باللغة العربية؛"
+  },
+  "CHK-097": {
+   "en": "the legal due diligence report issued by the legal advisor regarding the application;",
+   "ar": "تقرير العناية المهنية اللازمة القانوني الصادر عن المستشار القانوني المتعلق بالطلب؛"
+  },
+  "CHK-098": {
+   "en": "the financial due diligence report regarding the application;",
+   "ar": "تقرير العناية المهنية اللازمة المالي المتعلق بالطلب؛"
+  },
+  "CHK-100": {
+   "en": "the letters of consent from all the advisors on the use of their names, logos and statements in the prospectus or the shareholders' circular (as applicable);",
+   "ar": "خطابات موافقة من جميع المستشارين على استخدام أسمائهم وشعاراتهم وإفاداتهم في نشرة الإصدار أو تعميم المساهمين (حسبما ينطبق)؛"
+  },
+  "CHK-101": {
+   "en": "a copy of the subscription application forms;",
+   "ar": "نسخة من نماذج طلب الاكتتاب؛"
+  },
+  "CHK-102": {
+   "en": "a letter from the financial advisor and the issuer setting out the inapplicable requirements, if no disclosure requirements under these Rules are applicable;",
+   "ar": "خطاب من المستشار المالي والمصدر يحدد فيه المتطلبات غير القابلة للتطبيق، في حال عدم انطباق أي من متطلبات الإفصاح المنصوص عليها في هذه القواعد؛"
+  },
+  "CHK-103": {
+   "en": "a letter from the issuer’s financial advisor in the form set out in Annex (22) of these Rules;",
+   "ar": "خطاب من المستشار المالي للمصدر بالصيغة الواردة في الملحق (22) من هذه القواعد؛"
+  },
+  "CHK-104": {
+   "en": "a letter from the issuer’s legal advisor in the form set out in Annex (23) of these Rules;",
+   "ar": "خطاب من المستشار القانوني للمصدر بالصيغة الواردة في الملحق (23) من هذه القواعد؛"
+  },
+  "CHK-107": {
+   "en": "all underwriting commitment letters;",
+   "ar": "جميع خطابات ضمان التعهد بالتغطية؛"
+  },
+  "LR-05": {
+   "en": "Formal listing application to the Exchange, with the directors' declaration in Annex 1",
+   "ar": "طلب إدراج رسمي إلى السوق، مرفقاً به إقرار أعضاء مجلس الإدارة الوارد في الملحق 1"
   }
  },
  "elements": {

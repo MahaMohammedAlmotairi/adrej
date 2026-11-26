@@ -33,14 +33,6 @@ class HealthOut(BaseModel):
     database: str
 
 
-class CompanyCreate(BaseModel):
-    model_config = ConfigDict(str_strip_whitespace=True)
-
-    name: str = Field(min_length=1, max_length=255)
-    legal_form: LegalForm | None = None
-    market: Market | None = None
-
-
 class CompanyProfileUpdate(BaseModel):
     """The IPO readiness questions on the profile page (PUT /profile replaces all of them).
 
@@ -244,6 +236,7 @@ class NextStepOut(BaseModel):
 
     checklist_id: str
     title: str | None = Field(validation_alias="condition_text")
+    title_ar: str | None = None
     reference: str | None
     evidence_document: str | None
 
