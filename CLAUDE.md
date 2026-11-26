@@ -459,6 +459,19 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   guidance must not soften a real breach). (3) If any criterion fails, v11.3 is not adopted, the system stays v11.2,
   and the result is reported as it is, with no tuning on these sets. (4) The reportable number then comes from a
   NEW hold-out 7, built like hold-out 6 and run ONCE with v11.3: pass = 0 missed gaps and status >= 85%.
+- v11.3 RESULT (2026-11-26, gpt-6.1-sol, effort medium, ONE run, seven sets, run by Maha): criteria MET.
+  (1) Offline replay of (B) on every recorded element CSV available here (sol v11/v11.1 x3 on the six sets, the
+  hold-out 6 v11.2 run, the luna runs): 38 not_applicable verdicts, 1 changed (Madarij H13 LR-04 6(b), key
+  not_applicable/covered), 0 changed without "Any", 0 new missed gaps. The v11.2 x1 six-set CSVs are on Maha's
+  machine and were not replayed (python -m scripts.replay_scope_check "results/*_v11.2_x1_*_elements.csv").
+  (2) Missed gaps 0 over 750 keyed elements: PASS. Six older sets 135/143 = 94.4% (Munjid 25/25, Barqan 24/25,
+  Nibras 20/22, Rimaal 23/23, Rafeef 20/23, Murooj 23/25), equal to v11.2: PASS. CHK-049 keyed Not Met stay Not Met
+  (Munjid T03, Barqan H05, Rimaal H05, Rafeef H05): PASS. The six-set misses are the same 8 cases as v11.2 (Barqan
+  H01; Nibras H05, H20; Rafeef H14, H16, H23; Murooj H05, H23). Madarij (development data now) 21/23 = 91%: H05
+  and H13 now as keyed; H04 and H11 unchanged. Effect of (A): Madarij H05 Partially Met as keyed; Nibras H05 and
+  Murooj H05 still Not Met (accepted second readings in their keys), so the guidance fixed 1 of the 3 cases it
+  targeted. Invented gaps 27 on the six sets (v11.2: 30), 6 on Madarij. Cost $3.75 for 166 cases.
+  DECISION (rules written before the run): v11.3 is adopted. The reportable number comes from hold-out 7.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
