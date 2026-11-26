@@ -20,6 +20,7 @@ from app.routes import (
 )
 from app.services import crypto
 from app.services.assessment import fail_unfinished_assessments
+from app.services.email_sender import EmailConfigError, check_email_settings
 from app.services.storage import UPLOAD_DIR
 
 
@@ -30,6 +31,11 @@ async def lifespan(app: FastAPI):
     try:
         crypto.check_key()
     except crypto.EncryptionKeyError as exc:
+        raise SystemExit(f"Adrej cannot start: {exc}") from None
+    # Same for the email settings: never start with codes that would silently not be emailed.
+    try:
+        check_email_settings()
+    except EmailConfigError as exc:
         raise SystemExit(f"Adrej cannot start: {exc}") from None
     UPLOAD_DIR.mkdir(exist_ok=True)
     init_db()

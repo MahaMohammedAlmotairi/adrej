@@ -83,6 +83,13 @@ This directory **is the Adrej codebase**. The report and project reference docum
   results loaded lazily). FIXED 2026-11-26: the route loads the results and elements itself, after the ownership
   check (another company still gets 404), so it gives the same 500 decryption_failed; tested with a wrong key in
   tests/test_crypto.py. GET /assessments has no encrypted field; POST returns an assessment with no results yet.
+- 2026-11-26: email OTP delivery. Codes never arrived because backend/.env had EMAIL_BACKEND=console (codes only
+  written to the log while the API answered 201); an unset EMAIL_BACKEND also fell back to console silently. Now
+  EMAIL_BACKEND has no default: app.services.email_sender.check_email_settings() runs at start-up and stops the server
+  if it is unset or unknown, or if it is smtp with an empty SMTP_HOST/USER/PASSWORD/FROM (names only, never
+  values); console logs a warning at every start. Port 465 uses SMTP_SSL, other ports STARTTLS. A failed send is
+  502 email_send_failed (unchanged) and logs the error type and SMTP reply code, never the code, recipient or
+  password. Gmail needs an App Password. Tests: tests/test_email_sender.py (fake smtplib, no real email).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
@@ -459,6 +466,15 @@ Several people work on this repo at the same time. The goal is that nobody's wor
 - Never push to `main` directly. Changes reach `main` only through a Pull Request.
 - Never merge a Pull Request, force push, `git reset --hard`, or delete a branch unless the user asks for that exact action.
 - After pushing, report: the branch name, the commit hash, and any files left uncommitted. If the branch is built on another unmerged branch, say which PR must be merged first.
+
+### Code owners
+- `.github/CODEOWNERS` (2026-11-26) makes Dhuha (@DhuhaAlghamdi) the owner of the email, OTP and auth code
+  (backend auth routes and services, otp.py, email_sender.py, email_templates.py, auth models and schemas,
+  settings.py, their tests and preview_email.py; frontend src/auth/, the login, register, verify, forgot-password
+  and reset-password pages, services/auth.ts, types/auth.ts, AuthLayout.tsx, passwordRules.ts) and of the file itself.
+  A PR touching them asks for her review. It blocks the merge only once main has branch protection (or a ruleset)
+  with "Require review from Code Owners", which the repo owner (Maha) must enable; not enabled yet. Note that
+  routes/auth.py also holds /auth/me and /auth/accept-policy (policy consent).
 
 ### Local servers
 - Don't stop or restart anything already running on ports 8000 or 5173; those are the developer's own servers. Use other ports for your own tests.

@@ -89,7 +89,22 @@ Data you saved before this change is encrypted automatically the first time the 
 says how many values and files). Make a copy of `adrej.db` and `uploads/` first if you want a fallback, and delete
 that copy afterwards: it still holds the text unencrypted.
 
-### 6. Import the checklist
+### 6. Set up email for the verification codes
+
+Sign-up, sign-in and password reset send a one-time code by email. In `backend/.env` set `EMAIL_BACKEND`; the
+server will not start without it:
+
+- `EMAIL_BACKEND=smtp` emails the codes. Fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` and
+  `SMTP_FROM` (the comments in `backend/.env.example` show the Gmail values). A Gmail account needs an
+  **App Password**, not the normal password. Port 587 uses STARTTLS, port 465 uses SSL.
+- `EMAIL_BACKEND=console` is for local development only: the code is written to the server log and **nothing is
+  emailed**. The server warns about it at every start.
+
+If an SMTP setting is missing the server stops at start-up and names it. If a send fails (wrong password, no
+connection), the user gets `502 email_send_failed` ("The verification email could not be sent. Try again.") and the
+log shows the error type and the server's reply code, never the code, the recipient or the password.
+
+### 7. Import the checklist
 
 This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklist rows (checklist v8). It is safe to run again.
 
@@ -97,13 +112,13 @@ This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklis
 python -m scripts.import_checklist
 ```
 
-### 7. Start the server
+### 8. Start the server
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-### 8. Open the API docs
+### 9. Open the API docs
 
 Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger UI.
 
@@ -130,6 +145,9 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Code owners: `.github/CODEOWNERS` makes Dhuha (@DhuhaAlghamdi) the reviewer of every change to the email, OTP
+  and authentication files (listed in that file). Once `main` requires code owner review, those PRs need her approval
+  to merge.
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the

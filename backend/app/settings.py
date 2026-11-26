@@ -35,10 +35,10 @@ def get_settings() -> Settings:
     # Real environment variables win over values in .env.
     load_dotenv(ENV_PATH)
 
+    # No default: an unset EMAIL_BACKEND used to fall back to "console" silently, so codes were only printed to the
+    # log while the API said they were sent. app.services.email_sender.check_email_settings() now stops the server
+    # at start-up until it is set to "smtp" or "console".
     email_backend = os.getenv("EMAIL_BACKEND", "").strip().lower()
-    if not email_backend:
-        logger.warning("EMAIL_BACKEND is not set; using 'console'. OTP codes will be printed to the log.")
-        email_backend = "console"
 
     otp_secret = os.getenv("OTP_SECRET", "")
     if not otp_secret:
