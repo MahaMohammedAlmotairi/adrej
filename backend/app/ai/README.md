@@ -23,6 +23,9 @@ The model does **not** choose the status and does **not** write the gap.
 4. `not_applicable` is accepted only when the element's own text allows it: instruments outside the scope (debt
    instruments, convertible debt, sukuk, special purposes entities, foreign issuers) or a condition. For policy rows
    (POL-*) only the scope words count, because a policy must cover events even if they have not happened.
+   v11.3: an element whose text starts with "Any <thing> ... must" counts as a condition (it applies only if such a
+   thing exists), for example LR-04 6(b) "Any restriction on transferability ... must be approved". Check the
+   effect on recorded runs offline with `python -m scripts.replay_scope_check results/*_elements.csv`.
 5. Every element that would become a gap (`missing`, `not_shown`, `partly`) is searched for again by a second
    call. If it is found with a verified quote, the element counts as `covered`. This removes invented gaps.
 6. The code derives the status: any `violated` -> Not Met; all `covered` -> Met; some `covered`/`partly` ->
@@ -55,7 +58,8 @@ result = evaluate_requirement(
 Pass `guidance=guidance_for(row.checklist_id)`. Five rows have guidance (CHK-020, CHK-047, CHK-049, CG-01, CG-02);
 the others get "". The test sets are run with this same text (`evaluate_test_set` calls `guidance_for`), so
 leaving it out is not the tested system. CHK-020 (v11.2) asks the model to look for approvals the pages state
-are still pending; like every guidance it names no status.
+are still pending; like every guidance it names no status. CHK-049 (v11.3) adds that interim statements whose
+auditor review the pages say is still in progress are a part not yet shown, not a breach.
 
 **One call per MODEL row (v11.2, decided 2026-11-14).** Call `evaluate_requirement()` once. The majority of 3
 (`evaluate_requirement_majority()` in `app/ai/majority.py`) is no longer used by the backend: on the six test sets

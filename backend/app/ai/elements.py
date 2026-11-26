@@ -38,6 +38,8 @@ PERMISSIONS = {
 OUT_OF_SCOPE = re.compile(r"debt instrument|sukuk|special purposes? entit|foreign issuer", re.I)
 # Words that make an element conditional on a fact about the company.
 CONDITIONAL = re.compile(r"\b(if|where|in case|unless|as applicable|when)\b", re.I)
+# An element that starts with "Any <thing> ... must" applies only if such a thing exists (LR-04 6(b), v11.3).
+IMPLICIT_CONDITION = re.compile(r"^\s*any\b", re.I)
 
 
 # Parts of an element that only apply to out-of-scope issuers or instruments. They are removed from the text the
@@ -100,5 +102,5 @@ def split_elements(checklist_id: str, regulation_text: str) -> list[Element]:
         if role == "element":
             text = strip_out_of_scope(text) or text
         # decided on the text the model sees: an element whose only out-of-scope part was removed is fully in scope
-        out.append(Element(ref, text, role, bool(CONDITIONAL.search(text)), bool(OUT_OF_SCOPE.search(text))))
+        out.append(Element(ref, text, role, bool(CONDITIONAL.search(text) or IMPLICIT_CONDITION.match(text)), bool(OUT_OF_SCOPE.search(text))))
     return out

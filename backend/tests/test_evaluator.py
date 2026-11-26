@@ -92,6 +92,29 @@ def test_not_applicable_needs_scope_words_for_policies():
     assert r.status == "Insufficient Evidence"
 
 
+def test_any_must_element_is_conditional_but_policy_events_are_not():
+    """v11.3: "Any restriction ... must be approved" applies only if a restriction exists (LR-04 6(b))."""
+    lr = ("Listing Rules, Article 6(b): Any restriction on transferability of securities must be approved by the "
+          "Authority at the time of listing.")
+    client = FakeClient({"elements": [el("6(b)", "not_applicable")]})
+    r = evaluate_requirement(client, "LR-04", "t", split_elements("LR-04", lr), "articles_of_association", PAGES)
+    assert [(e.verdict, e.changed_by) for e in r.elements] == [("not_applicable", "")]
+
+    pol = "Rules on the Offer of Securities and Continuing Obligations, Article 65(a)(34): any change in the rights attaching to any class of listed shares."
+    client = FakeClient({"elements": [el("65(a)(34)", "not_applicable")]},
+                        {"elements": [{"id": "65(a)(34)", "found": False, "page": None, "quote": "", "note": "no"}]})
+    r = evaluate_requirement(client, "POL-01", "t", split_elements("POL-01", pol), "disclosure_and_insider_policies", PAGES)
+    assert [(e.verdict, e.changed_by) for e in r.elements] == [("not_shown", "scope check")]
+
+
+def test_chk049_guidance_treats_a_review_in_progress_as_a_missing_part():
+    from app.ai.guidance import guidance_for
+
+    text = guidance_for("CHK-049")
+    assert "neither audited nor reviewed break it" in text and "still in progress are a part not yet shown" in text
+    assert not any(s in text for s in ("Met", "Partially", "Insufficient"))
+
+
 def test_reformatted_ids_still_match():
     client = FakeClient({"elements": [el("Article 16(2)", "covered", "The Board consists of seven (7) members.", 10),
                                       el(" 16 (3) ", "covered", "Omar Abdulaziz Al-Harbi is independent.", 10)]})
