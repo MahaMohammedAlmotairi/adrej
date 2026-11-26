@@ -108,6 +108,10 @@ log shows the error type and the server's reply code, never the code, the recipi
 
 This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklist rows (checklist v8). It is safe to run again.
 
+An older `adrej.db` (made with an earlier checklist version) needs no reset: at start-up the app adds every column
+the current tables are missing (`app/migrations.py`, `add_missing_columns`), then this import fills the checklist
+columns. Run it again after pulling a change to the checklist.
+
 ```powershell
 python -m scripts.import_checklist
 ```
