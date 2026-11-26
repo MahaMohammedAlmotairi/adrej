@@ -378,7 +378,10 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   Expected cost about USD 0.45 (about 60,000 input and 30,000 output tokens), at most about USD 1.35 with 3
   attempts each. Backend: NextStepOut.title_ar (Requirement.title_ar -> item_title_ar), null until translated, so
   the frontend shows the English. ARABIC_VERSION is ar1.2. Display only: no change to scores, statuses or next_steps.
-  RESULT: pending (run by Maha on her machine, before this branch is merged).
+  RESULT (2026-11-26, run once by Maha, gpt-6.1-sol, medium): PASS, 21/21 titles pass check_translation, none left
+  in English. Checked after the run: the 151 ar1/ar1.1 texts are byte-for-byte unchanged (34 + 117), file version
+  ar1.2, 55 titles in all. Display fix after the run, as in ar1.1 (both still pass the checks): CHK-088 and CHK-089
+  "(9)(a)" / "(10)(a)" written with the official Arabic letter, "(9)(أ)" / "(10)(أ)". The script prints no cost.
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is
