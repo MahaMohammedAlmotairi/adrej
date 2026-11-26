@@ -291,6 +291,9 @@ class AssessmentResult(Base):
     gap_ar: Mapped[str | None] = mapped_column(EncryptedText)
     recommendation_ar: Mapped[str | None] = mapped_column(EncryptedText)
     arabic_version: Mapped[str | None] = mapped_column(String(10))
+    # Short Arabic title (at most 8 words) from data/short_titles.json, stored when the assessment ran so it never
+    # changes afterwards (app/services/short_titles.py). Not company content: it summarizes the requirement.
+    short_title_ar: Mapped[str | None] = mapped_column(Text)
 
     assessment: Mapped[Assessment] = relationship(back_populates="results")
     requirement: Mapped[Requirement] = relationship()
@@ -316,6 +319,15 @@ class AssessmentResult(Base):
         from app.ai.arabic import STATUS_AR
 
         return STATUS_AR.get(self.status)
+
+    @property
+    def short_title(self) -> str:
+        """The stored short title; else the one in data/short_titles.json (assessments saved before short titles);
+        else the beginning of the regulation text and "…"."""
+        from app.services.short_titles import display_title, is_valid_short_title, short_title_for
+
+        stored = self.short_title_ar if is_valid_short_title(self.short_title_ar) else short_title_for(self.checklist_id)
+        return display_title(stored, self.title_ar or self.title, self.checklist_id)
 
     @property
     def reference(self) -> str | None:
@@ -358,3 +370,10 @@ class AssessmentElement(Base):
     changed_by: Mapped[str | None] = mapped_column(String(20))
 
     result: Mapped[AssessmentResult] = relationship(back_populates="elements")
+
+    @property
+    def text_ar(self) -> str | None:
+        """The official Arabic text of this regulation paragraph (data/arabic_texts.json), or None (show `text`)."""
+        from app.ai.arabic import element_text_ar
+
+        return element_text_ar(self.result.checklist_id, self.element_id)

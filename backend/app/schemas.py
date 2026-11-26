@@ -156,6 +156,8 @@ class AssessmentElementOut(BaseModel):
 
     element_id: str
     text: str
+    # The official Arabic text of the paragraph, or null (then `text`, the English, is shown).
+    text_ar: str | None
     verdict: str
     document: str | None
     page: int | None
@@ -187,6 +189,9 @@ class AssessmentResultOut(BaseModel):
     gap_ar: str | None
     recommendation_ar: str | None
     arabic_version: str | None
+    # Short Arabic title (at most 8 words): stored on the result, else from data/short_titles.json, else the beginning
+    # of the regulation text and "…" (app/services/short_titles.py).
+    short_title: str
     prompt_version: str | None
     elements: list[AssessmentElementOut]
 

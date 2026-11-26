@@ -62,7 +62,12 @@ Your prompt should now start with `(.venv)`. Activate the venv every time you op
 
 ```powershell
 pip install -r requirements.txt
+playwright install chromium
 ```
+
+The second command downloads the headless Chromium (about 150 MB, once) that makes the readiness report PDF on the
+server. Without it the app works, but "تنزيل التقرير (PDF)" answers `503 report_engine_unavailable`.
+On Linux, Playwright also needs the system library `libatomic` (Fedora: `sudo dnf install libatomic`).
 
 ### 5. Create your encryption key
 
@@ -134,6 +139,14 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
+- Browser checks of the results pages, gaps list, PDF download and sidebar (42 PASS/FAIL checks, synthetic Rimaal
+  test data only), in two terminals from `backend/`:
+  1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
+     statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and keeps serving until Ctrl+C.
+  2. When it says READY: `python -m scripts.ui_check` starts its own Vite server on 5180, runs the checks in
+     headless Chromium and stops Vite. Needs `npm install` in `analysis-app/` and `playwright install chromium`.
+     Screenshots and the downloaded PDF go to `backend/results/ui/` (not committed). The evidence check is only
+     meaningful with `--ai live` (the free stub has no quotes).
 - Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
 - Upload list: only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are
   the evidence of a scored requirement, and an upload of any other type (e.g. advisor letters, the prospectus draft,
@@ -149,6 +162,22 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Readiness report PDF (`GET /assessments/{id}/report.pdf`, `backend/app/services/report_pdf.py`): made on the
+  server with Playwright (headless Chromium) from the saved assessment, so the Arabic is real text (selectable,
+  right-to-left) with IBM Plex Sans Arabic embedded (`backend/app/assets/fonts`, SIL Open Font License). Only the
+  signed-in user's own completed assessment (404 for another company's, 409 `report_not_ready` while it runs). The
+  PDF is made in memory and sent with `Cache-Control: no-store`; it is never written to disk and nothing of its
+  content is logged. Chromium runs with JavaScript off and every network request blocked. File name:
+  `تقرير-الجاهزية-<company>-<YYYY-MM-DD>.pdf` (Riyadh date, characters that are invalid in file names removed).
+  Known limit: text extraction tools (PyMuPDF, and the search of Chrome's PDF viewer, PDFium) misorder the letters
+  inside some joined Arabic letter pairs (e.g. شر، ين، لى); measured 2026-11-27 on the same sentence: Chromium 4/7
+  words found by PDFium search, WeasyPrint 1/7. The text itself is correct and the font is embedded.
+- Results pages: the dashboard (score donut, how the score is calculated, status of every requirement, axes x
+  statuses, gaps by severity, the first 3 gaps) and the gaps list (rows under axis headings, filters, accordion
+  with each article's verdict, regulation text and evidence) are computed from the analysis data
+  (`analysis-app/src/pages/results/dashboard.ts`), as the PDF is (`report_pdf.dashboard`). "غير مستوفى" (Not Met)
+  and "معلومات غير كافية" (Insufficient Evidence) are always shown apart. The font is self-hosted
+  (`analysis-app/src/assets/fonts`), so the app works offline.
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the

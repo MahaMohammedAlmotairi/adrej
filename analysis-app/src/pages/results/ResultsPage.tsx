@@ -15,7 +15,7 @@ import { errorMessage, isNotFound } from '../../utils/errors'
 import { AnalysisSelector } from './AnalysisSelector'
 import { GapsList } from './GapsList'
 import { RecommendationsList } from './RecommendationsList'
-import { PrintableReport } from './ReportPage'
+import { ReportWithDownload } from './ReportPage'
 import { ResultView } from './ResultView'
 
 const notReady: Record<
@@ -43,16 +43,21 @@ function ViewContent({
 }) {
   if (view === 'result') {
     return analysis.result
-      ? <ResultView result={analysis.result} />
+      ? <ResultView analysis={analysis} />
       : null
   }
 
   if (view === 'gaps') {
-    return <GapsList gaps={analysis.gaps ?? []} />
+    return (
+      <GapsList
+        requirements={analysis.requirements ?? []}
+        groups={analysis.result?.groups ?? []}
+      />
+    )
   }
 
   if (view === 'report') {
-    return <PrintableReport analysis={analysis} />
+    return <ReportWithDownload analysis={analysis} />
   }
 
   return (

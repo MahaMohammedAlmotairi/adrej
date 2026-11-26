@@ -1,0 +1,44 @@
+import type { ReactNode } from 'react'
+import { strings } from '../../config/strings'
+import type { ArticleVerdict, RequirementStatus, Severity } from '../../types/analysis'
+import { cn } from '../../utils/cn'
+import { formatNumber } from './dashboard'
+import { SEVERITY_TONE, STATUS_TONE, VERDICT_TONE, type Tone } from './tones'
+
+const TONE_PILL: Record<Tone, string> = {
+  met: 'bg-status-met/10 text-status-met',
+  partial: 'bg-status-partial/15 text-[color-mix(in_srgb,var(--color-status-partial)_70%,black)]',
+  notmet: 'bg-status-notmet/10 text-status-notmet',
+  insufficient: 'bg-status-insufficient/15 text-[color-mix(in_srgb,var(--color-status-insufficient)_75%,black)]',
+  neutral: 'bg-status-neutral/40 text-muted',
+}
+
+function Pill({ tone, children }: { tone: Tone; children: ReactNode }) {
+  return (
+    <span className={cn('inline-flex shrink-0 items-center rounded-full px-2.5 font-semibold whitespace-nowrap', TONE_PILL[tone])}>
+      {children}
+    </span>
+  )
+}
+
+export function StatusPill({ status }: { status: RequirementStatus }) {
+  return <Pill tone={STATUS_TONE[status]}>{strings.requirementStatus[status]}</Pill>
+}
+
+export function VerdictPill({ verdict }: { verdict: ArticleVerdict }) {
+  return <Pill tone={VERDICT_TONE[verdict]}>{strings.verdicts[verdict]}</Pill>
+}
+
+export function SeverityPill({ severity }: { severity: Severity }) {
+  return <Pill tone={SEVERITY_TONE[severity]}>{strings.severity[severity]}</Pill>
+}
+
+/** A number isolated left-to-right, so "35%" never shows as "%35" in Arabic text. */
+export function Num({ value, decimals = 1, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
+  return (
+    <bdi dir="ltr" className="tabular">
+      {formatNumber(value, decimals)}
+      {suffix}
+    </bdi>
+  )
+}
