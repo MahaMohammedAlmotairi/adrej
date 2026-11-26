@@ -78,9 +78,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   the branch started in the same folder with a key (port 8791): first start encrypted 131 values and 1 file; the
   old document, its pages and the old assessment (gaps, gap_ar, quotes, notes) read back equal to the originals;
   the file decrypts to the original bytes; a second start encrypts nothing. With another key: pages and document
-  list give 500 decryption_failed, delete works (204, file removed), server keeps running. Open issue: GET
-  /assessments/{id} with another key gives a bare 500 "Internal Server Error" (Pydantic wraps the DecryptionError
-  in a ResponseValidationError while the results load lazily), not decryption_failed. No data is exposed.
+  list give 500 decryption_failed, delete works (204, file removed), server keeps running. GET /assessments/{id}
+  with another key gave a bare 500 (Pydantic wrapped the DecryptionError in a ResponseValidationError while the
+  results loaded lazily). FIXED 2026-11-26: the route loads the results and elements itself, after the ownership
+  check (another company still gets 404), so it gives the same 500 decryption_failed; tested with a wrong key in
+  tests/test_crypto.py. GET /assessments has no encrypted field; POST returns an assessment with no results yet.
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).

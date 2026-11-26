@@ -10,7 +10,7 @@ from app.main import app, lifespan
 from app.migrations import ENCRYPTED_COLUMNS, encrypt_existing_files, encrypt_existing_rows
 from app.models import Assessment, AssessmentElement, AssessmentResult, Company, Document, DocumentPage, Requirement
 from app.services import crypto, storage
-from tests.test_document_upload import company_id, make_pdf, upload  # noqa: F401  (company_id is a fixture)
+from tests.test_document_upload import company_id, make_pdf, signed_in_company, upload  # noqa: F401  (fixture)
 
 SECRET = "Rimaal board resolution 2024: confidential figure 7,450,000 SAR"
 SECRET_AR = "قرار مجلس الإدارة السري"
@@ -154,6 +154,39 @@ def test_modified_or_wrong_key_data_gives_a_clear_error_and_the_server_keeps_run
     assert client.get("/health").status_code == 200  # still running
     # Deleting a document never needs to decrypt its text, so it still works.
     assert client.delete(f"/companies/{company_id}/documents/{document_id}").status_code == 204
+
+
+def test_assessment_read_with_a_wrong_key_gives_decryption_failed(client, db_factory, other_key):
+    company_id, token = signed_in_company(db_factory, "owner@example.com")
+    _, other_token = signed_in_company(db_factory, "other@example.com")
+    with db_factory() as db:
+        db.add(Requirement(checklist_id="CHK-001", evaluated_by="MODEL", score_group="DOCS_GOVERNANCE"))
+        assessment = Assessment(company_id=company_id, status="completed", overall_score=50.0, readiness_level="Medium")
+        assessment.results = [AssessmentResult(
+            checklist_id="CHK-001", status="Partially Met", gap=SECRET, gap_ar=SECRET_AR,
+            elements=[AssessmentElement(element_id="16(2)", text="regulation text", verdict="partly",
+                                        model_verdict="partly", quote=SECRET, note=SECRET)],
+        )]
+        db.add(assessment)
+        db.commit()
+        assessment_id = assessment.id
+    owner = {"Authorization": f"Bearer {token}"}
+
+    ok = client.get(f"/assessments/{assessment_id}", headers=owner)
+    assert ok.status_code == 200
+    assert ok.json()["results"][0]["gap"] == SECRET and ok.json()["results"][0]["elements"][0]["quote"] == SECRET
+
+    other_key()
+    response = client.get(f"/assessments/{assessment_id}", headers=owner)
+    assert response.status_code == 500
+    assert response.json() == {"detail": {"code": "decryption_failed", "message": str(crypto.DecryptionError())}}
+    assert SECRET not in response.text
+    # Another company's user still gets 404: the results are only loaded after the ownership check.
+    assert client.get(f"/assessments/{assessment_id}",
+                      headers={"Authorization": f"Bearer {other_token}"}).status_code == 404
+    # The history list holds no encrypted field, so it still works; the server keeps running.
+    assert client.get("/assessments", headers=owner).status_code == 200
+    assert client.get("/health").status_code == 200
 
 
 def test_delete_removes_the_encrypted_file(client, company_id, tmp_path):  # noqa: F811

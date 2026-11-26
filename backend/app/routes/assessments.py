@@ -61,8 +61,16 @@ def list_assessments(user: User = Depends(get_current_user), db: Session = Depen
 def get_assessment(
     assessment_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)
 ) -> Assessment:
-    """Return one of the company's assessments with all its results."""
+    """Return one of the company's assessments with all its results.
+
+    The results and their elements are loaded here, not lazily while the response is built: their texts are
+    encrypted (app/services/crypto.py), and a DecryptionError raised during serialization would be wrapped in a
+    ResponseValidationError and answered as a bare 500 instead of 500 decryption_failed.
+    """
     assessment = db.get(Assessment, assessment_id)
     if assessment is None or assessment.company_id != user.company_id:
         raise auth_error(status.HTTP_404_NOT_FOUND, "not_found", "Assessment not found.")
+    # Only after the ownership check, so another company's id still gets 404, never decryption_failed.
+    for result in assessment.results:
+        result.elements  # noqa: B018  (loads and decrypts them now)
     return assessment
