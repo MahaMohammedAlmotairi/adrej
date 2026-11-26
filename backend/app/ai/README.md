@@ -73,6 +73,9 @@ Page numbers must be the real page numbers in the uploaded file, because the evi
 **Data handling.** Every OpenAI call is sent with `store=False`, so OpenAI keeps no copy of the request or the answer
 as application state (nothing in Adrej reads a stored response back). API data is not used for training by
 default; OpenAI's abuse-monitoring logs (up to 30 days) still apply. Tested in `tests/test_evaluator.py`.
+In Adrej's own database the page text the evaluator reads, and the quotes, evidence, notes, gaps and
+recommendations it returns (English and Arabic), are stored encrypted (`app/services/crypto.py`, Fernet) and
+decrypted in memory when read; the module itself is unchanged and only ever sees plaintext in memory.
 
 ## Output: `ItemResult`
 

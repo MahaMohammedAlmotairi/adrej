@@ -64,7 +64,32 @@ Your prompt should now start with `(.venv)`. Activate the venv every time you op
 pip install -r requirements.txt
 ```
 
-### 5. Import the checklist
+### 5. Create your encryption key
+
+Uploaded files and document text are stored encrypted, and the server will not start without a key. Generate
+your own key and put it in `backend/.env` (copy `backend/.env.example` if you have no `.env` yet):
+
+```powershell
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+```
+
+```
+FILE_ENCRYPTION_KEY=<the printed key>
+```
+
+Each teammate generates their **own** key for their own local database and uploads: keys are never shared, sent in
+chat or committed (`.env` is git-ignored; `.env.example` holds only a placeholder).
+
+> **Warning:** encrypted data can only be read with the **same key** that encrypted it. If the key is lost or
+> changed, the stored documents and results can no longer be read (the app answers `decryption_failed`, and only
+> deleting still works); the same holds for a database or `uploads/` folder copied from a teammate. Keep a copy of
+> your key somewhere safe. Without it, start again with a new key and an empty `adrej.db` and `uploads/`.
+
+Data you saved before this change is encrypted automatically the first time the server starts with a key (the log
+says how many values and files). Make a copy of `adrej.db` and `uploads/` first if you want a fallback, and delete
+that copy afterwards: it still holds the text unencrypted.
+
+### 6. Import the checklist
 
 This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklist rows (checklist v8). It is safe to run again.
 
@@ -72,13 +97,13 @@ This creates the SQLite database (`backend/adrej.db`) and loads the 282 checklis
 python -m scripts.import_checklist
 ```
 
-### 6. Start the server
+### 7. Start the server
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-### 7. Open the API docs
+### 8. Open the API docs
 
 Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger UI.
 
@@ -105,6 +130,23 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
+  `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
+  extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the
+  document text (`documents.extracted_text`, `document_pages.text`) and everything the analysis saves about it
+  (`assessment_results.evidence`, `gap`, `recommendation`, `gap_ar`, `recommendation_ar`;
+  `assessment_elements.quote`, `note`, `note_ar`). These are decrypted in memory only when read. The columns stay
+  `TEXT` (a Fernet token is base64 text), so no column type changed. Never filter or measure them in SQL.
+  - Start-up: a missing or invalid key stops the server with a message that never shows the key. Data saved before
+    this change is encrypted automatically at start-up (files recognised by `%PDF-`, rows by not being Fernet
+    tokens). This is safe to run again. Values that look encrypted but do not decrypt are left as they are.
+  - Data modified on disk or read with another key gives `500 {"detail": {"code": "decryption_failed"}}`, and the
+    server keeps running. Deleting a document never decrypts it, so deletion still works then.
+  - Not encrypted (known limitation): file names (`original_name`), the company name and profile answers, and user
+    emails. Old backups (`*.db.bak`, git-ignored) made before this change still hold plaintext text: delete them.
+  - Limitations: one key for all data (no per-company keys); losing the key loses the stored data. Future work:
+    envelope encryption (a data key per company or file, wrapped by a master key). Encryption in transit (HTTPS) is
+    out of scope: the system runs on localhost only.
 - Terms of use and privacy policy: after login the user must accept the current version (`app/policy.py`,
   `CURRENT_POLICY_VERSION`) before uploading documents, saving the readiness answers (`PUT /profile`) or starting
   an analysis; the backend refuses these with 403 `policy_not_accepted` otherwise. Reading and deleting stay open.

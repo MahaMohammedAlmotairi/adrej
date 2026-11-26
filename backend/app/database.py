@@ -19,16 +19,18 @@ class Base(DeclarativeBase):
 
 
 def init_db(bind=None) -> None:
-    """Upgrade older tables, then create all tables that do not exist yet (e.g. policy_acceptances).
+    """Upgrade older tables (and encrypt their plaintext document content), then create all tables that do not
+    exist yet (e.g. policy_acceptances).
 
     bind defaults to the app's adrej.db engine; tests pass their own.
     """
     from app import auth_models, models  # noqa: F401  (registers the models on Base.metadata)
-    from app.migrations import add_missing_columns, upgrade_companies_table
+    from app.migrations import add_missing_columns, encrypt_existing_rows, upgrade_companies_table
 
     bind = bind or engine
     upgrade_companies_table(bind)
     add_missing_columns(bind)
+    encrypt_existing_rows(bind)  # document content saved before encryption at rest
     Base.metadata.create_all(bind=bind)
 
 

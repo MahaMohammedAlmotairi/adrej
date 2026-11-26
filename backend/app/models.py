@@ -9,6 +9,7 @@ from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
 from sqlalchemy.types import TypeDecorator
 
 from app.database import Base
+from app.services.crypto import EncryptedText
 
 
 def utc_now() -> datetime:
@@ -162,6 +163,11 @@ class Requirement(Base):
 
 
 class Document(Base):
+    """An uploaded PDF. The file on disk and extracted_text are encrypted (app/services/crypto.py).
+
+    original_name is not encrypted (it is listed and shown in reports): a known limitation.
+    """
+
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -169,7 +175,8 @@ class Document(Base):
     document_type: Mapped[str] = mapped_column(String(255))
     original_name: Mapped[str] = mapped_column(String(255))
     file_path: Mapped[str] = mapped_column(String(500))
-    extracted_text: Mapped[str | None] = mapped_column(Text)
+    # Deferred: loaded (and decrypted) only when used, so loading a document to delete it never decrypts it.
+    extracted_text: Mapped[str | None] = mapped_column(EncryptedText, deferred=True)
     uploaded_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
 
     company: Mapped[Company] = relationship(back_populates="documents")
@@ -188,7 +195,7 @@ class DocumentPage(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     document_id: Mapped[int] = mapped_column(ForeignKey("documents.id"), index=True)
     page_number: Mapped[int] = mapped_column(Integer)
-    text: Mapped[str] = mapped_column(Text)
+    text: Mapped[str] = mapped_column(EncryptedText)
 
     document: Mapped[Document] = relationship(back_populates="pages")
 
@@ -274,15 +281,15 @@ class AssessmentResult(Base):
     assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), index=True)
     checklist_id: Mapped[str] = mapped_column(ForeignKey("requirements.checklist_id"))
     status: Mapped[str | None] = mapped_column(String(50))
-    evidence: Mapped[str | None] = mapped_column(Text)
-    gap: Mapped[str | None] = mapped_column(Text)
-    recommendation: Mapped[str | None] = mapped_column(Text)
+    evidence: Mapped[str | None] = mapped_column(EncryptedText)
+    gap: Mapped[str | None] = mapped_column(EncryptedText)
+    recommendation: Mapped[str | None] = mapped_column(EncryptedText)
     # MODEL items only: the evaluator's prompt version, so results of different versions are never mixed.
     prompt_version: Mapped[str | None] = mapped_column(String(10))
     # The gap and recommendation in Arabic (app/ai/arabic.py for MODEL items, the rule engine for the
     # others), and the version of the Arabic texts. Null on assessments saved before the Arabic output.
-    gap_ar: Mapped[str | None] = mapped_column(Text)
-    recommendation_ar: Mapped[str | None] = mapped_column(Text)
+    gap_ar: Mapped[str | None] = mapped_column(EncryptedText)
+    recommendation_ar: Mapped[str | None] = mapped_column(EncryptedText)
     arabic_version: Mapped[str | None] = mapped_column(String(10))
 
     assessment: Mapped[Assessment] = relationship(back_populates="results")
@@ -343,11 +350,11 @@ class AssessmentElement(Base):
     model_verdict: Mapped[str] = mapped_column(String(20))
     document: Mapped[str | None] = mapped_column(String(255))
     page: Mapped[int | None] = mapped_column(Integer)
-    quote: Mapped[str | None] = mapped_column(Text)
+    quote: Mapped[str | None] = mapped_column(EncryptedText)
     quote_verified: Mapped[bool] = mapped_column(Boolean, default=False)
-    note: Mapped[str | None] = mapped_column(Text)
+    note: Mapped[str | None] = mapped_column(EncryptedText)
     # The note in Arabic; null when it was not translated or the translation failed its checks (show the English).
-    note_ar: Mapped[str | None] = mapped_column(Text)
+    note_ar: Mapped[str | None] = mapped_column(EncryptedText)
     changed_by: Mapped[str | None] = mapped_column(String(20))
 
     result: Mapped[AssessmentResult] = relationship(back_populates="elements")

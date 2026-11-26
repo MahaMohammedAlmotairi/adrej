@@ -6,7 +6,8 @@ OtpInbox collects the one-time codes from its log lines, so a script can sign up
 accept_policy() accepts the terms of use and privacy policy for a signed-in client, as the consent modal does:
 without it the app refuses PUT /profile, uploads and POST /assessments (403 policy_not_accepted).
 
-Import this module BEFORE anything from `app`: it sets the email backend and the OTP key the app reads at start-up.
+Import this module BEFORE anything from `app`: it sets the email backend, the OTP key and a temporary
+FILE_ENCRYPTION_KEY (uploads and document text are stored encrypted) that the app reads at start-up.
 """
 
 import json
@@ -20,6 +21,10 @@ from pathlib import Path
 
 os.environ["EMAIL_BACKEND"] = "console"
 os.environ.setdefault("OTP_SECRET", "backend-test-secret")
+# A fresh encryption key for the temporary database and upload folder (never the key in backend/.env).
+from cryptography.fernet import Fernet  # noqa: E402
+
+os.environ["FILE_ENCRYPTION_KEY"] = Fernet.generate_key().decode()
 
 import pymupdf  # noqa: E402
 import uvicorn  # noqa: E402

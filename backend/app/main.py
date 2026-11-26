@@ -2,10 +2,12 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, status
+from fastapi.responses import JSONResponse
 
 from app import auth_models  # noqa: F401  (registers auth tables for create_all)
 from app.database import SessionLocal, init_db
+from app.migrations import encrypt_existing_files
 from app.routes import (
     assessments,
     auth,
@@ -16,14 +18,22 @@ from app.routes import (
     profile,
     requirements,
 )
+from app.services import crypto
 from app.services.assessment import fail_unfinished_assessments
 from app.services.storage import UPLOAD_DIR
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    # Stop here, before anything is read or written, when FILE_ENCRYPTION_KEY is missing or invalid.
+    # The message never contains the key.
+    try:
+        crypto.check_key()
+    except crypto.EncryptionKeyError as exc:
+        raise SystemExit(f"Adrej cannot start: {exc}") from None
     UPLOAD_DIR.mkdir(exist_ok=True)
     init_db()
+    encrypt_existing_files(UPLOAD_DIR)  # PDFs uploaded before encryption at rest
     with SessionLocal() as db:
         fail_unfinished_assessments(db)
     yield
@@ -44,3 +54,12 @@ app.include_router(documents.router)
 app.include_router(auth.router)
 app.include_router(profile.router)
 app.include_router(assessments.router)
+
+
+@app.exception_handler(crypto.DecryptionError)
+async def decryption_failed(request: Request, exc: crypto.DecryptionError) -> JSONResponse:
+    """Stored data that was modified or encrypted with another key: a clear error, and the server keeps running."""
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": {"code": "decryption_failed", "message": str(exc)}},
+    )

@@ -6,6 +6,10 @@ import re
 # so tests always use the console backend and never send real email.
 os.environ["EMAIL_BACKEND"] = "console"
 os.environ["OTP_SECRET"] = "test-otp-secret"
+# A random key per test run: uploads and document text are stored encrypted (app/services/crypto.py).
+from cryptography.fernet import Fernet  # noqa: E402
+
+os.environ["FILE_ENCRYPTION_KEY"] = Fernet.generate_key().decode()
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
