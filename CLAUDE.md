@@ -65,6 +65,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
 - Backend routes under /companies/{company_id}/ require the signed-in user's own company (2026-11-09).
+- 2026-11-26: POST /companies removed. It created a company without a session (found by Dhuha in PR #22) and
+  nothing used it: a company is created only by POST /auth/register, together with its first user (tested).
 - 2026-11-19: terms of use and privacy policy consent. Shown after login and required before any use of the app;
   the backend refuses POST /companies/{id}/documents, POST /assessments and PUT /profile (403 policy_not_accepted)
   until the CURRENT_POLICY_VERSION in app/policy.py is accepted. GETs and deleting documents stay open, so a user

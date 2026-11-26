@@ -1,10 +1,14 @@
+"""The signed-in user's company.
+
+A company is created only by POST /auth/register, together with its first user. There is no
+POST /companies: it used to create a company without a session (found 2026-11-19, removed).
+"""
+
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
 
 from app.auth_models import User
-from app.database import get_db
 from app.models import Company
-from app.schemas import CompanyCreate, CompanyOut
+from app.schemas import CompanyOut
 from app.services.auth import get_current_user
 
 router = APIRouter(prefix="/companies", tags=["companies"])
@@ -19,15 +23,6 @@ def get_company_or_404(company_id: int, user: User = Depends(get_current_user)) 
     if company_id != user.company_id:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Company not found.")
     return user.company
-
-
-@router.post("", response_model=CompanyOut, status_code=status.HTTP_201_CREATED)
-def create_company(payload: CompanyCreate, db: Session = Depends(get_db)) -> Company:
-    """Create a company profile."""
-    company = Company(**payload.model_dump())
-    db.add(company)
-    db.commit()
-    return company
 
 
 @router.get("/{company_id}", response_model=CompanyOut)
