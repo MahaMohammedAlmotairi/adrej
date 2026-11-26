@@ -470,5 +470,22 @@ Several people work on this repo at the same time. The goal is that nobody's wor
 - Never merge a Pull Request, force push, `git reset --hard`, or delete a branch unless the user asks for that exact action.
 - After pushing, report: the branch name, the commit hash, and any files left uncommitted. If the branch is built on another unmerged branch, say which PR must be merged first.
 
+### Email, OTP and authentication code (owner: Dhuha)
+- Dhuha (@DhuhaAlghamdi) owns the email, OTP and authentication code listed below.
+- Before changing any of these files, stop and tell the user: "This file belongs to Dhuha's email/OTP/auth code.
+  Inform Dhuha before changing it." Continue only if the user confirms that Dhuha knows.
+- Any PR that changes one of them mentions @DhuhaAlghamdi in its description and says what changed in those files.
+- The files:
+  - Backend: `backend/app/routes/auth.py`, `backend/app/services/auth.py`, `backend/app/services/otp.py`,
+    `backend/app/services/email_sender.py`, `backend/app/services/email_templates.py`, `backend/app/auth_models.py`,
+    `backend/app/auth_schemas.py`, `backend/app/settings.py`, `backend/scripts/preview_email.py`,
+    `backend/tests/test_auth_otp.py`, `backend/tests/test_password_reset.py`, `backend/tests/test_email_sender.py`,
+    `backend/tests/test_email_template.py`.
+  - Frontend: `analysis-app/src/auth/`, `analysis-app/src/services/auth.ts`, `analysis-app/src/types/auth.ts`,
+    `analysis-app/src/layouts/AuthLayout.tsx`, `analysis-app/src/utils/passwordRules.ts`, and the pages in
+    `analysis-app/src/pages/login/`, `register/`, `verify/`, `forgot-password/` and `reset-password/`.
+- `backend/app/routes/auth.py` also holds `/auth/me` and `/auth/accept-policy` (policy consent), so a change to the
+  policy consent endpoints falls under this rule too.
+
 ### Local servers
 - Don't stop or restart anything already running on ports 8000 or 5173; those are the developer's own servers. Use other ports for your own tests.
