@@ -274,3 +274,12 @@ def test_unknown_assessment_is_not_found(client, auth):
     response = client.get("/assessments/999", headers=auth)
 
     assert response.status_code == 404
+
+
+def test_no_company_can_be_created_without_registering(client, db_factory):
+    """Companies are created only by POST /auth/register; there is no open POST /companies."""
+    response = client.post("/companies", json={"name": "شركة وهمية"})
+
+    assert response.status_code in (404, 405)
+    with db_factory() as db:
+        assert db.scalars(select(Company)).all() == []
