@@ -39,6 +39,10 @@ This directory **is the Adrej codebase**. The report and project reference docum
   with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
   upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
   9/9 scenarios; performance_test --ai off: PASS, 26/26.
+  Browser checks (2026-11-27): `python -m scripts.live_run` (test server on 8795, one Rimaal analysis; free by
+  default, `--ai live` for real output) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
+  Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
+  redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -181,6 +185,24 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Readiness report (backend side)
 
+- PDF on the server (2026-11-27, decided with Dhuha): GET /assessments/{id}/report.pdf, Playwright (headless
+  Chromium) prints HTML built from the saved assessment (app/services/report_pdf.py). Chosen over WeasyPrint because
+  the team works on Windows (WeasyPrint needs the GTK/Pango runtime there; Playwright needs only
+  `playwright install chromium`). Owner only (404), completed only (409 report_not_ready), 503
+  report_engine_unavailable without Chromium. In memory only (no file, Cache-Control: no-store), nothing of the
+  content logged, JavaScript off and network blocked in Chromium. Font embedded from app/assets/fonts. The print
+  button (window.print) is gone. No html2canvas/html2pdf. Known limit: PyMuPDF and PDFium (Chrome's viewer) misorder
+  letters inside some Arabic joined pairs when extracting or searching; WeasyPrint measured worse (1/7 vs 4/7 words).
+- Short titles (st1, 2026-11-27, Dhuha chose this over a prompt change): written ONCE per requirement by
+  scripts/build_short_titles.py into data/short_titles.json (LLM + code checks, 34/34 passed), stored on each
+  result when the assessment runs (assessment_results.short_title_ar), API field short_title. Fallback: a missing
+  stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
+  step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
+- The dashboard numbers (status counts, axes x statuses, severity, the score formula, the first 3 gaps) are computed
+  from the results and group scores, in the frontend (pages/results/dashboard.ts) and the PDF (report_pdf.dashboard)
+  the same way. The formula uses Python's rounding (round half to even on exact ties), so it equals overall_score.
+  Not Met and Insufficient Evidence are never merged (they were not merged in the data either).
+
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
   model, so it always matches the scores. It names the critical item that caps the level and why.
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
@@ -193,6 +215,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
   after the evaluation (one more call per item with gaps); DOC and CODE items from Arabic texts in the rule engine
   (LR-01/02 default texts checked with `check_translation`). Assessments saved before have null Arabic gaps: show
   the English. The summary uses the same status names (`STATUS_AR`), e.g. «لا توجد أدلة كافية».
+- Each element in GET /assessments/{id} also has text_ar (the official Arabic paragraph, from
+  data/arabic_texts.json, not stored), shown in the gaps list next to the verdict, note and evidence.
 - Arabic output in the frontend (2026-11-19): the gaps and recommendations pages and the report (screen and print)
   show `title_ar`, `gap_ar` (or `status_ar` when there is no gap text) and `recommendation_ar`; the English is kept
   in the types and shown only when the Arabic is missing (assessments saved before ar1). Every text that can be

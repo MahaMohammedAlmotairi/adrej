@@ -1,6 +1,33 @@
 @import "tailwindcss";
 @import "./theme/tokens.css";
 
+/* IBM Plex Sans Arabic, self-hosted (no CDN), so the app works offline. 400 for text, 500 (font-medium: buttons,
+   form labels, badges, sidebar items), 600 for headings and titles; heavier weights use the 600 face. The PDF
+   report embeds only 400 and 600 (backend/app/assets/fonts): it uses no 500 text. */
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("./assets/fonts/IBMPlexSansArabic-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("./assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+}
+
 @layer base {
   html {
     @apply bg-page font-sans text-text antialiased;

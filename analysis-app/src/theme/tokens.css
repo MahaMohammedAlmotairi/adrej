@@ -33,6 +33,14 @@
   /* Navy wash over the auth background image. */
   --color-auth-overlay: rgb(30 58 138 / 0.35);
 
+  /* A requirement's status, the same in the dashboard, the gaps list and the PDF (report_pdf.py). "Insufficient
+     evidence" is grey, not red: missing evidence is not proof of non-compliance. */
+  --color-status-met: #15803d;
+  --color-status-partial: #d97706;
+  --color-status-notmet: #b91c1c;
+  --color-status-insufficient: #64748b;
+  --color-status-neutral: #cbd5e1;
+
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-danger: #dc2626;
@@ -40,5 +48,6 @@
   /* Soft navy shadow for the frosted auth card. */
   --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 
+  /* Self-hosted (src/assets/fonts, SIL Open Font License), declared in index.css: works offline. */
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
 }

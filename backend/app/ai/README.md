@@ -148,6 +148,17 @@ its checks stays in English inside the Arabic fields (a gap line keeps its Engli
 - **Notes** (one sentence per gap element) are translated per company in one call per item, `store=False`.
   Measure on recorded runs with `python -m scripts.check_arabic_notes` (writes a CSV for review).
 - Quotes from the company's documents are never translated.
+- **Short titles** (st1, 2026-11-27): the gaps list and the PDF show each requirement with a short Arabic title
+  (at most 8 words). A short title only names the requirement, so it is the same for every company and is written
+  ONCE, not per analysis: `python -m scripts.build_short_titles` asks the model (store=False, effort low) for each
+  of the 34 scored requirements, given its English text (source of truth), its official Arabic text and the official
+  terms, and checks every answer in code (Arabic, 1-8 words, no number not in the requirement, no status or
+  judgement words); a rejected answer is retried twice with the problems listed, then left out. It writes
+  `data/short_titles.json` (34/34 passed). **The evaluation prompt, its schema and the Arabic step are not changed**
+  and an analysis makes no extra call: `app/services/short_titles.py` stores the title on each result when the
+  assessment runs (`assessment_results.short_title_ar`), and the API returns `short_title`. When the stored title
+  is missing, empty or too long (assessments saved before short titles), it uses the title in
+  `data/short_titles.json`; only when that is missing too, the first 8 words of the regulation text and "…".
 - Internal item codes such as POL-01 are not treated as numbers by the check. Paragraph letters in the Arabic
   regulation text use the official Arabic letters ((أ), (ب), ...).
 

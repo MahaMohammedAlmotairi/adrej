@@ -14,6 +14,7 @@ export const strings = {
     required: 'مطلوب',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
+    toggleMenu: 'إظهار/إخفاء القائمة',
     copy: 'نسخ',
     copied: 'تم النسخ',
     copyFailed: 'تعذّر النسخ',
@@ -30,7 +31,6 @@ export const strings = {
     report: 'التقرير',
     history: 'السجل',
     profile: 'الملف الشخصي',
-    settings: 'الإعدادات',
   },
 
   login: {
@@ -158,7 +158,7 @@ export const strings = {
     },
     getStarted: 'ابدأ الآن',
     heroTitle: 'اعرف إن كانت شركتك جاهزة للطرح العام',
-    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك بالضبط ما يجب إصلاحه قبل الإدراج.',
+    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك ما يجب إصلاحه قبل الإدراج.',
     servicesTitle: 'خدماتنا',
     services: [
       {
@@ -293,8 +293,68 @@ export const strings = {
       'متطلبات مرحلة ما بعد تعيين المستشار المالي والمستشار القانوني. تُعرض للتخطيط فقط: لم تُقيَّم، ولا تدخل في درجة الجاهزية.',
     notScored: 'غير مُقيَّم',
     referenceLabel: 'المرجع:',
-    // The button under the results and on a completed analysis page; printing / saving as PDF is on the report page.
+    // The button under the results and on a completed analysis page; the PDF download is on the report page.
     open: 'عرض التقرير',
+    download: 'تنزيل التقرير (PDF)',
+    downloading: 'جارٍ تجهيز التقرير…',
+    downloadError: 'تعذّر تنزيل التقرير. حاول مرة أخرى.',
+  },
+
+  /** Labels for a requirement's status, the same in the dashboard, the gaps list and the PDF. */
+  requirementStatus: {
+    met: 'مستوفى',
+    partially_met: 'مستوفى جزئيًا',
+    not_met: 'غير مستوفى',
+    insufficient: 'معلومات غير كافية',
+    not_applicable: 'لا ينطبق',
+    pending: 'بانتظار التقييم',
+  },
+
+  /** The verdict on one article (regulation paragraph) of a requirement. */
+  verdicts: {
+    covered: 'مستوفاة',
+    partly: 'مستوفاة جزئيًا',
+    violated: 'غير مستوفاة',
+    missing: 'غير مذكورة في المستند',
+    not_shown: 'لم تظهر في الصفحات المرفوعة',
+    not_applicable: 'لا تنطبق',
+  },
+
+  dashboard: {
+    executiveSummary: 'الملخص التنفيذي',
+    howCalculated: 'كيف حُسبت الدرجة؟',
+    hideCalculation: 'إخفاء طريقة الحساب',
+    axis: 'المحور',
+    axisResult: 'نتيجة المحور',
+    weight: 'الوزن',
+    contribution: 'المساهمة في الدرجة',
+    weightedSum: 'مجموع (نتيجة المحور × وزنه)',
+    totalWeight: 'مجموع أوزان المحاور المحتسبة',
+    scoreEquals: 'الدرجة',
+    notScoredAxes: 'محاور لا تنطبق ولا تدخل في الحساب:',
+    capNote: 'لا يتأثر الرقم بهذا القيد: المستوى وحده يصبح «منخفض».',
+    statusTitle: 'حالة المتطلبات',
+    statusTotal: (total: number) => `إجمالي المتطلبات ${total}`,
+    statusOthers: 'غير محتسبة:',
+    heatmapTitle: 'المحاور والحالات',
+    heatmapCell: (axis: string, status: string, count: number) => `${axis}، ${status}: ${count}`,
+    severityTitle: 'الفجوات حسب الأهمية',
+    startTitle: 'ابدأ بهذه',
+    startEmpty: 'لا توجد فجوات.',
+  },
+
+  gapsList: {
+    filtersLabel: 'تصفية الفجوات',
+    severity: 'الأهمية',
+    axis: 'المحور',
+    status: 'الحالة',
+    all: 'الكل',
+    count: (shown: number, total: number) => (shown === total ? `${total} فجوة` : `${shown} من ${total} فجوة`),
+    noMatch: 'لا توجد فجوات تطابق التصفية.',
+    clearFilters: 'إلغاء التصفية',
+    evidence: 'من مستندات الشركة',
+    page: (page: number) => `صفحة ${page}`,
+    regulationText: 'نص المتطلب',
   },
 
   results: {
@@ -302,7 +362,7 @@ export const strings = {
       result: 'درجة الجاهزية وتفصيلها حسب المجموعة.',
       gaps: 'فجوات الامتثال التي ظهرت في الملفات، مرتبة حسب الأهمية.',
       recommendations: 'الخطوات المقترحة لسد الفجوات.',
-      report: 'تقرير الجاهزية للتحليل المختار، للعرض أو للطباعة وحفظه بصيغة PDF.',
+      report: 'تقرير الجاهزية للتحليل المختار، للعرض أو للتنزيل بصيغة PDF.',
     },
     selectorLabel: 'التحليل',
     selectorOption: (id: string, date: string) => `${id} — ${date}`,
@@ -478,12 +538,6 @@ export const strings = {
     declineError: 'تعذّر تسجيل الخروج من الخادم، وأُنهيت الجلسة على هذا الجهاز.',
   },
 
-  settings: {
-    title: 'الإعدادات',
-    emptyTitle: 'لا توجد إعدادات حاليًا',
-    emptyText: 'ستتوفر خيارات الإعدادات في إصدار قادم.',
-  },
-
   status: {
     in_progress: 'قيد التحليل',
     completed: 'مكتمل',
@@ -515,6 +569,9 @@ export const strings = {
     not_found: 'العنصر المطلوب غير موجود.',
     company_incomplete: 'أجب عن جميع أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
     assessment_in_progress: 'يوجد تحليل قيد التنفيذ. انتظر حتى يكتمل ثم ابدأ تحليلًا جديدًا.',
+    report_not_ready: 'لا يمكن إصدار التقرير قبل اكتمال التحليل.',
+    report_engine_unavailable: 'تعذّر إنشاء ملف PDF على الخادم. تواصل مع فريق الدعم.',
+    decryption_failed: 'تعذّر قراءة البيانات المحفوظة. تواصل مع فريق الدعم.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 } as const

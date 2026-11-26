@@ -14,6 +14,7 @@ from app.models import Assessment, AssessmentDocument, AssessmentElement, Assess
 from app.services.ai_evaluation import PENDING_AI, AIResult, evaluate_model_requirements
 from app.services.rule_engine import evaluate_rule
 from app.services.scoring import score_results
+from app.services.short_titles import short_title_for
 
 __all__ = [
     "PENDING_AI", "IN_PROGRESS", "COMPLETED", "FAILED",
@@ -100,6 +101,7 @@ def complete_assessment(db: Session, assessment: Assessment) -> None:
                 recommendation_ar=result.recommendation_ar,
                 prompt_version=result.prompt_version if ai else None,
                 arabic_version=result.arabic_version if ai else None,
+                short_title_ar=short_title_for(requirement.checklist_id),
                 elements=[AssessmentElement(**element) for element in result.elements] if ai else [],
             )
         )

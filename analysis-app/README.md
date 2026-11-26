@@ -31,7 +31,8 @@ Set `API_PROXY_TARGET` to proxy to another port, or `VITE_API_BASE_URL` (see `.e
 ```
 src/
   components/   shared UI pieces (Button, Input, FileUploadSlot, Tabs, ...)
-  layouts/      AppLayout (sidebar + content)
+  layouts/      AppLayout (top header with the ☰ toggle, sidebar + content)
+  assets/fonts/ IBM Plex Sans Arabic (Regular 400, Medium 500, SemiBold 600), self-hosted (no CDN), SIL OFL
   pages/        one folder per screen
   services/     API functions, all calling the backend
   types/        Analysis, User, ...
@@ -67,21 +68,38 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة". It lists only the pre-advisor documents
   that `GET /document-types` returns (each is the evidence of a scored requirement); the stage after the company
   hires its advisors is not uploaded here, it stays in the report as next steps.
-- `/analysis/:id`: step progress while running, then the score, group scores, summary and links to the gaps and recommendations.
+- `/analysis/:id`: step progress while running, then the dashboard (as on `/result`) and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
+  - `/result`: the dashboard (`ReadinessDashboard`): the score donut and «كيف حُسبت الدرجة؟» (each axis result ×
+    weight, the sum and the division, equal to the score), one stacked bar of the four statuses (مستوفى، مستوفى
+    جزئيًا، غير مستوفى، معلومات غير كافية: never merged), axes × statuses (darker = more), gaps by severity and
+    «ابدأ بهذه» (the first 3 gaps by severity, then axis weight). Every number is computed from the analysis in
+    `pages/results/dashboard.ts`; the charts are SVG and CSS widths (no chart library), so they follow the width.
+  - `/gaps`: rows under axis headings (number, short title, severity, status) with filters for severity, axis and
+    status. A row opens (button with `aria-expanded`) to each article: its verdict badge and note, the regulation
+    text as a quote, the evidence from the company's document with file and page when the quote was found, and
+    "requirement ID · reference". The short title comes from the API (`short_title`).
+  - Typography (`pages/results/results.css`): three sizes (heading 20px, row title 16px, body 15px / 1.8),
+    paragraphs at most 70ch, right-aligned, tabular figures, numbers in `<bdi dir="ltr">` (so "35%" not "%35").
   Results are shown in Arabic (`title_ar`, `gap_ar`, `recommendation_ar` from the API); the English is kept and shown
   only when the Arabic is missing. Texts that can be English carry `dir="auto"`.
 - `/history`: all of the company's analyses.
 - `/report` (sidebar «التقرير», after «التوصيات»): the report of the latest completed analysis, with the same analysis
-  selector and `?id=` as `/result`, `/gaps` and `/recommendations` (one `ResultsPage`). In print only the report shows.
+  selector and `?id=` as `/result`, `/gaps` and `/recommendations` (one `ResultsPage`).
 - «عرض التقرير» (`ReportButton`): at the end of `/result`, `/gaps`, `/recommendations` and of a completed `/analysis/:id`;
   hidden while an analysis is in progress or failed. It opens `/reports/:id`.
-- `/reports/:id`: the readiness report (also printed / saved as PDF). Besides the score, gaps and recommendations it
+- `/reports/:id`: the readiness report. «تنزيل التقرير (PDF)» downloads the PDF made on the server
+  (`downloadReportPdf`, `GET /assessments/{id}/report.pdf`, file name from `Content-Disposition`); there is no
+  print option. Besides the score, gaps and recommendations it
   lists the next steps after the company hires its advisors (`next_steps`, the WITH_ADVISORS rows), each marked
   "غير مُقيَّم": not scored and not counted in the readiness score. A next step shows `title_ar` when the backend
   sends one, otherwise the stored (English) checklist text.
 - `/profile`: company ID and name (read-only), email, logout. The readiness questions are no longer here: they are step 1 of `/analysis/new`.
-- `/settings`: a placeholder page (no settings yet).
+- `/settings`: removed (2026-11-27). An old link redirects to the home page (`/dashboard`).
+- Sidebar: the ☰ button in the top header (always visible, `aria-expanded`) opens and closes it. Desktop: the
+  content takes the full width when it is closed, and the last state is kept in localStorage (`adrej.sidebarOpen`).
+  Below 768px it starts closed and overlays the content with a dimmed backdrop; a click outside, Esc or choosing a
+  link closes it. The header and sidebar are never printed.
 
 ## How an analysis runs
 

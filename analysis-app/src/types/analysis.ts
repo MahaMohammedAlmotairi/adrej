@@ -49,6 +49,50 @@ export interface Gap {
   reference: string
 }
 
+/**
+ * A requirement's status. not_met and insufficient stay separate: missing evidence is not proof of non-compliance.
+ * not_applicable and pending are not scored.
+ */
+export type RequirementStatus = 'met' | 'partially_met' | 'not_met' | 'insufficient' | 'not_applicable' | 'pending'
+
+/** The four scored statuses, in the order the charts show them. */
+export const SCORED_STATUSES = ['met', 'partially_met', 'not_met', 'insufficient'] as const
+export type ScoredStatus = (typeof SCORED_STATUSES)[number]
+
+/** The evaluator's verdict on one article (regulation paragraph) of a requirement. */
+export type ArticleVerdict = 'covered' | 'partly' | 'violated' | 'missing' | 'not_shown' | 'not_applicable'
+
+export interface Article {
+  /** The article reference, e.g. "16(2)". */
+  id: string
+  verdict: ArticleVerdict
+  /** The regulation text of the article: the official Arabic when there is one, else the English. */
+  text: string
+  /** Why the verdict was given (Arabic, or English when the translation is missing). */
+  note?: string
+  /** The words quoted from the company's document, only when the quote was found on that page. */
+  quote?: string
+  document?: string
+  page?: number
+}
+
+/** One evaluated requirement (every scored row of the assessment, not only the gaps). */
+export interface RequirementResult {
+  id: string
+  group: ScoreGroupId | null
+  status: RequirementStatus
+  /** high or medium for a gap; null when it is not a gap. */
+  severity: Severity | null
+  /** At most 8 words (or the beginning of the regulation text and "…"): the row title in the gaps list. */
+  shortTitle: string
+  /** The full regulation text (Arabic when available). */
+  title: string
+  reference: string
+  /** The gap explanation, for requirements checked by code (no articles). */
+  explanation?: string
+  articles: Article[]
+}
+
 export interface Recommendation {
   id: string
   title: string
@@ -85,6 +129,8 @@ export interface Analysis {
   nextSteps?: NextStep[]
   gaps?: Gap[]
   recommendations?: Recommendation[]
+  /** Every evaluated requirement, for the dashboard and the gaps list. Only from getAnalysis, once completed. */
+  requirements?: RequirementResult[]
 }
 
 /** One file chosen on the upload screen, tagged with its slot. */

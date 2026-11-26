@@ -17,6 +17,11 @@ export type ApiErrorCode =
   // Backend assessment errors
   | 'company_incomplete'
   | 'assessment_in_progress'
+  // Readiness report PDF
+  | 'report_not_ready'
+  | 'report_engine_unavailable'
+  // Stored data that cannot be decrypted (wrong FILE_ENCRYPTION_KEY or modified data)
+  | 'decryption_failed'
   // Client-side errors
   | 'validation_error'
   | 'network'
