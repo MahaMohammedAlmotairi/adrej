@@ -482,6 +482,16 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   Murooj H05 still Not Met (accepted second readings in their keys), so the guidance fixed 1 of the 3 cases it
   targeted. Invented gaps 27 on the six sets (v11.2: 30), 6 on Madarij. Cost $3.75 for 166 cases.
   DECISION (rules written before the run): v11.3 is adopted. The reportable number comes from hold-out 7.
+- HOLD-OUT 7 (fourth ARABIC company; standalone LLC with no subsidiaries and an employee share plan, so
+  CHK-205/206/207 apply; chosen by Maha 2026-11-26): criteria written 2026-11-26 BEFORE the company exists. Built like
+  hold-out 6: documents written by an agent in an isolated folder that sees only the writer spec and the verbatim
+  requirements, never the prompt, guidance, code, test sets, keys or results; element key labelled blind by two
+  reviewers, disagreements settled by two arbiters against the regulation text; the writer's notes are sealed from
+  the reviewers. Run ONCE with v11.3, gpt-6.1-sol, effort medium, ONE run per MODEL row:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout7/Holdout_data_room.pdf --test-set data/tests/holdout7_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status accuracy >= 85% (accepted second readings counted as in
+  hold-outs 2-6). Its result is the reportable number for v11.3, reported as it is; no change to the prompt, guidance
+  or checks based on it (if one is made anyway, it becomes development data).
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
