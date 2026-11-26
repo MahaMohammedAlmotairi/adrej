@@ -153,7 +153,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
   model, so it always matches the scores. It names the critical item that caps the level and why.
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
   analysis replaces the company's documents.
-- `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored.
+- `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored. Each next
+  step has `title_ar` from data/arabic_texts.json (ar1.2), or null when not translated (then show `title`).
 - Arabic output in the backend (2026-11-18): each result also has `title_ar` and `status_ar` (read from
   `app/ai/arabic.py`, not stored), `gap_ar`, `recommendation_ar` and `arabic_version` (stored), and each element
   `note_ar` (stored), next to the English, which is never changed. MODEL items get them from `arabic_result()`
@@ -364,6 +365,19 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   POL titles still carry "parent_check": they are left as they are because the title is part of the model's input
   (build_user_message), so changing it is a system change that needs a regression run first.
   check_translation now ignores internal item codes (POL-01, CHK-020) when it compares numbers.
+- ARABIC NEXT STEPS (ar1.2, issue #24): criteria written 2026-11-26 BEFORE any run. The report's 21 next steps
+  (WITH_ADVISORS rows) had no Arabic title: build_arabic_texts skipped them. Same method as the 151 ar1 texts:
+  `python -m scripts.build_arabic_texts --next-steps` translates only those 21 titles (same prompt, glossary,
+  check_translation, up to 3 attempts, gpt-6.1-sol medium, store=False) and MERGES them into
+  data/arabic_texts.json; it never resends or changes the 151 accepted texts (it stops before writing if one would
+  change). Wording reference added to data/arabic_reference.json from the same OCR as ar1: ROSCO (2024) Articles 38,
+  39, 40, 44 and 46 (the full Article 46 for its 16 rows) and Listing Rules Article 17 (LR-05); the 2026 English
+  stays the source of truth. Pass: at least 20 of 21 titles pass check_translation; a failed title stays English and
+  is listed here. If fewer than 20 pass, the result is reported as it is, with no prompt change for these rows.
+  Expected cost about USD 0.45 (about 60,000 input and 30,000 output tokens), at most about USD 1.35 with 3
+  attempts each. Backend: NextStepOut.title_ar (Requirement.title_ar -> item_title_ar), null until translated, so
+  the frontend shows the English. ARABIC_VERSION is ar1.2. Display only: no change to scores, statuses or next_steps.
+  RESULT: pending (run by Maha on her machine, before this branch is merged).
 - Tuning on Munjid stops after v11. Next: the full-company run (step 4), then the hold-out (step 5).
 - Result (2026-11-07, effort medium, 3 runs): v10 and v11 both pass (0 missed gaps, majority 92%) and tie on
   invented gaps (29) and stability (22/25). v11 is frozen (git tag prompt-v11-frozen): v10's error (T22, 0/3) is

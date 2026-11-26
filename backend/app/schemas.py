@@ -236,6 +236,7 @@ class NextStepOut(BaseModel):
 
     checklist_id: str
     title: str | None = Field(validation_alias="condition_text")
+    title_ar: str | None = None
     reference: str | None
     evidence_document: str | None
 
