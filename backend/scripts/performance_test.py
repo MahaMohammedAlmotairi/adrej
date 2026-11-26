@@ -290,7 +290,7 @@ def run(args: argparse.Namespace) -> tuple[Recorder, dict]:
                 info["ai_cost_usd"] = sum(c["cost_usd"] for c in api_calls)
         finally:
             client.close()
-            stop_server(server)
+            stop_server(server, factory)
     return rec, info
 
 
