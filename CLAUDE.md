@@ -371,8 +371,9 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   check_translation, up to 3 attempts, gpt-6.1-sol medium, store=False) and MERGES them into
   data/arabic_texts.json; it never resends or changes the 151 accepted texts (it stops before writing if one would
   change). Wording reference added to data/arabic_reference.json from the same OCR as ar1: ROSCO (2024) Articles 38,
-  39, 40, 44 and 46 (the full Article 46 for its 16 rows) and Listing Rules Article 17 (LR-05); the 2026 English
-  stays the source of truth. Pass: at least 20 of 21 titles pass check_translation; a failed title stays English and
+  39, 40, 44 and 46 (the full Article 46 for its 16 rows) and Listing Rules Article 17 (LR-05). These are the 2024
+  numbers, used because the official Arabic OCR is the 2024 edition; in ROSCO 2026 the same articles are 20, 21, 22,
+  24 and 26 (column source_article_2026, same text). The 2026 English stays the source of truth. Pass: at least 20 of 21 titles pass check_translation; a failed title stays English and
   is listed here. If fewer than 20 pass, the result is reported as it is, with no prompt change for these rows.
   Expected cost about USD 0.45 (about 60,000 input and 30,000 output tokens), at most about USD 1.35 with 3
   attempts each. Backend: NextStepOut.title_ar (Requirement.title_ar -> item_title_ar), null until translated, so
