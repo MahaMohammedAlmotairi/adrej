@@ -871,7 +871,7 @@ def run(args: argparse.Namespace) -> tuple[list[Scenario], dict]:
                       f"checks, {s.seconds:.1f} s){' - ' + s.error if s.error else ''}")
         finally:
             h.close()
-            stop_server(server)
+            stop_server(server, factory)
     info["stub_calls"] = stub.calls
     info["dummy_refused"] = dummy.refused
     if api_calls:
