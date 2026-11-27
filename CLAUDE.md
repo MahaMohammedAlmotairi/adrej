@@ -222,6 +222,19 @@ This directory **is the Adrej codebase**. The report and project reference docum
   in the types and shown only when the Arabic is missing (assessments saved before ar1). Every text that can be
   English (fallbacks, references, company and file names) has `dir="auto"`. The report uses "IBM Plex Sans Arabic"
   first (Tahoma/Arial have no Arabic glyphs on Linux). Display only: no change to scores, statuses or the English.
+- Interface languages (2026-11-27, branch feature/i18n-dark-mode, UI only): Arabic (default) and English, kept in
+  localStorage (adrej.language) and applied before the first paint by index.html. Texts: `ar` in analysis-app/src/config/strings.ts, `en` in strings.en.ts
+  (same keys, a build error otherwise); `strings` is a lazy Proxy that reads the current language when a key is
+  read, and LanguageRoot re-renders the tree without remounting (option b, chosen over useI18n() in ~41 files to
+  limit merge conflicts). Rules: (1) never copy a string from `strings` into state, a module constant computed once
+  or stored data; read it at render time or use a getter (`npm run check:i18n` fails otherwise); (2) the switch
+  relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
+  the i18n approach first. In English the results show the API's English (pickText); document type names and short
+  titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
+  on-screen report stays Arabic (the `ar` table, ReadinessDashboard language="ar"), matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
+  Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
+  analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
+  CURRENT_POLICY_VERSION (backend not changed).
 
 ## Evaluation workflow for the AI module (always follow)
 

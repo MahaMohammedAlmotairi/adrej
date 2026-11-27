@@ -16,15 +16,16 @@ import { errorMessage } from '../../utils/errors'
 const CODE_LENGTH = 6
 
 /** Errors after which this challenge is dead and the user must start over, worded per flow. */
+// Getters: the messages are read when shown, in the current language (config/strings.ts, rule 1).
 const TERMINAL_ERRORS: Partial<Record<ApiErrorCode, string>> = {
-  too_many_attempts: strings.verify.tooManyAttempts,
-  invalid_challenge: strings.verify.invalidChallenge,
-  resend_limit_reached: strings.verify.resendLimitReached,
+  get too_many_attempts() { return strings.verify.tooManyAttempts },
+  get invalid_challenge() { return strings.verify.invalidChallenge },
+  get resend_limit_reached() { return strings.verify.resendLimitReached },
 }
 const RESET_TERMINAL_ERRORS: Partial<Record<ApiErrorCode, string>> = {
-  too_many_attempts: strings.verify.resetTooManyAttempts,
-  invalid_challenge: strings.verify.resetInvalidChallenge,
-  resend_limit_reached: strings.verify.resetResendLimitReached,
+  get too_many_attempts() { return strings.verify.resetTooManyAttempts },
+  get invalid_challenge() { return strings.verify.resetInvalidChallenge },
+  get resend_limit_reached() { return strings.verify.resetResendLimitReached },
 }
 
 type Feedback = { tone: 'error' | 'success'; text: string } | null

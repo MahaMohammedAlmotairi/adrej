@@ -3,16 +3,18 @@ import heroImage from '../../assets/images/photo1.jpg'
 import { useAuth } from '../../auth/useAuth'
 import { Button } from '../../components/Button'
 import { LoadingState } from '../../components/LoadingState'
+import { PreferenceToggles } from '../../components/PreferenceToggles'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
 
 /** Horizontal page padding shared by every landing section. */
 const PAGE_X = 'px-[clamp(1.25rem,5vw,4rem)]'
 
+// Getters: the labels are read when rendered, in the current language (config/strings.ts, rule 1).
 const NAV_ITEMS = [
-  { label: strings.landing.nav.home, href: '#home' },
-  { label: strings.landing.nav.services, href: '#services' },
-  { label: strings.landing.nav.about, href: '#about' },
+  { get label() { return strings.landing.nav.home }, href: '#home' },
+  { get label() { return strings.landing.nav.services }, href: '#services' },
+  { get label() { return strings.landing.nav.about }, href: '#about' },
 ]
 
 // Computed once at load: calling Date during render makes rendering impure.
@@ -51,7 +53,10 @@ export function LandingPage() {
               ))}
             </ul>
           </nav>
-          <Button to={ROUTES.register}>{strings.landing.getStarted}</Button>
+          <div className="flex items-center gap-2">
+            <PreferenceToggles onDark />
+            <Button to={ROUTES.register}>{strings.landing.getStarted}</Button>
+          </div>
         </header>
 
         <section

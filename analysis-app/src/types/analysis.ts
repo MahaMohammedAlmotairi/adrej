@@ -36,8 +36,9 @@ export interface AnalysisResult {
 }
 
 /**
- * Results keep the English from the API and the Arabic next to it. Screens show the Arabic (titleAr,
- * descriptionAr) and fall back to the English only when the Arabic is missing (older assessments).
+ * Results keep the English from the API and the Arabic next to it. Screens pick one with pickText()
+ * (i18n/language.ts): the Arabic in the Arabic interface (the English when the Arabic is missing, as on older
+ * assessments), the English in the English interface.
  */
 export interface Gap {
   id: string
@@ -66,10 +67,12 @@ export interface Article {
   /** The article reference, e.g. "16(2)". */
   id: string
   verdict: ArticleVerdict
-  /** The regulation text of the article: the official Arabic when there is one, else the English. */
+  /** The regulation text of the article (English); textAr is the official Arabic when there is one. */
   text: string
-  /** Why the verdict was given (Arabic, or English when the translation is missing). */
+  textAr?: string
+  /** Why the verdict was given (English); noteAr is its Arabic translation when there is one. */
   note?: string
+  noteAr?: string
   /** The words quoted from the company's document, only when the quote was found on that page. */
   quote?: string
   document?: string
@@ -83,13 +86,18 @@ export interface RequirementResult {
   status: RequirementStatus
   /** high or medium for a gap; null when it is not a gap. */
   severity: Severity | null
-  /** At most 8 words (or the beginning of the regulation text and "…"): the row title in the gaps list. */
+  /**
+   * At most 8 words (or the beginning of the regulation text and "…"): the row title in the gaps list. Arabic only
+   * (the API's short_title); the English interface uses shortTitleFor() in pages/results/dashboard.ts.
+   */
   shortTitle: string
-  /** The full regulation text (Arabic when available). */
+  /** The full regulation text (English); titleAr is the official Arabic when available. */
   title: string
+  titleAr?: string
   reference: string
-  /** The gap explanation, for requirements checked by code (no articles). */
+  /** The gap explanation, for requirements checked by code (no articles), in English and Arabic. */
   explanation?: string
+  explanationAr?: string
   articles: Article[]
 }
 

@@ -13,6 +13,7 @@ import {
   type ScoredStatus,
   type Severity,
 } from '../../types/analysis'
+import { getLanguage, type Language } from '../../i18n/language'
 
 export const SEVERITIES: Severity[] = ['high', 'medium', 'low']
 
@@ -132,4 +133,15 @@ export function sortGaps(requirements: RequirementResult[], groups: ScoreGroup[]
 export function formatNumber(value: number, decimals = 1): string {
   const fixed = value.toFixed(decimals)
   return decimals === 1 && fixed.endsWith('.0') ? fixed.slice(0, -2) : fixed
+}
+
+/**
+ * A requirement's row title in the given language (default: the interface language). The API sends Arabic short
+ * titles only (short_title), so the English interface uses the backend's own fallback rule (CLAUDE.md, short
+ * titles): the first 8 words of the English regulation text and "…".
+ */
+export function shortTitleFor(requirement: RequirementResult, language: Language = getLanguage()): string {
+  if (language === 'ar') return requirement.shortTitle
+  const words = requirement.title.trim().split(/\s+/)
+  return words.length > 8 ? `${words.slice(0, 8).join(' ')}…` : words.join(' ')
 }

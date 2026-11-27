@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import authBackground from '../assets/images/photo1.jpg'
+import { PreferenceToggles } from '../components/PreferenceToggles'
 import { strings } from '../config/strings'
 
 interface AuthLayoutProps {
@@ -25,6 +26,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
         style={{ backgroundImage: `url(${authBackground})` }}
       />
       <div aria-hidden className="fixed inset-0 -z-10 bg-auth-overlay" />
+      <PreferenceToggles onDark className="absolute end-4 top-4" />
 
       <div className="w-full max-w-sm rounded-2xl border border-surface/60 bg-surface/88 p-6 shadow-frosted backdrop-blur-[6px] sm:p-8">
         <div className="mb-6 text-center">

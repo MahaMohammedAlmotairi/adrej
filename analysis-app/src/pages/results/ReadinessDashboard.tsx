@@ -1,9 +1,10 @@
 import { AlertTriangle, ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
-import { strings } from '../../config/strings'
+import { strings as currentStrings, stringsFor, type Strings } from '../../config/strings'
+import type { Language } from '../../i18n/language'
 import { SCORED_STATUSES, type AnalysisResult, type RequirementResult } from '../../types/analysis'
 import { cn } from '../../utils/cn'
-import { heatmap, scoreBreakdown, severityCounts, SEVERITIES, sortGaps, statusCounts } from './dashboard'
+import { heatmap, scoreBreakdown, severityCounts, SEVERITIES, shortTitleFor, sortGaps, statusCounts } from './dashboard'
 import { Num, SeverityPill } from './pills'
 import { STATUS_TONE, TONE_FILL } from './tones'
 import './results.css'
@@ -16,14 +17,20 @@ const START_WITH = 3
  *
  * The charts are plain SVG and CSS widths (no chart library): they follow the container's width by themselves,
  * so they redraw at the new width when the sidebar opens or closes.
+ *
+ * `language` fixes the language regardless of the interface: the on-screen report passes "ar" so it matches the
+ * server PDF. Without it, the interface language is used.
  */
 export function ReadinessDashboard({
   result,
   requirements,
+  language,
 }: {
   result: AnalysisResult
   requirements: RequirementResult[]
+  language?: Language
 }) {
+  const strings = language ? stringsFor(language) : currentStrings
   const counts = statusCounts(requirements)
   const scored = SCORED_STATUSES.reduce((sum, s) => sum + counts.scored[s], 0)
   const gaps = sortGaps(requirements, result.groups)
@@ -40,9 +47,9 @@ export function ReadinessDashboard({
           {strings.dashboard.executiveSummary}
         </h2>
         <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
-          <ScoreDonut score={result.score} level={result.level} />
+          <ScoreDonut score={result.score} level={result.level} strings={strings} />
           <div className="min-w-0 flex-1 basis-80">
-            <ScoreFormula result={result} />
+            <ScoreFormula result={result} strings={strings} />
             {result.cappedByCriticalItem && (
               <div className="mt-4 flex items-start gap-2 text-danger">
                 <AlertTriangle aria-hidden className="mt-1.5 size-4 shrink-0" />
@@ -70,7 +77,7 @@ export function ReadinessDashboard({
         </h2>
         <div
           role="img"
-          aria-label={SCORED_STATUSES.map((s) => `${strings.requirementStatus[s]} ${counts.scored[s]}`).join('، ')}
+          aria-label={SCORED_STATUSES.map((s) => `${strings.requirementStatus[s]} ${counts.scored[s]}`).join(strings.common.listSeparator)}
           className="flex h-4 w-full overflow-hidden rounded"
         >
           {SCORED_STATUSES.filter((s) => counts.scored[s] > 0).map((s) => (
@@ -97,7 +104,7 @@ export function ReadinessDashboard({
               {strings.dashboard.statusOthers}{' '}
               {Object.entries(counts.others)
                 .map(([status, n]) => `${strings.requirementStatus[status as keyof typeof strings.requirementStatus]} ${n}`)
-                .join('، ')}
+                .join(strings.common.listSeparator)}
             </>
           )}
         </p>
@@ -116,7 +123,9 @@ export function ReadinessDashboard({
                     {strings.dashboard.axis}
                   </th>
                   {SCORED_STATUSES.map((s) => (
-                    <th key={s} scope="col" className="px-1 pb-2 text-center font-normal text-muted">
+                    // wrap-normal: a short status name ("Met", "مستوفى") must not break inside the word (results.css
+                    // sets overflow-wrap: anywhere for long file names).
+                    <th key={s} scope="col" className="px-1 pb-2 text-center font-normal wrap-normal text-muted">
                       {strings.requirementStatus[s]}
                     </th>
                   ))}
@@ -189,9 +198,9 @@ export function ReadinessDashboard({
             {gaps.slice(0, START_WITH).map((gap, index) => (
               <li key={gap.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-2">
                 <Num value={index + 1} decimals={0} />
-                <span className="ui-title">{gap.shortTitle}</span>
+                <span className="ui-title">{shortTitleFor(gap, language)}</span>
                 {gap.group && <span className="ui-muted">{groupName(gap.group)}</span>}
-                {gap.severity && <SeverityPill severity={gap.severity} />}
+                {gap.severity && <SeverityPill severity={gap.severity} language={language} />}
               </li>
             ))}
           </ol>
@@ -201,7 +210,7 @@ export function ReadinessDashboard({
   )
 }
 
-function ScoreDonut({ score, level }: { score: number; level: AnalysisResult['level'] }) {
+function ScoreDonut({ score, level, strings }: { score: number; level: AnalysisResult['level']; strings: Strings }) {
   const radius = 52
   const circumference = 2 * Math.PI * radius
   const filled = (Math.max(0, Math.min(100, score)) / 100) * circumference
@@ -242,7 +251,7 @@ function ScoreDonut({ score, level }: { score: number; level: AnalysisResult['le
   )
 }
 
-function ScoreFormula({ result }: { result: AnalysisResult }) {
+function ScoreFormula({ result, strings }: { result: AnalysisResult; strings: Strings }) {
   const [open, setOpen] = useState(false)
   const panelId = useId()
   const b = scoreBreakdown(result)
@@ -298,7 +307,7 @@ function ScoreFormula({ result }: { result: AnalysisResult }) {
           )}
           {b.notScored.length > 0 && (
             <p className="ui-muted">
-              {strings.dashboard.notScoredAxes} {b.notScored.map((g) => strings.analysis.groups[g]).join('، ')}
+              {strings.dashboard.notScoredAxes} {b.notScored.map((g) => strings.analysis.groups[g]).join(strings.common.listSeparator)}
             </p>
           )}
           {result.cappedByCriticalItem && <p className="ui-muted">{strings.dashboard.capNote}</p>}

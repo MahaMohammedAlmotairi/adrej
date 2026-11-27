@@ -5,6 +5,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>أدرِج</title>
+    <script>
+      // Before the first paint: the saved language, so the page never flashes in the wrong direction. Same key and
+      // default as src/i18n/language.ts (Arabic).
+      (function () {
+        var root = document.documentElement
+        var language = 'ar'
+        try {
+          language = localStorage.getItem('adrej.language') === 'en' ? 'en' : 'ar'
+        } catch (e) {}
+        root.lang = language
+        root.dir = language === 'ar' ? 'rtl' : 'ltr'
+        if (language === 'en') document.title = 'Adrej'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

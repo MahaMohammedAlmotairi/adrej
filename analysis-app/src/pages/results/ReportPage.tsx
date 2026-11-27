@@ -7,7 +7,7 @@ import { Card } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { ROUTES } from '../../config/routes'
-import { strings } from '../../config/strings'
+import { ar, strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCurrentAccount } from '../../services/accountCache'
 import { downloadReportPdf, getAnalysis } from '../../services/analyses'
@@ -67,6 +67,8 @@ export function ReportDocument({
       dir="rtl"
       lang="ar"
       className="adrej-report"
+      // The report stays Arabic in every interface language, like the server PDF: the texts inside it come from the
+      // Arabic table (`ar`).
     >
       <div className="report-topline" />
 
@@ -122,8 +124,8 @@ export function ReportDocument({
 
       {/* Executive Summary: the dashboard (score and how it was calculated, statuses, axes, severity, first gaps).
           The summary paragraph is not shown: its numbers are in the charts. */}
-      <section className="report-section" aria-label={strings.dashboard.executiveSummary}>
-        <ReadinessDashboard result={result} requirements={analysis.requirements ?? []} />
+      <section className="report-section" aria-label={ar.dashboard.executiveSummary}>
+        <ReadinessDashboard result={result} requirements={analysis.requirements ?? []} language="ar" />
       </section>
 
       {/* Readiness Assessment Groups */}
@@ -151,7 +153,7 @@ export function ReportDocument({
               key={group.id}
             >
               <div className="report-bar-title">
-                <strong>{group.name}</strong>
+                <strong>{ar.analysis.groups[group.id]}</strong>
                 <span>
                   الوزن <bdi dir="ltr">{group.weight}%</bdi>
                 </span>
@@ -162,8 +164,8 @@ export function ReportDocument({
                 role="img"
                 aria-label={
                   group.score === null
-                    ? `${group.name}: غير محتسب`
-                    : `${group.name}: ${group.score} بالمئة`
+                    ? `${ar.analysis.groups[group.id]}: غير محتسب`
+                    : `${ar.analysis.groups[group.id]}: ${group.score} بالمئة`
                 }
               >
                 <div
@@ -327,7 +329,7 @@ export function ReportDocument({
           <div className="report-heading">
             <span className="report-heading-mark" />
             <h2 id="report-next-title">
-              {strings.report.nextStepsTitle}
+              {ar.report.nextStepsTitle}
               <span className="report-count">
                 {nextSteps.length}
               </span>
@@ -335,7 +337,7 @@ export function ReportDocument({
           </div>
 
           <p className="report-section-note">
-            {strings.report.nextStepsNote}
+            {ar.report.nextStepsNote}
           </p>
 
           <p className="report-section-note">
@@ -361,7 +363,7 @@ export function ReportDocument({
                   </h3>
 
                   <span className="report-not-scored">
-                    {strings.report.notScored}
+                    {ar.report.notScored}
                   </span>
                 </div>
 
@@ -372,7 +374,7 @@ export function ReportDocument({
                 </div>
 
                 <div className="report-reference">
-                  {strings.report.referenceLabel}{' '}
+                  {ar.report.referenceLabel}{' '}
                   <span dir="auto">
                     {step.reference}
                   </span>
@@ -443,17 +445,14 @@ export function ReportDocument({
 export function ReportUnavailable() {
   return (
     <Card>
-      <p>
-        لا يمكن إصدار تقرير قبل اكتمال التحليل
-        ووجود نتيجة.
-      </p>
+      <p>{strings.report.unavailable}</p>
 
       <Button
         to={ROUTES.home}
         variant="secondary"
         className="mt-4"
       >
-        العودة للرئيسية
+        {strings.common.backHome}
       </Button>
     </Card>
   )
@@ -521,7 +520,7 @@ export function ReportPage() {
   return (
     <ReportWithDownload
       analysis={state.data}
-      title="تقرير الجاهزية"
+      title={strings.report.title}
     />
   )
 }

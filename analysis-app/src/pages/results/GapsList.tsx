@@ -2,9 +2,10 @@ import { CheckCircle2, ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
 import { EmptyState } from '../../components/EmptyState'
 import { strings } from '../../config/strings'
+import { pickText } from '../../i18n/language'
 import type { Article, RequirementResult, RequirementStatus, ScoreGroup, ScoreGroupId, Severity } from '../../types/analysis'
 import { cn } from '../../utils/cn'
-import { axisOrder, SEVERITIES, sortGaps } from './dashboard'
+import { axisOrder, SEVERITIES, shortTitleFor, sortGaps } from './dashboard'
 import { Num, SeverityPill, StatusPill, VerdictPill } from './pills'
 import './results.css'
 
@@ -175,7 +176,7 @@ function GapRow({
           <span className="ui-muted w-7 shrink-0">
             <Num value={number} decimals={0} />
           </span>
-          <span className="ui-title min-w-0 flex-1">{gap.shortTitle}</span>
+          <span className="ui-title min-w-0 flex-1">{shortTitleFor(gap)}</span>
           {gap.severity && <SeverityPill severity={gap.severity} />}
           <StatusPill status={gap.status} />
           <ChevronDown aria-hidden className={cn('size-4 shrink-0 text-muted transition-transform', open && 'rotate-180')} />
@@ -192,9 +193,9 @@ function GapRow({
           // Checked by code (an uploaded document or a profile answer): the requirement and why it is a gap.
           <div className="flex flex-col gap-2 py-2">
             <blockquote className="border-s-4 border-border ps-3 text-text" dir="auto">
-              {gap.title}
+              {pickText(gap.titleAr, gap.title)}
             </blockquote>
-            {gap.explanation && <p dir="auto">{gap.explanation}</p>}
+            {pickText(gap.explanationAr, gap.explanation) && <p dir="auto">{pickText(gap.explanationAr, gap.explanation)}</p>}
           </div>
         )}
         <p className="ui-muted mt-2">
@@ -215,13 +216,13 @@ function ArticleDetails({ article }: { article: Article }) {
         </bdi>
       </p>
       {/* Its own line and direction: an English note (not every note is translated) would be reordered. */}
-      {article.note && (
+      {pickText(article.noteAr, article.note) && (
         <p dir="auto" className="[unicode-bidi:plaintext]">
-          {article.note}
+          {pickText(article.noteAr, article.note)}
         </p>
       )}
       <blockquote className="border-s-4 border-border ps-3 text-text" dir="auto">
-        {article.text}
+        {pickText(article.textAr, article.text)}
       </blockquote>
       {article.quote && (
         <div>
@@ -231,7 +232,7 @@ function ArticleDetails({ article }: { article: Article }) {
               <>
                 {' ('}
                 {article.document && <bdi dir="auto">{article.document}</bdi>}
-                {article.document && article.page ? '، ' : ''}
+                {article.document && article.page ? strings.common.listSeparator : ''}
                 {article.page ? strings.gapsList.page(article.page) : ''}
                 {')'}
               </>

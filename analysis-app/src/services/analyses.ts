@@ -106,7 +106,15 @@ function toResult(dto: AssessmentDto): AnalysisResult | undefined {
       checklistId: item.checklist_id,
       reason: item.status === 'Not Met' ? 'not_met' : 'no_evidence',
     })),
-    groups: dto.groups.map((g) => ({ id: g.group, name: strings.analysis.groups[g.group], weight: g.weight, score: g.score })),
+    groups: dto.groups.map((g) => ({
+      id: g.group,
+      // A getter: the name is read when shown, in the current language (config/strings.ts, rule 1).
+      get name() {
+        return strings.analysis.groups[g.group]
+      },
+      weight: g.weight,
+      score: g.score,
+    })),
     summary: dto.summary ?? undefined,
   }
 }
@@ -158,8 +166,10 @@ function toArticle(e: AssessmentElementDto): Article {
   return {
     id: e.element_id,
     verdict: VERDICTS.includes(e.verdict as ArticleVerdict) ? (e.verdict as ArticleVerdict) : 'not_shown',
-    text: arabic(e.text_ar) ?? e.text,
-    note: arabic(e.note_ar) ?? (e.note?.trim() ? e.note : undefined),
+    text: e.text,
+    textAr: arabic(e.text_ar),
+    note: e.note?.trim() ? e.note : undefined,
+    noteAr: arabic(e.note_ar),
     // Only a quote the backend found on that page is evidence; its file and page come with it.
     quote: verified ? (e.quote ?? undefined) : undefined,
     document: verified ? (e.document ?? undefined) : undefined,
@@ -175,9 +185,11 @@ function toRequirements(dto: AssessmentDto): RequirementResult[] {
     status: (r.status && STATUS[r.status]) || 'pending',
     severity: r.severity,
     shortTitle: r.short_title,
-    title: arabic(r.title_ar) ?? r.title ?? r.checklist_id,
+    title: r.title ?? r.checklist_id,
+    titleAr: arabic(r.title_ar),
     reference: r.reference ?? r.checklist_id,
-    explanation: arabic(r.gap_ar) ?? (r.gap?.trim() ? r.gap : undefined),
+    explanation: r.gap?.trim() ? r.gap : undefined,
+    explanationAr: arabic(r.gap_ar),
     articles: r.elements.map(toArticle),
   }))
 }

@@ -1,8 +1,31 @@
+/*
+ * All user-facing text, in Arabic (this file) and English (strings.en.ts). Components read `strings` from here and
+ * never hardcode text.
+ *
+ * How the language switch works (option (b) in the i18n plan, chosen to keep the diff small):
+ * - `ar` below is the Arabic table; `en` in strings.en.ts must have exactly the same keys (the `Strings` type makes
+ *   a missing or extra key a build error).
+ * - `strings` (end of this file) is not a table but a lazy Proxy. Reading `strings.home.title` looks the path up in
+ *   the table of the CURRENT language (i18n/language.ts) at the moment it is read. A nested object
+ *   (`strings.questions`) is itself a lazy Proxy, so a module-level alias such as `const t = strings.questions` still
+ *   follows the language; a function (`strings.upload.conditionCount`) is resolved when it is called.
+ * - Changing the language re-renders the whole tree WITHOUT remounting it (main.tsx creates <App /> inside a
+ *   component that subscribes to the language), so form input and loaded data are kept.
+ *
+ * Rules (also in CLAUDE.md and analysis-app/README.md):
+ * 1. Never copy a string (a primitive) out of `strings` into state, a module constant computed once, or stored data:
+ *    it would keep the language it had at that moment. Read it at render time, or use a getter.
+ *    scripts/check-i18n.mjs fails on a module-level read that is not an alias of an object.
+ * 2. The switch relies on the whole tree re-rendering: adding React.memo or enabling the React Compiler requires
+ *    revisiting this approach first.
+ */
 import { COMPANY_NAME_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './company'
 import { MAX_FILE_SIZE_MB } from './upload'
+import { en } from './strings.en'
+import { getLanguage, type Language } from '../i18n/language'
 
-/** All user-facing text. Components read from here, never hardcode strings. */
-export const strings = {
+/** The Arabic table: the default language. */
+export const ar = {
   appName: 'أدرِج',
   appTagline: 'تقييم الجاهزية للطرح العام',
 
@@ -20,6 +43,15 @@ export const strings = {
     copyFailed: 'تعذّر النسخ',
     yes: 'نعم',
     no: 'لا',
+    // Joins the items of a list in running text.
+    listSeparator: '، ',
+  },
+
+  /** The language switch (app header, auth pages, landing page). */
+  preferences: {
+    // The button shows the language it switches TO, written in that language.
+    switchLanguage: 'English',
+    switchLanguageLabel: 'التبديل إلى الإنجليزية',
   },
 
   nav: {
@@ -199,7 +231,7 @@ export const strings = {
     subtitle:
       'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير. الملفات المرفوعة هنا تحل محل مستندات التحليل السابق.',
     checklistLabel: 'مستندات الشركة',
-    // `name` is the document type's Arabic name, e.g. "القوائم المالية".
+    // `name` is the document type's name in the current language, e.g. "القوائم المالية".
     requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
     documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
     statusUploaded: 'مرفوع',
@@ -229,6 +261,12 @@ export const strings = {
     companyLoadError: 'تعذّر تحميل بيانات الشركة.',
     backToQuestions: 'رجوع إلى الأسئلة',
   },
+
+  /**
+   * Document type names by code, for languages the API does not send (GET /document-types has name_ar and
+   * description_ar only). Empty in Arabic: the API's Arabic names are shown. A code missing here shows the Arabic.
+   */
+  documentTypes: {} as Readonly<Record<string, { readonly name: string; readonly description: string }>>,
 
   analysis: {
     title: 'تحليل الجاهزية',
@@ -295,6 +333,9 @@ export const strings = {
     referenceLabel: 'المرجع:',
     // The button under the results and on a completed analysis page; the PDF download is on the report page.
     open: 'عرض التقرير',
+    // The frame around the on-screen report (the report itself and the PDF stay Arabic).
+    title: 'تقرير الجاهزية',
+    unavailable: 'لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.',
     download: 'تنزيل التقرير (PDF)',
     downloading: 'جارٍ تجهيز التقرير…',
     downloadError: 'تعذّر تنزيل التقرير. حاول مرة أخرى.',
@@ -494,6 +535,9 @@ export const strings = {
    * - TODO(hosting): where the production server and database are hosted.
    * - TODO(contact): who to contact about privacy questions.
    * - TODO(openai-link): confirm openAiPolicyUrl is OpenAI's current API data usage page.
+   * - TODO(policy-english): strings.en.ts now has an English translation of this text (2026-11-27). A user who reads
+   *   the English accepts a new legal text. The team must decide whether that needs a new CURRENT_POLICY_VERSION
+   *   (and whether policy_acceptances should record the language). The backend was not changed.
    */
   policy: {
     title: 'شروط الاستخدام وسياسة الخصوصية',
@@ -575,3 +619,72 @@ export const strings = {
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 } as const
+
+/** A table's shape with every text widened to `string`, so the English table can (and must) have the same keys. */
+type Widen<T> = T extends string
+  ? string
+  : T extends (...args: infer A) => infer R
+    ? (...args: A) => Widen<R>
+    : T extends object
+      ? { readonly [K in keyof T]: Widen<T[K]> }
+      : T
+
+export type Strings = Widen<typeof ar>
+
+const TABLES: Record<Language, Strings> = { ar, en }
+
+/** The table of one language, regardless of the interface language (the on-screen report is always Arabic). */
+export function stringsFor(language: Language): Strings {
+  return TABLES[language]
+}
+
+type Path = readonly string[]
+type Node = Record<PropertyKey, unknown> | undefined
+
+const lookup = (path: Path): Node =>
+  path.reduce<Node>((node, key) => node?.[key] as Node, TABLES[getLanguage()] as unknown as Node)
+
+const proxies = new Map<string, unknown>()
+
+/** One cached value per path, so `strings.a.b` returns the same object or function each time. */
+function cached<T>(kind: string, path: Path, make: () => T): T {
+  const id = `${kind}:${path.join('.')}`
+  if (!proxies.has(id)) proxies.set(id, make())
+  return proxies.get(id) as T
+}
+
+/** A function from the table, looked up in the current language when it is called (not when it is read). */
+const lazyFunction = (path: Path) =>
+  cached('fn', path, () => (...args: unknown[]) => (lookup(path) as unknown as (...a: unknown[]) => unknown)(...args))
+
+/** The value at `path` + `key`: a string or array as it is now, a nested object or a function as a lazy reference. */
+function resolve(path: Path, key: PropertyKey): unknown {
+  const value = lookup(path)?.[key]
+  if (typeof key === 'symbol') return value
+  if (typeof value === 'function') return lazyFunction([...path, String(key)])
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) return lazyObject([...path, String(key)])
+  // Strings, numbers and arrays are read now: never keep them in a module constant (rule 1 above).
+  return value
+}
+
+/** A nested object of the table that follows the current language, also through a module-level alias. */
+function lazyObject(path: Path): unknown {
+  return cached('obj', path, () =>
+    new Proxy(
+      {},
+      {
+        get: (_target, key) => resolve(path, key),
+        has: (_target, key) => key in (lookup(path) ?? {}),
+        // Object.keys / Object.entries / spread: the keys of the current language's object.
+        ownKeys: () => Reflect.ownKeys(lookup(path) ?? {}),
+        getOwnPropertyDescriptor: (_target, key) =>
+          Object.prototype.hasOwnProperty.call(lookup(path) ?? {}, key)
+            ? { configurable: true, enumerable: true, writable: false, value: resolve(path, key) }
+            : undefined,
+      },
+    ),
+  )
+}
+
+/** All user-facing text, in the current language. See the comment at the top of this file. */
+export const strings = lazyObject([]) as Strings
