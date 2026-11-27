@@ -1,7 +1,8 @@
 """What the company's readiness report needs beyond the scores: a written summary and the next steps.
 
 The summary is written by code from the saved results, never by the model, so it always matches the
-numbers on the page. It uses the same Arabic status names as the results (app.ai.arabic.STATUS_AR).
+numbers on the page. It uses the same Arabic status names as the results (app.ai.arabic.STATUS_AR), and counts Not
+Met and Insufficient Evidence apart.
 """
 
 from sqlalchemy import select
@@ -32,7 +33,8 @@ def summary_for(assessment: Assessment) -> str | None:
     scored = [s for s in statuses if s in STATUS_POINTS]
     met = statuses.count("Met")
     partly = statuses.count("Partially Met")
-    not_met = len(scored) - met - partly
+    not_met = statuses.count("Not Met")
+    no_evidence = statuses.count("Insufficient Evidence")
     pending = statuses.count("Pending AI Review")
     high_gaps = sum(r.severity == "high" for r in assessment.results)
 
@@ -44,7 +46,7 @@ def summary_for(assessment: Assessment) -> str | None:
     level = LEVEL_NAMES_AR.get(assessment.readiness_level, assessment.readiness_level)
     lines = [
         f"درجة الجاهزية {assessment.overall_score:g}% بمستوى {level}.",
-        f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة أو التي لا توجد لها أدلة كافية: {not_met}.",
+        f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة: {not_met}، والتي لا توجد لها أدلة كافية: {no_evidence}.",
     ]
     if len(counted) > 1 and best.score != worst.score:
         lines.append(

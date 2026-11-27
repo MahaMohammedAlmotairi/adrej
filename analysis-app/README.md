@@ -68,13 +68,10 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة". It lists only the pre-advisor documents
   that `GET /document-types` returns (each is the evidence of a scored requirement); the stage after the company
   hires its advisors is not uploaded here, it stays in the report as next steps.
-- `/analysis/:id`: step progress while running, then the dashboard (as on `/result`) and links to the gaps and recommendations.
+- `/analysis/:id`: step progress while running, then the score and axes (as on `/result`) and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
-  - `/result`: the dashboard (`ReadinessDashboard`): the score donut and «كيف حُسبت الدرجة؟» (each axis result ×
-    weight, the sum and the division, equal to the score), one stacked bar of the four statuses (مستوفى، مستوفى
-    جزئيًا، غير مستوفى، معلومات غير كافية: never merged), axes × statuses (darker = more), gaps by severity and
-    «ابدأ بهذه» (the first 3 gaps by severity, then axis weight). Every number is computed from the analysis in
-    `pages/results/dashboard.ts`; the charts are SVG and CSS widths (no chart library), so they follow the width.
+  - `/result`: the score (whole percent), the readiness level with the critical-item warning, and one progress
+    bar per axis with its score and weight (`ResultView`).
   - `/gaps`: rows under axis headings (number, short title, severity, status) with filters for severity, axis and
     status. A row opens (button with `aria-expanded`) to each article: its verdict badge and note, the regulation
     text as a quote, the evidence from the company's document with file and page when the quote was found, and

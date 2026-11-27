@@ -5,30 +5,28 @@ Chromium, so the Arabic text is real, selectable text with the IBM Plex Sans Ara
 from app/assets/fonts). The PDF is made in memory and returned; it is never written to disk, and no document text is
 logged. The page runs with JavaScript disabled and every network request blocked: nothing is loaded from outside.
 
-dashboard() computes the numbers the report shows (status counts, axes x statuses, gaps by severity, the score
-formula, the first gaps to handle) from the results and the group scores that produced the score, as the frontend
-does (analysis-app/src/pages/results/dashboard.ts). Nothing is hardcoded.
+The executive summary and the axes section are the report page's (analysis-app/src/pages/results/ReportPage.tsx):
+the same labels, order and numbers, from the saved assessment. The summary text is app.services.report.summary_for,
+as GET /assessments/{id} returns it. Nothing is hardcoded.
 """
 
 import base64
 import html
 import re
 import unicodedata
-from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from pathlib import Path
 
 from app.models import Assessment, AssessmentResult, utc_now
+from app.services.report import summary_for
 from app.services.scoring import GROUP_WEIGHTS
 
 FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 # Saudi Arabia has no daylight saving time: UTC+3 all year (no tz database needed, which Windows lacks).
 RIYADH = timezone(timedelta(hours=3))
 
-# The four statuses of a scored requirement, in the order the charts show them. "Not Met" and "Insufficient
-# Evidence" stay separate: missing evidence is not proof of non-compliance.
-STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
+# "Not Met" and "Insufficient Evidence" stay separate: missing evidence is not proof of non-compliance.
 STATUS_LABEL = {
     "Met": "مستوفى",
     "Partially Met": "مستوفى جزئيًا",
@@ -53,7 +51,8 @@ GROUP_LABEL = {
 }
 SEVERITIES = ["high", "medium", "low"]
 SEVERITY_LABEL = {"high": "عالية", "medium": "متوسطة", "low": "منخفضة"}
-LEVEL_LABEL = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}
+# As the report page: «الجاهزية مرتفعة».
+LEVEL_LABEL = {"High": "مرتفعة", "Medium": "متوسطة", "Low": "منخفضة"}
 VERDICT_LABEL = {
     "covered": "مستوفاة",
     "partly": "مستوفاة جزئيًا",
@@ -70,7 +69,6 @@ VERDICT_CLASS = {
     "not_shown": "insufficient",
     "not_applicable": "neutral",
 }
-TOP_GAPS = 3
 
 
 class ReportEngineError(Exception):
@@ -94,28 +92,6 @@ def num(value: float | int | str) -> str:
     return f'<bdi dir="ltr" class="num">{value if isinstance(value, str) else number(value)}</bdi>'
 
 
-@dataclass
-class BreakdownRow:
-    group: str
-    score: float
-    weight: int
-    contribution: float  # score x weight / sum of the weights of the scored groups
-
-
-@dataclass
-class Dashboard:
-    total: int
-    status_counts: dict[str, int]
-    other_counts: dict[str, int]  # Not Applicable, Pending AI Review: not scored, listed so the total adds up
-    heatmap: dict[str, dict[str, int]]
-    severity_counts: dict[str, int]
-    breakdown: list[BreakdownRow]
-    weighted_sum: float
-    total_weight: int
-    computed_score: float | None
-    top_gaps: list[AssessmentResult] = field(default_factory=list)
-
-
 def group_order(group: str | None) -> tuple[int, int]:
     """Heavier axes first; equal weights keep the scoring order."""
     groups = list(GROUP_WEIGHTS)
@@ -125,34 +101,6 @@ def group_order(group: str | None) -> tuple[int, int]:
 def gap_sort_key(result: AssessmentResult, position: dict[str, int]) -> tuple:
     """Severity first, then the axis weight, then the checklist order."""
     return (SEVERITIES.index(result.severity), *group_order(result.score_group), position[result.checklist_id])
-
-
-def dashboard(assessment: Assessment) -> Dashboard:
-    results = list(assessment.results)
-    position = {r.checklist_id: i for i, r in enumerate(results)}
-    status_counts = {s: sum(r.status == s for r in results) for s in STATUSES}
-    other_counts = {}
-    for r in results:
-        if r.status not in STATUSES:
-            other_counts[r.status or "Pending AI Review"] = other_counts.get(r.status or "Pending AI Review", 0) + 1
-    heatmap = {
-        group: {s: sum(r.status == s and r.score_group == group for r in results) for s in STATUSES}
-        for group in sorted(GROUP_WEIGHTS, key=group_order)
-    }
-    gaps = sorted((r for r in results if r.severity), key=lambda r: gap_sort_key(r, position))
-    severity_counts = {s: sum(r.severity == s for r in gaps) for s in SEVERITIES}
-
-    counted = [g for g in assessment.group_scores if g.score is not None]
-    total_weight = sum(g.weight for g in counted)
-    weighted_sum = sum(g.score * g.weight for g in counted)
-    breakdown = [
-        BreakdownRow(g.group, g.score, g.weight, g.score * g.weight / total_weight)
-        for g in sorted(counted, key=lambda g: group_order(g.group))
-    ]
-    # The same formula and rounding as app.services.scoring.calculate_score.
-    computed = round(weighted_sum / total_weight, 1) if total_weight else None
-    return Dashboard(len(results), status_counts, other_counts, heatmap, severity_counts, breakdown,
-                     weighted_sum, total_weight, computed, gaps[:TOP_GAPS])
 
 
 # --- File name ---------------------------------------------------------------------------------------------------
@@ -203,7 +151,7 @@ body { margin: 0; font-family: 'IBM Plex Sans Arabic', sans-serif; font-size: 15
 h1, h2 { font-size: 20px; font-weight: 600; color: #0f1f4b; line-height: 1.5; margin: 0; }
 h3, .row-title { font-size: 16px; font-weight: 600; color: #0f1f4b; line-height: 1.6; margin: 0; }
 p { margin: 0; max-width: 70ch; }
-.num, table, .tabular { font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
 .muted { color: #5b6b8c; }
 section { margin-top: 26px; }
 .section-head { border-bottom: 1px solid #dfe6f5; padding-bottom: 6px; margin-bottom: 14px; break-after: avoid; }
@@ -211,35 +159,41 @@ section { margin-top: 26px; }
          padding-bottom: 8px; }
 .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 18px; margin-top: 14px; }
 .meta dt { color: #5b6b8c; } .meta dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
-.overview { display: grid; grid-template-columns: 170px 1fr; gap: 24px; align-items: center; break-inside: avoid; }
-.donut { text-align: center; }
-.donut svg { display: block; margin: 0 auto 4px; }
-.level { font-weight: 600; }
-.caution { color: #b91c1c; margin-top: 6px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: right; padding: 5px 8px; border-bottom: 1px solid #e6ebf5; vertical-align: top; }
-th { color: #5b6b8c; font-weight: 400; }
-tr { break-inside: avoid; }
-.formula { margin-top: 8px; }
-.stack { display: flex; height: 18px; border-radius: 4px; overflow: hidden; margin: 6px 0 8px; direction: rtl; }
-.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-left: 6px; }
-.bg-met { background: #15803d; } .bg-partial { background: #d97706; } .bg-notmet { background: #b91c1c; }
-.bg-insufficient { background: #64748b; } .bg-neutral { background: #cbd5e1; }
-.heat td.cell { text-align: center; }
-.bars .bar-row { display: grid; grid-template-columns: 90px 1fr 40px; gap: 10px; align-items: center; }
-.bar-track { background: #eef2f9; height: 10px; border-radius: 3px; overflow: hidden; direction: rtl; }
-.bar-fill { height: 100%; background: #1e3a8a; }
-.keep { break-inside: avoid; }
-.heat th:first-child, .heat td:first-child { width: 34%; }
-.bars .bar-row { max-width: 420px; }
+.overview { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: stretch; break-inside: avoid; }
+.gauge-card { border-radius: 11px; padding: 15px 10px; background: #eef4f8; display: flex; flex-direction: column;
+              align-items: center; justify-content: center; gap: 10px; }
+.gauge { width: 120px; height: 120px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+         background: conic-gradient(#176c8e var(--score), #d4e3ec 0); }
+.gauge-inner { width: 94px; height: 94px; border-radius: 50%; background: #fff; display: flex; flex-direction: column;
+               align-items: center; justify-content: center; }
+.gauge-inner b { font-size: 26px; line-height: 1.2; color: #103d61; font-weight: 600; }
+.gauge-inner span { font-size: 11px; color: #687e91; }
+.level { border-radius: 20px; padding: 2px 13px; font-weight: 600; background: #d9e8f2; color: #124764; }
+.level-Low { background: #fbe7e7; color: #973d40; } .level-High { background: #ddf3ea; color: #22644e; }
+.summary-card { border: 1px solid #e0e7ef; border-radius: 11px; padding: 16px; display: flex; flex-direction: column;
+                justify-content: space-between; }
+.summary-card > p { color: #334a62; white-space: pre-wrap; }
+.caution { color: #9c4c1c; margin-top: 6px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.kpis > div { text-align: center; border-top: 1px solid #e8edf2; padding-top: 8px; }
+.kpis b { display: block; font-size: 20px; font-weight: 600; color: #153d62; line-height: 1.3; }
+.kpis span { color: #708092; }
+.section-note { color: #697b90; margin: -6px 0 12px; }
+.axes { border: 1px solid #e0e7ef; border-radius: 9px; padding: 6px 16px; }
+.axis-row { display: grid; grid-template-columns: 1.2fr 1.4fr 70px; gap: 12px; align-items: center; padding: 8px 0;
+            break-inside: avoid; }
+.axis-row + .axis-row { border-top: 1px solid #edf1f5; }
+.axis-row strong { display: block; font-weight: 600; }
+.axis-row .weight { display: block; color: #738396; }
+.axis-track { background: #e7eef4; border-radius: 40px; height: 9px; overflow: hidden; direction: ltr; }
+.axis-fill { height: 100%; border-radius: 40px; background: linear-gradient(90deg, #226e90, #2d91a7); }
+.axis-value { color: #163e60; font-weight: 600; text-align: left; }
 .badge { display: inline-block; border-radius: 999px; padding: 0 10px; font-weight: 600; white-space: nowrap; }
 .b-met { background: #dcfce7; color: #166534; } .b-partial { background: #fef3c7; color: #92400e; }
 .b-notmet { background: #fee2e2; color: #991b1b; } .b-insufficient { background: #e2e8f0; color: #334155; }
 .b-neutral { background: #f1f5f9; color: #475569; }
 .b-high { background: #fee2e2; color: #991b1b; } .b-medium { background: #fef3c7; color: #92400e; }
 .b-low { background: #f1f5f9; color: #475569; }
-ol.top { margin: 0; padding: 0 20px 0 0; }
 .axis-head { margin-top: 20px; padding-bottom: 4px; border-bottom: 1px solid #dfe6f5; break-after: avoid; }
 .gap { border-bottom: 1px solid #e6ebf5; padding: 10px 0; }
 .gap-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; break-after: avoid; break-inside: avoid; }
@@ -256,106 +210,63 @@ blockquote { margin: 6px 0; padding: 2px 12px 2px 0; border-right: 3px solid #cb
 """
 
 
-def donut(score: float) -> str:
-    r, c = 52, 2 * 3.14159265 * 52
-    filled = max(0.0, min(100.0, score)) / 100 * c
-    return (
-        f'<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="درجة الجاهزية {number(score)}%">'
-        f'<circle cx="70" cy="70" r="{r}" fill="none" stroke="#dfe6f5" stroke-width="14"/>'
-        f'<circle cx="70" cy="70" r="{r}" fill="none" stroke="#1e3a8a" stroke-width="14" stroke-linecap="butt" '
-        f'stroke-dasharray="{filled:.2f} {c:.2f}" transform="rotate(-90 70 70)"/>'
-        f'<text x="70" y="78" text-anchor="middle" font-size="26" font-weight="600" fill="#0f1f4b" '
-        f'font-family="IBM Plex Sans Arabic" style="font-variant-numeric: tabular-nums">{number(score)}%</text>'
-        "</svg>"
-    )
+def clamp(value: float | None) -> float:
+    return max(0.0, min(100.0, value or 0.0))
 
 
-def overview_html(assessment: Assessment, d: Dashboard) -> str:
-    score = assessment.overall_score or 0
-    caution = ""
-    if assessment.capped_by_critical_item:
-        caution = '<p class="caution">مستوى الجاهزية مقيّد بـ«منخفض» لأن متطلبًا حرجًا غير مستوفى أو بلا أدلة كافية: ' + \
-            "، ".join(f'<bdi dir="ltr">{e(i.checklist_id)}</bdi>' for i in assessment.critical_items) + "</p>"
-    rows = "".join(
-        f"<tr><td>{e(GROUP_LABEL.get(b.group, b.group))}</td><td>{percent(b.score)}</td><td>{percent(b.weight)}</td>"
-        f'<td>{num(f"{b.contribution:.2f}")}</td></tr>'
-        for b in d.breakdown
+def overview_html(assessment: Assessment) -> str:
+    """«الملخص التنفيذي» as on the report page: gauge and level, the summary text, the four counts."""
+    score = clamp(assessment.overall_score)
+    results = list(assessment.results)
+    gaps = [r for r in results if r.severity]
+    high = sum(r.severity == "high" for r in gaps)
+    recommendations = sum(bool(r.recommendation or r.recommendation_ar) for r in gaps)
+    summary = summary_for(assessment)
+    caution = (
+        '<p class="caution">تنبيه: تم تقييد مستوى الجاهزية بسبب متطلب حرج غير مستوفى.</p>'
+        if assessment.capped_by_critical_item else ""
     )
-    formula = (
-        '<div class="formula tabular">'
-        f"<p>مجموع (نتيجة المحور × وزنه) = {num(d.weighted_sum)}</p>"
-        f"<p>مجموع أوزان المحاور المحتسبة = {num(d.total_weight)}</p>"
-        f'<p>الدرجة = <bdi dir="ltr" class="num">{number(d.weighted_sum)} ÷ {d.total_weight} = '
-        f"{number(d.computed_score or 0)}%</bdi></p></div>"
+    level = assessment.readiness_level or ""
+    kpis = "".join(
+        f"<div><b>{num(n)}</b><span>{label}</span></div>"
+        for n, label in ((len(assessment.group_scores), "محاور التقييم"), (len(gaps), "فجوات محددة"),
+                         (high, "فجوات عالية الأهمية"), (recommendations, "توصيات"))
     )
     return f"""
 <section>
   <div class="section-head"><h2>الملخص التنفيذي</h2></div>
   <div class="overview">
-    <div class="donut">{donut(score)}
-      <div class="level">مستوى الجاهزية: {e(LEVEL_LABEL.get(assessment.readiness_level or "", "—"))}</div>
+    <div class="gauge-card">
+      <div class="gauge" style="--score: {score:.3f}%">
+        <div class="gauge-inner"><b>{percent(score)}</b><span>درجة الجاهزية</span></div>
+      </div>
+      <span class="level level-{e(level)}">الجاهزية {e(LEVEL_LABEL.get(level, "—"))}</span>
     </div>
-    <div>
-      <h3>كيف حُسبت الدرجة؟</h3>
-      <table><thead><tr><th>المحور</th><th>نتيجة المحور</th><th>الوزن</th><th>المساهمة في الدرجة</th></tr></thead>
-      <tbody>{rows}</tbody></table>
-      {formula}
-      {caution}
+    <div class="summary-card">
+      <div>{f'<p>{e(summary)}</p>' if summary else ""}{caution}</div>
+      <div class="kpis">{kpis}</div>
     </div>
   </div>
 </section>"""
 
 
-def status_html(d: Dashboard) -> str:
-    scored = sum(d.status_counts.values())
-    segments = "".join(
-        f'<div class="bg-{STATUS_CLASS[s]}" style="width:{d.status_counts[s] / scored * 100:.3f}%"></div>'
-        for s in STATUSES if scored and d.status_counts[s]
-    )
-    legend = "".join(
-        f'<span><span class="swatch bg-{STATUS_CLASS[s]}"></span>{STATUS_LABEL[s]} {num(d.status_counts[s])}</span>'
-        for s in STATUSES
-    )
-    others = "، ".join(f"{STATUS_LABEL.get(s, s)} {num(n)}" for s, n in d.other_counts.items())
-    total_note = f'<p class="muted">إجمالي المتطلبات {num(d.total)}' + (f" (منها غير محتسبة: {others})" if others else "") + "</p>"
-    head = "".join(f"<th>{STATUS_LABEL[s]}</th>" for s in STATUSES)
-    peak = max([n for row in d.heatmap.values() for n in row.values()] + [1])
-    body = ""
-    for group, row in d.heatmap.items():
-        cells = ""
-        for s in STATUSES:
-            n = row[s]
-            alpha = 0.08 + 0.82 * n / peak if n else 0
-            color = "#ffffff" if alpha > 0.5 else "#0f1f4b"
-            cells += f'<td class="cell" style="background: rgba(30,58,138,{alpha:.2f}); color: {color}">{num(n)}</td>'
-        body += f"<tr><td>{e(GROUP_LABEL.get(group, group))}</td>{cells}</tr>"
-    sev_peak = max(list(d.severity_counts.values()) + [1])
-    bars = "".join(
-        f'<div class="bar-row"><span>{SEVERITY_LABEL[s]}</span><div class="bar-track"><div class="bar-fill" '
-        f'style="width:{d.severity_counts[s] / sev_peak * 100:.1f}%"></div></div>{num(d.severity_counts[s])}</div>'
-        for s in SEVERITIES
+def axes_html(assessment: Assessment) -> str:
+    """«تقييم محاور الجاهزية» as on the report page: each axis in the API's order, its weight, a bar, its score."""
+    rows = "".join(
+        f"""<div class="axis-row">
+  <div><strong>{e(GROUP_LABEL.get(g.group, g.group))}</strong><span class="weight">الوزن {percent(g.weight)}</span></div>
+  <div class="axis-track"><div class="axis-fill" style="width: {clamp(g.score):.3f}%"></div></div>
+  <span class="axis-value">{"غير محتسب" if g.score is None else percent(g.score)}</span>
+</div>"""
+        for g in assessment.group_scores
     )
     return f"""
 <section>
-  <div class="section-head"><h2>حالة المتطلبات</h2></div>
-  <div class="stack" role="img" aria-label="توزيع حالات المتطلبات">{segments}</div>
-  <div class="legend">{legend}</div>
-  {total_note}
-  <div class="keep" style="margin-top:16px"><h3>المحاور والحالات</h3>
-    <table class="heat"><thead><tr><th>المحور</th>{head}</tr></thead><tbody>{body}</tbody></table></div>
-  <div class="bars keep" style="margin-top:16px"><h3>الفجوات حسب الأهمية</h3>{bars}</div>
+  <div class="section-head"><h2>تقييم محاور الجاهزية</h2></div>
+  <p class="section-note">تعرض الأشرطة نتيجة كل محور، ويشير الوزن إلى مساهمته النسبية في التقييم. المحاور غير المحتسبة
+لا تدخل في الدرجة الإجمالية.</p>
+  <div class="axes">{rows}</div>
 </section>"""
-
-
-def top_gaps_html(d: Dashboard) -> str:
-    if not d.top_gaps:
-        return ""
-    items = "".join(
-        f'<li><span class="row-title">{e(r.short_title)}</span> · {e(GROUP_LABEL.get(r.score_group or "", ""))} '
-        f'<span class="badge b-{r.severity}">{SEVERITY_LABEL[r.severity]}</span></li>'
-        for r in d.top_gaps
-    )
-    return f'<section><div class="section-head"><h2>ابدأ بهذه</h2></div><ol class="top">{items}</ol></section>'
 
 
 def article_html(element) -> str:
@@ -447,7 +358,6 @@ def documents_html(assessment: Assessment) -> str:
 
 def build_report_html(assessment: Assessment, company_name: str, now: datetime | None = None) -> str:
     """The whole report as one HTML document. Reads (and so decrypts, in memory) the saved results."""
-    d = dashboard(assessment)
     fmt = lambda t: t.astimezone(RIYADH).strftime("%Y-%m-%d")  # noqa: E731
     return f"""<!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير الجاهزية للإدراج</title>
@@ -460,9 +370,8 @@ def build_report_html(assessment: Assessment, company_name: str, now: datetime |
   <div><dt>تاريخ التحليل</dt><dd>{num(fmt(assessment.created_at))}</dd></div>
   <div><dt>تاريخ إصدار التقرير</dt><dd>{num(fmt(now or utc_now()))}</dd></div>
 </dl>
-{overview_html(assessment, d)}
-{status_html(d)}
-{top_gaps_html(d)}
+{overview_html(assessment)}
+{axes_html(assessment)}
 {gaps_html(assessment)}
 {recommendations_html(assessment)}
 {next_steps_html(assessment)}
@@ -482,7 +391,12 @@ FOOTER = (
 
 def render_pdf(report_html: str) -> bytes:
     """Print the HTML with headless Chromium and return the PDF bytes. Nothing is written to disk."""
-    from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    try:
+        from playwright.sync_api import Error as PlaywrightError, sync_playwright
+    except ImportError:
+        # The package is missing from the server's venv (pip install -r requirements.txt): a 503 with a code, not a
+        # bare 500 that the client cannot read.
+        raise ReportEngineError("playwright is not installed (pip install -r requirements.txt)") from None
 
     try:
         with sync_playwright() as p:
