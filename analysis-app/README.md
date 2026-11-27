@@ -1,6 +1,7 @@
 # Adrej frontend (analysis-app)
 
-React + Vite + TypeScript + Tailwind CSS + React Router. Arabic, right-to-left UI.
+React + Vite + TypeScript + Tailwind CSS + React Router. Arabic (default, right-to-left) and English (left-to-right),
+light and dark themes: see [Languages and themes](#languages-and-themes).
 Every screen uses the real FastAPI backend: sign-up and login (email + one-time code), the readiness
 questions, document upload, analyses, results and the report. There is no mock data.
 
@@ -21,6 +22,8 @@ npm install
 npm run dev      # http://localhost:5173
 npm run build    # type-check + production build into dist/
 npm run lint     # oxlint
+npm run check:i18n      # the language switch, module-level string references, Arabic text left in the code
+npm run check:contrast  # WCAG AA contrast of the theme colours, light and dark
 ```
 
 The dev server proxies `/api/*` to `http://127.0.0.1:8000` (prefix stripped), so no CORS setup is needed.
@@ -36,9 +39,12 @@ src/
   pages/        one folder per screen
   services/     API functions, all calling the backend
   types/        Analysis, User, ...
-  theme/        tokens.css, the only place colors and fonts are defined
-  config/       strings.ts (all UI text), upload.ts (slot labels, file types, max size),
+  theme/        tokens.css, the only place colors and fonts are defined (light and dark); theme.ts, useTheme.ts
+  i18n/         language.ts (current language, pickText), useLanguage.ts, LanguageRoot.tsx, i18n.check.ts
+  config/       strings.ts (all UI text: Arabic table + the `strings` proxy), strings.en.ts (English table),
+                locale.ts (Intl locale per language), upload.ts (slot labels, file types, max size),
                 company.ts (name length limit), routes.ts
+scripts/        check-i18n.mjs, check-contrast.mjs (Node, no extra dependency)
   auth/         AuthProvider (session + pending OTP challenge), useAuth, RequireAuth
 ```
 
@@ -78,8 +84,9 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
     "requirement ID · reference". The short title comes from the API (`short_title`).
   - Typography (`pages/results/results.css`): three sizes (heading 20px, row title 16px, body 15px / 1.8),
     paragraphs at most 70ch, right-aligned, tabular figures, numbers in `<bdi dir="ltr">` (so "35%" not "%35").
-  Results are shown in Arabic (`title_ar`, `gap_ar`, `recommendation_ar` from the API); the English is kept and shown
-  only when the Arabic is missing. Texts that can be English carry `dir="auto"`.
+  Results are shown in the interface language with `pickText()`: in Arabic `title_ar`, `gap_ar`,
+  `recommendation_ar`, `text_ar`, `note_ar` from the API (the English when the Arabic is missing), in English the
+  API's English. Texts that can be in either language carry `dir="auto"`.
 - `/history`: all of the company's analyses.
 - `/report` (sidebar «التقرير», after «التوصيات»): the report of the latest completed analysis, with the same analysis
   selector and `?id=` as `/result`, `/gaps` and `/recommendations` (one `ResultsPage`).
@@ -110,3 +117,96 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
    evaluates in the background.
 
 `/analysis/:id` then polls `GET /assessments/{id}` every second until the status is `completed` or `failed`.
+
+## Languages and themes
+
+Added 2026-11-27 (branch `feature/i18n-dark-mode`). UI only: the analysis, the prompts, the backend and the server
+PDF are unchanged.
+
+### Language (Arabic / English)
+
+- Default Arabic. The choice is kept in `localStorage` (`adrej.language`) and restored on the next visit.
+- `<html lang dir>` is set before the first paint by the inline script in `index.html`, then by `setLanguage()`
+  (`i18n/language.ts`). Layout uses logical properties (`ms-`, `ps-`, `start-`, `text-start`) and `ltr:`/`rtl:`
+  variants, so it mirrors by itself; the sidebar sits at the start edge.
+- Dates and numbers: `config/locale.ts`. Arabic `ar-SA-u-ca-gregory-nu-latn` (Gregorian, Latin digits, as before);
+  English `en-GB` (27 Nov 2026). Formatters are created per locale at call time (`utils/format.ts`).
+- The switch is in the app header, on the auth pages and on the landing page (`components/PreferenceToggles.tsx`).
+
+How it works (in simple terms): `ar` (in `config/strings.ts`) and `en` (`config/strings.en.ts`) are two tables with
+the same keys. `strings` is not a table: it is a JavaScript Proxy that looks a key up in the table of the current
+language at the moment the key is read. Nested objects are proxies too, so `const t = strings.questions` at the top
+of a file still follows the language. When the language changes, `LanguageRoot` (`main.tsx`) re-renders the whole
+app without remounting it, so typed input and loaded data are kept.
+
+Why this design (option b) instead of `useI18n()` in every component (option a): about 41 files read `strings`;
+with the proxy they did not change (8 files changed, for references read at load time), so there are far fewer
+merge conflicts with the other branches. The cost: the mechanism must be understood (comment at the top of
+`strings.ts`) and two rules must be followed.
+
+Rules:
+1. Never copy a string from `strings` into state, a module constant computed once, or stored data: it keeps the
+   language it had. Read it at render time, or use a getter (`get label() { return strings.nav.home }`).
+   `npm run check:i18n` fails on a module-level read that is not an alias of an object or a function.
+2. The switch relies on the whole tree re-rendering: adding `React.memo` or enabling the React Compiler requires
+   revisiting the i18n approach first.
+
+Adding a translated string:
+1. Add the key to `ar` in `config/strings.ts` (Arabic) in the right section.
+2. Add the same key to `en` in `config/strings.en.ts`. The build fails until both tables have it.
+   Texts with numbers are functions: `count: (n: number) => ...` in both tables, each with its own plural rules.
+3. Use it in the component: `{strings.section.key}`, read during render.
+4. Regulatory terms: use the official English from `backend/data/arabic_glossary.json`; a term that is not there
+   goes on the review list below.
+5. Run `npm run build`, `npm run lint` and `npm run check:i18n`.
+
+Data from the API: results carry English and Arabic; screens pick with `pickText(arabic, english)`. Document type
+names come in Arabic only, so the English names are in `strings.documentTypes` by code (`documentTypeText()`); a
+new code without an English name shows the Arabic. Short titles (`short_title`) are Arabic only: the English
+interface uses the first 8 words of the English regulation text and "…", the backend's own fallback rule.
+
+The on-screen report (`ReportPage`) stays Arabic, right-to-left and light in every language and theme, like the
+server PDF: inside it, texts are written in Arabic in `ReportPage.tsx` or read from the `ar` table (never from
+`strings`), and the container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
+
+Terms to review (not found in `arabic_glossary.json`; chosen, not official): Capital Market Authority (the glossary
+has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company,
+commercial registration, shareholders register, corporate governance manual, committee charters,
+working capital statement, auditor's reports, Saudi Central Bank, Communications, Space and Technology Commission,
+constitutional documents (المستندات النظامية), disclosure and trading policies, article verdicts (Met / Partially
+met / Not met / Not mentioned in the document / Not shown in the uploaded pages), Pending evaluation. The four axes
+are Adrej's own names, not CMA terms: Eligibility, Constitutional Documents and Governance, Post-Listing Readiness,
+Readiness to Engage Advisors. Decided after review (2026-11-27): "Expected market capitalization (SAR)", "Public
+float (%)" as the label (the description still explains it), and the glossary's "material structural changes"
+for إعادة الهيكلة الجوهرية. Status names are the backend's: Met, Partially Met, Not Met, Insufficient Evidence,
+Not Applicable.
+
+Privacy policy: the English text is a translation of the Arabic policy. TODO(policy-english) in `strings.ts`: the
+team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSION` (backend not changed).
+
+### Theme (light / dark)
+
+- Every colour is a token in `theme/tokens.css`: light values in `@theme`, dark values in
+  `:root[data-theme="dark"]`, and `[data-theme="light"]` resets them for a part that must stay light (the report).
+- Default: the system setting (`prefers-color-scheme`), followed live until the user chooses; the choice is kept in
+  `localStorage` (`adrej.theme`). The inline script in `index.html` sets `data-theme` before the first paint, so
+  there is no flash of the wrong theme.
+- In dark, `primary` is a light blue (links and text), so `on-primary` (text on primary buttons) is dark;
+  `on-dark` stays white for the surfaces that are dark in both themes (sidebar, landing hero and footer).
+- Contrast: `npm run check:contrast` checks every pair in BOTH themes, with no exemptions, and exits with 1 if any
+  is below its minimum: text 4.5:1 (body, muted, headings, links, buttons, sidebar, success / warning / danger as
+  plain text, on the page background and on their own tint, badges, the status pills Met / Partially Met / Not Met
+  / Insufficient Evidence) and 3:1 for non-text (step icons, status colours, axis bars, focus ring). In light,
+  success / warning / danger are #166534 / #92400e / #b91c1c (were #16a34a / #d97706 / #dc2626: 3.3, 3.2 and, on
+  the danger tint, 4.1:1), so badges use them directly. Add a pair to the script for any new colour combination.
+
+### Notes for later (not changed)
+
+- Report dates: `ReportPage.tsx` formats its two dates with `Intl.DateTimeFormat('ar-SA', { dateStyle: 'long' })`,
+  unlike the rest of the app (`config/locale.ts`: `ar-SA-u-ca-gregory-nu-latn`, Gregorian calendar, Latin digits).
+  Measured 2026-11-27 (Chromium 159, Node ICU 78): «٢٧ نوفمبر ٢٠٢٦», Gregorian with Arabic-Indic digits; older ICU
+  versions default `ar-SA` to the Hijri (Umm al-Qura) calendar, so the calendar can differ by browser, and the time
+  zone is the browser's. The server PDF (`backend/app/services/report_pdf.py`, `build_report_html`) prints
+  `YYYY-MM-DD` in Riyadh time (Gregorian, Latin digits). So the on-screen report and the PDF show the same dates in
+  different forms. Not changed here: the report's look was kept as it is.
+

@@ -6,10 +6,11 @@ import { formatNumber } from './dashboard'
 import { SEVERITY_TONE, STATUS_TONE, VERDICT_TONE, type Tone } from './tones'
 
 const TONE_PILL: Record<Tone, string> = {
-  met: 'bg-status-met/10 text-status-met',
-  partial: 'bg-status-partial/15 text-[color-mix(in_srgb,var(--color-status-partial)_70%,black)]',
-  notmet: 'bg-status-notmet/10 text-status-notmet',
-  insufficient: 'bg-status-insufficient/15 text-[color-mix(in_srgb,var(--color-status-insufficient)_75%,black)]',
+  // Text tokens per theme (tokens.css): mixing with black, as before, made the text unreadable in the dark theme.
+  met: 'bg-status-met/10 text-status-met-text',
+  partial: 'bg-status-partial/15 text-status-partial-text',
+  notmet: 'bg-status-notmet/10 text-status-notmet-text',
+  insufficient: 'bg-status-insufficient/15 text-status-insufficient-text',
   neutral: 'bg-status-neutral/40 text-muted',
 }
 

@@ -14,6 +14,6 @@ export {
   verifyResetCode,
 } from './auth'
 export { getCompanyProfile, updateCompanyProfile } from './company'
-export { getDocumentTypes } from './documentTypes'
+export { documentTypeText, getDocumentTypes } from './documentTypes'
 export { ApiError, type ApiErrorCode, type ApiErrorExtra } from './errors'
 export { onPolicyRequired, onUnauthorized } from './http'

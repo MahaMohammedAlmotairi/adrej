@@ -3,6 +3,7 @@ import { Card } from '../../components/Card'
 import { EmptyState } from '../../components/EmptyState'
 import { SeverityBadge } from '../../components/SeverityBadge'
 import { strings } from '../../config/strings'
+import { pickText } from '../../i18n/language'
 import type { Recommendation } from '../../types/analysis'
 
 export function RecommendationsList({ recommendations }: { recommendations: Recommendation[] }) {
@@ -28,12 +29,12 @@ export function RecommendationsList({ recommendations }: { recommendations: Reco
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <h3 className="font-semibold text-text" dir="auto">
-                  {rec.titleAr ?? rec.title}
+                  {pickText(rec.titleAr, rec.title)}
                 </h3>
                 <SeverityBadge severity={rec.priority} />
               </div>
               <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-text" dir="auto">
-                {rec.descriptionAr ?? rec.description}
+                {pickText(rec.descriptionAr, rec.description)}
               </p>
             </div>
           </Card>

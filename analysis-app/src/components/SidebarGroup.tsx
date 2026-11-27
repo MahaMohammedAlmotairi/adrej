@@ -19,7 +19,7 @@ export function SidebarGroup({ label, active, children }: SidebarGroupProps) {
         id={labelId}
         className={cn(
           'rounded-md px-3 py-1 text-xs font-semibold transition-colors',
-          active ? 'bg-primary/15 text-on-primary' : 'text-sidebar-muted',
+          active ? 'bg-primary/15 text-on-dark' : 'text-sidebar-muted',
         )}
       >
         {label}

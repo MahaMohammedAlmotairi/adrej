@@ -49,7 +49,7 @@ export function Sidebar({ children, footer, open, overlay, onClose, onNavigate, 
             onClick={onNavigate}
             className="rounded-lg focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <p className="text-xl font-bold text-on-primary">{strings.appName}</p>
+            <p className="text-xl font-bold text-on-dark">{strings.appName}</p>
             <p className="text-xs text-sidebar-text">{strings.appTagline}</p>
           </Link>
         </div>

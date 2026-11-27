@@ -1,6 +1,7 @@
 import { BarChart3, ClipboardList, FilePlus2, FileText, History, Lightbulb, Menu, User } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import { PreferenceToggles } from '../components/PreferenceToggles'
 import { Sidebar, SIDEBAR_ID } from '../components/Sidebar'
 import { SidebarGroup } from '../components/SidebarGroup'
 import { SidebarItem } from '../components/SidebarItem'
@@ -127,6 +128,7 @@ export function AppLayout() {
           <Menu aria-hidden className="size-5" />
         </button>
         <span className="font-semibold text-heading">{strings.appName}</span>
+        <PreferenceToggles className="ms-auto" />
       </header>
 
       <Sidebar open={open} overlay={isMobile} onClose={closeMobile} homeHref={ROUTES.home} onNavigate={onNavigate}

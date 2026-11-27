@@ -13,7 +13,7 @@ import { StepProgress } from '../../components/StepProgress'
 import { ROUTES } from '../../config/routes'
 import { strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
-import { createAnalysis, getCompanyProfile, getDocumentTypes } from '../../services'
+import { createAnalysis, documentTypeText, getCompanyProfile, getDocumentTypes } from '../../services'
 import type { AnalysisUpload } from '../../types/analysis'
 import type { CompanyProfile } from '../../types/company'
 import type { DocumentType } from '../../types/documentType'
@@ -226,7 +226,7 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
         <div className="flex flex-col gap-1.5">
           <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-base font-semibold text-heading">
-              {type.nameAr}
+              {documentTypeText(type).name}
               {type.required && (
                 <span className="ms-1 text-danger" aria-label={strings.common.required}>
                   *
@@ -237,7 +237,7 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
               {uploaded ? strings.upload.statusUploaded : strings.upload.statusMissing}
             </Badge>
           </div>
-          <p className="text-sm leading-relaxed text-muted">{type.descriptionAr}</p>
+          <p className="text-sm leading-relaxed text-muted">{documentTypeText(type).description}</p>
           <p className={cn('text-xs', type.criticalCount > 0 ? 'font-medium text-danger' : 'text-muted')}>
             {strings.upload.dependsOn(
               strings.upload.conditionCount(type.conditionCount),
@@ -246,7 +246,7 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
           </p>
         </div>
         <FileUploadSlot
-          label={type.nameAr}
+          label={documentTypeText(type).name}
           hideLabel
           required={type.required}
           helperText={strings.upload.helper}
@@ -273,7 +273,7 @@ function UploadForm({ documentTypes, onBack }: { documentTypes: DocumentType[]; 
           {showRequiredMissing &&
             missingRequired.map((type) => (
               <p key={type.code} role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
-                {strings.upload.requiredDocumentMissing(type.nameAr)}
+                {strings.upload.requiredDocumentMissing(documentTypeText(type).name)}
               </p>
             ))}
           {submitError && (
