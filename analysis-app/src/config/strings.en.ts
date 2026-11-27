@@ -154,7 +154,7 @@ export const en: Strings = {
     decimal_max_places: 'At most two decimal places are allowed',
     decimal_max_digits: 'The value is above the allowed maximum',
     date_from_datetime_parsing: 'Invalid date',
-    restructuring_date_required: 'Enter the date the restructuring was completed',
+    restructuring_date_required: 'Enter the date the material structural changes were completed',
     date_in_future: 'The date cannot be in the future',
   },
 
@@ -463,14 +463,14 @@ export const en: Strings = {
       options: { Main: 'Main Market' },
     },
     marketCap: {
-      label: 'Expected market value (SAR)',
+      label: 'Expected market capitalization (SAR)',
       description:
         "The total value of all the company's shares on the listing day, based on the valuation the company prepares with the financial advisor. Example: 450000000 (SAR 450 million).",
       invalid: 'Enter a positive whole number without decimals',
       tooLarge: 'The number is above the allowed limit',
     },
     publicFloat: {
-      label: 'Percentage of shares offered to the public (%)',
+      label: 'Public float (%)',
       description:
         "The percentage of the company's shares that will be owned by the public after the offering, excluding the holdings of substantial shareholders. Example: 35 (35%).",
       invalid: 'Enter a number from 0 to 100',
@@ -481,8 +481,8 @@ export const en: Strings = {
       description: 'The company allocates part of its shares to its employees.',
     },
     restructuring: {
-      label: 'Has the company undergone a material restructuring?',
-      description: 'Under the regulations, a restructuring is material if any of the following applies:',
+      label: 'Has the company undergone material structural changes?',
+      description: 'Under the regulations, structural changes are material if any of the following applies:',
       cases: [
         "Sale of an asset that accounts for 30% or more of the company's revenue or net income",
         "Purchase of assets worth more than 30% of the company's net assets",
@@ -495,9 +495,9 @@ export const en: Strings = {
         "Such as approval from the Saudi Central Bank, the Communications, Space and Technology Commission, or another authority responsible for the company's activity.",
     },
     restructuringDate: {
-      label: 'Restructuring completion date',
-      description: 'The date on which the material restructuring was completed.',
-      required: 'Enter the date the restructuring was completed',
+      label: 'Completion date of the material structural changes',
+      description: 'The date on which the material structural changes were completed.',
+      required: 'Enter the date the material structural changes were completed',
       future: 'The date cannot be in the future',
     },
     nameField: 'Company name',

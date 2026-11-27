@@ -170,14 +170,15 @@ server PDF: inside it, texts are written in Arabic in `ReportPage.tsx` or read f
 `strings`), and the container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
 
 Terms to review (not found in `arabic_glossary.json`; chosen, not official): Capital Market Authority (the glossary
-has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company, expected
-market value, percentage of shares offered to the public, material restructuring (glossary: material structural
-changes), commercial registration, shareholders register, corporate governance manual, committee charters,
+has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company,
+commercial registration, shareholders register, corporate governance manual, committee charters,
 working capital statement, auditor's reports, Saudi Central Bank, Communications, Space and Technology Commission,
 constitutional documents (المستندات النظامية), disclosure and trading policies, article verdicts (Met / Partially
 met / Not met / Not mentioned in the document / Not shown in the uploaded pages), Pending evaluation. The four axes
 are Adrej's own names, not CMA terms: Eligibility, Constitutional Documents and Governance, Post-Listing Readiness,
-Readiness to Engage Advisors. Status names are the backend's: Met, Partially Met, Not Met, Insufficient Evidence,
+Readiness to Engage Advisors. Decided after review (2026-11-27): "Expected market capitalization (SAR)", "Public
+float (%)" as the label (the description still explains it), and the glossary's "material structural changes"
+for إعادة الهيكلة الجوهرية. Status names are the backend's: Met, Partially Met, Not Met, Insufficient Evidence,
 Not Applicable.
 
 Privacy policy: the English text is a translation of the Arabic policy. TODO(policy-english) in `strings.ts`: the
@@ -198,4 +199,14 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
   / Insufficient Evidence) and 3:1 for non-text (step icons, status colours, axis bars, focus ring). In light,
   success / warning / danger are #166534 / #92400e / #b91c1c (were #16a34a / #d97706 / #dc2626: 3.3, 3.2 and, on
   the danger tint, 4.1:1), so badges use them directly. Add a pair to the script for any new colour combination.
+
+### Notes for later (not changed)
+
+- Report dates: `ReportPage.tsx` formats its two dates with `Intl.DateTimeFormat('ar-SA', { dateStyle: 'long' })`,
+  unlike the rest of the app (`config/locale.ts`: `ar-SA-u-ca-gregory-nu-latn`, Gregorian calendar, Latin digits).
+  Measured 2026-11-27 (Chromium 159, Node ICU 78): «٢٧ نوفمبر ٢٠٢٦», Gregorian with Arabic-Indic digits; older ICU
+  versions default `ar-SA` to the Hijri (Umm al-Qura) calendar, so the calendar can differ by browser, and the time
+  zone is the browser's. The server PDF (`backend/app/services/report_pdf.py`, `build_report_html`) prints
+  `YYYY-MM-DD` in Riyadh time (Gregorian, Latin digits). So the on-screen report and the PDF show the same dates in
+  different forms. Not changed here: the report's look was kept as it is.
 
