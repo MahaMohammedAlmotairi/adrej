@@ -150,6 +150,8 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
      Screenshots and the downloaded PDF go to `backend/results/ui/` (not committed). The evidence check is only
      meaningful with `--ai live` (the free stub has no quotes).
 - Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
+- Frontend checks, from `analysis-app/`: `npm run check:i18n` (Arabic/English switch, module-level string
+  references, Arabic text left in the code) and `npm run check:contrast` (WCAG AA contrast, light and dark).
 - Upload list: only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are
   the evidence of a scored requirement, and an upload of any other type (e.g. advisor letters, the prospectus draft,
   underwriting agreements) is refused with 422. The stage after the advisors stays in the report as next steps.
@@ -196,6 +198,10 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
 - A server answer that is not the backend's JSON error (for example a bare 500 page) shows «أعاد الخادم استجابة غير
   متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.
+- Interface languages and themes (2026-11-27): Arabic (default, right-to-left) or English, light or dark (default:
+  the system setting), switched in the app header, the auth pages and the landing page and kept in the browser.
+  UI only: the analysis, the prompts and the server PDF are unchanged; the on-screen report stays Arabic and light,
+  like the PDF. How it works and how to add a string: `analysis-app/README.md`, "Languages and themes".
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the

@@ -7,7 +7,7 @@ import { Card } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { ROUTES } from '../../config/routes'
-import { strings } from '../../config/strings'
+import { ar, strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCurrentAccount } from '../../services/accountCache'
 import { downloadReportPdf, getAnalysis } from '../../services/analyses'
@@ -78,6 +78,9 @@ export function ReportDocument({
       dir="rtl"
       lang="ar"
       className="adrej-report"
+      // The report stays Arabic and light in every interface language and theme, like the server PDF: the texts
+      // inside it come from the Arabic table (`ar`), and data-theme="light" resets the colour tokens (tokens.css).
+      data-theme="light"
     >
       <div className="report-topline" />
 
@@ -229,7 +232,7 @@ export function ReportDocument({
               key={group.id}
             >
               <div className="report-bar-title">
-                <strong>{group.name}</strong>
+                <strong>{ar.analysis.groups[group.id]}</strong>
                 <span>
                   الوزن <bdi dir="ltr">{group.weight}%</bdi>
                 </span>
@@ -240,8 +243,8 @@ export function ReportDocument({
                 role="img"
                 aria-label={
                   group.score === null
-                    ? `${group.name}: غير محتسب`
-                    : `${group.name}: ${group.score} بالمئة`
+                    ? `${ar.analysis.groups[group.id]}: غير محتسب`
+                    : `${ar.analysis.groups[group.id]}: ${group.score} بالمئة`
                 }
               >
                 <div
@@ -405,7 +408,7 @@ export function ReportDocument({
           <div className="report-heading">
             <span className="report-heading-mark" />
             <h2 id="report-next-title">
-              {strings.report.nextStepsTitle}
+              {ar.report.nextStepsTitle}
               <span className="report-count">
                 {nextSteps.length}
               </span>
@@ -413,7 +416,7 @@ export function ReportDocument({
           </div>
 
           <p className="report-section-note">
-            {strings.report.nextStepsNote}
+            {ar.report.nextStepsNote}
           </p>
 
           <p className="report-section-note">
@@ -439,7 +442,7 @@ export function ReportDocument({
                   </h3>
 
                   <span className="report-not-scored">
-                    {strings.report.notScored}
+                    {ar.report.notScored}
                   </span>
                 </div>
 
@@ -450,7 +453,7 @@ export function ReportDocument({
                 </div>
 
                 <div className="report-reference">
-                  {strings.report.referenceLabel}{' '}
+                  {ar.report.referenceLabel}{' '}
                   <span dir="auto">
                     {step.reference}
                   </span>
@@ -521,17 +524,14 @@ export function ReportDocument({
 export function ReportUnavailable() {
   return (
     <Card>
-      <p>
-        لا يمكن إصدار تقرير قبل اكتمال التحليل
-        ووجود نتيجة.
-      </p>
+      <p>{strings.report.unavailable}</p>
 
       <Button
         to={ROUTES.home}
         variant="secondary"
         className="mt-4"
       >
-        العودة للرئيسية
+        {strings.common.backHome}
       </Button>
     </Card>
   )
@@ -558,7 +558,9 @@ export function ReportWithDownload({
   return (
     <div className="report-page">
       <div className="report-actions">
-        <div>{title && <h1>{title}</h1>}</div>
+        {/* Part of the page frame, not of the report: it follows the theme (report.css gives it a fixed dark colour,
+            and an unlayered rule beats a Tailwind class, hence the inline style). */}
+        <div>{title && <h1 style={{ color: 'var(--color-heading)' }}>{title}</h1>}</div>
 
         <DownloadReportButton analysisId={analysis.id} />
       </div>
@@ -599,7 +601,7 @@ export function ReportPage() {
   return (
     <ReportWithDownload
       analysis={state.data}
-      title="تقرير الجاهزية"
+      title={strings.report.title}
     />
   )
 }

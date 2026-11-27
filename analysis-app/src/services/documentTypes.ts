@@ -1,3 +1,4 @@
+import { strings } from '../config/strings'
 import type { DocumentType } from '../types/documentType'
 import { apiRequest } from './http'
 
@@ -31,4 +32,13 @@ export async function getDocumentTypes(): Promise<DocumentType[]> {
     allowMultiple: t.allow_multiple,
     required: t.required,
   }))
+}
+
+/**
+ * A document type's name and description in the interface language. The API sends Arabic only, so the other
+ * languages read them from strings.documentTypes by code; a code missing there shows the Arabic.
+ */
+export function documentTypeText(type: DocumentType): { name: string; description: string } {
+  const translated = strings.documentTypes[type.code]
+  return { name: translated?.name ?? type.nameAr, description: translated?.description ?? type.descriptionAr }
 }

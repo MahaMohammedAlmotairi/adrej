@@ -22,15 +22,16 @@ const notReady: Record<
   Exclude<AnalysisStatus, 'completed'>,
   { icon: LucideIcon; title: string; text: string }
 > = {
+  // Getters: the texts are read when rendered, in the current language (config/strings.ts, rule 1).
   in_progress: {
     icon: Clock,
-    title: strings.results.inProgressTitle,
-    text: strings.results.inProgressText,
+    get title() { return strings.results.inProgressTitle },
+    get text() { return strings.results.inProgressText },
   },
   failed: {
     icon: AlertTriangle,
-    title: strings.results.failedTitle,
-    text: strings.results.failedText,
+    get title() { return strings.results.failedTitle },
+    get text() { return strings.results.failedText },
   },
 }
 
