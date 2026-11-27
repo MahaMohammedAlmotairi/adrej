@@ -1,11 +1,13 @@
 """Browser checks of the results pages, the gaps list, the PDF download and the sidebar, on test data only.
 
-Checks (PASS/FAIL each): the status counts add up to the total; "not met" and "insufficient" are shown apart; the
-heatmap and severity chart add up; "How was the score calculated?" equals the shown and the stored score; the
-accordion (mouse and keyboard, aria-expanded) and the three filters; evidence with its file and page; the PDF
-downloads directly with a valid file name, real text and the embedded font, without sidebar or button text; the
-sidebar on desktop (full width when closed, charts follow, remembered after a refresh) and on mobile (closed by
-default, overlay, Esc, click outside, link); /settings redirects home; the landing page; no console errors.
+Checks (PASS/FAIL each): the result page shows the score, level and one bar per axis as stored, without the
+removed dashboard (donut, "How was the score calculated?", heatmap, gaps by severity); the report's executive summary
+(gauge equal to the score, summary text with "not met" and "insufficient" counted apart); the accordion (mouse and
+keyboard, aria-expanded) and the three filters; evidence with its file and page; the PDF downloads directly with a
+valid file name, real text and the embedded font, without sidebar or button text, with the report page's summary and
+axes (same axis numbers as the screen) and none of the removed dashboard; the sidebar on desktop (full width
+when closed, bars follow, remembered after a refresh) and on mobile (closed by default, overlay, Esc, click outside,
+link); /settings redirects home; the landing page; no console errors.
 
 Run from backend/ with the venv active, AFTER `python -m scripts.live_run` says READY (in another terminal):
 
@@ -105,68 +107,48 @@ def nums(text: str) -> list[float]:
 with sync_playwright() as p:
     browser = p.chromium.launch()
 
-    # ---------------------------------------------------------------- dashboard
+    # ---------------------------------------------------------------- result page (score, level, axes)
     context, page = new_page(browser, 1366, 900, sidebar="true")
     page.goto(f"{APP}/result?id={AID}")
-    page.wait_for_selector("text=الملخص التنفيذي")
+    page.wait_for_selector("[role=progressbar]")
     page.wait_for_timeout(500)
-    # The stacked bar's label: "مستوفى 21، مستوفى جزئيًا 5، غير مستوفى 4، معلومات غير كافية 0".
-    bar_label = page.locator("#dash-status ~ [role=img]").get_attribute("aria-label")
-    scored_counts = {part.rsplit(" ", 1)[0].strip(): int(part.rsplit(" ", 1)[1]) for part in bar_label.split("، ")}
-    legend = " ".join(page.locator("#dash-status ~ ul li").all_inner_texts())
-    check("legend shows the same counts as the bar", all(str(n) in legend for n in scored_counts.values()), legend.replace("\n", " "))
-    total_text = page.locator("#dash-status ~ p").inner_text()
-    total = int(nums(total_text)[0])
-    others = sum(int(n) for n in nums(total_text)[1:])
-    check("status counts add up to the total", sum(scored_counts.values()) + others == total == len(api_results),
-          f"{scored_counts} + others {others} = {total}; API results {len(api_results)}")
-    api_counts = {s: sum(r["status"] == s for r in api_results) for s in ("Not Met", "Insufficient Evidence")}
-    check("not met and insufficient shown apart, matching the data",
-          scored_counts.get("غير مستوفى") == api_counts["Not Met"]
-          and scored_counts.get("معلومات غير كافية") == api_counts["Insufficient Evidence"], str(api_counts))
-    heat = [int(t) for t in page.locator("#dash-heatmap ~ div table tbody td").all_inner_texts()]
-    check("heatmap cells add up to the scored requirements", sum(heat) == sum(scored_counts.values()), f"sum {sum(heat)}")
-    severity = [int(nums(t)[-1]) for t in page.locator("#dash-severity ~ ul li").all_inner_texts()]
-    check("severity chart adds up to the gaps", sum(severity) == len(api_gaps), f"{severity} vs {len(api_gaps)} gaps")
-    start = page.locator("#dash-start ~ ol li").all_inner_texts()
-    check("start-with-these lists 3 gaps", len(start) == min(3, len(api_gaps)), " | ".join(s.replace("\n", " ") for s in start))
-
-    button = page.get_by_role("button", name="كيف حُسبت الدرجة؟")
-    check("formula link collapsed at first", button.get_attribute("aria-expanded") == "false")
-    button.click()
-    check("formula link expands (aria-expanded)", page.get_by_role("button", name="إخفاء طريقة الحساب").get_attribute("aria-expanded") == "true")
-    formula = page.locator("p.font-semibold bdi").inner_text()
-    formula_score = nums(formula)[-1]
-    donut = nums(page.locator("svg[role=img] text").text_content())[0]
-    check("formula result equals the displayed score and the stored score",
-          formula_score == donut == body["overall_score"], f"formula '{formula}', donut {donut}, stored {body['overall_score']}")
-    weight_cells = page.locator("table tbody tr td:nth-child(3)").first.inner_html()
-    check("weights wrapped in <bdi dir=ltr>", "<bdi dir=\"ltr\"" in weight_cells, weight_cells[:80])
+    stored = body["overall_score"]
+    shown = nums(page.locator("p.text-5xl").inner_text())[0]
+    check("result: score shown equals the stored score (whole percent)", shown == int(stored + 0.5), f"{shown} vs {stored}")
+    level_ar = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}[body["readiness_level"]]
+    level_text = page.locator("text=مستوى الجاهزية").first.inner_text()
+    check("result: level badge matches the stored level", level_ar in level_text, level_text.replace("\n", " "))
+    bars = page.locator("[role=progressbar]")
+    groups = body["groups"]
+    values = [bars.nth(i).get_attribute("aria-valuenow") for i in range(bars.count())]
+    expected = [None if g["score"] is None else f"{g['score']:g}" for g in groups]
+    check("result: one bar per axis with the stored axis score", values == expected, f"{values} vs {expected}")
+    removed = ("كيف حُسبت الدرجة؟", "المحاور والحالات", "الفجوات حسب الأهمية", "ابدأ بهذه", "حالة المتطلبات")
+    check("result: removed dashboard is not shown", all(page.locator(f"text={w}").count() == 0 for w in removed))
     page.screenshot(path=str(OUT / "ui_result.png"), full_page=True)
-    check("no summary paragraph on the result page", page.locator("text=" + (body["summary"] or "@@none@@")[:30]).count() == 0)
 
-    # Sidebar on desktop: close -> full width, charts follow; remembered after reload.
-    bar_open = page.locator("#dash-status ~ [role=img]").bounding_box()["width"]
+    # Sidebar on desktop: close -> full width, the axis bars follow; remembered after reload.
+    bar_open = bars.first.bounding_box()["width"]
     toggle = page.get_by_role("button", name="إظهار/إخفاء القائمة")
     check("hamburger has aria-expanded true when open", toggle.get_attribute("aria-expanded") == "true")
     toggle.click()
     page.wait_for_timeout(450)
     main_margin = page.evaluate("getComputedStyle(document.querySelector('main')).marginInlineStart")
-    bar_closed = page.locator("#dash-status ~ [role=img]").bounding_box()["width"]
+    bar_closed = bars.first.bounding_box()["width"]
     sidebar_box = page.locator("#app-sidebar").bounding_box()
-    check("closed: sidebar hidden, content full width, chart wider",
+    check("closed: sidebar hidden, content full width, bars wider",
           toggle.get_attribute("aria-expanded") == "false" and main_margin == "0px" and bar_closed > bar_open
           and (sidebar_box["x"] >= 1366 or sidebar_box["x"] + sidebar_box["width"] <= 0),
           f"margin {main_margin}, bar {bar_open:.0f} -> {bar_closed:.0f}px, sidebar x {sidebar_box['x']:.0f}")
     check("closed sidebar is inert (links not focusable)", page.locator("#app-sidebar").get_attribute("inert") is not None)
     page.reload()
-    page.wait_for_selector("text=الملخص التنفيذي")
+    page.wait_for_selector("[role=progressbar]")
     check("closed state remembered after refresh",
           page.get_by_role("button", name="إظهار/إخفاء القائمة").get_attribute("aria-expanded") == "false")
     page.get_by_role("button", name="إظهار/إخفاء القائمة").click()
     page.wait_for_timeout(400)
     page.reload()
-    page.wait_for_selector("text=الملخص التنفيذي")
+    page.wait_for_selector("[role=progressbar]")
     check("open state remembered after refresh",
           page.get_by_role("button", name="إظهار/إخفاء القائمة").get_attribute("aria-expanded") == "true")
     check("no Settings link in the sidebar", page.locator("#app-sidebar >> text=الإعدادات").count() == 0)
@@ -227,6 +209,15 @@ with sync_playwright() as p:
     page.goto(f"{APP}/report?id={AID}")
     page.wait_for_selector("text=تنزيل التقرير (PDF)")
     check("no print button", page.locator("text=طباعة").count() == 0)
+    gauge = nums(page.locator(".report-gauge-inner b").inner_text())[0]
+    check("report: executive summary gauge equals the stored score", gauge == stored, f"{gauge} vs {stored}")
+    summary = page.locator(".report-summary-card p").first.inner_text()
+    n_not_met = sum(r["status"] == "Not Met" for r in api_results)
+    n_no_evidence = sum(r["status"] == "Insufficient Evidence" for r in api_results)
+    check("report: summary counts not met and insufficient apart, matching the data",
+          f"وغير المستوفاة: {n_not_met}، والتي لا توجد لها أدلة كافية: {n_no_evidence}." in summary
+          and "أو التي لا توجد" not in summary, summary[:160])
+    page.screenshot(path=str(OUT / "ui_report_full.png"), full_page=True)
     with page.expect_download(timeout=60000) as info:
         page.get_by_role("button", name="تنزيل التقرير (PDF)").click()
     download = info.value
@@ -247,6 +238,13 @@ with sync_playwright() as p:
           and any("IBMPlexSansArabic" in f for f in fonts), f"{pages} pages, {len(text)} chars, fonts {sorted(fonts)}")
     check("PDF has no sidebar, button or filter text",
           all(w not in text for w in ("إظهار/إخفاء القائمة", "تنزيل التقرير", "إلغاء التصفية", "تصفية الفجوات", "الإعدادات", "طباعة")))
+    screen_axes = [t.strip() for t in page.locator(".report-bar-value").all_inner_texts()]
+    flat = re.sub(r"\s+", "", text)
+    check("PDF has the report page's summary and axes, same axis numbers as the screen",
+          all(w in text for w in ("الملخص التنفيذي", "محاور", "توصيات")) and all(v.replace(" ", "") in flat for v in screen_axes),
+          f"screen axes {screen_axes}")
+    check("PDF has no removed dashboard section",
+          all(w not in text for w in ("حسبت الدرجة", "المحاور والحالات", "ابدأ بهذه")))
     page.screenshot(path=str(OUT / "ui_report.png"))
 
     # ---------------------------------------------------------------- settings route, landing page
@@ -266,7 +264,7 @@ with sync_playwright() as p:
     # ---------------------------------------------------------------- mobile
     context, page = new_page(browser, 390, 800, sidebar="true")  # a stored "open" must not open it on mobile
     page.goto(f"{APP}/result?id={AID}")
-    page.wait_for_selector("text=الملخص التنفيذي")
+    page.wait_for_selector("[role=progressbar]")
     toggle = page.get_by_role("button", name="إظهار/إخفاء القائمة")
     check("mobile: closed by default", toggle.get_attribute("aria-expanded") == "false")
     toggle.click()

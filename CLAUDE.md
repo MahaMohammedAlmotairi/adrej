@@ -43,6 +43,10 @@ This directory **is the Adrej codebase**. The report and project reference docum
   default, `--ai live` for real output) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
   Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
   redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
+  After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
+  with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37. With the
+  PDF matching the report page: 39 checks (PDF has the summary and axes with the screen's axis numbers, and no
+  dashboard section); free run 39/39.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -189,7 +193,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   Chromium) prints HTML built from the saved assessment (app/services/report_pdf.py). Chosen over WeasyPrint because
   the team works on Windows (WeasyPrint needs the GTK/Pango runtime there; Playwright needs only
   `playwright install chromium`). Owner only (404), completed only (409 report_not_ready), 503
-  report_engine_unavailable without Chromium. In memory only (no file, Cache-Control: no-store), nothing of the
+  report_engine_unavailable without Chromium or without the playwright package (2026-11-27: Dhuha's venv had no
+  playwright, so the lazy import raised ModuleNotFoundError, a bare 500 the client showed as "unknown"; fixed by
+  pip install -r requirements.txt, and an ImportError is now the same 503). In memory only (no file, Cache-Control: no-store), nothing of the
   content logged, JavaScript off and network blocked in Chromium. Font embedded from app/assets/fonts. The print
   button (window.print) is gone. No html2canvas/html2pdf. Known limit: PyMuPDF and PDFium (Chrome's viewer) misorder
   letters inside some Arabic joined pairs when extracting or searching; WeasyPrint measured worse (1/7 vs 4/7 words).
@@ -198,13 +204,18 @@ This directory **is the Adrej codebase**. The report and project reference docum
   result when the assessment runs (assessment_results.short_title_ar), API field short_title. Fallback: a missing
   stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
   step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
-- The dashboard numbers (status counts, axes x statuses, severity, the score formula, the first 3 gaps) are computed
-  from the results and group scores, in the frontend (pages/results/dashboard.ts) and the PDF (report_pdf.dashboard)
-  the same way. The formula uses Python's rounding (round half to even on exact ties), so it equals overall_score.
-  Not Met and Insufficient Evidence are never merged (they were not merged in the data either).
+- Old design restored (2026-11-27, Dhuha): النتيجة and the analysis page show the score, level and axis bars; the
+  report page and the server PDF open with «الملخص التنفيذي» (score circle, level, the summary text of
+  app/services/report.py, four counts: axes, gaps, high gaps, recommendations) and «تقييم محاور الجاهزية» (each
+  axis in API order with its weight, bar and score, the note under the heading). Same labels, order and numbers on
+  the screen and in the PDF (report_pdf.overview_html / axes_html). The new dashboard (score formula, status bar,
+  heatmap, gaps by severity, first 3 gaps) is removed from both, with its code (ReadinessDashboard,
+  report_pdf.dashboard). dashboard.ts keeps only the gaps-list ordering. Not Met and Insufficient Evidence are
+  never merged.
 
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
-  model, so it always matches the scores. It names the critical item that caps the level and why.
+  model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
+  and Insufficient Evidence as two numbers (2026-11-27; before, one number for both).
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
   analysis replaces the company's documents.
 - `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored. Each next
@@ -232,13 +243,13 @@ This directory **is the Adrej codebase**. The report and project reference docum
   relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
   the i18n approach first. In English the results show the API's English (pickText); document type names and short
   titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
-  on-screen report stays Arabic and light (data-theme="light", the `ar` table, ReadinessDashboard language="ar"),
-  matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
+  on-screen report stays Arabic and light (data-theme="light", Arabic texts: written in ReportPage or read from the
+  `ar` table), matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
   Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
   analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
   CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` (WCAG AA, both themes); badge and
-  status-pill text got their own tokens; text-success/text-warning as plain text and the light heatmap mid-tones
-  are below 4.5:1 and were left as they are.
+  status-pill text got their own tokens; text-success/text-warning as plain text are below 4.5:1 in light and were
+  left as they are.
 
 ## Evaluation workflow for the AI module (always follow)
 

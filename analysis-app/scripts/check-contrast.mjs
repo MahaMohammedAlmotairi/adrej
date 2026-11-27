@@ -92,20 +92,5 @@ for (const [name, theme] of [['light', light], ['dark', dark]]) {
     console.log(`  ${r >= min ? 'PASS' : 'WARN'} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label} [known, not fixed]`)
   }
 }
-// Heatmap cells (ReadinessDashboard.tsx): primary at (12 + share x 78)% x --heatmap-scale over the surface; the
-// number is heatmap-dense above share 0.55, heading below. Worst cell over every share from 1% to 100%.
-const scaleOf = (selector) => Number(/--heatmap-scale:\s*([\d.]+)/.exec(css.slice(css.indexOf(selector)))?.[1] ?? 1)
-for (const [name, theme, scale, known] of [['light', light, 1, true], ['dark', dark, scaleOf(':root[data-theme="dark"] {'), false]]) {
-  let worst = Infinity
-  for (let i = 1; i <= 100; i++) {
-    const share = i / 100
-    const back = mix(hex(theme, 'primary'), hex(theme, 'surface'), (Math.round(12 + share * 78) / 100) * scale)
-    worst = Math.min(worst, ratio(hex(theme, share > 0.55 ? 'heatmap-dense' : 'heading'), back))
-  }
-  const ok = worst >= 4.5
-  if (!ok && !known) failed++
-  console.log(`\n${name} heatmap: ${ok ? 'PASS' : known ? 'WARN' : 'FAIL'} worst cell ${worst.toFixed(2)}:1 (min 4.5)${known ? ' [known, not fixed: the light heatmap must match the server PDF]' : ''}`)
-}
-
 console.log(failed ? `\n${failed} pair(s) below the minimum` : '\nAll pairs pass')
 process.exit(failed ? 1 : 0)

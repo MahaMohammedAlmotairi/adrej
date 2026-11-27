@@ -56,10 +56,6 @@ export interface Gap {
  */
 export type RequirementStatus = 'met' | 'partially_met' | 'not_met' | 'insufficient' | 'not_applicable' | 'pending'
 
-/** The four scored statuses, in the order the charts show them. */
-export const SCORED_STATUSES = ['met', 'partially_met', 'not_met', 'insufficient'] as const
-export type ScoredStatus = (typeof SCORED_STATUSES)[number]
-
 /** The evaluator's verdict on one article (regulation paragraph) of a requirement. */
 export type ArticleVerdict = 'covered' | 'partly' | 'violated' | 'missing' | 'not_shown' | 'not_applicable'
 
@@ -137,7 +133,7 @@ export interface Analysis {
   nextSteps?: NextStep[]
   gaps?: Gap[]
   recommendations?: Recommendation[]
-  /** Every evaluated requirement, for the dashboard and the gaps list. Only from getAnalysis, once completed. */
+  /** Every evaluated requirement, for the gaps list. Only from getAnalysis, once completed. */
   requirements?: RequirementResult[]
 }
 

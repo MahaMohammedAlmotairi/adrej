@@ -13,10 +13,15 @@ import { getCurrentAccount } from '../../services/accountCache'
 import { downloadReportPdf, getAnalysis } from '../../services/analyses'
 import type { Analysis, Severity } from '../../types/analysis'
 import { errorMessage } from '../../utils/errors'
-import { ReadinessDashboard } from './ReadinessDashboard'
 import './report.css'
 
 const severityLabel: Record<Severity, string> = {
+  high: 'مرتفعة',
+  medium: 'متوسطة',
+  low: 'منخفضة',
+}
+
+const levelLabel = {
   high: 'مرتفعة',
   medium: 'متوسطة',
   low: 'منخفضة',
@@ -55,6 +60,12 @@ export function ReportDocument({
   const gaps = analysis.gaps ?? []
   const recommendations = analysis.recommendations ?? []
   const nextSteps = analysis.nextSteps ?? []
+
+  const highGaps = gaps.filter(
+    (gap) => gap.severity === 'high',
+  ).length
+
+  const score = clampScore(result.score)
 
   // Match recommendations to existing regulatory references.
   const gapReferences = new Map(
@@ -123,10 +134,77 @@ export function ReportDocument({
         </div>
       </section>
 
-      {/* Executive Summary: the dashboard (score and how it was calculated, statuses, axes, severity, first gaps).
-          The summary paragraph is not shown: its numbers are in the charts. */}
-      <section className="report-section" aria-label={ar.dashboard.executiveSummary}>
-        <ReadinessDashboard result={result} requirements={analysis.requirements ?? []} language="ar" />
+      {/* Executive Summary */}
+      <section
+        className="report-overview report-unit"
+        aria-labelledby="report-overview-title"
+      >
+        <div className="report-heading">
+          <span className="report-heading-mark" />
+          <h2 id="report-overview-title">
+            الملخص التنفيذي
+          </h2>
+        </div>
+
+        <div className="report-overview-grid">
+          <div className="report-gauge-card">
+            <div
+              className="report-gauge"
+              style={
+                {
+                  '--report-score': `${score}%`,
+                } as React.CSSProperties
+              }
+              aria-label={`درجة الجاهزية ${score} بالمئة`}
+            >
+              <div className="report-gauge-inner">
+                <b dir="ltr">{score}%</b>
+                <span>درجة الجاهزية</span>
+              </div>
+            </div>
+
+            <span
+              className={`report-level report-level-${result.level}`}
+            >
+              الجاهزية {levelLabel[result.level]}
+            </span>
+          </div>
+
+          <div className="report-summary-card">
+            {result.summary && (
+              <p>{result.summary}</p>
+            )}
+
+            {result.cappedByCriticalItem && (
+              <p className="report-caution">
+                تنبيه: تم تقييد مستوى الجاهزية بسبب
+                متطلب حرج غير مستوفى.
+              </p>
+            )}
+
+            <div className="report-kpis">
+              <div>
+                <b>{result.groups.length}</b>
+                <span>محاور التقييم</span>
+              </div>
+
+              <div>
+                <b>{gaps.length}</b>
+                <span>فجوات محددة</span>
+              </div>
+
+              <div>
+                <b>{highGaps}</b>
+                <span>فجوات عالية الأهمية</span>
+              </div>
+
+              <div>
+                <b>{recommendations.length}</b>
+                <span>توصيات</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Readiness Assessment Groups */}

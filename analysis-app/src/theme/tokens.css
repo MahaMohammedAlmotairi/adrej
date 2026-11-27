@@ -35,7 +35,7 @@
   /* Navy wash over the auth background image. */
   --color-auth-overlay: rgb(30 58 138 / 0.35);
 
-  /* A requirement's status, the same in the dashboard, the gaps list and the PDF (report_pdf.py). "Insufficient
+  /* A requirement's status, the same in the gaps list and the PDF (report_pdf.py). "Insufficient
      evidence" is grey, not red: missing evidence is not proof of non-compliance. */
   --color-status-met: #15803d;
   --color-status-partial: #d97706;
@@ -49,8 +49,6 @@
   --color-status-partial-text: #985304;
   --color-status-notmet-text: #b91c1c;
   --color-status-insufficient-text: #4b5768;
-  /* Numbers in the dense cells of the dashboard heatmap (ReadinessDashboard.tsx). */
-  --color-heatmap-dense: #ffffff;
 
   --color-success: #16a34a;
   --color-warning: #d97706;
@@ -104,10 +102,6 @@
   --color-status-partial-text: #fcd34d;
   --color-status-notmet-text: #fca5a5;
   --color-status-insufficient-text: #cbd5e1;
-  /* Heatmap: the cells stay dark (at most 60% of the usual intensity), so their numbers stay light: 4.7:1 or more
-     on the densest cell. A mid-tone cell would be below 4.5:1 with any text colour. */
-  --color-heatmap-dense: #f1f5f9;
-  --heatmap-scale: 0.6;
 
   --color-success: #4ade80;
   --color-warning: #fbbf24;
@@ -152,8 +146,6 @@
   --color-status-partial-text: #985304;
   --color-status-notmet-text: #b91c1c;
   --color-status-insufficient-text: #4b5768;
-  --color-heatmap-dense: #ffffff;
-  --heatmap-scale: 1;
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-danger: #dc2626;

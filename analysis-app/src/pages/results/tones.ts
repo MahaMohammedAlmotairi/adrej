@@ -23,11 +23,3 @@ export const VERDICT_TONE: Record<ArticleVerdict, Tone> = {
 
 export const SEVERITY_TONE: Record<Severity, Tone> = { high: 'notmet', medium: 'partial', low: 'neutral' }
 
-/** Solid fill, for chart segments and legend swatches. */
-export const TONE_FILL: Record<Tone, string> = {
-  met: 'bg-status-met',
-  partial: 'bg-status-partial',
-  notmet: 'bg-status-notmet',
-  insufficient: 'bg-status-insufficient',
-  neutral: 'bg-status-neutral',
-}

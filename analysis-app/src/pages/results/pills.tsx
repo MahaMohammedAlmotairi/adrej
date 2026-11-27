@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
-import { strings, stringsFor } from '../../config/strings'
-import type { Language } from '../../i18n/language'
+import { strings } from '../../config/strings'
 import type { ArticleVerdict, RequirementStatus, Severity } from '../../types/analysis'
 import { cn } from '../../utils/cn'
 import { formatNumber } from './dashboard'
@@ -31,9 +30,8 @@ export function VerdictPill({ verdict }: { verdict: ArticleVerdict }) {
   return <Pill tone={VERDICT_TONE[verdict]}>{strings.verdicts[verdict]}</Pill>
 }
 
-/** `language`: as in ReadinessDashboard (the on-screen report passes "ar"). */
-export function SeverityPill({ severity, language }: { severity: Severity; language?: Language }) {
-  return <Pill tone={SEVERITY_TONE[severity]}>{(language ? stringsFor(language) : strings).severity[severity]}</Pill>
+export function SeverityPill({ severity }: { severity: Severity }) {
+  return <Pill tone={SEVERITY_TONE[severity]}>{strings.severity[severity]}</Pill>
 }
 
 /** A number isolated left-to-right, so "35%" never shows as "%35" in Arabic text. */

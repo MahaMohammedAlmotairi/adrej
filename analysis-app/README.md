@@ -74,13 +74,10 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
   `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة". It lists only the pre-advisor documents
   that `GET /document-types` returns (each is the evidence of a scored requirement); the stage after the company
   hires its advisors is not uploaded here, it stays in the report as next steps.
-- `/analysis/:id`: step progress while running, then the dashboard (as on `/result`) and links to the gaps and recommendations.
+- `/analysis/:id`: step progress while running, then the score and axes (as on `/result`) and links to the gaps and recommendations.
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
-  - `/result`: the dashboard (`ReadinessDashboard`): the score donut and «كيف حُسبت الدرجة؟» (each axis result ×
-    weight, the sum and the division, equal to the score), one stacked bar of the four statuses (مستوفى، مستوفى
-    جزئيًا، غير مستوفى، معلومات غير كافية: never merged), axes × statuses (darker = more), gaps by severity and
-    «ابدأ بهذه» (the first 3 gaps by severity, then axis weight). Every number is computed from the analysis in
-    `pages/results/dashboard.ts`; the charts are SVG and CSS widths (no chart library), so they follow the width.
+  - `/result`: the score (whole percent), the readiness level with the critical-item warning, and one progress
+    bar per axis with its score and weight (`ResultView`).
   - `/gaps`: rows under axis headings (number, short title, severity, status) with filters for severity, axis and
     status. A row opens (button with `aria-expanded`) to each article: its verdict badge and note, the regulation
     text as a quote, the evidence from the company's document with file and page when the quote was found, and
@@ -169,8 +166,8 @@ new code without an English name shows the Arabic. Short titles (`short_title`) 
 interface uses the first 8 words of the English regulation text and "…", the backend's own fallback rule.
 
 The on-screen report (`ReportPage`) stays Arabic, right-to-left and light in every language and theme, like the
-server PDF: inside it, texts come from `ar`, `ReadinessDashboard` and `SeverityPill` get `language="ar"`, and the
-container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
+server PDF: inside it, texts are written in Arabic in `ReportPage.tsx` or read from the `ar` table (never from
+`strings`), and the container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
 
 Terms to review (not found in `arabic_glossary.json`; chosen, not official): Capital Market Authority (the glossary
 has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company, expected
@@ -196,7 +193,6 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
 - In dark, `primary` is a light blue (links and text), so `on-primary` (text on primary buttons) is dark;
   `on-dark` stays white for the surfaces that are dark in both themes (sidebar, landing hero and footer).
 - Contrast: `npm run check:contrast` checks every text pair (4.5:1) and chart fill (3:1) in both themes, including
-  the status pills (Met / Partially Met / Not Met / Insufficient Evidence), the badges and the heatmap. Known and
-  not fixed (outside this change): `text-success` / `text-warning` used as plain text (about 3.2-3.3:1 in light),
-  and the light heatmap's mid-tone cells (3.1:1), kept so the on-screen report matches the PDF.
+  the status pills (Met / Partially Met / Not Met / Insufficient Evidence) and the badges. Known and not fixed
+  (outside this change): `text-success` / `text-warning` used as plain text (about 3.2-3.3:1 in light).
 

@@ -363,29 +363,6 @@ export const en: Strings = {
     not_applicable: 'Not applicable',
   },
 
-  dashboard: {
-    executiveSummary: 'Executive summary',
-    howCalculated: 'How was the score calculated?',
-    hideCalculation: 'Hide the calculation',
-    axis: 'Axis',
-    axisResult: 'Axis result',
-    weight: 'Weight',
-    contribution: 'Contribution to the score',
-    weightedSum: 'Sum of (axis result × weight)',
-    totalWeight: 'Sum of the weights of the scored axes',
-    scoreEquals: 'Score',
-    notScoredAxes: 'Axes that do not apply and are not in the calculation:',
-    capNote: 'The number is not affected by this cap: only the level becomes "Low".',
-    statusTitle: 'Requirement status',
-    statusTotal: (total: number) => `Total requirements ${total}`,
-    statusOthers: 'Not scored:',
-    heatmapTitle: 'Axes and statuses',
-    heatmapCell: (axis: string, status: string, count: number) => `${axis}, ${status}: ${count}`,
-    severityTitle: 'Gaps by severity',
-    startTitle: 'Start with these',
-    startEmpty: 'No gaps.',
-  },
-
   gapsList: {
     filtersLabel: 'Filter gaps',
     severity: 'Severity',
@@ -602,6 +579,7 @@ export const en: Strings = {
     report_not_ready: 'The report cannot be issued before the analysis is completed.',
     report_engine_unavailable: 'Could not create the PDF on the server. Contact the support team.',
     decryption_failed: 'Could not read the saved data. Contact the support team.',
+    unexpected_response: 'The server returned an unexpected response (code {status}). Please try again, and if the error persists, contact the support team.',
     unknown: 'Something went wrong. Please try again.',
   },
 }
