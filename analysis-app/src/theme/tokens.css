@@ -50,13 +50,12 @@
   --color-status-notmet-text: #b91c1c;
   --color-status-insufficient-text: #4b5768;
 
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  /* Badge text (Badge.tsx, on the tone at 10%). success and warning themselves are below 4.5:1 on white. */
-  --color-badge-success: #166534;
-  --color-badge-warning: #b45309;
-  --color-badge-danger: #b91c1c;
+  /* Used as text, as a 5-10% tint behind that text, and as borders: dark enough for 4.5:1 on white, on the page
+     background and on their own tint (scripts/check-contrast.mjs). Were #16a34a / #d97706 / #dc2626 (3.3, 3.2
+     and 4.1:1 on their tint). */
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
 
   /* Soft navy shadow for the frosted auth card. */
   --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
@@ -106,9 +105,6 @@
   --color-success: #4ade80;
   --color-warning: #fbbf24;
   --color-danger: #f87171;
-  --color-badge-success: #86efac;
-  --color-badge-warning: #fcd34d;
-  --color-badge-danger: #fca5a5;
 
   --shadow-frosted: 0 12px 32px rgb(0 0 0 / 0.45);
 }
@@ -146,11 +142,8 @@
   --color-status-partial-text: #985304;
   --color-status-notmet-text: #b91c1c;
   --color-status-insufficient-text: #4b5768;
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-badge-success: #166534;
-  --color-badge-warning: #b45309;
-  --color-badge-danger: #b91c1c;
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
   --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 }

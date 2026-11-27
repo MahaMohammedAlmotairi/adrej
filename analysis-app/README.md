@@ -192,7 +192,10 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
   there is no flash of the wrong theme.
 - In dark, `primary` is a light blue (links and text), so `on-primary` (text on primary buttons) is dark;
   `on-dark` stays white for the surfaces that are dark in both themes (sidebar, landing hero and footer).
-- Contrast: `npm run check:contrast` checks every text pair (4.5:1) and chart fill (3:1) in both themes, including
-  the status pills (Met / Partially Met / Not Met / Insufficient Evidence) and the badges. Known and not fixed
-  (outside this change): `text-success` / `text-warning` used as plain text (about 3.2-3.3:1 in light).
+- Contrast: `npm run check:contrast` checks every pair in BOTH themes, with no exemptions, and exits with 1 if any
+  is below its minimum: text 4.5:1 (body, muted, headings, links, buttons, sidebar, success / warning / danger as
+  plain text, on the page background and on their own tint, badges, the status pills Met / Partially Met / Not Met
+  / Insufficient Evidence) and 3:1 for non-text (step icons, status colours, axis bars, focus ring). In light,
+  success / warning / danger are #166534 / #92400e / #b91c1c (were #16a34a / #d97706 / #dc2626: 3.3, 3.2 and, on
+  the danger tint, 4.1:1), so badges use them directly. Add a pair to the script for any new colour combination.
 

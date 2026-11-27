@@ -247,9 +247,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   `ar` table), matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
   Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
   analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
-  CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` (WCAG AA, both themes); badge and
-  status-pill text got their own tokens; text-success/text-warning as plain text are below 4.5:1 in light and were
-  left as they are.
+  CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` checks every pair in both themes,
+  no exemptions, exit code 1 on any failure; success/warning/danger were darkened in light (#166534/#92400e/
+  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens.
 
 ## Evaluation workflow for the AI module (always follow)
 

@@ -1,7 +1,8 @@
-// WCAG 2.1 contrast of the theme's text/background pairs, light and dark (src/theme/tokens.css).
-// Run: node scripts/check-contrast.mjs  (exit code 1 if a pair is below its minimum).
-// Text needs 4.5:1 (AA, normal size); chart fills and focus rings 3:1 (non-text, WCAG 1.4.11).
-// The colours are read from tokens.css, so the check follows any change there.
+// WCAG 2.1 contrast of the theme's colour pairs, in BOTH themes (src/theme/tokens.css).
+// Run from analysis-app/: npm run check:contrast
+// Text needs 4.5:1 (AA, normal size); icons, bars and focus rings 3:1 (non-text, WCAG 1.4.11).
+// Every pair is checked in the light and the dark theme, each line names its theme, and there are no exemptions:
+// the exit code is 1 if any pair in any theme is below its minimum. The colours are read from tokens.css.
 import fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
@@ -14,8 +15,10 @@ function block(selector) {
   const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('\n}', start))
   return Object.fromEntries([...body.matchAll(/--color-([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
 }
-const light = block('@theme {')
-const dark = { ...light, ...block(':root[data-theme="dark"] {') }
+const THEMES = [
+  ['light', block('@theme {')],
+  ['dark', { ...block('@theme {'), ...block(':root[data-theme="dark"] {') }],
+]
 
 function hex(theme, name) {
   let v = theme[name]
@@ -25,72 +28,74 @@ function hex(theme, name) {
 }
 const mix = (fg, bg, alpha) => fg.map((c, i) => c * alpha + bg[i] * (1 - alpha)) // fg at `alpha` over bg
 const lum = (rgb) => {
-  const [r, g, b] = rgb.map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
+  const [r, g, b] = rgb.map((c) => {
+    c /= 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05) }
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
 
-// [label, text token, background token, tint alpha of the background over surface (or null), minimum]
+// [label, foreground token, background token, tint, minimum]. A tint [alpha, under] is the background token at
+// `alpha` over another token: bg-success/10 on a card is success at 10% over surface.
+const TEXT = 4.5
+const NON_TEXT = 3
 const PAIRS = [
-  ['body text', 'text', 'surface', null, 4.5],
-  ['body text on page', 'text', 'page', null, 4.5],
-  ['muted text', 'muted', 'surface', null, 4.5],
-  ['muted text on page', 'muted', 'page', null, 4.5],
-  ['heading', 'heading', 'surface', null, 4.5],
-  ['link / primary text', 'primary', 'surface', null, 4.5],
-  ['primary text on primary-soft', 'primary', 'primary-soft', null, 4.5],
-  ['button text', 'on-primary', 'primary', null, 4.5],
-  ['button text (hover)', 'on-primary', 'primary-hover', null, 4.5],
-  ['error text', 'danger', 'surface', null, 4.5],
-  ['sidebar text', 'sidebar-text', 'sidebar', null, 4.5],
-  ['sidebar muted', 'sidebar-muted', 'sidebar', null, 4.5],
-  ['sidebar brand', 'on-dark', 'sidebar', null, 4.5],
-  // Step markers hold an icon (check / x): non-text, 3:1.
-  ['step done (icon)', 'on-primary', 'success', null, 3],
-  ['step failed (icon)', 'on-primary', 'danger', null, 3],
-  // Badges: tone at 10% over the surface, text in the badge text colour.
-  ['badge primary', 'primary', 'primary', 0.1, 4.5],
-  ['badge success', 'badge-success', 'success', 0.1, 4.5],
-  ['badge warning', 'badge-warning', 'warning', 0.1, 4.5],
-  ['badge danger', 'badge-danger', 'danger', 0.1, 4.5],
-  ['badge muted', 'muted', 'muted', 0.1, 4.5],
-  // Status pills (dashboard, gaps list): Met / Partially Met / Not Met / Insufficient Evidence.
-  ['pill Met', 'status-met-text', 'status-met', 0.1, 4.5],
-  ['pill Partially Met', 'status-partial-text', 'status-partial', 0.15, 4.5],
-  ['pill Not Met', 'status-notmet-text', 'status-notmet', 0.1, 4.5],
-  ['pill Insufficient Evidence', 'status-insufficient-text', 'status-insufficient', 0.15, 4.5],
-  // Chart fills (status bar, legend) against the surface: non-text, 3:1.
-  ['chart Met', 'status-met', 'surface', null, 3],
-  ['chart Partially Met', 'status-partial', 'surface', null, 3],
-  ['chart Not Met', 'status-notmet', 'surface', null, 3],
-  ['chart Insufficient Evidence', 'status-insufficient', 'surface', null, 3],
-  ['chart bars / donut', 'primary', 'surface', null, 3],
-  ['focus ring', 'primary', 'surface', null, 3],
-]
-
-// Known and NOT fixed (the contrast fix was limited to badge text): text-success / text-warning used as plain text
-// (step state "مكتمل", upload status, notices). Reported as WARN, not counted as failures. Fix: give them text
-// tokens like the badges.
-const KNOWN = [
-  ['success as text (outside badges)', 'success', 'surface', null, 4.5],
-  ['warning as text (outside badges)', 'warning', 'surface', null, 4.5],
+  ['body text', 'text', 'surface', null, TEXT],
+  ['body text on page', 'text', 'page', null, TEXT],
+  ['muted text', 'muted', 'surface', null, TEXT],
+  ['muted text on page', 'muted', 'page', null, TEXT],
+  ['heading', 'heading', 'surface', null, TEXT],
+  ['heading on page', 'heading', 'page', null, TEXT],
+  ['link / primary text', 'primary', 'surface', null, TEXT],
+  ['primary text on primary-soft', 'primary', 'primary-soft', null, TEXT],
+  ['button text', 'on-primary', 'primary', null, TEXT],
+  ['button text (hover)', 'on-primary', 'primary-hover', null, TEXT],
+  ['sidebar text', 'sidebar-text', 'sidebar', null, TEXT],
+  ['sidebar muted', 'sidebar-muted', 'sidebar', null, TEXT],
+  ['sidebar brand', 'on-dark', 'sidebar', null, TEXT],
+  // success / warning / danger as plain text (step state «مكتمل», notices, field errors) and on their own tint.
+  ['success text', 'success', 'surface', null, TEXT],
+  ['success text on page', 'success', 'page', null, TEXT],
+  ['success text on its tint (10%)', 'success', 'success', [0.1, 'surface'], TEXT],
+  ['warning text', 'warning', 'surface', null, TEXT],
+  ['warning text on page', 'warning', 'page', null, TEXT],
+  ['warning text on its tint (10%)', 'warning', 'warning', [0.1, 'surface'], TEXT],
+  ['danger text', 'danger', 'surface', null, TEXT],
+  ['danger text on page', 'danger', 'page', null, TEXT],
+  ['danger text on its tint (10%)', 'danger', 'danger', [0.1, 'surface'], TEXT],
+  // Badges (Badge.tsx): the tone at 10% over the surface; success / warning / danger badges are the pairs above.
+  ['badge primary', 'primary', 'primary', [0.1, 'surface'], TEXT],
+  ['badge muted', 'muted', 'muted', [0.1, 'surface'], TEXT],
+  // Status pills (gaps list): Met / Partially Met / Not Met / Insufficient Evidence.
+  ['pill Met', 'status-met-text', 'status-met', [0.1, 'surface'], TEXT],
+  ['pill Partially Met', 'status-partial-text', 'status-partial', [0.15, 'surface'], TEXT],
+  ['pill Not Met', 'status-notmet-text', 'status-notmet', [0.1, 'surface'], TEXT],
+  ['pill Insufficient Evidence', 'status-insufficient-text', 'status-insufficient', [0.15, 'surface'], TEXT],
+  // Non-text: step markers hold an icon (check / x), status colours, axis bars, focus rings.
+  ['step done (icon)', 'on-primary', 'success', null, NON_TEXT],
+  ['step failed (icon)', 'on-primary', 'danger', null, NON_TEXT],
+  ['status colour Met', 'status-met', 'surface', null, NON_TEXT],
+  ['status colour Partially Met', 'status-partial', 'surface', null, NON_TEXT],
+  ['status colour Not Met', 'status-notmet', 'surface', null, NON_TEXT],
+  ['status colour Insufficient Evidence', 'status-insufficient', 'surface', null, NON_TEXT],
+  ['axis bars on their track', 'primary', 'border', null, NON_TEXT],
+  ['focus ring', 'primary', 'surface', null, NON_TEXT],
 ]
 
 let failed = 0
-for (const [name, theme] of [['light', light], ['dark', dark]]) {
-  console.log(`\n${name}`)
-  const surface = hex(theme, 'surface')
-  for (const [label, fg, bg, alpha, min] of PAIRS) {
-    const back = alpha === null ? hex(theme, bg) : mix(hex(theme, bg), surface, alpha)
+for (const [label, fg, bg, tint, min] of PAIRS) {
+  for (const [name, theme] of THEMES) {
+    const back = tint ? mix(hex(theme, bg), hex(theme, tint[1]), tint[0]) : hex(theme, bg)
     const r = ratio(hex(theme, fg), back)
     const ok = r >= min
     if (!ok) failed++
-    console.log(`  ${ok ? 'PASS' : 'FAIL'} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label}`)
-  }
-  for (const [label, fg, bg, , min] of KNOWN) {
-    const r = ratio(hex(theme, fg), hex(theme, bg))
-    console.log(`  ${r >= min ? 'PASS' : 'WARN'} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label} [known, not fixed]`)
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${name.padEnd(5)} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label}`)
   }
 }
-console.log(failed ? `\n${failed} pair(s) below the minimum` : '\nAll pairs pass')
+const total = PAIRS.length * THEMES.length
+console.log(failed ? `\n${failed} of ${total} checks below the minimum` : `\nAll ${total} checks pass (${PAIRS.length} pairs, light and dark)`)
 process.exit(failed ? 1 : 0)

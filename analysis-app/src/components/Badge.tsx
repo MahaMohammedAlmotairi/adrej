@@ -5,10 +5,9 @@ export type BadgeTone = 'primary' | 'success' | 'warning' | 'danger' | 'muted'
 
 const toneClasses: Record<BadgeTone, string> = {
   primary: 'bg-primary/10 text-primary',
-  // Text in the badge tokens: success and warning themselves are below 4.5:1 on their tint (tokens.css).
-  success: 'bg-success/10 text-badge-success',
-  warning: 'bg-warning/10 text-badge-warning',
-  danger: 'bg-danger/10 text-badge-danger',
+  success: 'bg-success/10 text-success',
+  warning: 'bg-warning/10 text-warning',
+  danger: 'bg-danger/10 text-danger',
   muted: 'bg-muted/10 text-muted',
 }
 
