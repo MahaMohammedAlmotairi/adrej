@@ -141,7 +141,7 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
-- Browser checks of the results pages, gaps list, PDF download and sidebar (39 PASS/FAIL checks, synthetic Rimaal
+- Browser checks of the results pages, gaps list, PDF download and sidebar (40 PASS/FAIL checks, synthetic Rimaal
   test data only), in two terminals from `backend/`:
   1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
      statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and keeps serving until Ctrl+C.
@@ -180,8 +180,21 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   the executive summary (score gauge, the summary text written by the backend, counts). The summary counts "غير
   مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (rows under axis
   headings, filters, accordion with each article's verdict, regulation text and evidence) is ordered by
-  `analysis-app/src/pages/results/dashboard.ts`. The server PDF has the same executive summary and axes sections as the
-  report page (same labels, order and numbers; `report_pdf.overview_html` / `axes_html`).
+  `analysis-app/src/pages/results/dashboard.ts`. The server PDF has its own consulting-style layout (below); the
+  report page on screen is unchanged.
+- PDF layout (`report_pdf.py`, after the design reference): cover (company, report date in Riyadh time, report number
+  `ADR-<year>-<assessment id>`, the regulations the requirements come from, «سري») → contents → 1. executive summary
+  (score, level, met / scored, high-priority count, strengths, highlights, general recommendation) → 2. scope and
+  methodology (how each kind of requirement is checked; status points and level bands in two tables, the formula
+  Σ(axis score × weight) ÷ sum of the scored axes' weights and the critical-item cap, all read from
+  `app/services/scoring.py`) → 3. results (axes, critical items, status distribution) → 4. detailed findings (each
+  article not met with its verdict, `note_ar` and verified quote with file and page; covered articles with a verified
+  quote; `recommendation_ar`, else English) → 5. roadmap (high, then medium gaps, then the after-advisor steps) →
+  appendix A (every requirement) → appendix B (documents) → disclaimer. Strengths, highlights, the general
+  recommendation and the roadmap are fixed rules in code (docstrings of `strengths`, `highlights`,
+  `general_recommendation`, `roadmap_html`); no model call. "غير مستوفى" and "لا توجد أدلة كافية" are always apart.
+  The footer («أدرج · سري», page / pages) is drawn by CSS `@page` margin boxes in the embedded font (Playwright's
+  footer template cannot load it).
   The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
 - A server answer that is not the backend's JSON error (for example a bare 500 page) shows «أعاد الخادم استجابة غير
   متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.

@@ -46,7 +46,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
   with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37. With the
   PDF matching the report page: 39 checks (PDF has the summary and axes with the screen's axis numbers, and no
-  dashboard section); free run 39/39.
+  dashboard section); free run 39/39. With the consulting-style PDF (2026-11-27): 40 checks (the PDF's sections in
+  order after the cover and contents, the screen's score, axis scores and number of findings, the report number,
+  no placeholder text); free run 40/40.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -101,6 +103,16 @@ This directory **is the Adrej codebase**. The report and project reference docum
   values); console logs a warning at every start. Port 465 uses SMTP_SSL, other ports STARTTLS. A failed send is
   502 email_send_failed (unchanged) and logs the error type and SMTP reply code, never the code, recipient or
   password. Gmail needs an App Password. Tests: tests/test_email_sender.py (fake smtplib, no real email).
+- 2026-11-27: only the latest OTP code is valid (app/services/otp.py). Already before: a resend replaces the code
+  hash on the same challenge row and a new login/register/reset deletes every open challenge of the user (all
+  purposes), so an old code was refused in normal use. Gap found and fixed: two overlapping resends both passed the
+  cooldown check and both emailed a code, only the last saved one valid (send_count also lost a send), and a verify
+  that read the old hash just before a resend could still consume the challenge. Now resend is one conditional
+  UPDATE (WHERE send_count = the value read): the second overlapping resend gets resend_too_soon and sends nothing;
+  the consume UPDATE also requires the code hash that was checked (a replaced code -> invalid_code, no attempt
+  spent). Old codes are overwritten (no hash kept), not marked: no new column or migration. Expiry (10 min),
+  cooldown (60 s), attempts and send limit unchanged; codes are never logged. Tests in tests/test_auth_otp.py (the
+  two race tests fail on the old code).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
@@ -205,13 +217,26 @@ This directory **is the Adrej codebase**. The report and project reference docum
   stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
   step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
 - Old design restored (2026-11-27, Dhuha): النتيجة and the analysis page show the score, level and axis bars; the
-  report page and the server PDF open with «الملخص التنفيذي» (score circle, level, the summary text of
-  app/services/report.py, four counts: axes, gaps, high gaps, recommendations) and «تقييم محاور الجاهزية» (each
-  axis in API order with its weight, bar and score, the note under the heading). Same labels, order and numbers on
-  the screen and in the PDF (report_pdf.overview_html / axes_html). The new dashboard (score formula, status bar,
-  heatmap, gaps by severity, first 3 gaps) is removed from both, with its code (ReadinessDashboard,
-  report_pdf.dashboard). dashboard.ts keeps only the gaps-list ordering. Not Met and Insufficient Evidence are
-  never merged.
+  report page opens with «الملخص التنفيذي» (score circle, level, the summary text of app/services/report.py, four
+  counts) and «تقييم محاور الجاهزية». The new dashboard (score formula, status bar, heatmap, gaps by severity, first
+  3 gaps) is removed, with its code (ReadinessDashboard, report_pdf.dashboard). dashboard.ts keeps only the gaps-list
+  ordering. Not Met and Insufficient Evidence are never merged.
+- Server PDF redesigned (2026-11-27, Dhuha), after a consulting-style design reference (a mock-up: its placeholders,
+  generic actions, merged statuses and mixed scoring table were not copied). Sections: cover, contents, executive
+  summary, scope and methodology, results, detailed findings, roadmap, appendix A (every requirement), appendix B
+  (documents), disclaimer; the report page on screen is unchanged. Every number from the saved assessment; points,
+  thresholds and the cap read from scoring.py. Fixed rules, no model call: strengths = the highest axis, the Met
+  critical items, the Met CODE thresholds; highlights = the high-severity gaps; general recommendation = a template
+  chosen by capped / high / medium / none, plus the lowest axis; roadmap = high, then medium, then the WITH_ADVISORS
+  steps (one table: the checklist's category column is too coarse to group them). Findings: each article not met
+  with verdict, note_ar and verified quote; covered articles with a verified quote; recommendation_ar, else English.
+  Footer by CSS @page margin boxes (embedded font).
+- Known limits of the report:
+  - MODEL recommendations are shown (PDF findings and the recommendations page) as the generic Arabic sentence of
+    app/ai/arabic.py (arabic_recommendation: «يُرجى تعديل المستندات أو استكمالها بما يحقق متطلبات: المادة …»), because
+    only the English model recommendation (`recommendation`) is specific. Kept as it is for now (decided 2026-11-27,
+    Dhuha); translating the model's recommendation in the Arabic step is planned with Maha (her AI module: it needs
+    criteria written first and a run, like ar1).
 
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
   model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met

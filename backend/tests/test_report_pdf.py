@@ -1,8 +1,9 @@
-"""Tests for the server-side PDF report, its summary and axes sections and the short titles (run from backend/: python -m pytest).
+"""Tests for the server-side PDF report, its sections (reference layout) and the short titles (run from backend/: python -m pytest).
 
 The PDF tests need Chromium (`playwright install chromium`); they are skipped, with the reason, where it is missing.
 """
 
+import html
 import re
 import sys
 from datetime import datetime, timezone
@@ -10,10 +11,10 @@ from datetime import datetime, timezone
 import pymupdf
 import pytest
 
-from app.models import Assessment, AssessmentElement, AssessmentResult, Company, Requirement
+from app.models import Assessment, AssessmentDocument, AssessmentElement, AssessmentResult, Company, Requirement
 from app.services import report_pdf
 from app.services.report_pdf import build_report_html, report_filename
-from app.services.scoring import score_results, severity_for
+from app.services.scoring import HIGH_THRESHOLD, MEDIUM_THRESHOLD, STATUS_POINTS, score_results, severity_for
 from app.services.short_titles import SHORT_TITLE_MAX_WORDS, display_title, fallback_title, short_title_for
 from tests.test_document_upload import signed_in_company
 
@@ -59,67 +60,171 @@ def make_assessment(db, company_id: int, status: str = "completed") -> int:
     return assessment.id
 
 
-# --- Executive summary and axes (as the report page) -------------------------------------------------------
+# --- Report content (HTML built from the saved assessment) -------------------------------------------------------
+
+NOW = datetime(2026, 11, 26, 22, 30, tzinfo=timezone.utc)  # 27 November in Riyadh
+HEADINGS = ["المحتويات", "1. الملخص التنفيذي", "2. نطاق التقييم والمنهجية", "3. نتائج التقييم",
+            "4. الملاحظات التفصيلية", "5. خارطة الطريق", "ملحق أ: مصفوفة الامتثال", "ملحق ب: المستندات المقدمة",
+            "إخلاء المسؤولية"]
+
 
 def visible_text(report_html: str) -> str:
-    """The text of the body, tags removed (the style block holds the font, not text)."""
-    body = report_html.split("<body>", 1)[1]
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+    """The text of the body (or of a fragment), tags removed; the style block holds the font, not text."""
+    body = report_html.split("<body>", 1)[-1]
+    body = re.sub(r"</?(bdi|span|b)\b[^>]*>", "", body)  # inline tags: no space, as the page shows them
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
 
 
-def test_summary_and_axes_match_the_report_page(db_factory):
-    with db_factory() as db:
-        company = Company(name="Co")
-        db.add(company)
-        db.flush()
-        assessment = db.get(Assessment, make_assessment(db, company.id))
-        report_html = build_report_html(assessment, "Co")
-        text = visible_text(report_html)
-
-        # Expected numbers from the test rows and the scoring rules, not from report_pdf.
-        gaps = [(cid, severity_for(status, critical)) for cid, _, critical, status in ROWS
-                if severity_for(status, critical)]
-        high = sum(sev == "high" for _, sev in gaps)
-        kpis = re.findall(r'<div><b><bdi dir="ltr" class="num">(\d+)</bdi></b><span>([^<]+)</span></div>', report_html)
-        assert kpis == [("4", "محاور التقييم"), (str(len(gaps)), "فجوات محددة"), (str(high), "فجوات عالية الأهمية"),
-                        (str(len(gaps)), "توصيات")]  # every test gap has a recommendation
-        score = assessment.overall_score
-        assert f'<b><bdi dir="ltr" class="num">{score:g}%</bdi></b><span>درجة الجاهزية</span>' in report_html
-        assert "الجاهزية " + {"High": "مرتفعة", "Medium": "متوسطة", "Low": "منخفضة"}[assessment.readiness_level] in text
-        # The summary text of GET /assessments/{id}, with Not Met and Insufficient Evidence apart (1 each).
-        assert "وغير المستوفاة: 1، والتي لا توجد لها أدلة كافية: 1." in text
-        assert "أو التي لا توجد" not in text
-        assert assessment.capped_by_critical_item is False and "تنبيه: تم تقييد" not in text
-
-        # Axes in the API's order, each with its weight and score.
-        assert "تعرض الأشرطة نتيجة كل محور" in text
-        axes = re.findall(r'<strong>([^<]+)</strong><span class="weight">الوزن <bdi dir="ltr" class="num">(\d+)%</bdi>',
-                          report_html)
-        names = {"ELIGIBILITY": "الأهلية", "DOCS_GOVERNANCE": "المستندات النظامية والحوكمة",
-                 "POST_LISTING": "الجاهزية لما بعد الإدراج", "SUBMISSION": "الجاهزية للتعاقد مع المستشارين"}
-        assert axes == [(names[g.group], str(g.weight)) for g in assessment.group_scores]
-        for g in assessment.group_scores:
-            assert f'<span class="axis-value"><bdi dir="ltr" class="num">{g.score:g}%</bdi></span>' in report_html
-
-        # The order of the sections, and the removed dashboard.
-        order = [report_html.index(f"<h2>{h}") for h in ("الملخص التنفيذي", "تقييم محاور الجاهزية", "الفجوات", "التوصيات")]
-        assert order == sorted(order)
-        for removed in ("كيف حُسبت الدرجة؟", "حالة المتطلبات", "المحاور والحالات", "الفجوات حسب الأهمية", "ابدأ بهذه"):
-            assert removed not in text, removed
+def section(report_html: str, heading: str) -> str:
+    """The HTML of one chapter: from its <h1> to the next chapter."""
+    start = report_html.index(f"<h1>{heading}</h1>")
+    end = report_html.find('<section class="chapter">', start)
+    return report_html[start:end if end != -1 else None]
 
 
-def test_capped_level_shows_the_report_page_warning(db_factory):
-    with db_factory() as db:
-        company = Company(name="Co")
-        db.add(company)
-        db.flush()
-        assessment = db.get(Assessment, make_assessment(db, company.id))
-        next(r for r in assessment.results if r.checklist_id == "CHK-047").status = "Not Met"
+def built(db_factory, change=None):
+    """A report of the test rows (company "Co"), with an optional change to the assessment before it is built."""
+    db = db_factory()
+    company = Company(name="Co", legal_form="LLC", market="Main")
+    db.add(company)
+    db.flush()
+    assessment = db.get(Assessment, make_assessment(db, company.id))
+    if change:
+        change(db, assessment)
         score = score_results(assessment.results)
         assessment.overall_score, assessment.readiness_level = score.overall, score.level
-        text = visible_text(build_report_html(assessment, "Co"))
-        assert "تنبيه: تم تقييد مستوى الجاهزية بسبب متطلب حرج غير مستوفى." in text
-        assert "الجاهزية منخفضة" in text
+    return db, assessment, build_report_html(assessment, "Co", now=NOW)
+
+
+def expected_gaps():
+    """(checklist_id, severity) of the test rows, worked out from the scoring rules, not from report_pdf."""
+    rows = [(cid, group, severity_for(status, critical)) for cid, group, critical, status in ROWS]
+    weight = {"ELIGIBILITY": 0, "DOCS_GOVERNANCE": 1, "POST_LISTING": 2, "SUBMISSION": 3}
+    gaps = [(cid, group, sev) for cid, group, sev in rows if sev]
+    return [(cid, sev) for cid, group, sev in sorted(gaps, key=lambda g: (g[2] != "high", weight[g[1]]))]
+
+
+def test_sections_follow_the_reference_order_and_the_cover_has_the_real_data(db_factory):
+    db, assessment, report_html = built(db_factory)
+    with db:
+        text = visible_text(report_html)
+        positions = [report_html.index(f"<h1>{h}</h1>") for h in HEADINGS]
+        assert positions == sorted(positions)
+        assert report_html.index('class="cover"') < positions[0]
+        cover = report_html[report_html.index('class="cover"'):positions[0]]
+        assert "Co" in cover and "27 نوفمبر 2026" in cover  # report date in Riyadh time
+        assert f"ADR-2026-{assessment.id:04d}" in cover
+        # Regulations named from the requirements' codes: ROSCO (CHK, POL), Listing Rules (none here), CG.
+        assert "قواعد طرح الأوراق المالية والالتزامات المستمرة" in cover and "لائحة حوكمة الشركات" in cover
+        assert "قواعد الإدراج" not in cover
+        assert "سري" in cover and "@bottom-left" in report_html  # the confidentiality footer on every page
+        for placeholder in ("[هنا", "هنا تظهر", "يُرجى تعديل المستندات"):
+            assert placeholder not in text, placeholder
+
+
+def test_executive_summary_and_results_use_the_scoring_rules(db_factory):
+    db, assessment, report_html = built(db_factory)
+    with db:
+        summary = visible_text(section(report_html, "1. الملخص التنفيذي"))
+        level = {"High": "مرتفعة", "Medium": "متوسطة", "Low": "منخفضة"}[assessment.readiness_level]
+        assert f"وهي جاهزية {level}" in summary  # never «جاهزية مرتفع»
+        scored = [r for r in ROWS if r[3] in STATUS_POINTS]
+        met = sum(r[3] == "Met" for r in scored)
+        kpis = section(report_html, "1. الملخص التنفيذي")
+        number = lambda n: f'<bdi dir="ltr" class="num">{n}</bdi>'  # noqa: E731
+        assert f"<b>{number(met)} من {number(len(scored))}</b><span>شروط مستوفاة</span>" in kpis
+        gaps = expected_gaps()
+        high = [cid for cid, sev in gaps if sev == "high"]
+        assert f"<b>{number(len(high))}</b><span>ملاحظات عالية الأولوية</span>" in kpis
+        # Strengths: the highest axis, the critical rows that are Met (CHK-047). Highlights: the high gaps.
+        best = max((g for g in assessment.group_scores if g.score is not None), key=lambda g: g.score)
+        assert f"أعلى المحاور: {report_pdf.GROUP_LABEL[best.group]} ({best.score:g}%)" in summary
+        titles = {r.checklist_id: r.short_title for r in assessment.results}
+        assert f"{titles['CHK-047']}: مستوفى" in summary
+        highlights = summary.split("أبرز الملاحظات", 1)[1].split("التوصية العامة", 1)[0]
+        assert [cid for cid in titles if titles[cid] in highlights] == [cid for cid in titles if cid in high]
+        assert f"معالجة الملاحظات عالية الأولوية ({len(high)})" in summary
+
+        scope = visible_text(section(report_html, "2. نطاق التقييم والمنهجية"))
+        # Points read from scoring.py, Not Met and Insufficient Evidence on rows of their own.
+        for status, points in STATUS_POINTS.items():
+            assert f"{report_pdf.STATUS_LABEL[status]} {points:g}" in scope
+        assert f"{HIGH_THRESHOLD}% فأكثر" in scope and f"أقل من {MEDIUM_THRESHOLD}%" in scope
+        assert "مجموع (درجة المحور × وزنه) ÷ مجموع أوزان المحاور المحتسبة" in scope
+        assert "«غير مستوفى» أو «لا توجد أدلة كافية»" in scope  # the cap, from CAPPING_STATUSES
+        assert "غير مستوفى / لا توجد" not in report_html and "بلا أدلة" not in report_html
+
+        results = section(report_html, "3. نتائج التقييم")
+        for g in assessment.group_scores:
+            assert f'{report_pdf.GROUP_LABEL[g.group]}</td><td><bdi dir="ltr" class="num">{g.weight}%</bdi>' in results
+            assert f'<b><bdi dir="ltr" class="num">{g.score:g}%</bdi></b>' in results
+        # Distribution: one column per status, Not Met and Insufficient Evidence apart.
+        head = re.findall(r"<th>([^<]+)</th>", results.split("3.3 توزيع الحالات", 1)[1])
+        cells = re.findall(r'<td><bdi dir="ltr" class="num">(\d+)</bdi></td>',
+                           results.split("3.3 توزيع الحالات", 1)[1])
+        counts = {report_pdf.STATUS_LABEL[s]: sum(r[3] == s for r in ROWS) for s in report_pdf.STATUS_LABEL}
+        assert head == ["مستوفى", "مستوفى جزئيًا", "غير مستوفى", "لا توجد أدلة كافية", "لا ينطبق"]
+        assert [int(c) for c in cells] == [counts[h] for h in head]
+
+
+def test_findings_show_the_verdicts_notes_evidence_and_real_recommendation(db_factory):
+    db, assessment, report_html = built(db_factory)
+    with db:
+        findings = section(report_html, "4. الملاحظات التفصيلية")
+        titles = re.findall(r'<span class="n">الملاحظة <bdi dir="ltr" class="num">(\d+)</bdi></span><b>([^<]+)</b>',
+                            findings)
+        by_id = {r.checklist_id: r.short_title for r in assessment.results}
+        assert [t for _, t in titles] == [html.escape(by_id[cid], quote=True) for cid, _ in expected_gaps()]
+        cg02 = findings[findings.index(html.escape(by_id["CG-02"], quote=True)):]
+        cg02 = cg02[:cg02.index('<div class="finding') if '<div class="finding' in cg02 else None]
+        text = visible_text(cg02)
+        assert "الفقرة 16(2) (غير مذكورة في المستند)" in text
+        assert "لم يُذكر عدد الأعضاء المستقلين." in text  # the model's note in Arabic
+        # The covered article's verified quote, with its file and page.
+        assert "ما ثبت من المستندات" in text and "board.pdf، صفحة 3" in text and QUOTE in text
+        assert "توصية بالعربية" in text  # recommendation_ar
+        assert "At least two independent directors." not in text  # the paragraph text is not the gap
+
+
+def test_roadmap_matrix_and_documents(db_factory):
+    def add_next_step_and_document(db, assessment):
+        db.add(Requirement(checklist_id="CHK-026", evaluated_by="INFO", required_at="WITH_ADVISORS",
+                           condition_text="Appoint a financial advisor", source_article_2026="Article 20"))
+        assessment.documents.append(AssessmentDocument(document_type="financial_statements",
+                                                       original_name="fs_2025.pdf", page_count=11))
+        db.flush()
+
+    db, assessment, report_html = built(db_factory, add_next_step_and_document)
+    with db:
+        roadmap = visible_text(section(report_html, "5. خارطة الطريق"))
+        gaps = expected_gaps()
+        first = roadmap.index("المرحلة الأولى: معالجة الملاحظات عالية الأولوية")
+        second = roadmap.index("المرحلة الثانية: استكمال الملاحظات متوسطة الأولوية")
+        third = roadmap.index("المرحلة الثالثة: بعد تعيين المستشارين (غير مُقيَّمة)")
+        assert first < second < third
+        for cid, sev in gaps:
+            assert first < roadmap.index(f"({cid})") < (second if sev == "high" else third)
+        assert "CHK-026" in roadmap[third:] and "ROSCO Article 20" in roadmap[third:]
+
+        matrix = visible_text(section(report_html, "ملحق أ: مصفوفة الامتثال"))
+        for cid, _, _, status in ROWS:  # every requirement, including the Not Applicable one
+            assert re.search(rf"{re.escape(cid)} .+? {re.escape(report_pdf.STATUS_LABEL[status])}", matrix), cid
+
+        documents = visible_text(section(report_html, "ملحق ب: المستندات المقدمة"))
+        assert "القوائم المالية fs_2025.pdf 11" in documents and "المجموع 1 11" in documents
+
+
+def test_capped_level_names_the_critical_item(db_factory):
+    def critical_not_met(db, assessment):
+        next(r for r in assessment.results if r.checklist_id == "CHK-047").status = "Not Met"
+
+    db, assessment, report_html = built(db_factory, critical_not_met)
+    with db:
+        summary = visible_text(section(report_html, "1. الملخص التنفيذي"))
+        title = next(r.short_title for r in assessment.results if r.checklist_id == "CHK-047")
+        assert "وهي جاهزية منخفضة" in summary
+        assert f"لأن الشرط الحرج «{title}» حالته غير مستوفى" in summary
+        assert f"معالجة الشرط الحرج «{title}» أولًا" in summary
 
 
 def test_filename_keeps_the_company_name_and_date_without_invalid_characters():
@@ -261,8 +366,8 @@ def test_pdf_downloads_with_selectable_arabic_and_the_embedded_font(client, db_f
         fonts = {font[3] for page in pdf for font in page.get_fonts()}
     # Real text, not an image. PyMuPDF (like Chrome's PDFium) misorders letters inside a few Arabic ligatures and
     # around diacritics, so the check uses words without them (see backend README, "PDF report").
-    for expected in ("الملخص التنفيذي", "محاور", "توصيات", "المستقلون", "معلومات", "كافية",
-                     "سبعة أعضاء", "Test Co"):
+    for expected in ("الملخص التنفيذي", "نطاق التقييم", "نتائج التقييم", "خارطة الطريق", "مصفوفة",
+                     "المستندات المقدمة", "أدلة كافية", "سبعة أعضاء", "Test Co", f"ADR-2026-{assessment_id:04d}"):
         assert expected in text, expected
     assert any("IBMPlexSansArabic" in name for name in fonts), fonts
     # No sidebar, button or filter text.
