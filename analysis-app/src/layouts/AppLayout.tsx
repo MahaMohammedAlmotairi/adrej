@@ -115,7 +115,7 @@ export function AppLayout() {
   return (
     <div className="min-h-screen bg-page">
       {/* Always visible, at every width and whether the sidebar is open or closed. Not printed. */}
-      <header className="sticky top-0 z-50 flex h-14 items-center gap-3 border-b border-border bg-surface px-4 print:hidden">
+      <header className="sticky top-0 z-50 flex h-14 items-center gap-3 border-b border-header-border bg-header px-4 print:hidden">
         <button
           ref={toggleRef}
           type="button"

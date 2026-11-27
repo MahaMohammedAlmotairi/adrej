@@ -39,8 +39,9 @@ const ratio = (a, b) => {
   return (x + 0.05) / (y + 0.05)
 }
 
-// [label, foreground token, background token, tint, minimum]. A tint [alpha, under] is the background token at
-// `alpha` over another token: bg-success/10 on a card is success at 10% over surface.
+// [label, foreground token, background token, tint, minimum, foreground alpha]. A tint [alpha, under] is the
+// background token at `alpha` over another token: bg-success/10 on a card is success at 10% over surface. A
+// foreground alpha (text-on-dark/70) blends the text into its background.
 const TEXT = 4.5
 const NON_TEXT = 3
 const PAIRS = [
@@ -57,6 +58,14 @@ const PAIRS = [
   ['sidebar text', 'sidebar-text', 'sidebar', null, TEXT],
   ['sidebar muted', 'sidebar-muted', 'sidebar', null, TEXT],
   ['sidebar brand', 'on-dark', 'sidebar', null, TEXT],
+  ['sidebar item, hover', 'on-dark', 'sidebar-hover', null, TEXT],
+  ['sidebar item, active', 'on-primary', 'primary', null, TEXT],
+  ['sidebar group, active (primary 15%)', 'on-dark', 'primary', [0.15, 'sidebar'], TEXT],
+  ['landing footer (on-dark 70%)', 'on-dark', 'sidebar', null, TEXT, 0.7],
+  // The app header (its own background token).
+  ['header title', 'heading', 'header', null, TEXT],
+  ['header text (language / theme buttons)', 'text', 'header', null, TEXT],
+  ['header button, hover (page)', 'text', 'page', null, TEXT],
   // success / warning / danger as plain text (step state «مكتمل», notices, field errors) and on their own tint.
   ['success text', 'success', 'surface', null, TEXT],
   ['success text on page', 'success', 'page', null, TEXT],
@@ -87,10 +96,10 @@ const PAIRS = [
 ]
 
 let failed = 0
-for (const [label, fg, bg, tint, min] of PAIRS) {
+for (const [label, fg, bg, tint, min, fgAlpha = 1] of PAIRS) {
   for (const [name, theme] of THEMES) {
     const back = tint ? mix(hex(theme, bg), hex(theme, tint[1]), tint[0]) : hex(theme, bg)
-    const r = ratio(hex(theme, fg), back)
+    const r = ratio(mix(hex(theme, fg), back, fgAlpha), back)
     const ok = r >= min
     if (!ok) failed++
     console.log(`${ok ? 'PASS' : 'FAIL'} ${name.padEnd(5)} ${r.toFixed(2).padStart(5)}:1 (min ${min})  ${label}`)

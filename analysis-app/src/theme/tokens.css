@@ -25,6 +25,12 @@
   --color-sidebar-text: #cbd5e1;
   --color-sidebar-hover: #1a2c52;
   --color-sidebar-muted: #8a9bb8;
+  /* The sidebar's inner edge (Sidebar.tsx, a 1px inset shadow at the inline end): its own colour in light, so
+     nothing shows there. */
+  --color-sidebar-edge: #0f1e3d;
+  /* The app header (AppLayout.tsx). In light it is the surface with the usual border, as before. */
+  --color-header: #ffffff;
+  --color-header-border: var(--color-navy-100);
 
   --color-page: var(--color-bg-tint);
   --color-surface: #ffffff;
@@ -79,16 +85,21 @@
   --color-on-primary: #0b1530;
   --color-heading: #f1f5f9;
 
-  --color-sidebar: #0a1324;
+  /* Elevation by lightness (shadows barely show on dark): page darkest, then header, cards and the navy sidebar,
+     each a visible step lighter (1.14-1.24:1 against the page), with soft borders (1.4-1.7:1), never pure black. */
+  --color-sidebar: #15254a;
   --color-sidebar-text: #cbd5e1;
-  --color-sidebar-hover: #18264a;
+  --color-sidebar-hover: #20335f;
   --color-sidebar-muted: #93a4c3;
+  --color-sidebar-edge: #2c3d66;
+  --color-header: #151f33;
+  --color-header-border: #33425f;
 
   --color-page: #0b1220;
-  --color-surface: #141d2f;
+  --color-surface: #172238;
   --color-text: #e2e8f0;
   --color-muted: #9fb0cc;
-  --color-border: #2a3754;
+  --color-border: #2e3c5c;
   --color-overlay: #000000;
   --color-auth-overlay: rgb(10 19 36 / 0.6);
 
@@ -126,6 +137,9 @@
   --color-sidebar-text: #cbd5e1;
   --color-sidebar-hover: #1a2c52;
   --color-sidebar-muted: #8a9bb8;
+  --color-sidebar-edge: #0f1e3d;
+  --color-header: #ffffff;
+  --color-header-border: #dfe6f5;
   --color-page: #e9eef8;
   --color-surface: #ffffff;
   --color-text: #1e293b;

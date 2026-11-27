@@ -38,6 +38,9 @@ export function Sidebar({ children, footer, open, overlay, onClose, onNavigate, 
         inert={!open}
         className={cn(
           'fixed start-0 top-14 bottom-0 z-40 flex w-64 flex-col overflow-y-auto bg-sidebar px-3 py-5',
+          // The inner edge (next to the content) as a 1px inset shadow, not a border: a border would take 1px of the
+          // fixed width and move the contents. Invisible in light (sidebar-edge = sidebar), visible in dark.
+          'ltr:shadow-[inset_-1px_0_0_var(--color-sidebar-edge)] rtl:shadow-[inset_1px_0_0_var(--color-sidebar-edge)]',
           'transition-transform duration-300 ease-out motion-reduce:transition-none print:hidden',
           // Slides out past the start edge (right in RTL).
           !open && 'ltr:-translate-x-full rtl:translate-x-full',

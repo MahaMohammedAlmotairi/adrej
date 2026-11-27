@@ -193,6 +193,12 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
   there is no flash of the wrong theme.
 - In dark, `primary` is a light blue (links and text), so `on-primary` (text on primary buttons) is dark;
   `on-dark` stays white for the surfaces that are dark in both themes (sidebar, landing hero and footer).
+- Dark elevation by lightness (shadows barely show on dark): `page` is the darkest layer, then `header` (own token,
+  with `header-border` under it), `surface` (cards, with their `border`) and the navy `sidebar`, each a visible
+  step lighter (1.14-1.24:1 against the page), with soft borders (1.4-1.7:1). The sidebar's inner edge is a 1px
+  inset shadow in `sidebar-edge` (`ltr:`/`rtl:` in Sidebar.tsx), not a border, so it takes no width. In light the
+  new tokens keep the old values (`header` = white, `header-border` = the usual border, `sidebar-edge` = the
+  sidebar's own colour), so light mode is unchanged.
 - Contrast: `npm run check:contrast` checks every pair in BOTH themes, with no exemptions, and exits with 1 if any
   is below its minimum: text 4.5:1 (body, muted, headings, links, buttons, sidebar, success / warning / danger as
   plain text, on the page background and on their own tint, badges, the status pills Met / Partially Met / Not Met

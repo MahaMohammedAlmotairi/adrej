@@ -249,7 +249,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
   CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` checks every pair in both themes,
   no exemptions, exit code 1 on any failure; success/warning/danger were darkened in light (#166534/#92400e/
-  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens.
+  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens. Dark elevation
+  (2026-11-27): page darkest, then header (own tokens header / header-border), cards and the navy sidebar (inner
+  edge: 1px inset shadow in sidebar-edge); light values of the new tokens are the old ones, light unchanged.
 
 ## Evaluation workflow for the AI module (always follow)
 
