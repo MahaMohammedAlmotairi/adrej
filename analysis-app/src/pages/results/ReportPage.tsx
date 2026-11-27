@@ -6,6 +6,7 @@ import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
+import { LOCALES } from '../../config/locale'
 import { ROUTES } from '../../config/routes'
 import { ar, strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
@@ -49,13 +50,11 @@ export function ReportDocument({
     getCurrentAccount()?.company.name ??
     'الشركة'
 
-  const generatedOn = new Intl.DateTimeFormat('ar-SA', {
-    dateStyle: 'long',
-  }).format(new Date())
-
-  const createdOn = new Intl.DateTimeFormat('ar-SA', {
-    dateStyle: 'long',
-  }).format(new Date(analysis.createdAt))
+  // The app's Arabic locale (config/locale.ts: Gregorian, Latin digits), as in the analysis selector above the
+  // report; plain 'ar-SA' gave Arabic-Indic digits, and the Hijri calendar on older browsers.
+  const reportDate = new Intl.DateTimeFormat(LOCALES.ar, { dateStyle: 'long' })
+  const generatedOn = reportDate.format(new Date())
+  const createdOn = reportDate.format(new Date(analysis.createdAt))
 
   const gaps = analysis.gaps ?? []
   const recommendations = analysis.recommendations ?? []
@@ -78,9 +77,8 @@ export function ReportDocument({
       dir="rtl"
       lang="ar"
       className="adrej-report"
-      // The report stays Arabic and light in every interface language and theme, like the server PDF: the texts
-      // inside it come from the Arabic table (`ar`), and data-theme="light" resets the colour tokens (tokens.css).
-      data-theme="light"
+      // The report stays Arabic in every interface language, like the server PDF (texts written here or read from
+      // the Arabic table `ar`). Its colours follow the theme (report.css); the PDF is always light.
     >
       <div className="report-topline" />
 
@@ -632,6 +630,7 @@ function DownloadReportButton({ analysisId }: { analysisId: string }) {
       >
         {busy ? strings.report.downloading : strings.report.download}
       </Button>
+      <p className="text-xs text-muted">{strings.report.pdfAlwaysLight}</p>
       {error && (
         <p role="alert" className="text-sm text-danger">
           {error}

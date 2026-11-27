@@ -25,6 +25,12 @@
   --color-sidebar-text: #cbd5e1;
   --color-sidebar-hover: #1a2c52;
   --color-sidebar-muted: #8a9bb8;
+  /* The sidebar's inner edge (Sidebar.tsx, a 1px inset shadow at the inline end): its own colour in light, so
+     nothing shows there. */
+  --color-sidebar-edge: #0f1e3d;
+  /* The app header (AppLayout.tsx). In light it is the surface with the usual border, as before. */
+  --color-header: #ffffff;
+  --color-header-border: var(--color-navy-100);
 
   --color-page: var(--color-bg-tint);
   --color-surface: #ffffff;
@@ -79,16 +85,21 @@
   --color-on-primary: #0b1530;
   --color-heading: #f1f5f9;
 
-  --color-sidebar: #0a1324;
+  /* Elevation by lightness (shadows barely show on dark): page darkest, then header, cards and the navy sidebar,
+     each a visible step lighter (1.14-1.24:1 against the page), with soft borders (1.4-1.7:1), never pure black. */
+  --color-sidebar: #15254a;
   --color-sidebar-text: #cbd5e1;
-  --color-sidebar-hover: #18264a;
+  --color-sidebar-hover: #20335f;
   --color-sidebar-muted: #93a4c3;
+  --color-sidebar-edge: #2c3d66;
+  --color-header: #151f33;
+  --color-header-border: #33425f;
 
   --color-page: #0b1220;
-  --color-surface: #141d2f;
+  --color-surface: #172238;
   --color-text: #e2e8f0;
   --color-muted: #9fb0cc;
-  --color-border: #2a3754;
+  --color-border: #2e3c5c;
   --color-overlay: #000000;
   --color-auth-overlay: rgb(10 19 36 / 0.6);
 
@@ -107,43 +118,4 @@
   --color-danger: #f87171;
 
   --shadow-frosted: 0 12px 32px rgb(0 0 0 / 0.45);
-}
-
-/*
- * A part of the page that stays light in the dark theme: the on-screen report (pages/results/ReportPage.tsx, its
- * container has data-theme="light"), which must look like the server PDF. Custom properties are inherited as
- * resolved values, so every token the dark block changes is set back to its light value here. Keep this list in step with the dark block above.
- */
-[data-theme="light"] {
-  color-scheme: light;
-  --color-bg-tint: #e9eef8;
-  --color-primary: #1e3a8a;
-  --color-primary-hover: #24479e;
-  --color-primary-soft: #dfe6f5;
-  --color-on-primary: #ffffff;
-  --color-heading: #0f1f4b;
-  --color-sidebar: #0f1e3d;
-  --color-sidebar-text: #cbd5e1;
-  --color-sidebar-hover: #1a2c52;
-  --color-sidebar-muted: #8a9bb8;
-  --color-page: #e9eef8;
-  --color-surface: #ffffff;
-  --color-text: #1e293b;
-  --color-muted: #5b6b8c;
-  --color-border: #dfe6f5;
-  --color-overlay: #0f172a;
-  --color-auth-overlay: rgb(30 58 138 / 0.35);
-  --color-status-met: #15803d;
-  --color-status-partial: #d97706;
-  --color-status-notmet: #b91c1c;
-  --color-status-insufficient: #64748b;
-  --color-status-neutral: #cbd5e1;
-  --color-status-met-text: #166534;
-  --color-status-partial-text: #985304;
-  --color-status-notmet-text: #b91c1c;
-  --color-status-insufficient-text: #4b5768;
-  --color-success: #166534;
-  --color-warning: #92400e;
-  --color-danger: #b91c1c;
-  --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 }

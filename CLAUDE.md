@@ -268,13 +268,18 @@ This directory **is the Adrej codebase**. The report and project reference docum
   relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
   the i18n approach first. In English the results show the API's English (pickText); document type names and short
   titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
-  on-screen report stays Arabic and light (data-theme="light", Arabic texts: written in ReportPage or read from the
-  `ar` table), matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
+  on-screen report stays Arabic (texts written in ReportPage or read from the `ar` table), like the server PDF, and
+  follows the theme (2026-11-27: --report-* variables in report.css, light = the original colours, dark only in
+  @media screen, print always light); the downloaded PDF (own CSS in report_pdf.py) is always light, a line under
+  the download button says so. Report dates use LOCALES.ar (Gregorian, Latin digits). Eight light report text
+  colours below 4.5:1 were darkened minimally (same hue); the PDF keeps its own colours (not changed here). English status names are the backend's (Met, Partially Met, Not Met, Insufficient
   Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
   analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
   CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` checks every pair in both themes,
   no exemptions, exit code 1 on any failure; success/warning/danger were darkened in light (#166534/#92400e/
-  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens.
+  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens. Dark elevation
+  (2026-11-27): page darkest, then header (own tokens header / header-border), cards and the navy sidebar (inner
+  edge: 1px inset shadow in sidebar-edge); light values of the new tokens are the old ones, light unchanged.
 
 ## Evaluation workflow for the AI module (always follow)
 

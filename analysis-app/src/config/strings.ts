@@ -339,6 +339,8 @@ export const ar = {
     title: 'تقرير الجاهزية',
     unavailable: 'لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.',
     download: 'تنزيل التقرير (PDF)',
+    // Under the download button: the on-screen report follows the theme, the PDF does not.
+    pdfAlwaysLight: 'ملف PDF المنزّل يكون دائمًا بالألوان الفاتحة.',
     downloading: 'جارٍ تجهيز التقرير…',
     downloadError: 'تعذّر تنزيل التقرير. حاول مرة أخرى.',
   },

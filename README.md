@@ -200,8 +200,8 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.
 - Interface languages and themes (2026-11-27): Arabic (default, right-to-left) or English, light or dark (default:
   the system setting), switched in the app header, the auth pages and the landing page and kept in the browser.
-  UI only: the analysis, the prompts and the server PDF are unchanged; the on-screen report stays Arabic and light,
-  like the PDF. How it works and how to add a string: `analysis-app/README.md`, "Languages and themes".
+  UI only: the analysis, the prompts and the server PDF are unchanged; the on-screen report stays Arabic, like the
+  PDF, and follows the theme, while the downloaded PDF is always light. How it works and how to add a string: `analysis-app/README.md`, "Languages and themes".
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the
