@@ -243,8 +243,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
   the i18n approach first. In English the results show the API's English (pickText); document type names and short
   titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
-  on-screen report stays Arabic and light (data-theme="light", Arabic texts: written in ReportPage or read from the
-  `ar` table), matching the server PDF. English status names are the backend's (Met, Partially Met, Not Met, Insufficient
+  on-screen report stays Arabic (texts written in ReportPage or read from the `ar` table), like the server PDF, and
+  follows the theme (2026-11-27: --report-* variables in report.css, light = the original colours, dark only in
+  @media screen, print always light); the downloaded PDF (own CSS in report_pdf.py) is always light, a line under
+  the download button says so. Report dates use LOCALES.ar (Gregorian, Latin digits). Eight light report text
+  colours below 4.5:1 were darkened minimally (same hue); the PDF keeps its own colours (not changed here). English status names are the backend's (Met, Partially Met, Not Met, Insufficient
   Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
   analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
   CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` checks every pair in both themes,

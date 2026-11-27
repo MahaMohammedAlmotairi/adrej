@@ -165,9 +165,16 @@ names come in Arabic only, so the English names are in `strings.documentTypes` b
 new code without an English name shows the Arabic. Short titles (`short_title`) are Arabic only: the English
 interface uses the first 8 words of the English regulation text and "…", the backend's own fallback rule.
 
-The on-screen report (`ReportPage`) stays Arabic, right-to-left and light in every language and theme, like the
-server PDF: inside it, texts are written in Arabic in `ReportPage.tsx` or read from the `ar` table (never from
-`strings`), and the container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
+The on-screen report (`ReportPage`) stays Arabic and right-to-left in every language, like the server PDF: inside it,
+texts are written in Arabic in `ReportPage.tsx` or read from the `ar` table (never from `strings`). Its colours follow
+the theme (decided 2026-11-27): `report.css` uses `--report-*` variables, the light values being the report's
+original colours and the dark ones (in `@media screen` only) matching the dark UI (the sheet is a card on the
+page). Eight light text colours that were below 4.5:1 (muted labels, axis weights, references, gap numbers, the
+"medium" pill text) were darkened by the least amount needed, same hue (2026-11-27), so the screen can differ
+slightly from the PDF for those texts. Print always uses the light values. The downloaded PDF is made on the server with its own CSS
+(`backend/app/services/report_pdf.py`) and is always light; a line under the download button says so. Its dates use
+the app's Arabic locale (`LOCALES.ar`: Gregorian, Latin digits), as the analysis selector above it. Only the frame
+around the report (title, download button, the PDF note, error) is translated.
 
 Terms to review (not found in `arabic_glossary.json`; chosen, not official): Capital Market Authority (the glossary
 has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company,
@@ -187,7 +194,8 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
 ### Theme (light / dark)
 
 - Every colour is a token in `theme/tokens.css`: light values in `@theme`, dark values in
-  `:root[data-theme="dark"]`, and `[data-theme="light"]` resets them for a part that must stay light (the report).
+  `:root[data-theme="dark"]`. The on-screen report has its own `--report-*` variables in
+  `pages/results/report.css`, light and dark.
 - Default: the system setting (`prefers-color-scheme`), followed live until the user chooses; the choice is kept in
   `localStorage` (`adrej.theme`). The inline script in `index.html` sets `data-theme` before the first paint, so
   there is no flash of the wrong theme.
@@ -205,14 +213,3 @@ team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSI
   / Insufficient Evidence) and 3:1 for non-text (step icons, status colours, axis bars, focus ring). In light,
   success / warning / danger are #166534 / #92400e / #b91c1c (were #16a34a / #d97706 / #dc2626: 3.3, 3.2 and, on
   the danger tint, 4.1:1), so badges use them directly. Add a pair to the script for any new colour combination.
-
-### Notes for later (not changed)
-
-- Report dates: `ReportPage.tsx` formats its two dates with `Intl.DateTimeFormat('ar-SA', { dateStyle: 'long' })`,
-  unlike the rest of the app (`config/locale.ts`: `ar-SA-u-ca-gregory-nu-latn`, Gregorian calendar, Latin digits).
-  Measured 2026-11-27 (Chromium 159, Node ICU 78): «٢٧ نوفمبر ٢٠٢٦», Gregorian with Arabic-Indic digits; older ICU
-  versions default `ar-SA` to the Hijri (Umm al-Qura) calendar, so the calendar can differ by browser, and the time
-  zone is the browser's. The server PDF (`backend/app/services/report_pdf.py`, `build_report_html`) prints
-  `YYYY-MM-DD` in Riyadh time (Gregorian, Latin digits). So the on-screen report and the PDF show the same dates in
-  different forms. Not changed here: the report's look was kept as it is.
-

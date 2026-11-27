@@ -340,6 +340,7 @@ export const en: Strings = {
     unavailable: 'A report cannot be issued before the analysis is completed and has a result.',
     open: 'View report',
     download: 'Download report (PDF)',
+    pdfAlwaysLight: 'The downloaded PDF is always in light colors.',
     downloading: 'Preparing the report…',
     downloadError: 'Could not download the report. Please try again.',
   },
