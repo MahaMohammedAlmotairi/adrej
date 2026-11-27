@@ -4,8 +4,8 @@ Checks (PASS/FAIL each): the result page shows the score, level and one bar per 
 removed dashboard (donut, "How was the score calculated?", heatmap, gaps by severity); the report's executive summary
 (gauge equal to the score, summary text with "not met" and "insufficient" counted apart); the accordion (mouse and
 keyboard, aria-expanded) and the three filters; evidence with its file and page; the PDF downloads directly with a
-valid file name, real text and the embedded font, without sidebar or button text, with the report page's summary and
-axes (same axis numbers as the screen) and none of the removed dashboard; the sidebar on desktop (full width
+valid file name, real text and the embedded font, without sidebar or button text, with the reference sections in
+order, the screen's score, axis scores and number of findings, the report number and no placeholder text; the sidebar on desktop (full width
 when closed, bars follow, remembered after a refresh) and on mobile (closed by default, overlay, Esc, click outside,
 link); /settings redirects home; the landing page; no console errors.
 
@@ -229,7 +229,8 @@ with sync_playwright() as p:
           name)
     data = target.read_bytes()
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
-        text = "".join(pg.get_text() for pg in pdf)
+        page_texts = [pg.get_text() for pg in pdf]
+        text = "".join(page_texts)
         fonts = {f[3] for pg in pdf for f in pg.get_fonts()}
         pages = pdf.page_count
         for i in range(pages):
@@ -238,13 +239,28 @@ with sync_playwright() as p:
           and any("IBMPlexSansArabic" in f for f in fonts), f"{pages} pages, {len(text)} chars, fonts {sorted(fonts)}")
     check("PDF has no sidebar, button or filter text",
           all(w not in text for w in ("إظهار/إخفاء القائمة", "تنزيل التقرير", "إلغاء التصفية", "تصفية الفجوات", "الإعدادات", "طباعة")))
+    # The PDF follows the design reference: its sections in order, the screen's numbers, real data only.
+    # (Only words PyMuPDF extracts without the Arabic ligature problem are searched; see the README.)
     screen_axes = [t.strip() for t in page.locator(".report-bar-value").all_inner_texts()]
+    screen_gaps = int(nums(page.locator(".report-kpis > div").nth(1).inner_text())[0])
     flat = re.sub(r"\s+", "", text)
-    check("PDF has the report page's summary and axes, same axis numbers as the screen",
-          all(w in text for w in ("الملخص التنفيذي", "محاور", "توصيات")) and all(v.replace(" ", "") in flat for v in screen_axes),
-          f"screen axes {screen_axes}")
-    check("PDF has no removed dashboard section",
-          all(w not in text for w in ("حسبت الدرجة", "المحاور والحالات", "ابدأ بهذه")))
+    headings = ("الملخص التنفيذي", "نطاق التقييم", "نتائج التقييم", "خارطة الطريق", "مصفوفة", "المستندات المقدمة")
+    # Each heading on or after the page of the previous one, after the cover and the contents (page 2 lists them
+    # all; a heading's words can also appear in an earlier section's text, e.g. "خارطة الطريق" in 2.1).
+    found, start = [], 2
+    for h in headings:
+        hit = next((i for i in range(start, len(page_texts)) if h in page_texts[i]), None)
+        found.append(None if hit is None else hit + 1)
+        start = hit if hit is not None else len(page_texts)
+    check("PDF has the reference sections in order, after the cover and contents",
+          None not in found and found == sorted(found) and "المحتويات" in page_texts[1], f"first pages {found}")
+    check("PDF numbers match the screen (score, axis scores, number of findings)",
+          f"{gauge:g}%" in flat and all(v.replace(" ", "") in flat for v in screen_axes)
+          and text.count("المرجع النظامي") == screen_gaps,
+          f"score {gauge}, axes {screen_axes}, findings {text.count('المرجع النظامي')} vs screen {screen_gaps}")
+    created = body["created_at"][:4]
+    check("PDF cover has the report number and no placeholder text",
+          f"ADR-{created}-{int(AID):04d}" in text and all(w not in text for w in ("[هنا", "هنا تظهر", "placeholder")))
     page.screenshot(path=str(OUT / "ui_report.png"))
 
     # ---------------------------------------------------------------- settings route, landing page
