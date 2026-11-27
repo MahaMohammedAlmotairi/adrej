@@ -47,7 +47,12 @@ def resend_available_at(challenge: OtpChallenge) -> datetime:
 
 
 def create_challenge(db: Session, user: User, purpose: str) -> tuple[OtpChallenge, str]:
-    """Start a new challenge for `user`, replacing any open ones. Returns it with the plain code to send."""
+    """Start a new challenge for `user`, replacing any open ones. Returns it with the plain code to send.
+
+    The delete and the insert are in the caller's one transaction (committed together), so the user
+    never has two open challenges. All purposes are deleted, not only `purpose`: a new login also
+    ends a pending reset code, and the reverse.
+    """
     db.execute(delete(OtpChallenge).where(OtpChallenge.user_id == user.id, OtpChallenge.consumed_at.is_(None)))
     now = utc_now()
     challenge_id = secrets.token_urlsafe(32)
@@ -104,14 +109,23 @@ def verify(db: Session, challenge_id: str, code: str, purposes: set[str]) -> Otp
         db.commit()
         raise OtpError("invalid_code", 400, remaining_attempts=MAX_ATTEMPTS - attempts)
 
-    # Single use: only one request can flip consumed_at from NULL.
+    # Single use: only one request can flip consumed_at from NULL. The WHERE also requires the
+    # code hash that was just checked, so a code replaced by a resend in the meantime is refused.
     consumed = db.execute(
         update(OtpChallenge)
-        .where(OtpChallenge.id == challenge.id, OtpChallenge.consumed_at.is_(None))
+        .where(
+            OtpChallenge.id == challenge.id,
+            OtpChallenge.consumed_at.is_(None),
+            OtpChallenge.code_hash == challenge.code_hash,
+        )
         .values(consumed_at=now)
     ).rowcount
     if consumed != 1:
-        raise OtpError("invalid_challenge", 404)
+        db.refresh(challenge)
+        if challenge.consumed_at is not None:
+            raise OtpError("invalid_challenge", 404)
+        # A newer code was sent: the one entered is no longer valid (no attempt is spent).
+        raise OtpError("invalid_code", 400, remaining_attempts=MAX_ATTEMPTS - challenge.attempts)
     db.refresh(challenge)
     return challenge
 
@@ -127,8 +141,28 @@ def resend(db: Session, challenge_id: str) -> tuple[OtpChallenge, str]:
         raise OtpError("resend_too_soon", 429, resend_available_at=available_at.isoformat())
 
     code = generate_code()
-    challenge.code_hash = hash_code(challenge.id, code)
-    challenge.send_count += 1
-    challenge.last_sent_at = now
-    challenge.expires_at = now + CODE_TTL
+    # One conditional UPDATE replaces the code: the WHERE requires the send_count read above, so when
+    # two resends overlap only the first one matches; the other gets resend_too_soon and sends nothing.
+    replaced = db.execute(
+        update(OtpChallenge)
+        .where(
+            OtpChallenge.id == challenge.id,
+            OtpChallenge.consumed_at.is_(None),
+            OtpChallenge.locked_at.is_(None),
+            OtpChallenge.send_count == challenge.send_count,
+        )
+        .values(
+            code_hash=hash_code(challenge.id, code),
+            send_count=OtpChallenge.send_count + 1,
+            last_sent_at=now,
+            expires_at=now + CODE_TTL,
+        )
+    ).rowcount
+    db.refresh(challenge)
+    if replaced != 1:
+        if challenge.consumed_at is not None:
+            raise OtpError("invalid_challenge", 404)
+        if challenge.locked_at is not None:
+            raise OtpError("too_many_attempts", 429)
+        raise OtpError("resend_too_soon", 429, resend_available_at=resend_available_at(challenge).isoformat())
     return challenge, code

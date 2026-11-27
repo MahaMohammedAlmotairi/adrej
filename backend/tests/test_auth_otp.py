@@ -287,3 +287,144 @@ def test_password_is_not_trimmed(client, inbox):
 
     assert trimmed.status_code == 401
     assert exact.status_code == 200
+
+
+# --- Only the latest code is valid (resend invalidates every earlier code) ------------
+
+
+def test_old_code_is_rejected_before_it_expires(client, inbox, db_factory):
+    """Requirement 1-2: after a resend the old code fails although its 10 minutes are not over."""
+    challenge = register(client)
+    old_code = inbox.last_code()
+    shift_challenge(db_factory, challenge["challenge_id"], last_sent_at=utc_now() - timedelta(seconds=61))
+    assert resend(client, challenge["challenge_id"]).status_code == 200
+    new_code = inbox.last_code()
+    with db_factory() as db:
+        assert utc_now() < db.get(OtpChallenge, challenge["challenge_id"]).created_at + timedelta(minutes=10)
+
+    if old_code != new_code:  # 1-in-a-million chance the new code repeats
+        old = verify(client, challenge["challenge_id"], old_code)
+        assert old.status_code == 400
+        assert error_code(old) == "invalid_code"
+    assert verify(client, challenge["challenge_id"], new_code).status_code == 200
+
+
+def test_old_reset_code_is_rejected_after_resend(client, inbox, db_factory):
+    registered_and_verified(client, inbox)
+    challenge = client.post("/auth/forgot-password", json={"email": EMAIL}).json()
+    old_code = inbox.last_code()
+    shift_challenge(db_factory, challenge["challenge_id"], last_sent_at=utc_now() - timedelta(seconds=61))
+    assert resend(client, challenge["challenge_id"]).status_code == 200
+    new_code = inbox.last_code()
+
+    def verify_reset(code):
+        return client.post("/auth/reset-password/verify", json={"challenge_id": challenge["challenge_id"], "code": code})
+
+    if old_code != new_code:
+        assert error_code(verify_reset(old_code)) == "invalid_code"
+    assert verify_reset(new_code).status_code == 200
+
+
+def test_resend_does_not_affect_another_users_code(client, inbox, db_factory):
+    """Requirement 5."""
+    other = register(client, email="nora@example.com", company_name="شركة أخرى")
+    other_code = inbox.last_code()
+    mine = register(client)
+    shift_challenge(db_factory, mine["challenge_id"], last_sent_at=utc_now() - timedelta(seconds=61))
+    assert resend(client, mine["challenge_id"]).status_code == 200
+    client.post("/auth/login", json={"email": EMAIL, "password": PASSWORD})  # a new challenge for me too
+
+    assert verify(client, other["challenge_id"], other_code).status_code == 200
+
+
+def _file_db_with_challenge(tmp_path):
+    """A file SQLite database (real locking, unlike the shared in-memory test DB) with one login challenge."""
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    from app.database import Base
+    from app.services import otp
+
+    engine = create_engine(f"sqlite:///{(tmp_path / 'otp.db').as_posix()}")
+    Base.metadata.create_all(engine)
+    factory = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
+    with factory() as db:
+        company = Company(name=COMPANY)
+        user = User(email=EMAIL, password_hash="x", company=company, is_active=True)
+        db.add(user)
+        db.flush()
+        challenge, code = otp.create_challenge(db, user, "login")
+        challenge.last_sent_at = utc_now() - timedelta(seconds=61)
+        db.commit()
+    return engine, factory, challenge.id, code
+
+
+def test_overlapping_resends_leave_exactly_one_code(tmp_path, monkeypatch):
+    """Two resend clicks at the same moment: B reads the challenge, A resends and commits, then B writes.
+
+    Before the fix both returned a code (two emails, only the last one valid) and send_count lost one send.
+    """
+    from app.services import otp
+
+    engine, factory, challenge_id, _ = _file_db_with_challenge(tmp_path)
+    real_get = otp._get_open_challenge
+    a_code = {}
+
+    def b_reads_then_a_runs(db, cid, purposes=None):
+        challenge = real_get(db, cid, purposes)
+        monkeypatch.setattr(otp, "_get_open_challenge", real_get)
+        with factory() as a:
+            a_code["code"] = otp.resend(a, cid)[1]
+            a.commit()
+        return challenge
+
+    monkeypatch.setattr(otp, "_get_open_challenge", b_reads_then_a_runs)
+    with factory() as b:
+        try:
+            otp.resend(b, challenge_id)
+            b_result = "sent"
+        except otp.OtpError as error:
+            b_result = error.code
+        b.commit()
+
+    assert b_result == "resend_too_soon"
+    with factory() as db:
+        row = db.get(OtpChallenge, challenge_id)
+        assert row.send_count == 2
+        assert row.code_hash == otp.hash_code(challenge_id, a_code["code"])
+    engine.dispose()
+
+
+def test_code_replaced_while_verifying_is_rejected(tmp_path, monkeypatch):
+    """Verify reads the challenge with the old code, a resend commits a new code, then verify tries to consume."""
+    from app.services import otp
+
+    engine, factory, challenge_id, old_code = _file_db_with_challenge(tmp_path)
+    real_get = otp._get_open_challenge
+    new_code = {}
+
+    def verify_reads_then_resend_runs(db, cid, purposes=None):
+        challenge = real_get(db, cid, purposes)
+        monkeypatch.setattr(otp, "_get_open_challenge", real_get)
+        with factory() as other:
+            new_code["code"] = otp.resend(other, cid)[1]
+            other.commit()
+        return challenge
+
+    monkeypatch.setattr(otp, "_get_open_challenge", verify_reads_then_resend_runs)
+    with factory() as db:
+        try:
+            otp.verify(db, challenge_id, old_code, {"login"})
+            result = "accepted"
+        except otp.OtpError as error:
+            result = error.code
+        db.commit()
+
+    if old_code != new_code["code"]:
+        assert result == "invalid_code"
+        with factory() as db:
+            assert db.get(OtpChallenge, challenge_id).consumed_at is None
+        with factory() as db:
+            assert otp.verify(db, challenge_id, new_code["code"], {"login"}).consumed_at is not None
+            db.commit()
+    engine.dispose()

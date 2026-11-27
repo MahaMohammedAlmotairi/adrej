@@ -101,6 +101,16 @@ This directory **is the Adrej codebase**. The report and project reference docum
   values); console logs a warning at every start. Port 465 uses SMTP_SSL, other ports STARTTLS. A failed send is
   502 email_send_failed (unchanged) and logs the error type and SMTP reply code, never the code, recipient or
   password. Gmail needs an App Password. Tests: tests/test_email_sender.py (fake smtplib, no real email).
+- 2026-11-27: only the latest OTP code is valid (app/services/otp.py). Already before: a resend replaces the code
+  hash on the same challenge row and a new login/register/reset deletes every open challenge of the user (all
+  purposes), so an old code was refused in normal use. Gap found and fixed: two overlapping resends both passed the
+  cooldown check and both emailed a code, only the last saved one valid (send_count also lost a send), and a verify
+  that read the old hash just before a resend could still consume the challenge. Now resend is one conditional
+  UPDATE (WHERE send_count = the value read): the second overlapping resend gets resend_too_soon and sends nothing;
+  the consume UPDATE also requires the code hash that was checked (a replaced code -> invalid_code, no attempt
+  spent). Old codes are overwritten (no hash kept), not marked: no new column or migration. Expiry (10 min),
+  cooldown (60 s), attempts and send limit unchanged; codes are never logged. Tests in tests/test_auth_otp.py (the
+  two race tests fail on the old code).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
