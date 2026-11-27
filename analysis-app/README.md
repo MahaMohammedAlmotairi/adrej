@@ -1,7 +1,7 @@
 # Adrej frontend (analysis-app)
 
-React + Vite + TypeScript + Tailwind CSS + React Router. Arabic (default, right-to-left) and English (left-to-right):
-see [Languages and themes](#languages-and-themes).
+React + Vite + TypeScript + Tailwind CSS + React Router. Arabic (default, right-to-left) and English (left-to-right),
+light and dark themes: see [Languages and themes](#languages-and-themes).
 Every screen uses the real FastAPI backend: sign-up and login (email + one-time code), the readiness
 questions, document upload, analyses, results and the report. There is no mock data.
 
@@ -23,6 +23,7 @@ npm run dev      # http://localhost:5173
 npm run build    # type-check + production build into dist/
 npm run lint     # oxlint
 npm run check:i18n      # the language switch, module-level string references, Arabic text left in the code
+npm run check:contrast  # WCAG AA contrast of the theme colours, light and dark
 ```
 
 The dev server proxies `/api/*` to `http://127.0.0.1:8000` (prefix stripped), so no CORS setup is needed.
@@ -38,12 +39,12 @@ src/
   pages/        one folder per screen
   services/     API functions, all calling the backend
   types/        Analysis, User, ...
-  theme/        tokens.css, the only place colors and fonts are defined
+  theme/        tokens.css, the only place colors and fonts are defined (light and dark); theme.ts, useTheme.ts
   i18n/         language.ts (current language, pickText), useLanguage.ts, LanguageRoot.tsx, i18n.check.ts
   config/       strings.ts (all UI text: Arabic table + the `strings` proxy), strings.en.ts (English table),
                 locale.ts (Intl locale per language), upload.ts (slot labels, file types, max size),
                 company.ts (name length limit), routes.ts
-scripts/        check-i18n.mjs (Node, no extra dependency)
+scripts/        check-i18n.mjs, check-contrast.mjs (Node, no extra dependency)
   auth/         AuthProvider (session + pending OTP challenge), useAuth, RequireAuth
 ```
 
@@ -167,9 +168,9 @@ names come in Arabic only, so the English names are in `strings.documentTypes` b
 new code without an English name shows the Arabic. Short titles (`short_title`) are Arabic only: the English
 interface uses the first 8 words of the English regulation text and "…", the backend's own fallback rule.
 
-The on-screen report (`ReportPage`) stays Arabic and right-to-left in every language, like the server PDF:
-inside it, texts come from `ar`, and `ReadinessDashboard` and `SeverityPill` get `language="ar"`. Only the frame
-around it (title, download button, error) is translated.
+The on-screen report (`ReportPage`) stays Arabic, right-to-left and light in every language and theme, like the
+server PDF: inside it, texts come from `ar`, `ReadinessDashboard` and `SeverityPill` get `language="ar"`, and the
+container has `data-theme="light"`. Only the frame around it (title, download button, error) is translated.
 
 Terms to review (not found in `arabic_glossary.json`; chosen, not official): Capital Market Authority (the glossary
 has only "Authority"), IPO / initial public offering (glossary: public offer), Limited Liability Company, expected
@@ -184,3 +185,18 @@ Not Applicable.
 
 Privacy policy: the English text is a translation of the Arabic policy. TODO(policy-english) in `strings.ts`: the
 team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSION` (backend not changed).
+
+### Theme (light / dark)
+
+- Every colour is a token in `theme/tokens.css`: light values in `@theme`, dark values in
+  `:root[data-theme="dark"]`, and `[data-theme="light"]` resets them for a part that must stay light (the report).
+- Default: the system setting (`prefers-color-scheme`), followed live until the user chooses; the choice is kept in
+  `localStorage` (`adrej.theme`). The inline script in `index.html` sets `data-theme` before the first paint, so
+  there is no flash of the wrong theme.
+- In dark, `primary` is a light blue (links and text), so `on-primary` (text on primary buttons) is dark;
+  `on-dark` stays white for the surfaces that are dark in both themes (sidebar, landing hero and footer).
+- Contrast: `npm run check:contrast` checks every text pair (4.5:1) and chart fill (3:1) in both themes, including
+  the status pills (Met / Partially Met / Not Met / Insufficient Evidence), the badges and the heatmap. Known and
+  not fixed (outside this change): `text-success` / `text-warning` used as plain text (about 3.2-3.3:1 in light),
+  and the light heatmap's mid-tone cells (3.1:1), kept so the on-screen report matches the PDF.
+

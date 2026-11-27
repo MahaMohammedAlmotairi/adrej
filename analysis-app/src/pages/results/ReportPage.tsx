@@ -67,8 +67,9 @@ export function ReportDocument({
       dir="rtl"
       lang="ar"
       className="adrej-report"
-      // The report stays Arabic in every interface language, like the server PDF: the texts inside it come from the
-      // Arabic table (`ar`).
+      // The report stays Arabic and light in every interface language and theme, like the server PDF: the texts
+      // inside it come from the Arabic table (`ar`), and data-theme="light" resets the colour tokens (tokens.css).
+      data-theme="light"
     >
       <div className="report-topline" />
 
@@ -479,7 +480,9 @@ export function ReportWithDownload({
   return (
     <div className="report-page">
       <div className="report-actions">
-        <div>{title && <h1>{title}</h1>}</div>
+        {/* Part of the page frame, not of the report: it follows the theme (report.css gives it a fixed dark colour,
+            and an unlayered rule beats a Tailwind class, hence the inline style). */}
+        <div>{title && <h1 style={{ color: 'var(--color-heading)' }}>{title}</h1>}</div>
 
         <DownloadReportButton analysisId={analysis.id} />
       </div>

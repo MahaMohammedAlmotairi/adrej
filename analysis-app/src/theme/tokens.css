@@ -16,6 +16,8 @@
   --color-primary-hover: var(--color-navy-600);
   --color-primary-soft: var(--color-navy-100);
   --color-on-primary: #ffffff;
+  /* Text on the surfaces that stay dark in both themes (sidebar, landing hero and footer). */
+  --color-on-dark: #ffffff;
   /* Headings. Body text keeps --color-text. */
   --color-heading: var(--color-navy-900);
 
@@ -40,14 +42,123 @@
   --color-status-notmet: #b91c1c;
   --color-status-insufficient: #64748b;
   --color-status-neutral: #cbd5e1;
+  /* Text of the status pills (on the status colour at 10-15%): the same colours the pills used before the dark
+     theme (the Partially Met and Insufficient values were color-mix(..., black) in pills.tsx); Met is one step
+     darker (#15803d was 4.39:1 on its tint). */
+  --color-status-met-text: #166534;
+  --color-status-partial-text: #985304;
+  --color-status-notmet-text: #b91c1c;
+  --color-status-insufficient-text: #4b5768;
+  /* Numbers in the dense cells of the dashboard heatmap (ReadinessDashboard.tsx). */
+  --color-heatmap-dense: #ffffff;
 
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-danger: #dc2626;
+  /* Badge text (Badge.tsx, on the tone at 10%). success and warning themselves are below 4.5:1 on white. */
+  --color-badge-success: #166534;
+  --color-badge-warning: #b45309;
+  --color-badge-danger: #b91c1c;
 
   /* Soft navy shadow for the frosted auth card. */
   --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 
   /* Self-hosted (src/assets/fonts, SIL Open Font License), declared in index.css: works offline. */
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Dark theme: <html data-theme="dark">, set before the first paint by index.html and then by theme/theme.ts.
+ * Only the tokens that change are listed. Every pair is checked against WCAG AA by scripts/check-contrast.mjs.
+ * primary is a light blue here (text and links on the dark surface), so on-primary (text on primary buttons) is
+ * dark; on-dark stays white for the sidebar and the landing hero.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-tint: #0b1220;
+  --color-primary: #8db0ff;
+  --color-primary-hover: #a9c3ff;
+  --color-primary-soft: #1e2b4a;
+  --color-on-primary: #0b1530;
+  --color-heading: #f1f5f9;
+
+  --color-sidebar: #0a1324;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-hover: #18264a;
+  --color-sidebar-muted: #93a4c3;
+
+  --color-page: #0b1220;
+  --color-surface: #141d2f;
+  --color-text: #e2e8f0;
+  --color-muted: #9fb0cc;
+  --color-border: #2a3754;
+  --color-overlay: #000000;
+  --color-auth-overlay: rgb(10 19 36 / 0.6);
+
+  --color-status-met: #4ade80;
+  --color-status-partial: #fbbf24;
+  --color-status-notmet: #f87171;
+  --color-status-insufficient: #94a3b8;
+  --color-status-neutral: #475569;
+  --color-status-met-text: #86efac;
+  --color-status-partial-text: #fcd34d;
+  --color-status-notmet-text: #fca5a5;
+  --color-status-insufficient-text: #cbd5e1;
+  /* Heatmap: the cells stay dark (at most 60% of the usual intensity), so their numbers stay light: 4.7:1 or more
+     on the densest cell. A mid-tone cell would be below 4.5:1 with any text colour. */
+  --color-heatmap-dense: #f1f5f9;
+  --heatmap-scale: 0.6;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+  --color-badge-success: #86efac;
+  --color-badge-warning: #fcd34d;
+  --color-badge-danger: #fca5a5;
+
+  --shadow-frosted: 0 12px 32px rgb(0 0 0 / 0.45);
+}
+
+/*
+ * A part of the page that stays light in the dark theme: the on-screen report (pages/results/ReportPage.tsx, its
+ * container has data-theme="light"), which must look like the server PDF. Custom properties are inherited as
+ * resolved values, so every token the dark block changes is set back to its light value here. Keep this list in step with the dark block above.
+ */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-bg-tint: #e9eef8;
+  --color-primary: #1e3a8a;
+  --color-primary-hover: #24479e;
+  --color-primary-soft: #dfe6f5;
+  --color-on-primary: #ffffff;
+  --color-heading: #0f1f4b;
+  --color-sidebar: #0f1e3d;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-hover: #1a2c52;
+  --color-sidebar-muted: #8a9bb8;
+  --color-page: #e9eef8;
+  --color-surface: #ffffff;
+  --color-text: #1e293b;
+  --color-muted: #5b6b8c;
+  --color-border: #dfe6f5;
+  --color-overlay: #0f172a;
+  --color-auth-overlay: rgb(30 58 138 / 0.35);
+  --color-status-met: #15803d;
+  --color-status-partial: #d97706;
+  --color-status-notmet: #b91c1c;
+  --color-status-insufficient: #64748b;
+  --color-status-neutral: #cbd5e1;
+  --color-status-met-text: #166534;
+  --color-status-partial-text: #985304;
+  --color-status-notmet-text: #b91c1c;
+  --color-status-insufficient-text: #4b5768;
+  --color-heatmap-dense: #ffffff;
+  --heatmap-scale: 1;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-badge-success: #166534;
+  --color-badge-warning: #b45309;
+  --color-badge-danger: #b91c1c;
+  --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 }

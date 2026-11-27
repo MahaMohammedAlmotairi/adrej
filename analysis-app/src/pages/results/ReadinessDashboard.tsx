@@ -147,11 +147,12 @@ export function ReadinessDashboard({
                             strings.requirementStatus[cell.status],
                             cell.count,
                           )}
-                          className={cn('px-1 py-2 text-center', share > 0.55 ? 'text-on-primary' : 'text-heading')}
+                          className={cn('px-1 py-2 text-center', share > 0.55 ? 'text-heatmap-dense' : 'text-heading')}
                           style={{
-                            // Darker = more requirements; empty cells stay blank.
+                            // Darker = more requirements; empty cells stay blank. --heatmap-scale (tokens.css) is 1 in
+                            // the light theme and lower in the dark one, where the cells must stay dark.
                             background: cell.count
-                              ? `color-mix(in srgb, var(--color-primary) ${Math.round(12 + share * 78)}%, transparent)`
+                              ? `color-mix(in srgb, var(--color-primary) calc(${Math.round(12 + share * 78)}% * var(--heatmap-scale, 1)), transparent)`
                               : undefined,
                           }}
                         >

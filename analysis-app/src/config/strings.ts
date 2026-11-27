@@ -47,11 +47,13 @@ export const ar = {
     listSeparator: '، ',
   },
 
-  /** The language switch (app header, auth pages, landing page). */
+  /** The language and theme switches (app header, auth pages, landing page). */
   preferences: {
     // The button shows the language it switches TO, written in that language.
     switchLanguage: 'English',
     switchLanguageLabel: 'التبديل إلى الإنجليزية',
+    darkMode: 'تفعيل الوضع الداكن',
+    lightMode: 'تفعيل الوضع الفاتح',
   },
 
   nav: {

@@ -6,16 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>أدرِج</title>
     <script>
-      // Before the first paint: the saved language, so the page never flashes in the wrong direction. Same key and
-      // default as src/i18n/language.ts (Arabic).
+      // Before the first paint: the saved language and theme, so the page never flashes in the wrong direction or
+      // colours. Same keys and defaults as src/i18n/language.ts (Arabic) and src/theme/theme.ts (system setting).
       (function () {
         var root = document.documentElement
         var language = 'ar'
+        var theme = null
         try {
           language = localStorage.getItem('adrej.language') === 'en' ? 'en' : 'ar'
+          theme = localStorage.getItem('adrej.theme')
         } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
         root.lang = language
         root.dir = language === 'ar' ? 'rtl' : 'ltr'
+        root.setAttribute('data-theme', theme)
         if (language === 'en') document.title = 'Adrej'
       })()
     </script>

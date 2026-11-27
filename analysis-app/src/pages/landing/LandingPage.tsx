@@ -21,7 +21,7 @@ const NAV_ITEMS = [
 const CURRENT_YEAR = new Date().getFullYear()
 
 /** Light text link on the dark hero, with a visible focus ring. */
-const HERO_LINK = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-primary'
+const HERO_LINK = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-dark'
 
 /** Public page at "/". Signed-in users go straight to the dashboard. */
 export function LandingPage() {
@@ -35,7 +35,7 @@ export function LandingPage() {
       <div className="relative">
         {/* Navbar sits on top of the hero image. */}
         <header className={`absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-6 py-5 ${PAGE_X}`}>
-          <a href="#home" className={`text-2xl font-bold text-on-primary ${HERO_LINK}`}>
+          <a href="#home" className={`text-2xl font-bold text-on-dark ${HERO_LINK}`}>
             {strings.appName}
           </a>
           <nav aria-label={strings.landing.navLabel}>
@@ -45,7 +45,7 @@ export function LandingPage() {
                 <li key={item.href}>
                   <a
                     href={item.href}
-                    className={`border-b border-transparent pb-1 text-[0.95rem] text-on-primary/85 hover:border-on-primary hover:text-on-primary ${HERO_LINK}`}
+                    className={`border-b border-transparent pb-1 text-[0.95rem] text-on-dark/85 hover:border-on-dark hover:text-on-dark ${HERO_LINK}`}
                   >
                     {item.label}
                   </a>
@@ -69,9 +69,9 @@ export function LandingPage() {
             aria-hidden
             className="absolute inset-0 from-sidebar/85 via-sidebar/55 via-45% to-sidebar/15 ltr:bg-linear-to-r rtl:bg-linear-to-l max-sm:bg-sidebar/70 max-sm:bg-none"
           />
-          <div className="relative max-w-[34rem] text-on-primary">
+          <div className="relative max-w-[34rem] text-on-dark">
             <h1 className="mb-4 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.2] font-bold">{strings.landing.heroTitle}</h1>
-            <p className="mb-8 text-lg leading-relaxed text-on-primary/85">{strings.landing.heroText}</p>
+            <p className="mb-8 text-lg leading-relaxed text-on-dark/85">{strings.landing.heroText}</p>
             <Button to={ROUTES.register} size="lg">
               {strings.landing.getStarted}
             </Button>
@@ -80,13 +80,13 @@ export function LandingPage() {
       </div>
 
       <section id="services" className={`py-20 ${PAGE_X}`}>
-        <h2 className="mb-10 text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold text-sidebar">
+        <h2 className="mb-10 text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold text-heading">
           {strings.landing.servicesTitle}
         </h2>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-10">
           {strings.landing.services.map((service) => (
             <article key={service.title} className="border-t-2 border-primary pt-5">
-              <h3 className="mb-2.5 text-lg font-semibold text-sidebar">{service.title}</h3>
+              <h3 className="mb-2.5 text-lg font-semibold text-heading">{service.title}</h3>
               <p className="leading-relaxed text-muted">{service.text}</p>
             </article>
           ))}
@@ -94,12 +94,12 @@ export function LandingPage() {
       </section>
 
       <section id="about" className={`bg-page py-20 ${PAGE_X}`}>
-        <h2 className="mb-10 text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold text-sidebar">{strings.landing.aboutTitle}</h2>
+        <h2 className="mb-10 text-[clamp(1.8rem,3.5vw,2.4rem)] font-bold text-heading">{strings.landing.aboutTitle}</h2>
         <p className="max-w-[40rem] text-[1.05rem] leading-relaxed text-muted">{strings.landing.aboutText}</p>
       </section>
 
       {/* English lines inside <bdi> keep their left-to-right order in the RTL page. */}
-      <footer className={`flex flex-col gap-1 bg-sidebar py-6 text-sm text-on-primary/70 ${PAGE_X}`}>
+      <footer className={`flex flex-col gap-1 bg-sidebar py-6 text-sm text-on-dark/70 ${PAGE_X}`}>
         <p>
           <bdi>{strings.landing.footerCopyright(CURRENT_YEAR, strings.landing.footerBrand)}</bdi>
         </p>

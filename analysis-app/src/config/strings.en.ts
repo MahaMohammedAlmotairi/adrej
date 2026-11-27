@@ -36,6 +36,8 @@ export const en: Strings = {
   preferences: {
     switchLanguage: 'عربي',
     switchLanguageLabel: 'Switch to Arabic',
+    darkMode: 'Switch to dark mode',
+    lightMode: 'Switch to light mode',
   },
 
   nav: {
