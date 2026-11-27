@@ -4,7 +4,8 @@ Checks (PASS/FAIL each): the result page shows the score, level and one bar per 
 removed dashboard (donut, "How was the score calculated?", heatmap, gaps by severity); the report's executive summary
 (gauge equal to the score, summary text with "not met" and "insufficient" counted apart); the accordion (mouse and
 keyboard, aria-expanded) and the three filters; evidence with its file and page; the PDF downloads directly with a
-valid file name, real text and the embedded font, without sidebar or button text; the sidebar on desktop (full width
+valid file name, real text and the embedded font, without sidebar or button text, with the report page's summary and
+axes (same axis numbers as the screen) and none of the removed dashboard; the sidebar on desktop (full width
 when closed, bars follow, remembered after a refresh) and on mobile (closed by default, overlay, Esc, click outside,
 link); /settings redirects home; the landing page; no console errors.
 
@@ -237,6 +238,13 @@ with sync_playwright() as p:
           and any("IBMPlexSansArabic" in f for f in fonts), f"{pages} pages, {len(text)} chars, fonts {sorted(fonts)}")
     check("PDF has no sidebar, button or filter text",
           all(w not in text for w in ("إظهار/إخفاء القائمة", "تنزيل التقرير", "إلغاء التصفية", "تصفية الفجوات", "الإعدادات", "طباعة")))
+    screen_axes = [t.strip() for t in page.locator(".report-bar-value").all_inner_texts()]
+    flat = re.sub(r"\s+", "", text)
+    check("PDF has the report page's summary and axes, same axis numbers as the screen",
+          all(w in text for w in ("الملخص التنفيذي", "محاور", "توصيات")) and all(v.replace(" ", "") in flat for v in screen_axes),
+          f"screen axes {screen_axes}")
+    check("PDF has no removed dashboard section",
+          all(w not in text for w in ("حسبت الدرجة", "المحاور والحالات", "ابدأ بهذه")))
     page.screenshot(path=str(OUT / "ui_report.png"))
 
     # ---------------------------------------------------------------- settings route, landing page

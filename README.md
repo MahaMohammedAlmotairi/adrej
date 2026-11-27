@@ -141,7 +141,7 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
-- Browser checks of the results pages, gaps list, PDF download and sidebar (37 PASS/FAIL checks, synthetic Rimaal
+- Browser checks of the results pages, gaps list, PDF download and sidebar (39 PASS/FAIL checks, synthetic Rimaal
   test data only), in two terminals from `backend/`:
   1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
      statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and keeps serving until Ctrl+C.
@@ -178,7 +178,8 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   the executive summary (score gauge, the summary text written by the backend, counts). The summary counts "غير
   مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (rows under axis
   headings, filters, accordion with each article's verdict, regulation text and evidence) is ordered by
-  `analysis-app/src/pages/results/dashboard.ts`. The server PDF keeps its own dashboard (`report_pdf.dashboard`).
+  `analysis-app/src/pages/results/dashboard.ts`. The server PDF has the same executive summary and axes sections as the
+  report page (same labels, order and numbers; `report_pdf.overview_html` / `axes_html`).
   The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
 - A server answer that is not the backend's JSON error (for example a bare 500 page) shows «أعاد الخادم استجابة غير
   متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.

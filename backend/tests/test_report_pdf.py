@@ -1,8 +1,9 @@
-"""Tests for the server-side PDF report, its dashboard numbers and the short titles (run from backend/: python -m pytest).
+"""Tests for the server-side PDF report, its summary and axes sections and the short titles (run from backend/: python -m pytest).
 
 The PDF tests need Chromium (`playwright install chromium`); they are skipped, with the reason, where it is missing.
 """
 
+import re
 import sys
 from datetime import datetime, timezone
 
@@ -11,7 +12,7 @@ import pytest
 
 from app.models import Assessment, AssessmentElement, AssessmentResult, Company, Requirement
 from app.services import report_pdf
-from app.services.report_pdf import STATUSES, dashboard, report_filename
+from app.services.report_pdf import build_report_html, report_filename
 from app.services.scoring import score_results, severity_for
 from app.services.short_titles import SHORT_TITLE_MAX_WORDS, display_title, fallback_title, short_title_for
 from tests.test_document_upload import signed_in_company
@@ -58,27 +59,67 @@ def make_assessment(db, company_id: int, status: str = "completed") -> int:
     return assessment.id
 
 
-# --- Dashboard numbers -------------------------------------------------------------------------------------------
+# --- Executive summary and axes (as the report page) -------------------------------------------------------
 
-def test_status_counts_add_up_and_formula_equals_the_stored_score(db_factory):
+def visible_text(report_html: str) -> str:
+    """The text of the body, tags removed (the style block holds the font, not text)."""
+    body = report_html.split("<body>", 1)[1]
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))
+
+
+def test_summary_and_axes_match_the_report_page(db_factory):
     with db_factory() as db:
         company = Company(name="Co")
         db.add(company)
         db.flush()
         assessment = db.get(Assessment, make_assessment(db, company.id))
-        d = dashboard(assessment)
+        report_html = build_report_html(assessment, "Co")
+        text = visible_text(report_html)
 
-        assert sum(d.status_counts.values()) + sum(d.other_counts.values()) == d.total == len(ROWS)
-        # Not Met and Insufficient Evidence are counted apart.
-        assert d.status_counts["Not Met"] == 1 and d.status_counts["Insufficient Evidence"] == 1
-        assert d.other_counts == {"Not Applicable": 1}
-        assert sum(sum(row.values()) for row in d.heatmap.values()) == sum(d.status_counts.values())
-        assert d.computed_score == assessment.overall_score
-        assert round(sum(b.contribution for b in d.breakdown), 1) == assessment.overall_score
-        gaps = [r for r in assessment.results if severity_for(r.status, r.is_critical)]
-        assert sum(d.severity_counts.values()) == len(gaps)
-        # Severity first, then the axis weight: the critical Partially Met (high) and the Not Met (high) lead.
-        assert [r.checklist_id for r in d.top_gaps] == ["CHK-048", "CG-02", "CHK-051"]
+        # Expected numbers from the test rows and the scoring rules, not from report_pdf.
+        gaps = [(cid, severity_for(status, critical)) for cid, _, critical, status in ROWS
+                if severity_for(status, critical)]
+        high = sum(sev == "high" for _, sev in gaps)
+        kpis = re.findall(r'<div><b><bdi dir="ltr" class="num">(\d+)</bdi></b><span>([^<]+)</span></div>', report_html)
+        assert kpis == [("4", "محاور التقييم"), (str(len(gaps)), "فجوات محددة"), (str(high), "فجوات عالية الأهمية"),
+                        (str(len(gaps)), "توصيات")]  # every test gap has a recommendation
+        score = assessment.overall_score
+        assert f'<b><bdi dir="ltr" class="num">{score:g}%</bdi></b><span>درجة الجاهزية</span>' in report_html
+        assert "الجاهزية " + {"High": "مرتفعة", "Medium": "متوسطة", "Low": "منخفضة"}[assessment.readiness_level] in text
+        # The summary text of GET /assessments/{id}, with Not Met and Insufficient Evidence apart (1 each).
+        assert "وغير المستوفاة: 1، والتي لا توجد لها أدلة كافية: 1." in text
+        assert "أو التي لا توجد" not in text
+        assert assessment.capped_by_critical_item is False and "تنبيه: تم تقييد" not in text
+
+        # Axes in the API's order, each with its weight and score.
+        assert "تعرض الأشرطة نتيجة كل محور" in text
+        axes = re.findall(r'<strong>([^<]+)</strong><span class="weight">الوزن <bdi dir="ltr" class="num">(\d+)%</bdi>',
+                          report_html)
+        names = {"ELIGIBILITY": "الأهلية", "DOCS_GOVERNANCE": "المستندات النظامية والحوكمة",
+                 "POST_LISTING": "الجاهزية لما بعد الإدراج", "SUBMISSION": "الجاهزية للتعاقد مع المستشارين"}
+        assert axes == [(names[g.group], str(g.weight)) for g in assessment.group_scores]
+        for g in assessment.group_scores:
+            assert f'<span class="axis-value"><bdi dir="ltr" class="num">{g.score:g}%</bdi></span>' in report_html
+
+        # The order of the sections, and the removed dashboard.
+        order = [report_html.index(f"<h2>{h}") for h in ("الملخص التنفيذي", "تقييم محاور الجاهزية", "الفجوات", "التوصيات")]
+        assert order == sorted(order)
+        for removed in ("كيف حُسبت الدرجة؟", "حالة المتطلبات", "المحاور والحالات", "الفجوات حسب الأهمية", "ابدأ بهذه"):
+            assert removed not in text, removed
+
+
+def test_capped_level_shows_the_report_page_warning(db_factory):
+    with db_factory() as db:
+        company = Company(name="Co")
+        db.add(company)
+        db.flush()
+        assessment = db.get(Assessment, make_assessment(db, company.id))
+        next(r for r in assessment.results if r.checklist_id == "CHK-047").status = "Not Met"
+        score = score_results(assessment.results)
+        assessment.overall_score, assessment.readiness_level = score.overall, score.level
+        text = visible_text(build_report_html(assessment, "Co"))
+        assert "تنبيه: تم تقييد مستوى الجاهزية بسبب متطلب حرج غير مستوفى." in text
+        assert "الجاهزية منخفضة" in text
 
 
 def test_filename_keeps_the_company_name_and_date_without_invalid_characters():
@@ -220,7 +261,7 @@ def test_pdf_downloads_with_selectable_arabic_and_the_embedded_font(client, db_f
         fonts = {font[3] for page in pdf for font in page.get_fonts()}
     # Real text, not an image. PyMuPDF (like Chrome's PDFium) misorders letters inside a few Arabic ligatures and
     # around diacritics, so the check uses words without them (see backend README, "PDF report").
-    for expected in ("الملخص التنفيذي", "حسبت", "المستقلون", "معلومات", "كافية",
+    for expected in ("الملخص التنفيذي", "محاور", "توصيات", "المستقلون", "معلومات", "كافية",
                      "سبعة أعضاء", "Test Co"):
         assert expected in text, expected
     assert any("IBMPlexSansArabic" in name for name in fonts), fonts

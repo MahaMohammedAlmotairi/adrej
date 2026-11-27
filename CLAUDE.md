@@ -44,7 +44,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
   redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
   After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
-  with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37.
+  with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37. With the
+  PDF matching the report page: 39 checks (PDF has the summary and axes with the screen's axis numbers, and no
+  dashboard section); free run 39/39.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -202,12 +204,14 @@ This directory **is the Adrej codebase**. The report and project reference docum
   result when the assessment runs (assessment_results.short_title_ar), API field short_title. Fallback: a missing
   stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
   step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
-- The dashboard numbers (status counts, axes x statuses, severity, the score formula, the first 3 gaps) are computed
-  from the results and group scores in the PDF only (report_pdf.dashboard). The formula uses Python's rounding
-  (round half to even on exact ties), so it equals overall_score. Not Met and Insufficient Evidence are never merged.
-  Frontend (2026-11-27, Dhuha): the old design is back on النتيجة, the analysis page and the report page (score,
-  level and axis bars; the report's executive summary with gauge, summary text and counts); the new frontend
-  dashboard (ReadinessDashboard) was removed. dashboard.ts keeps only the gaps-list ordering.
+- Old design restored (2026-11-27, Dhuha): النتيجة and the analysis page show the score, level and axis bars; the
+  report page and the server PDF open with «الملخص التنفيذي» (score circle, level, the summary text of
+  app/services/report.py, four counts: axes, gaps, high gaps, recommendations) and «تقييم محاور الجاهزية» (each
+  axis in API order with its weight, bar and score, the note under the heading). Same labels, order and numbers on
+  the screen and in the PDF (report_pdf.overview_html / axes_html). The new dashboard (score formula, status bar,
+  heatmap, gaps by severity, first 3 gaps) is removed from both, with its code (ReadinessDashboard,
+  report_pdf.dashboard). dashboard.ts keeps only the gaps-list ordering. Not Met and Insufficient Evidence are
+  never merged.
 
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
   model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
