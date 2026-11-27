@@ -209,7 +209,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
 - Old design restored (2026-11-27, Dhuha): النتيجة and the analysis page show the score, level and axis bars; the
   report page opens with «الملخص التنفيذي» (score circle, level, the summary text of app/services/report.py, four
   counts) and «تقييم محاور الجاهزية». The new dashboard (score formula, status bar, heatmap, gaps by severity, first
-  3 gaps) is removed, with its code (ReadinessDashboard, report_pdf.dashboard).
+  3 gaps) is removed, with its code (ReadinessDashboard, report_pdf.dashboard). dashboard.ts keeps only the gaps-list
+  ordering. Not Met and Insufficient Evidence are never merged.
 - Server PDF redesigned (2026-11-27, Dhuha), after a consulting-style design reference (a mock-up: its placeholders,
   generic actions, merged statuses and mixed scoring table were not copied). Sections: cover, contents, executive
   summary, scope and methodology, results, detailed findings, roadmap, appendix A (every requirement), appendix B
@@ -219,9 +220,13 @@ This directory **is the Adrej codebase**. The report and project reference docum
   chosen by capped / high / medium / none, plus the lowest axis; roadmap = high, then medium, then the WITH_ADVISORS
   steps (one table: the checklist's category column is too coarse to group them). Findings: each article not met
   with verdict, note_ar and verified quote; covered articles with a verified quote; recommendation_ar, else English.
-  Note: for MODEL items recommendation_ar is the generic sentence of app/ai/arabic.py (arabic_recommendation); the
-  model's specific recommendation exists only in English. Footer by CSS @page margin boxes (embedded font). dashboard.ts keeps only the gaps-list ordering. Not Met and Insufficient Evidence are
-  never merged.
+  Footer by CSS @page margin boxes (embedded font).
+- Known limits of the report:
+  - MODEL recommendations are shown (PDF findings and the recommendations page) as the generic Arabic sentence of
+    app/ai/arabic.py (arabic_recommendation: «يُرجى تعديل المستندات أو استكمالها بما يحقق متطلبات: المادة …»), because
+    only the English model recommendation (`recommendation`) is specific. Kept as it is for now (decided 2026-11-27,
+    Dhuha); translating the model's recommendation in the Arabic step is planned with Maha (her AI module: it needs
+    criteria written first and a run, like ar1).
 
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
   model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
