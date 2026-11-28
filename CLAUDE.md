@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository contents
 
-This directory holds source documents for **Adrej: An AI-Powered IPO Readiness Evaluation System**, a CPIT 499 graduation project (Group 5, King Abdulaziz University, Spring 2026, supervised by Dr. Suhair Alshehri). Adrej lets companies build a profile, upload documents, and request an automated readiness evaluation: an LLM analyzes the documents against Capital Market Authority (CMA) regulatory requirements, identifies compliance gaps, generates a readiness score, and produces recommendations.
+This directory holds source documents for **Adrej: An AI-Powered IPO Readiness Evaluation System**, a CPIT 499 graduation project (Group 5, King Abdulaziz University, Fall 2026, supervised by Dr. Suhair Alshehri). Adrej lets companies build a profile, upload documents, and request an automated readiness evaluation: an LLM analyzes the documents against Capital Market Authority (CMA) regulatory requirements, identifies compliance gaps, generates a readiness score, and produces recommendations.
 
 This directory **is the Adrej codebase**. The report and project reference documents (report drafts, the ROSCO PDF, `CMA_ROSCO_Structured.xlsx`, etc.) are kept separately in the `Graduation Project-Important` folder on the Desktop.
 
