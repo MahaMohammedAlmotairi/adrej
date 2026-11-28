@@ -379,6 +379,13 @@ export const ar = {
     regulationText: 'نص المتطلب',
   },
 
+  /** The recommendations page: its own texts; the filter labels are those of gapsList. */
+  recommendationsList: {
+    filtersLabel: 'تصفية التوصيات',
+    count: (shown: number, total: number) => (shown === total ? `${total} توصية` : `${shown} من ${total} توصية`),
+    noMatch: 'لا توجد توصيات تطابق التصفية.',
+  },
+
   results: {
     subtitle: {
       result: 'درجة الجاهزية وتفصيلها حسب المجموعة.',

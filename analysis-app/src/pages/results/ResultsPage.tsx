@@ -64,6 +64,7 @@ function ViewContent({
   return (
     <RecommendationsList
       recommendations={analysis.recommendations ?? []}
+      groups={analysis.result?.groups ?? []}
     />
   )
 }
@@ -197,7 +198,9 @@ export function ResultsPage({ view }: { view: View }) {
 
       {analysis?.status === 'completed' && (
         <div className="flex flex-col gap-6">
+          {/* Keyed by the analysis: another analysis starts with every filter at "الكل" and every gap closed. */}
           <ViewContent
+            key={analysis.id}
             view={view}
             analysis={analysis}
           />

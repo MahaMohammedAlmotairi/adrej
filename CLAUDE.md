@@ -40,7 +40,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
   upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
   9/9 scenarios; performance_test --ai off: PASS, 26/26.
   Browser checks (2026-11-27): `python -m scripts.live_run` (test server on 8795, one Rimaal analysis; free by
-  default, `--ai live` for real output) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
+  default, `--ai live` for real output; since 2026-11-28 also a second, always free analysis) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
   Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
   redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
   After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
@@ -49,6 +49,12 @@ This directory **is the Adrej codebase**. The report and project reference docum
   dashboard section); free run 39/39. With the consulting-style PDF (2026-11-27): 40 checks (the PDF's sections in
   order after the cover and contents, the screen's score, axis scores and number of findings, the report number,
   no placeholder text); free run 40/40.
+  Gap cards and recommendation filters (2026-11-28): 55 checks (each gap in a Card as on the recommendations page;
+  recommendations: one card each, the three filters alone and combined, the count, the no-match message, clear
+  filters; expected values from the API). Then 58 (2026-11-28): live_run also makes a second analysis, always free
+  (market value and public float empty, as ST-01b: 72.2 Medium), and ui_check sets the filters on both pages,
+  switches to it with the selector and checks every filter is back at «الكل» with its full count (11 gaps, 11
+  recommendations vs 9 and 9). Free run 58/58; pytest 236 passed; check:contrast 180/180.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -211,6 +217,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   content logged, JavaScript off and network blocked in Chromium. Font embedded from app/assets/fonts. The print
   button (window.print) is gone. No html2canvas/html2pdf. Known limit: PyMuPDF and PDFium (Chrome's viewer) misorder
   letters inside some Arabic joined pairs when extracting or searching; WeasyPrint measured worse (1/7 vs 4/7 words).
+- Gaps and recommendations pages (2026-11-28, Dhuha, UI only): every gap is a Card like the recommendations. The
+  recommendations page has the gaps page's filters (severity, axis, status) and count, one shared filter bar and hook
+  (pages/results/ResultFilters.tsx, useResultFilters.ts). A recommendation's severity, axis and status are those of
+  the result it is built from (same checklist_id, frontend mapping only; no backend change). Filters reset when
+  another analysis is chosen.
 - Short titles (st1, 2026-11-27, Dhuha chose this over a prompt change): written ONCE per requirement by
   scripts/build_short_titles.py into data/short_titles.json (LLM + code checks, 34/34 passed), stored on each
   result when the assessment runs (assessment_results.short_title_ar), API field short_title. Fallback: a missing

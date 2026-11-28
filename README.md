@@ -141,10 +141,11 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
-- Browser checks of the results pages, gaps list, PDF download and sidebar (40 PASS/FAIL checks, synthetic Rimaal
+- Browser checks of the results pages, gaps list, recommendations filters, PDF download and sidebar (58 PASS/FAIL checks, synthetic Rimaal
   test data only), in two terminals from `backend/`:
   1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
-     statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and keeps serving until Ctrl+C.
+     statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and a second, always free one (market
+     value and public float empty) for the filter-reset check and keeps serving until Ctrl+C.
   2. When it says READY: `python -m scripts.ui_check` starts its own Vite server on 5180, runs the checks in
      headless Chromium and stops Vite. Needs `npm install` in `analysis-app/` and `playwright install chromium`.
      Screenshots and the downloaded PDF go to `backend/results/ui/` (not committed). The evidence check is only
@@ -178,7 +179,7 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
   words found by PDFium search, WeasyPrint 1/7. The text itself is correct and the font is embedded.
 - Results pages: the result page shows the score, the readiness level and one bar per axis; the report starts with
   the executive summary (score gauge, the summary text written by the backend, counts). The summary counts "غير
-  مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (rows under axis
+  مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (cards under axis
   headings, filters, accordion with each article's verdict, regulation text and evidence) is ordered by
   `analysis-app/src/pages/results/dashboard.ts`. The server PDF has its own consulting-style layout (below); the
   report page on screen is unchanged.
