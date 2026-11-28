@@ -538,6 +538,11 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   `python -m scripts.evaluate_test_set --pdf data/tests/holdout8/Holdout_data_room.pdf --test-set data/tests/holdout8_test_set.json --repeat 1 --effort medium`
   Pass = 0 missed gaps over all keyed elements AND status >= 85% (accepted second readings counted as before). Its
   result is reported as it is; no change to the system based on it.
+  Key ready (2026-11-28): 22 cases (15 Met, 4 Partially Met, 3 Not Met), 112 elements; the two blind reviewers agreed
+  on 111; the other (H09 POL-01 65(a)(21), the reasons for a rejection decision left out) settled by both arbiters as
+  partly. Checked against the writer's sealed notes AFTER the key was final: 21/22 match; H20 CG-08 (writer: partly
+  met, key: Not Met) because the writer's own text makes internal audit report to the CEO, who also sets its pay
+  (73(2), 73(3) violated); under the strict status rule any violated element gives Not Met. Key not changed. Not run.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
