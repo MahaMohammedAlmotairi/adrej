@@ -497,7 +497,21 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   H14 POL-03 72(b), the employee share plan portfolio) settled by two arbiters: partly, partly, missing, the other
   reading also accepted. Checked against the writer's sealed notes AFTER the key was final: 24/25 case statuses
   match; H24 CG-09 (writer: Met, key: Partially Met, Met accepted) because the whistleblowing policy was proposed by
-  the board of managers, not the audit committee (81). Key not changed. Not run yet.
+  the board of managers, not the audit committee (81). Key not changed.
+- HOLD-OUT 7 RESULT (Wiqaa; run ONCE by Rifal 2026-11-27 00:48, the first and only run, v11.3, gpt-6.1-sol, effort
+  medium, 1 run, $0.53) - the reportable number for v11.3: FAIL on the missed-gap criterion. Status 25/25 = 100%;
+  elements exact 107/116 = 92%, gap/no-gap right 107/116 = 92%; missed gaps 3 (H14 POL-03 70(d)(1), (2), (3));
+  invented gaps 6 (H12 32(d), 64(a), 65(a)(12); H14 70(a); H23 73(1); H24 81(1)); quote check overruled 0.
+  Cause of the 3 misses: the MODEL answered 'missing' (right by the key: page 47 never says that relatives',
+  controlled companies' or concert parties' holdings count towards the 5%), and the RE-CHECK changed all three to
+  'covered', quoting the 5% notification sentence and noting that the attribution "is a regulation-fixed rule ...
+  and need not be repeated". Error class: the re-check's "detail fixed by the regulation" exemption applied to an
+  element the policy itself must state. The item status stayed right (Partially Met through 72(b), 72(c)), so the
+  score did not move, but the criterion counts elements. Recorded as it is; the key and the system are not changed
+  based on it, and hold-out 7 is development data from now on.
+  Same documents through the full app (Rifal, company named "شركة الافق", 13 files): the 25 MODEL rows give the
+  key's statuses; overall 68.4% Medium; LR-01 Insufficient Evidence because the expected market value was left
+  empty in the profile (a CODE row, not the model).
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
