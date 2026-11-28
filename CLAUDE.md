@@ -492,6 +492,12 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   Pass = 0 missed gaps over all keyed elements AND status accuracy >= 85% (accepted second readings counted as in
   hold-outs 2-6). Its result is the reportable number for v11.3, reported as it is; no change to the prompt, guidance
   or checks based on it (if one is made anyway, it becomes development data).
+  Key ready (2026-11-26): Wiqaa Packaging Industries, 48 pages, 25 cases (12 Met, 7 Partially Met, 6 Not Met), 116
+  elements; the two blind reviewers agreed on 113, the 3 others (H12 POL-01 65(a)(15) and (16), affiliates left out;
+  H14 POL-03 72(b), the employee share plan portfolio) settled by two arbiters: partly, partly, missing, the other
+  reading also accepted. Checked against the writer's sealed notes AFTER the key was final: 24/25 case statuses
+  match; H24 CG-09 (writer: Met, key: Partially Met, Met accepted) because the whistleblowing policy was proposed by
+  the board of managers, not the audit committee (81). Key not changed. Not run yet.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
