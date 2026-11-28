@@ -1,0 +1,141 @@
+﻿test_id,run,checklist_id,element,expected,model_verdict,final,exact,gap_right,false_gap,missed_gap,changed_by,page,quote_verified,quote,note
+H01,1,CHK-020,17,partly/violated,partly,partly,True,True,False,False,,50,True,"This resolution is a statement of intention only; the conversion,
+the capital structure and the offering will be submitted to the partners for formal decision after the advisors
+are appointed.","Approvals recorded cover amended LLC articles, manager appointments and registration authority, auditor appointments, 2024–2025 financial statements and auditor reports, dividends and profit retention, the finance manager appointment, internal controls and delegated authority, the code of conduct, IPO preparatory instructions and timetable, and an offering representative, but conversion, capital structure and offering decisions remain pending, the employee share plan has only in-principle approval with individual grants requiring later approval, the joint stock company bylaws are expressly unapproved, and the governance guide awaits completion and board adoption."
+H02,1,CHK-021,18(a),partly,partly,partly,True,True,False,False,,50,True,"To appoint Ibrahim Saleh Al-Wudaihi, the general manager, as the Company's representative and
+coordinator before the Capital Market Authority, the Saudi Exchange and advisors in all matters relating
+to the proposed offering.","A senior executive representative is appointed, but the second, director representative is deferred until the board is formed, and the mandate covers the proposed offering rather than all relevant purposes under the specified legal framework."
+H03,1,CHK-047,23(3),covered,covered,covered,True,True,False,False,,24,True,"The Company has carried on this activity since 2009
+and has no subsidiaries.","The notes identify the current packaging manufacturing activity as carried on since 2009, exceeding three years, with no change or prolonged interruption shown; the application date is not stated."
+H04,1,CHK-048,23(4),violated,violated,violated,True,True,False,False,,11,True,"The financial statements of the Company for the year ended 31 December 2023 were prepared by
+management and were not audited.","Although the 2024 and 2025 financial statements are audited and state compliance with SOCPA-endorsed standards, 2023 is explicitly unaudited, leaving only two audited financial years rather than the required three."
+H05,1,CHK-049,23(5),violated/partly,violated,violated,True,True,False,False,,27,True,This interim financial information has not been audited or reviewed by the Company's external auditor.,"The latest audited annual statements end on 31 December 2025, but the June 2026 interim information is neither audited nor reviewed and cannot satisfy the required interim update; the expected CMA approval date is not provided."
+H06,1,CHK-051,23(7),covered,covered,covered,True,True,False,False,,35,True,"26 years in flexible packaging production in India,
+the UAE and Saudi Arabia, including extrusion, printing and lamination lines.","The named executives’ qualifications, relevant experience and operational responsibilities demonstrate appropriate expertise across general management, commercial operations, finance, packaging production, HR and accounting."
+H07,1,CHK-052,23(8),partly,partly,partly,True,True,False,False,,33,True,"Net working capital
+16,120,000
+19,650,000
+Current ratio
+1.16
+1.21
+Cash and cash equivalents
+3,080,000
+7,330,000
+Unused working capital facility
+15,000,000
+24,000,000","Positive working capital and unused facilities are evidenced, but sufficiency for twelve months immediately following prospectus publication is not established, and a twelve-month cash flow forecast has not yet been prepared."
+H08,1,CHK-106,26(a)(24),partly,partly,partly,True,True,False,False,,39,True,"The Company has not yet formed a nomination committee or a remuneration committee and no charter has
+been prepared.","The governance guide, conflict-of-interest policy and audit committee charter are unapproved drafts, while the nomination and remuneration committee charter and written standards and procedures for board membership remain undeveloped."
+H09,1,CHK-205,33(a)(1),violated/partly,violated,violated,True,True,False,False,,51,True,"and long-serving managers and staff of Al-Wudaihi Trading Establishment, the
+founder's establishment that distributes the Company's products, in recognition of their role in building the
+Company's sales.",The approved eligibility extends to staff of the founder's distributing establishment rather than restricting participation to directors and employees of the Company or its subsidiaries.
+H09,1,CHK-205,33(a)(2),covered,covered,covered,True,True,False,False,,51,True,"The total number of shares under the plan shall
+not exceed 5% of the paid-up capital at any time.","The approved plan imposes an ongoing 5% cap, which is within the required 15% maximum."
+H10,1,CHK-206,33(a)(1),violated/partly,violated,violated,True,True,False,False,,51,True,"and long-serving managers and staff of Al-Wudaihi Trading Establishment, the
+founder's establishment that distributes the Company's products, in recognition of their role in building the
+Company's sales.",The approved-in-principle plan extends eligibility to staff of the founder's distributing establishment rather than restricting subscription to directors and employees of the Company or its subsidiaries.
+H11,1,CHK-207,33(a)(2),covered,covered,covered,True,True,False,False,,51,True,"The total number of shares under the plan shall
+not exceed 5% of the paid-up capital at any time.","The employee share plan approved in principle imposes a continuing 5% cap, which is within the required 15% limit."
+H12,1,POL-03,70(a),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings","The company expressly states that it has no substantial-shareholding notification procedure, so the required threshold, notifications, deadline and accompanying list are not provided for."
+H12,1,POL-03,70(b),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings",The express absence of any substantial-shareholding notification procedure leaves changes to the list and the required notification deadline unprovided for.
+H12,1,POL-03,70(d)(1),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of
+relatives or companies controlled by shareholders, or for lock-up of shares after listing.",The company expressly states that it has no procedure for monitoring relatives' interests for substantial-shareholding purposes.
+H12,1,POL-03,70(d)(2),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of
+relatives or companies controlled by shareholders, or for lock-up of shares after listing.",The company expressly states that it has no procedure for monitoring interests of companies controlled by shareholders.
+H12,1,POL-03,70(d)(3),violated,not_shown,not_shown,False,True,False,False,,,False,,The ownership register does not address aggregation of interests held by persons acting in concert.
+H12,1,POL-03,70(e)(1),violated,not_shown,not_shown,False,True,False,False,,,False,,The ownership register does not specify whether notices must identify persons owning or entitled to dispose of the relevant shares.
+H12,1,POL-03,70(e)(2),violated,not_shown,not_shown,False,True,False,False,,,False,,The ownership register does not address the requirement to include details of the ownership process in notifications.
+H12,1,POL-03,70(e)(3),violated,not_shown,not_shown,False,True,False,False,,,False,,The ownership register does not address disclosure in notifications of loans or financial support received for the ownership process.
+H12,1,POL-03,72(a),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of
+relatives or companies controlled by shareholders, or for lock-up of shares after listing.","The company expressly states that it has no post-listing share lock-up procedure, including the required six-month restriction for substantial shareholders."
+H12,1,POL-03,72(b),not_applicable/violated,violated,violated,True,True,False,False,,54,True,"The partners have
+not given any lock-up undertakings. These matters will be considered with the financial advisor.",No lock-up undertakings have been given and no lock-up procedure exists to cover future differences between registered and beneficial ownership.
+H12,1,POL-03,72(c),violated,violated,violated,True,True,False,False,,54,True,"The Company
+has not adopted any procedure for notifications of substantial shareholdings, for monitoring the interests of
+relatives or companies controlled by shareholders, or for lock-up of shares after listing.",The express absence of any post-listing lock-up procedure leaves shares issued through capitalisation during the lock-up period without the required procedural restriction.
+H13,1,LR-04,6(a)(3),violated,violated,violated,True,True,False,False,,4,True,"Each of the other partners has the right to buy the shares offered, in proportion to
+his shareholding, at the price offered or at a fair value determined by an expert if the price is disputed, within
+thirty (30) days of notification.","The approved articles restrict transfers to non-partners through a thirty-day pre-emption right, and the unapproved draft bylaws do not replace those restrictions with free transferability."
+H13,1,LR-04,6(b),violated/missing,missing,missing,True,True,False,False,,,False,,Neither the articles nor the draft bylaws require CMA approval of transfer restrictions at listing or appropriate information for all investors to enable open and fair dealings.
+H14,1,CG-01,16(2),covered,partly,partly,False,False,True,False,,34,True,"The proposed board of directors below is the partners' current
+proposal for the joint stock company after conversion; it has not been elected or formally approved.","The proposed board has a non-executive majority of three out of five, counting the independent director, but it has not been elected or formally approved."
+H15,1,CG-02,16(3),violated,violated,violated,True,True,False,False,,34,True,"Total proposed board: five members - two executive, two non-executive and one independent.","The five-member proposed board has only one independent director rather than the required two, and it has not been elected or formally approved."
+H16,1,CG-03,17(a),covered/partly,partly,partly,True,True,False,False,,7,True,"The company shall be managed by a board of directors of five (5) members elected by the ordinary general
+assembly for a term not exceeding four (4) years.","The draft specifies five directors, exceeding the minimum of three, but page 6 expressly states that the partners have not approved these bylaws."
+H17,1,CG-04,23(b),violated,violated,violated,True,True,False,False,,34,True,"Founder of the Company in 2009 and its chairman since then; acts as managing director in practice,
+approving major contracts, purchases of machinery and bank facilities.","The current chairman also acts as managing director in practice, and the unapproved proposed board retains this prohibited combination."
+H18,1,CG-05,51(a),violated/partly,violated,violated,True,True,False,False,,41,True,"no reporting line to an audit
+committee exists because the Company has no audit committee at present.",The Company expressly has no audit committee; the unapproved draft charter does not establish one and also proposes the CEO as a member.
+H18,1,CG-05,51(b),covered,violated,violated,False,False,True,False,,41,True,"no reporting line to an audit
+committee exists because the Company has no audit committee at present.",No audit committee exists and therefore none has an independent director serving on it; the draft's proposed independent member has not been appointed.
+H19,1,CG-06,57(a),violated,violated,violated,True,True,False,False,,39,True,"The Company has not yet formed a nomination committee or a remuneration committee and no charter has
+been prepared.","The Company expressly states that no remuneration committee has been formed, so the required board-established committee does not exist."
+H19,1,CG-06,61(a),violated,violated,violated,True,True,False,False,,39,True,"The Company has not yet formed a nomination committee or a remuneration committee and no charter has
+been prepared.","The Company expressly states that no nomination committee has been formed, so the required board-established committee does not exist."
+H20,1,CG-07,59(1),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy establishes consistency with the Company's strategy and objectives."
+H20,1,CG-07,59(2),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy links board and executive remuneration to the Company's success and long-term development."
+H20,1,CG-07,59(3),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy establishes remuneration criteria covering job level, duties, responsibilities, qualifications, experience, skills and performance."
+H20,1,CG-07,59(4),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy requires remuneration to be consistent with the magnitude, nature and level of the Company's risks."
+H20,1,CG-07,59(5),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy addresses peer-company practices or safeguards against unjustifiable remuneration increases from comparisons."
+H20,1,CG-07,59(6),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy provides for attracting, retaining and motivating talented professionals without excessive remuneration."
+H20,1,CG-07,59(7),violated/missing,violated,violated,True,True,False,False,,39,True,"The Company has not yet formed a nomination committee or a remuneration committee and no charter has
+been prepared.","No nomination committee exists to coordinate preparation of the remuneration policy in respect of new appointments, and the policy remains to be prepared."
+H20,1,CG-07,59(8),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy provides for suspending or reclaiming remuneration based on inaccurate information supplied by a director or executive."
+H20,1,CG-07,59(9),violated/missing,violated,violated,True,True,False,False,,39,True,"The consultant will prepare a combined nomination
+and remuneration committee charter and a remuneration policy for the board and executive management
+after the board composition is agreed.","The remuneration policy has not yet been prepared, so no policy regulates grants of newly issued or Company-purchased shares to directors and executive management."
+H21,1,CG-08,70,partly,partly,partly,True,True,False,False,,40,True,"This document describes the main internal controls of the Company and the limits of authority for approving
+transactions.","An existing framework documents controls and delegated authority, but Board approval and a system assessing risk policies, governance implementation and legal compliance, with clear accountability at all executive levels and compliant related-party transaction controls, are not established."
+H21,1,CG-08,71(a),violated,violated,violated,True,True,False,False,,41,True,The Company does not have an internal audit department or an internal auditor.,"The Company has no internal audit department or auditor, no external firm has been engaged, and the risk register is maintained without a separate risk management function."
+H21,1,CG-08,73,violated,violated,violated,True,True,False,False,,41,True,The Company does not have an internal audit department or an internal auditor.,"There is no internal auditor to meet the minimum staffing requirement, receive an audit committee appointment recommendation or be accountable to that committee."
+H21,1,CG-08,73(1),violated/missing,missing,missing,True,True,False,False,,,False,,"The documents do not prescribe internal audit staff competence, independence, adequate training or freedom from conflicting duties."
+H21,1,CG-08,73(2),violated,violated,violated,True,True,False,False,,41,True,"no reporting line to an audit
+committee exists because the Company has no audit committee at present.",The document explicitly states that no internal audit reporting line to an audit committee exists.
+H21,1,CG-08,73(3),violated/missing,missing,missing,True,True,False,False,,,False,,The documents do not require an audit committee recommendation for determining the internal audit manager's remuneration.
+H21,1,CG-08,73(4),violated/missing,missing,missing,True,True,False,False,,,False,,"The documents do not grant internal audit unrestricted access to, and the ability to obtain, information and documents."
+H22,1,CG-09,81,partly,partly,partly,True,True,False,False,,44,True,"HR procedure HR-P-07, issued by the HR and Administration department on 05/03/2023G (corresponding to 13/08/1444H)
+and approved by the general manager.","A reporting procedure exists, but it is approved by the general manager rather than developed by the Board based on an audit committee proposal."
+H22,1,CG-09,81(1),partly,partly,partly,True,True,False,False,,44,True,"The HR and Administration Manager records each complaint, acknowledges it within three working days and
+investigates it with the relevant department, or refers it to the general manager.","Employee reporting and investigation are provided, but stakeholder reporting to the Board concerning executive management misconduct, financial statements or internal audit controls is not established."
+H22,1,CG-09,81(2),partly/violated,partly,partly,True,True,False,False,,44,True,"Complaints are kept confidential as far as possible and are shared only with persons involved in the
+investigation.","Confidential handling is provided, but the procedure expressly lacks reporting to an independent director or committee."
+H22,1,CG-09,81(3),covered,partly,partly,False,False,True,False,,44,True,"The HR and Administration Manager records each complaint, acknowledges it within three working days and
+investigates it with the relevant department, or refers it to the general manager.","The HR and Administration Manager receives and addresses employee complaints, but no employee is assigned equivalent responsibility for reports from other stakeholders."
+H22,1,CG-09,81(4),violated,violated,violated,True,True,False,False,,44,True,"Note: the procedure does not currently provide a dedicated telephone line or e-mail address, or reporting to an independent
+director or committee; the governance consultant has recommended updating it after the audit committee is formed.",The procedure expressly states that neither a dedicated telephone line nor an email address is provided.
+H22,1,CG-09,81(5),covered/partly,partly,partly,True,True,False,False,,44,True,"No employee will be dismissed, demoted or otherwise penalised for raising a concern in good
+faith.","Employees receive express protection against retaliation, but protection for other reporting stakeholders is not provided."
+H23,1,CG-10,83,covered/partly,covered,covered,True,True,False,False,,42,True,"First approved by the partners on 10/01/2022G (corresponding to 07/06/1443H); updated version approved by the partners
+on 15/06/2025G (corresponding to 19/12/1446H) to include the managers and the future board of directors.",The partners have approved an existing professional conduct and ethics policy expressly extending to the future board.
+H23,1,CG-10,83(1),covered,covered,covered,True,True,False,False,,42,True,"Every manager, director, executive and employee shall carry out his or her duties honestly, with loyalty and
+due care, act in the best interests of the Company, take the steps needed to protect its interests and help it
+grow, and shall never put personal interests ahead of the interests of the Company.","The code requires loyalty, due care, protection and development of the Company, and priority for its interests from directors, executives and employees."
+H23,1,CG-10,83(2),covered,covered,covered,True,True,False,False,,42,True,"A member of the board represents all shareholders of the Company, not only the shareholder or family
+branch that nominated or elected him or her.",Section 3 requires representation of all shareholders and action in the Company's and shareholders' best interests while respecting other stakeholders' rights.
+H23,1,CG-10,83(3),covered,covered,covered,True,True,False,False,,42,True,"Directors, managers and employees shall comply with all laws, regulations and instructions that apply to the
+Company, including labour, zakat, customs, environmental, food-contact safety and competition rules.","The code requires compliance with applicable laws, regulations and instructions and assigns senior executives responsibility for promoting compliance and reporting breaches."
+H23,1,CG-10,83(4),covered,covered,covered,True,True,False,False,,42,True,"No director, manager or employee may use his or her position, authority or information obtained through
+work to obtain any benefit for himself or herself or for a relative or any other person.","The code prohibits directors and management from abusing their position, authority or work information for their own or another person's benefit."
+H23,1,CG-10,83(5),covered,partly,partly,False,False,True,False,,42,True,Any personal use of vehicles or equipment requires written approval from the general manager.,"Although company-only use is required generally, the code permits personal use of vehicles or equipment with general manager approval rather than prohibiting it."
+H23,1,CG-10,83(6),covered,covered,covered,True,True,False,False,,42,True,"Access to the Company's financial results, budgets, pricing, customer data and strategic plans is limited
+to persons who need it for their work, according to access rights set in the ERP system and approved by
+the general manager.","Section 7 establishes need-based approved access rights, financial-results access timing, and prohibitions on personal use and disclosure subject to prescribed work and legal exceptions."

@@ -1,0 +1,199 @@
+﻿test_id,run,checklist_id,element,expected,model_verdict,final,exact,gap_right,false_gap,missed_gap,changed_by,page,quote_verified,quote,note
+H01,1,CHK-020,17,partly,partly,partly,True,True,False,False,,60,True,وسيعرض على أول جمعية عامة غير عادية بعد التحول,"Partners approved conversion, draft bylaws, the offering and listing, director appointments, adviser-appointment authority, governance policies, committee membership, company representatives, the secretary and the employee share plan, and the managers approved the timetable and working-capital declaration; however, the employee share plan included in the offering still awaits extraordinary general assembly approval under Article 12 of the bylaws."
+H02,1,CHK-021,18(a),covered,covered,covered,True,True,False,False,,58,True,"تعيين كل من عبدالله بن سليمان العقيلي (نائب رئيس مجلس اإلدارة المقترح وعضو مجلس:القرار الرابع
+المديرين) وياسر بن حمد الشمري (المدير المالي) ممثلين للشركة أمام هيئة السوق المالية في جميع األغراض","The partners appointed Abdullah bin Sulaiman Al-Aqili, an approved post-conversion director, and Yasser bin Hamad Al-Shammari, the CFO, as CMA representatives for all purposes under the specified laws and implementing regulations."
+H03,1,CHK-047,23(3),covered,covered,covered,True,True,False,False,,34,True,"وتمارس الشركة هذا النشاط منذ بدء اإلنتاج التجاري في مصنع بريدة
+ بموجب الترخيص الصناعي وترخيص المنشأة الغذائية الصادر من الهيئة العامة للغذاء والدواء. ولم يطرأ أي2012 عام
+.تغيير على النشاط الرئيسي للمجموعة خالل السنة","The company has conducted its current food-manufacturing activity since 2012, exceeding three years, with no change or prolonged interruption shown through the financial information provided; continuity must be maintained until application submission."
+H04,1,CHK-048,23(4),covered,covered,covered,True,True,False,False,,29,True,"وفق ًا للمعايير الدولية للتقرير المالي المعتمدة في المملكة العربية السعودية، والمعايير واإلصدارات األخرى المعتمدة من
+.الهيئة السعودية للمراجعين والمحاسبين","The pages provide audited annual consolidated financial statements for 2023, 2024 and 2025, prepared under SOCPA-adopted standards; whether these remain the previous three financial years depends on the application date."
+H05,1,CHK-049,23(5),partly/violated,violated,violated,True,True,False,False,,37,True,) غير مراجعة ولم تخضع للفحص من قبل مراجع الحسابات- (معدة من اإلدارة,"The latest audited year ends on 31 December 2025, but the subsequent interim information for 30 June 2026 is expressly neither audited nor auditor-reviewed, so it does not satisfy the required financial update; the expected CMA approval date is not shown."
+H06,1,CHK-051,23(7),covered,covered,covered,True,True,False,False,,45,True,"م. خالد بن
+عبدالرحمن الدوسري
+الرئيس التنفيذي2019بكالوريوس هندسة
+كيميائية، ماجستير
+تنفيذي
+27قيادة عمليات مصانع أغذية
+ سنة14 وألبان إقليمية لمدة","The executive profiles provide relevant qualifications and 9–27 years of experience across senior functions, including substantial food-industry experience for the CEO, operations director and food quality director."
+H07,1,CHK-052,23(8),covered,partly,partly,False,False,True,False,,41,True,"، وهي فترة تشمل اثني عشر شهر2028  يونيو30  حتى2027  يناير1 أعدت اإلدارة توقعات نقدية تغطي الفترة من
+:، وذلك على أساس الفتراضات التالية2027 على األقل بعد التاريخ المتوقع لنشر نشرة اإلصدار في الربع الثالث من عام","The board declares sufficient group working capital for twelve months after prospectus publication, but the supporting forecasts end on 30 June 2028, less than twelve months after the expected publication in the third quarter of 2027."
+H08,1,CHK-106,26(a)(24),partly,partly,partly,True,True,False,False,,50,True,تعمل إدارة الشؤون القانونية والحوكمة حالي ًا على إعداد معايير وإجراءات العضوية في مجلس اإلدارة، بما في ذلك,"The manual contains internal governance regulations, a conflict-of-interest policy and both required committee charters, but board membership standards and procedures are still being prepared and have not been approved."
+H09,1,CHK-205,33(a)(1),covered,covered,covered,True,True,False,False,,60,True,"أعضاء مجلس إدارة الشركة وموظفو الشركة وموظفو شركتيها التابعتين (شركة مروج الغيم للتسويق
+والتوزيع وشركة واحة عنيزة لتعبئة التمور) ممن أمضوا سنة على األقل في الخدمة، وال يشمل
+البرنامج المستشارين أو المتعاقدين من الغير أو موظفي الشركاء","Scheme eligibility is restricted to company directors and employees of the company or its subsidiaries, expressly excluding external advisers, contractors and partners’ employees."
+H09,1,CHK-205,33(a)(2),covered,covered,covered,True,True,False,False,,60,True,"ال يجوز أن يتجاوز إجمالي عدد األسهم المصدرة أو المخصصة بموجب البرنامج في أي وقت
+رأس مال الشركة المدفوع","The scheme imposes an ongoing cap of 5% of paid-up capital on shares issued or allocated under it, which is stricter than the required 15% limit."
+H10,1,CHK-206,33(a)(1),covered,covered,covered,True,True,False,False,,60,True,"أعضاء مجلس إدارة الشركة وموظفو الشركة وموظفو شركتيها التابعتين (شركة مروج الغيم للتسويق
+والتوزيع وشركة واحة عنيزة لتعبئة التمور) ممن أمضوا سنة على األقل في الخدمة، وال يشمل
+البرنامج المستشارين أو المتعاقدين من الغير أو موظفي الشركاء","The scheme restricts eligibility to company directors and employees of the company or its subsidiaries, expressly excluding advisers, external contractors and partners’ employees."
+H11,1,CHK-207,33(a)(2),covered,covered,covered,True,True,False,False,,60,True,"ال يجوز أن يتجاوز إجمالي عدد األسهم المصدرة أو المخصصة بموجب البرنامج في أي وقت
+رأس مال الشركة المدفوع","The approved scheme caps shares issued or allocated at any time at 5% of paid-up capital, which is stricter than the required 15% ceiling."
+H12,1,POL-01,32(b),covered,covered,covered,True,True,False,False,,62,True,"ال يجوز إعطاء أي معلومات يجب اإلفصاح عنها ألي طرف ثالث قبل إيداعها لدى الهيئة ونشرها، إال لألشخاص الذين
+.يحتاجون إليها ألداء مهامهم كالمستشارين والممولين ممن يلتزمون بالسرية","The policy prohibits third-party disclosure before filing and publication, subject to confidential disclosure to persons needing the information for their duties."
+H12,1,POL-01,32(d),covered,partly,partly,False,False,True,False,,62,True,"تبلغ الشركة كتابي ًا كل شخص يطلع على معلومات داخلية قبل اإلفصاح عنها بأن المعلومات سرية وأنه يحظر عليه
+.التعامل في أوراق الشركة المالية قبل إتاحتها للجمهور","Written confidentiality and dealing warnings are required, but the dealing warning does not extend to other related securities."
+H12,1,POL-01,63(a),covered,covered,covered,True,True,False,False,,62,True,"يجب أن تكون جميع اإلفصاحات كاملة وواضحة وصحيحة وغير مضللة، وأن تتم وفق وسائل اإلفصاح التي تحددها
+.السوق في قواعد اإلدراج، وبصيغة عربية معتمدة","The policy requires complete, clear, accurate and non-misleading disclosures through the Exchange's prescribed disclosure means."
+H12,1,POL-01,63(b),missing,missing,missing,True,True,False,False,,,False,,"The policy contains no procedure for confidentially requesting a disclosure waiver or delay from the Authority, supporting that request, or complying with the Authority's subsequent disclosure requirements."
+H12,1,POL-01,63(c),covered,covered,covered,True,True,False,False,,62,True,"تعد جميع المعلومات والتطورات الجوهرية سرية إلى حين اإلفصاح عنها، ويحظر نقلها إلى أي طرف غير ملزم
+بالسرية. وتتخذ الشركة اإلجراءات الالزمة لمنع تسرب هذه المعلومات قبل اإلفصاح عنها، بما في ذلك تقييد الوصول
+.إليها وتوقيع تعهدات السرية","The policy protects undisclosed information through confidentiality obligations, access restrictions and measures against leakage."
+H12,1,POL-01,63(d),missing,missing,missing,True,True,False,False,,,False,,The policy does not address assessing disclosure in response to rumours or publishing a response when required by the Authority.
+H12,1,POL-01,64(a),covered,covered,covered,True,True,False,False,,62,True,"تفصح الشركة للهيئة وللجمهور دون تأخير عن أي تطورات جوهرية في نطاق نشاطها ال تكون معرفتها متاحة للجمهور،
+وتؤثر في أصولها وخصومها أو في وضعها المالي أو في المسار العام ألعمالها أو أعمال شركاتها التابعة، ويمكن أن تؤدي
+إلى تغير في سعر األوراق المالية المدرجة.",The policy requires disclosure without delay to the Authority and public of non-public material developments affecting the company or its subsidiaries and potentially moving securities prices.
+H12,1,POL-01,64(c),covered,covered,covered,True,True,False,False,,62,True,"وعند تحديد ما إذا كان التطور جوهري ًا، تق ّيم الشركة ما إذا كان من المرجح أن
+.يأخذ المستثمر الحصيف المعلومات المتعلقة به في الحسبان عند اتخاذ قراره الستثماريً",The policy expressly applies the prudent-investor investment-decision test.
+H12,1,POL-01,65(a)(1),covered,covered,covered,True,True,False,False,,62,True,"1صفقة شراء أو بيع أو تأجير أو رهن أصل
+ أو أكثر من صافي األصول10%","The immediate-disclosure list includes asset purchases, sales, leases and mortgages at the required 10% threshold."
+H12,1,POL-01,65(a)(2),covered,covered,covered,True,True,False,False,,62,True,"2مديونية خارج إطار النشاط العادي
+ أو أكثر من صافي األصول10%",The immediate-disclosure list includes debt outside ordinary business at the required 10% threshold.
+H12,1,POL-01,65(a)(3),covered,covered,covered,True,True,False,False,,62,True,"3الخسائر
+ أو أكثر من صافي األصول10%",The immediate-disclosure list includes losses reaching 10% of net assets.
+H12,1,POL-01,65(a)(4),covered,covered,covered,True,True,False,False,,62,True,"4أي تغيير كبير في بيئة اإلنتاج أو النشاط بما في ذلك توافر الموارد وإمكانية الحصول
+عليها","The policy includes significant production or activity changes, including resource availability and access."
+H12,1,POL-01,65(a)(5),covered,covered,covered,True,True,False,False,,62,True,5أي تغيير في تكوين مجلس اإلدارة أو لجنة المراجعة أو في منصب الرئيس التنفيذي-,"The policy includes changes to the board, audit committee and CEO position."
+H12,1,POL-01,65(a)(6),covered,covered,covered,True,True,False,False,,62,True,"6أي دعوى أو تحكيم أو وساطة
+ أو أكثر من صافي األصول5%","The policy includes litigation, arbitration and mediation at the required 5% threshold."
+H12,1,POL-01,65(a)(7),covered,covered,covered,True,True,False,False,,63,True,"7صدور أي حكم قضائي ضد مجلس اإلدارة أو أي من أعضائه متعلق بأعمال المجلس
+في الشركة",The policy includes judicial decisions against the board or its members relating to their board business.
+H12,1,POL-01,65(a)(8),covered,covered,covered,True,True,False,False,,63,True,"8الزيادة أو النقص في صافي األصول
+ أو أكثر10%",The policy includes increases or decreases in net assets of 10% or more.
+H12,1,POL-01,65(a)(9),covered,covered,covered,True,True,False,False,,63,True,"9الزيادة أو النقص في إجمالي األرباح وفق آخر قوائم مالية مراجعة
+ أو أكثر10%",The policy includes increases or decreases in gross profit of 10% or more.
+H12,1,POL-01,65(a)(10),covered,covered,covered,True,True,False,False,,63,True,"10الدخول في عقد أو إنهاؤه بشكل غير متوقع
+ أو أكثر من إجمالي%5 إيرادات
+اإليرادات",The policy includes entering into or unexpectedly terminating contracts with revenues reaching 5% of gross revenues.
+H12,1,POL-01,65(a)(11),covered,covered,covered,True,True,False,False,,63,True,"11أي صفقة مع طرف ذي عالقة أو ترتيب استثمار أو تمويل مشترك معه
+ أو أكثر من إجمالي اإليرادات1%",The policy includes related-party transactions and joint investment or financing arrangements at the required 1% threshold.
+H12,1,POL-01,65(a)(12),covered,covered,covered,True,True,False,False,,63,True,"12أي انقطاع في األنشطة الرئيسية للشركة أو شركاتها التابعة
+ أو أكثر من إجمالي اإليرادات5%",The policy includes interruptions to principal activities of the company or its subsidiaries at the required 5% threshold.
+H12,1,POL-01,65(a)(13),covered,covered,covered,True,True,False,False,,63,True,13أي تغيير في النظام األساس أو في موقع المركز الرئيسي-,The policy includes changes to the articles of association or principal office location.
+H12,1,POL-01,65(a)(14),covered,covered,covered,True,True,False,False,,63,True,14أي تغيير في مراجع الحسابات-,The policy includes changes in the external auditor.
+H12,1,POL-01,65(a)(15),covered,covered,covered,True,True,False,False,,63,True,"15ٍف للشركة أو تابعيها، أو بدء
+تقديم عريضة تصفية أو صدور أمر تصفية أو تعيين مص
+أي إجراء بموجب نظام اإلفالس","The policy includes winding-up petitions, liquidation orders, liquidator appointments and commencement of bankruptcy proceedings for the company or its affiliates."
+H12,1,POL-01,65(a)(16),covered,covered,covered,True,True,False,False,,63,True,"16صدور قرار من الشركة أو تابعيها بالحل أو التصفية، أو وقوع حدث أو انتهاء مدة
+تستوجب ذلك",The policy includes dissolution or liquidation resolutions and events or expiry of periods requiring dissolution or liquidation.
+H12,1,POL-01,65(a)(17),missing,missing,missing,True,True,False,False,,,False,,The policy does not specify disclosure of a recommendation or resolution to apply for bankruptcy proceedings together with its financial or business impact.
+H12,1,POL-01,65(a)(18),missing,missing,missing,True,True,False,False,,,False,,The policy does not specify disclosure upon receiving court notification of another party's restructuring or liquidation application and its financial or business impact.
+H12,1,POL-01,65(a)(19),missing,missing,missing,True,True,False,False,,,False,,"The policy does not specify disclosure upon filing a bankruptcy application, including subsequent steps, durations and financial or business impact."
+H12,1,POL-01,65(a)(20),partly,partly,partly,True,True,False,False,,63,True,"15ٍف للشركة أو تابعيها، أو بدء
+تقديم عريضة تصفية أو صدور أمر تصفية أو تعيين مص
+أي إجراء بموجب نظام اإلفالس","The policy includes commencement of bankruptcy proceedings but does not specify disclosure upon first-instance or final court decisions with subsequent steps, durations and financial or business impact."
+H12,1,POL-01,65(a)(21),missing,missing,missing,True,True,False,False,,,False,,"The policy does not specify disclosure of court decisions rejecting bankruptcy applications or substituting another procedure, including rejection reasons and financial or business impact."
+H12,1,POL-01,65(a)(22),missing,missing,missing,True,True,False,False,,,False,,"The policy does not specify disclosure of court decisions terminating restructuring or protective settlement, including replacement proceedings and financial or business impact."
+H12,1,POL-01,65(a)(23),missing,missing,missing,True,True,False,False,,,False,,"The policy does not specify disclosure of court objections concerning commencement, rejection or termination of bankruptcy procedures and their financial or business impact."
+H12,1,POL-01,65(a)(24),missing,missing,missing,True,True,False,False,,,False,,The policy does not specify disclosure of court decisions on bankruptcy objections and their financial or business impact.
+H12,1,POL-01,65(a)(25),missing,missing,missing,True,True,False,False,,,False,,"The policy does not address material developments in bankruptcy reports, their financial or business impact, or the applicable confidentiality exception."
+H12,1,POL-01,65(a)(26),covered,covered,covered,True,True,False,False,,63,True,"17صدور حكم أو قرار أو أمر من محكمة أو جهة قضائية قد يؤثر سلب ًا في استغالل
+الشركة ألي جزء من أصولها
+ من صافي األصول%5 أكثر من",The policy includes judicial measures adversely affecting use of assets exceeding 5% of net assets.
+H12,1,POL-01,65(a)(27),covered,covered,covered,True,True,False,False,,63,True,18الدعوة النعقاد جمعية عامة أو خاصة وجدول أعمالها، ونتائج انعقادها-,The policy includes calls for general or special assemblies and their agendas.
+H12,1,POL-01,65(a)(28),covered,covered,covered,True,True,False,False,,63,True,18الدعوة النعقاد جمعية عامة أو خاصة وجدول أعمالها، ونتائج انعقادها-,The policy includes the outcomes of general or special assemblies.
+H12,1,POL-01,65(a)(29),covered,covered,covered,True,True,False,False,,63,True,19أي تغيير مقترح في رأس المال-,The policy includes any proposed capital change; the convertible-debt component is outside this assessment.
+H12,1,POL-01,65(a)(30),covered,partly,partly,False,False,True,False,,63,True,"20أي قرار بإعالن أرباح أو التوصية بإعالنها أو دفعها، أو أي قرار أو توصية بعدم دفع
+أرباح كان من المتوقع دفعها","The policy includes decisions to declare, recommend or pay dividends but does not include other distributions to holders of listed securities."
+H12,1,POL-01,65(a)(31),covered,covered,covered,True,True,False,False,,63,True,"20أي قرار بإعالن أرباح أو التوصية بإعالنها أو دفعها، أو أي قرار أو توصية بعدم دفع
+أرباح كان من المتوقع دفعها",The policy includes decisions or recommendations not to pay expected dividends.
+H12,1,POL-01,65(a)(32),covered,covered,covered,True,True,False,False,,63,True,"21أي قرار باستدعاء أو شراء أو سحب أو استرداد أي من أوراقها المالية أو اقتراح
+ذلك، وإجمالي مبلغها وقيمتها","The policy includes securities call, purchase, draw and redemption decisions or proposals, together with total amount and value."
+H12,1,POL-01,65(a)(33),not_applicable,not_applicable,not_applicable,True,True,False,False,,,False,,Case 1 applies because the entire element concerns payment on debt or convertible debt instruments.
+H12,1,POL-01,65(a)(34),missing,missing,missing,True,True,False,False,,,False,,The policy does not require disclosure of changes in rights attaching to any class of listed shares.
+H12,1,POL-01,66(a),covered,covered,covered,True,True,False,False,,63,True,.تفصح الشركة عن قوائمها المالية األولية والسنوية للهيئة وللجمهور فور اعتمادها وقبل نشرها للمساهمين أو للغير,The policy requires disclosure of interim and annual financial statements to the Authority and public immediately upon approval and before release to shareholders or others.
+H12,1,POL-01,66(a)(1),partly,partly,partly,True,True,False,False,,63,True,") يوم ًا من نهاية الفترة المالية التي تشملها، بعد30( وتفحص من مراجع الحسابات، ويفصح عنها خالل مدة ال تتجاوز
+.اعتمادها من مجلس اإلدارة","Board approval of interim statements is required, but signatures by an authorised director, the CEO and the CFO are not specified."
+H12,1,POL-01,66(a)(2),covered,covered,covered,True,True,False,False,,63,True,"وتعتمد وفق ًا لنظام الشركات21( وقبل
+.والئحة حوكمة الشركات",Annual financial statements must be approved in accordance with the Companies Law and Corporate Governance Regulations.
+H12,1,POL-01,66(c),covered,covered,covered,True,True,False,False,,63,True,"تعد القوائم المالية األولية وفق ًا لمعايير المحاسبة والمراجعة المعتمدة من الهيئة السعودية للمراجعين والمحاسبين،
+) يوم ًا من نهاية الفترة المالية التي تشملها، بعد30( وتفحص من مراجع الحسابات، ويفصح عنها خالل مدة ال تتجاوز",The policy requires interim statements under SOCPA-adopted standards and disclosure within 30 days of period end.
+H12,1,POL-01,66(d),covered,covered,covered,True,True,False,False,,63,True,"تعد القوائم المالية السنوية وفق ًا للمعايير ذاتها ويفصح عنها خالل مدة ال تتجاوز ثالثة أشهر من نهاية السنة المالية،
+) يوم ًا تقويمي ًا على األقل من تاريخ انعقاد الجمعية العامة العادية السنوية، وتعتمد وفق ًا لنظام الشركات21( وقبل",The policy applies the same adopted standards to annual statements and requires disclosure within three months and at least 21 calendar days before the annual assembly.
+H12,1,POL-01,67,covered,covered,covered,True,True,False,False,,63,True,"يقدم مجلس اإلدارة للهيئة ويفصح للمساهمين خالل ثالثة أشهر من نهاية السنة المالية عن تقريره السنوي المتضمن
+المعلومات المطلوبة بموجب الئحة حوكمة الشركات، واستعراض ًا لعمليات الشركة خالل السنة والعوامل المؤثرة في
+.أعمالها التي يحتاجها المستثمر لتقييم أصولها وخصومها ومركزها المالي","The policy requires the board report within three months to the Authority and shareholders, including governance information, operations and relevant business factors."
+H12,1,POL-01,68,covered,covered,covered,True,True,False,False,,64,True,"يمارس أعضاء مجلس اإلدارة وكبار التنفيذيين صالحياتهم ويؤدون مهامهم بما يحقق مصلحة الشركة، ويتحملون مسؤولية
+.التأكد من صحة المعلومات المفصح عنها في حدود اختصاصاتهم",Directors and senior executives must exercise their powers and duties in the company's interests.
+H12,1,POL-01,69,missing,missing,missing,True,True,False,False,,,False,,"The policy does not require sending the Authority copies of shareholder notices, documents or information not disclosed on the Exchange."
+H13,1,POL-02,71(a)(1),covered,covered,covered,True,True,False,False,,65,True,.) يوم ًا تقويمي ًا تسبق نهاية الربع المالي وحتى تاريخ اإلفصاح عن القوائم المالية األولية المفحوصة للشركة15( خالل,"The policy prohibits directors, audit committee members, senior executives and their associates from dealing during the 15 calendar days before quarter-end until disclosure of the reviewed interim financial statements."
+H13,1,POL-02,71(a)(2),covered,covered,covered,True,True,False,False,,65,True,") يوم ًا تقويمي ًا تسبق نهاية السنة المالية وحتى تاريخ اإلفصاح عن القوائم المالية السنوية المراجعة، أو30( خالل
+القوائم المالية األولية للربع الرابع إذا أفصحت الشركة عنها بعد فحصها واستيفاء متطلبات اإلفصاح عن القوائم
+.المالية",The policy applies the 30-calendar-day year-end blackout until disclosure of audited annual financial statements or reviewed fourth-quarter statements meeting the disclosure requirements.
+H13,1,POL-02,71(b),covered,covered,covered,True,True,False,False,,65,True,.) على ممارسة حق الكتتاب في أسهم حقوق األولوية وبيع تلك الحقوق3( ال يسري الحظر الوارد في البند,The policy exempts exercising subscription rights in rights issues and selling those rights from the blackout prohibition.
+H13,1,POL-02,71(c),covered,covered,covered,True,True,False,False,,65,True,"في حال انتهاء عضوية عضو مجلس اإلدارة أو عزله، أو انتهاء عضوية أي من أعضاء لجنة المراجعة، أو استقالة أي من كبار
+.التنفيذيين خالل أي من فترات الحظر، تسري فترة الحظر عليه وعلى أي من األشخاص ذوي العالقة به حتى نهايتها","The policy preserves the blackout through its end for departing directors, audit committee members, resigning senior executives and their associates."
+H14,1,POL-03,70(a),covered,partly,partly,False,False,True,False,,68,True,"في التصويت أن يشعر السوق بنهاية يوم التداول الثالث التالي لتنفيذ الصفقة أو حدوث الواقعة التي أدت إلى تلك
+.الملكية أو المصلحة، وأن يتضمن اإلشعار قائمة باألشخاص الذين لهم مصلحة في األسهم التي يملكها أو يسيطر عليها","The procedures require Exchange notification at the 5% threshold within the prescribed period, including the interested-persons list, but do not require notification to the Authority including that list."
+H14,1,POL-03,70(b),covered,covered,covered,True,True,False,False,,68,True,"يجب على الشخص المذكور إشعار السوق بأي تغيير في القائمة المشار إليها، بما في ذلك أي حدث يستوجب إضافة
+.شخص إليها أو استبعاد شخص سبق إدراجه فيها، بنهاية يوم التداول الثالث التالي لحدوث ذلك","The procedures require notification to the Exchange of list changes, including additions and removals, by the end of the third trading day following the event."
+H14,1,POL-03,70(d)(1),covered,covered,covered,True,True,False,False,,68,True,"عند احتساب مجموع األسهم التي يكون للشخص مصلحة فيها، يعد الشخص صاحب مصلحة في أي أسهم يملكها أو
+:يسيطر عليها أي من األشخاص التاليين
+.أحد أقارب ذلك الشخص",The interest calculation includes shares owned or controlled by a relative.
+H14,1,POL-03,70(d)(2),covered,covered,covered,True,True,False,False,,68,True,.شركة يسيطر عليها ذلك الشخص,The interest calculation includes shares owned or controlled by a company controlled by the person.
+H14,1,POL-03,70(d)(3),missing,missing,missing,True,True,False,False,,,False,,The procedures do not aggregate interests held by persons acting in concert to acquire an interest or exercise voting rights.
+H14,1,POL-03,70(e)(1),covered,covered,covered,True,True,False,False,,68,True,.أسماء األشخاص الذين يملكون األسهم أو لهم حق التصرف فيها,The notification must identify the persons who own the shares or have the right to dispose of them.
+H14,1,POL-03,70(e)(2),covered,covered,covered,True,True,False,False,,68,True,.تفاصيل عملية التملك,The notification must include details of the ownership transaction.
+H14,1,POL-03,70(e)(3),missing,missing,missing,True,True,False,False,,,False,,The notification-content requirements omit details of loans or financial support received from other persons for the ownership transaction.
+H14,1,POL-03,72(a),covered,covered,covered,True,True,False,False,,68,True,"يحظر على كبار المساهمين الذين تظهر أسماؤهم في نشرة اإلصدار التصرف في أي من أسهمهم مدة ستة أشهر من
+تاريخ بدء تداول أسهم الشركة في السوق، ما لم تنص نشرة اإلصدار على فترة أطول.","The procedures prohibit substantial shareholders named in the prospectus from disposing of any shares for six months from commencement of trading, or longer if the prospectus specifies."
+H14,1,POL-03,72(b),missing,missing,missing,True,True,False,False,,,False,,The procedures do not require a beneficial owner to undertake that a different registered holder will observe the six-month lock-up.
+H14,1,POL-03,72(c),missing,missing,missing,True,True,False,False,,,False,,The procedures do not expressly extend the remaining lock-up period to shares granted through a capitalisation issue during that period.
+H15,1,LR-04,6(a)(3),violated,violated,violated,True,True,False,False,,6,True,"يكون لباقي المساهمين حق األولوية في شراء األسهم المعروضة، كل بنسبة ما يملكه من أسهم، خالل
+.يوم ًا من تاريخ إبالغهم، وبالسعر الذي تحدده الشروط المخطر بها","The approved conversion bylaws restrict transfers to outsiders through existing shareholders’ pre-emption rights and a 30-day waiting period, rather than providing unrestricted transferability."
+H15,1,LR-04,6(b),missing,missing,missing,True,True,False,False,,,False,,The bylaws do not require CMA approval at listing for transfer restrictions or appropriate information for all investors to enable open and fair dealings.
+H16,1,CG-01,16(2),covered,covered,covered,True,True,False,False,,43,True,وبذلك يتكون المجلس من سبعة أعضاء: عضو تنفيذي واحد، وأربعة أعضاء غير تنفيذيين، وعضوان مستقالن.,"The partners-approved board taking office on conversion has six non-executive directors out of seven, counting the two independent directors as non-executive, satisfying the majority requirement."
+H17,1,CG-02,16(3),violated,violated,violated,True,True,False,False,,43,True,وبذلك يتكون المجلس من سبعة أعضاء: عضو تنفيذي واحد، وأربعة أعضاء غير تنفيذيين، وعضوان مستقالن.,"The partners-approved board effective upon conversion has seven directors but only two independent directors, below the required minimum of three."
+H18,1,CG-03,17(a),covered,covered,covered,True,True,False,False,,6,True,) سبعة أعضاء من ذوي الصفة الطبيعية، تنتخبهم الجمعية العامة العادية7( يتولى إدارة الشركة مجلس إدارة مؤلف من,"Article 15 of the partners-approved bylaws effective on conversion specifies seven board members, exceeding the minimum of three."
+H19,1,CG-04,23(b),covered,covered,covered,True,True,False,False,,43,True,"وبذلك يتكون المجلس من سبعة أعضاء: عضو تنفيذي واحد، وأربعة أعضاء غير تنفيذيين، وعضوان مستقالن. وال يشغل
+ عند2019 رئيس مجلس اإلدارة أي منصب تنفيذي في الشركة أو شركاتها التابعة، وقد ترك منصب المدير العام في عام","The partners-approved board identifies Suleiman bin Ibrahim Al-Aqili as non-executive chairman, confirms he holds no executive position, and identifies Khalid bin Abdulrahman Al-Dosari as CEO."
+H20,1,CG-05,51(a),covered,covered,covered,True,True,False,False,,51,True,"تشكل لجنة المراجعة بقرار من مجلس اإلدارة من ثالثة أعضاء على األقل وخمسة على األكثر، من المساهمين أو من
+غيرهم، على أال يكون بينهم أي عضو تنفيذي في مجلس اإلدارة، وأن يكون من بينهم عضو مستقل على األقل، وأن يكون
+أحد أعضائها مختص ًا بالشؤون المالية والمحاسبية.","The charter requires Board formation, three to five members, no executive directors and a finance/accounting specialist, and the partners have approved a compliant three-member composition for formation upon conversion."
+H20,1,CG-05,51(b),covered,covered,covered,True,True,False,False,,51,True,عبدالكريم الحمدان (عضو مستقل، رئيسة اللجنة، ومختصة في المحاسبة),"The charter requires at least one independent member, and the partners-approved composition names Dr Hala Al-Hamdan as the independent chair."
+H21,1,CG-06,57(a),covered,covered,covered,True,True,False,False,,51,True,"تشكل بقرار من مجلس اإلدارة من ثالثة أعضاء على األقل من غير أعضاء المجلس التنفيذيين،
+.على أن يكون من بينهم عضو مستقل على األقل، ويرأسها عضو مستقل","The approved manual provides for a combined nomination and remuneration committee formed by Board resolution, excluding executive directors and including at least one independent director."
+H21,1,CG-06,61(a),covered,covered,covered,True,True,False,False,,51,True,"تشكل بقرار من مجلس اإلدارة من ثالثة أعضاء على األقل من غير أعضاء المجلس التنفيذيين،
+.على أن يكون من بينهم عضو مستقل على األقل، ويرأسها عضو مستقل","The approved manual provides for a combined nomination and remuneration committee formed by Board resolution, excluding executive directors and including at least one independent director."
+H22,1,CG-07,59(1),covered,covered,covered,True,True,False,False,,52,True,.انسجام المكافآت مع استراتيجية الشركة وأهدافها وخطتها للنمو,"The policy requires remuneration to align with the Company's strategy, objectives and growth plan."
+H22,1,CG-07,59(2),covered,covered,covered,True,True,False,False,,52,True,"أن تقدم المكافآت بغرض حث أعضاء المجلس واإلدارة التنفيذية على إنجاح الشركة وتنميتها على المدى الطويل،
+.وذلك بربط الجزء المتغير من مكافآت اإلدارة التنفيذية بمؤشرات األداء متعددة السنوات",The policy promotes long-term success and development and links variable executive remuneration to multi-year performance indicators.
+H22,1,CG-07,59(3),covered,covered,covered,True,True,False,False,,52,True,"تحديد المكافآت بنا ًء على مستوى الوظيفة والمهام والمسؤوليات المنوطة بشاغلها، والمؤهالت العلمية والخبرات
+.العملية والمهارات ومستوى األداء","The policy includes all required job-related, qualification, experience, skills and performance factors."
+H22,1,CG-07,59(4),covered,covered,covered,True,True,False,False,,52,True,.تناسب المكافآت مع حجم أعمال الشركة وطبيعتها ودرجة المخاطر التي تتعرض لها,"The policy requires remuneration to be proportionate to the Company's size, nature and risk exposure."
+H22,1,CG-07,59(5),covered,covered,covered,True,True,False,False,,52,True,"األخذ بعين العتبار ممارسات الشركات األخرى في قطاع الصناعات الغذائية في تحديد المكافآت، مع تفادي ما قد
+.ينشأ عن ذلك من ارتفاع غير مبرر للمكافآت والتعويضات",The policy requires consideration of peer remuneration practices while avoiding unjustified increases.
+H22,1,CG-07,59(6),covered,covered,covered,True,True,False,False,,52,True,.استقطاب الكفاءات المهنية والمحافظة عليها وتحفيزها، مع عدم المبالغة فيها,"The policy expressly requires attracting, retaining and motivating professionals without excessive remuneration."
+H22,1,CG-07,59(7),covered,covered,covered,True,True,False,False,,51,True,، إعداد سياسة مكافآت أعضاء المجلس واللجان واإلدارة التنفيذية ورفعها للمجلس:اختصاصات المكافآت,"The same combined nominations and remuneration committee handles appointment recommendations and prepares the remuneration policy, integrating the required coordination."
+H22,1,CG-07,59(8),missing,missing,missing,True,True,False,False,,,False,,The manual does not address suspending or reclaiming remuneration determined using inaccurate information supplied by a Board member or executive.
+H22,1,CG-07,59(9),covered,covered,covered,True,True,False,False,,52,True,"يجوز منح أعضاء مجلس اإلدارة غير المستقلين وأعضاء اإلدارة التنفيذية والموظفين أسهم ًا في الشركة، سواء كانت
+أسهم ًا جديدة أو أسهم ًا تشتريها الشركة أو تخصص للبرنامج من المساهمين، وذلك وفق ًا لبرنامج أسهم الموظفين الذي","The policy regulates newly issued or purchased share grants through a shareholder-approved programme specifying vesting, allocation and forfeiture conditions."
+H23,1,CG-08,70,covered/partly,partly,partly,True,True,False,False,,54,True,"هـ) إطار الرقابة الداخلية للمجموعة المبني على12/09/1446 م (الموافق12/03/2025 اعتمد مجلس المديرين بتاريخ
+.، ووافق الشركاء على استمرار العمل به وعرضه على مجلس اإلدارة في أول اجتماع له بعد التحول إلقرارهCOSO إطار","The system addresses all required control objectives, but approval by the board of directors remains pending its first meeting after conversion."
+H23,1,CG-08,71(a),covered,covered,covered,True,True,False,False,,54,True,إدارة مستقلة للمخاطر و اللتزام يرأسها نواف بن عيد العنزي، وترفع تقاريرها إلى الرئيس2023 أنشأت الشركة في عام,The manual confirms an established risk and compliance department maintaining a risk register and a separate internal audit department staffed by a director and two internal auditors.
+H23,1,CG-08,73,covered/partly,partly,partly,True,True,False,False,,54,True,"، وسيعرض تعيينها على لجنة المراجعة بعد تشكيلها إلقرار2024 مراجعان داخليان. وقد عينت مديرة اإلدارة في عام
+.التوصية به، على أن يكون أي تعيين الحق لمدير اإلدارة بنا ًء على توصية لجنة المراجعة","The department has a certified internal audit director and two internal auditors and is accountable to the audit committee, but the committee's recommendation of the current director's appointment remains pending."
+H23,1,CG-08,73(1),covered,covered,covered,True,True,False,False,,54,True,"يجب أن يكون العاملون في اإلدارة من ذوي الكفاءة و الستقالل والتدريب المناسب، وال يكلفون بأي أعمال أخرى
+.تتعارض مع أعمال المراجعة الداخلية أو تخل باستقاللها","The manual requires competence, independence and appropriate training and prohibits duties conflicting with internal auditing or impairing independence."
+H23,1,CG-08,73(2),covered,covered,covered,True,True,False,False,,54,True,"ترتبط إدارة المراجعة الداخلية بلجنة المراجعة وتكون مسؤولة أمامها وتابعة لها، وترتبط إداري ًا بالرئيس التنفيذي في
+.الشؤون اإلدارية اليومية فقط","The internal audit department reports to, is subordinate to and is accountable to the audit committee, with the CEO's role limited to daily administrative matters."
+H23,1,CG-08,73(3),covered,covered,covered,True,True,False,False,,54,True,.تحدد مكافآت مدير إدارة المراجعة الداخلية بنا ًء على توصية لجنة المراجعة وفق ًا لسياسات الشركة,The audit director's remuneration must be determined on the audit committee's recommendation in accordance with company policies.
+H23,1,CG-08,73(4),covered,covered,covered,True,True,False,False,,54,True,.تمكن اإلدارة من الطالع على جميع المعلومات والمستندات والسجالت والحصول عليها دون قيد,"The department is entitled to unrestricted access to and receipt of all information, documents and records."
+H24,1,CG-09,81,covered/partly,partly,partly,True,True,False,False,,54,True,تهدف هذه السياسة إلى تمكين الموظفين وأصحاب المصالح من اإلبالغ عن أي ممارسات مخالفة لألنظمة واللوائح أو,"A stakeholder whistleblowing policy is established, but the pages do not show its development by the Board based on an audit committee proposal."
+H24,1,CG-09,81(1),partly,partly,partly,True,True,False,False,,54,True,"يتولى مدير إدارة المخاطر و اللتزام (نواف بن عيد العنزي) استالم البالغات وتسجيلها ودراستها، ويرفع نتائج التحقق
+.إلى الرئيس التنفيذي التخاذ اإلجراء المناسب، وفي حال تعلق البالغ بالرئيس التنفيذي يرفع إلى رئيس مجلس اإلدارة","Stakeholder reporting and investigation cover violations and financial or control concerns, but reports ordinarily go to the CEO rather than the Board, which receives only an annual summary unless the CEO is implicated."
+H24,1,CG-09,81(2),partly,partly,partly,True,True,False,False,,54,True,تحافظ الشركة على سرية هوية المبلغ ومضمون البالغ، وال يجوز اتخاذ أي إجراء انتقامي أو تمييزي ضد المبلغ حسن,"Confidentiality is required, but no direct contact with an independent member of the audit committee or another specialised committee is provided."
+H24,1,CG-09,81(3),covered,covered,covered,True,True,False,False,,54,True,يتولى مدير إدارة المخاطر و اللتزام (نواف بن عيد العنزي) استالم البالغات وتسجيلها ودراستها، ويرفع نتائج التحقق,"The named Director of Risk and Compliance is assigned to receive, register and examine reports."
+H24,1,CG-09,81(4),covered,covered,covered,True,True,False,False,,54,True,"، أو عبر الهاتف المخصصwhistle@murooj-alghaim.example تقدم البالغات عبر البريد اإللكتروني المخصص
+.، أو بخطاب سري يسلم لمدير المخاطر و اللتزام0163800990",A dedicated email address and telephone number are provided for reports.
+H24,1,CG-09,81(5),covered,covered,covered,True,True,False,False,,54,True,"تحافظ الشركة على سرية هوية المبلغ ومضمون البالغ، وال يجوز اتخاذ أي إجراء انتقامي أو تمييزي ضد المبلغ حسن
+.النية، بما في ذلك الفصل أو النقل أو الحرمان من الترقية، وتوفر له الحماية الالزمة","The policy protects good-faith reporters through confidentiality, necessary protection and an express prohibition on retaliation or discrimination."
+H25,1,CG-10,83,covered,covered,covered,True,True,False,False,,55,True,": ميثاق السلوك المهني والقيم األخالقية10 الفصل
+يسري هذا الميثاق على أعضاء مجلس اإلدارة وأعضاء اللجان واإلدارة التنفيذية وجميع موظفي المجموعة، ويوقع كل منهم
+.سنوي ًا على اللتزام به","The partners-approved governance manual, effective on conversion, establishes a professional conduct and ethics charter applying to directors, committees, executive management and employees."
+H25,1,CG-10,83(1),covered,covered,covered,True,True,False,False,,55,True,يؤدي كل عضو في المجلس أو اإلدارة التنفيذية وكل موظف واجبات الوالء والعناية تجاه الشركة,"The charter requires directors, executives and employees to exercise loyalty and care, protect and develop the Company's interests, increase its value and never prioritise personal interests."
+H25,1,CG-10,83(2),covered,covered,covered,True,True,False,False,,55,True,يمثل عضو مجلس اإلدارة جميع مساهمي الشركة، ويلتزم بما يحقق مصلحة الشركة,"The charter requires each director to represent all shareholders, pursue the interests of the Company and shareholders, and respect other stakeholders' rights rather than only the electing group's interests."
+H25,1,CG-10,83(3),covered,covered,covered,True,True,False,False,,55,True,يلتزم أعضاء المجلس وكبار التنفيذيين وجميع الموظفين باألنظمة واللوائح والتعليمات ذات,"The charter expressly requires directors, senior executives and employees to comply with relevant laws, regulations and instructions, including the Capital Market Law and its implementing regulations."
+H25,1,CG-10,83(4),covered,covered,covered,True,True,False,False,,55,True,يحظر على أعضاء المجلس واإلدارة التنفيذية استغالل مناصبهم بهدف تحقيق مصلحة,The charter prohibits directors and executive management from exploiting their positions for their own benefit or that of others.
+H25,1,CG-10,83(5),covered,covered,covered,True,True,False,False,,55,True,تستخدم أصول الشركة ومواردها لتحقيق أغراضها وأهدافها فقط، وال يجوز استغاللها,The charter restricts Company assets and resources to its purposes and objectives and prohibits their use for private interests.
+H25,1,CG-10,83(6),covered,covered,covered,True,True,False,False,,55,True,"يقتصر الطالع على المعلومات الداخلية للشركة على من تقتضي مهامهم ذلك وفي التوقيت
+الالزم، وفق مصفوفة صالحيات الوصول إلى المعلومات المعتمدة","The charter limits access by duties and necessary timing under an approved access-authority matrix, prohibits personal use and unauthorised disclosure by directors, executives and others, and requires an insider register."

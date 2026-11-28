@@ -1,0 +1,214 @@
+﻿test_id,run,checklist_id,element,expected,model_verdict,final,exact,gap_right,false_gap,missed_gap,changed_by,page,quote_verified,quote,note
+T01,1,CHK-047,23(3),covered,covered,covered,True,True,False,False,,15,True,"Since its establishment in 2012 the Company has been engaged in the manufacture of
+upholstered furniture, mattresses and curtains and the retail sale of furniture and home furnishings.","The 2025 financial statements establish the same main activity since 2012, exceeding three years, expressly confirm no change during the years presented and show no prolonged cessation; the application date is not provided."
+T02,1,CHK-048,23(4),covered,covered,covered,True,True,False,False,,8,True,"flows for the year then ended in accordance with International Financial Reporting Standards, that are
+endorsed in the Kingdom of Saudi Arabia, and other standards and pronouncements issued by the Saudi
+Organization for Chartered and Professional Accountants (SOCPA).","The auditor's reports on pages 8, 19 and 30 establish audited financial statements for 2025, 2024 and 2023 prepared under SOCPA-endorsed standards; whether these remain the previous three financial years depends on the application date, which is not shown."
+T03,1,CHK-049,23(5),violated/partly,violated,violated,True,True,False,False,,39,True,These management accounts have not been audited or reviewed by the Company's external auditor.,"The latest audited year ends December 31, 2025, more than six months before expected approval in the second quarter of 2027, but the June 30, 2026 interim accounts are neither audited nor reviewed and also end more than six months before that expected approval."
+T04,1,CHK-052,23(8),covered,covered,covered,True,True,False,False,,40,True,"Based on this forecast, the Managers are of the opinion that the Company has sufficient working capital for
+at least the twelve months following the date of publication of the prospectus.","The Managers-approved forecast covers twelve months from the expected prospectus publication date and supports sufficiency with positive quarterly closing cash, without assuming offering proceeds."
+T05,1,CHK-051,23(7),covered,covered,covered,True,True,False,False,,42,True,"Founder of Munjid Furnishing Company in 2012 and its General Manager since then. Over 22 years of
+experience in furniture manufacturing and retail. Previously Production Manager at a furniture manufacturer
+in Riyadh (2004-2011).","The senior-management CVs show relevant qualifications and substantial experience for all four executives in furniture manufacturing and retail, finance, manufacturing operations, and commercial management."
+T06,1,CHK-020,17,partly,partly,partly,True,True,False,False,,47,True,"The decision to offer the shares to the public will be presented to the first
+Extraordinary General Assembly of the company after the conversion is registered.","The partners approved the conversion, draft bylaws, governance manual, disclosure and insider dealing policies, first board composition and conversion authorisation, but approval of the public offering remains pending before the first Extraordinary General Assembly."
+T07,1,CHK-106,26(a)(24),partly,partly,partly,True,True,False,False,,45,True,"4.2 The charter of the Nomination and Remuneration Committee, setting out its duties, rules and procedures,
+has not yet been prepared. It will be submitted to the first General Assembly after conversion.","The manual includes a conflict of interest policy, board membership standards and procedures, and an Audit Committee charter, but expressly states that the Nomination and Remuneration Committee charter has not yet been prepared."
+T08,1,LR-04,6(a)(3),violated,violated,violated,True,True,False,False,,3,True,"2. Shares may be transferred to a person who is not a shareholder only if the other shareholders do not
+exercise their right of pre-emption within the period set out in paragraph (1), and only with the prior approval
+of the Board of Directors.",The bylaws restrict transfers through shareholder pre-emption rights and prior Board approval rather than provide for freely transferable and tradable shares.
+T08,1,LR-04,6(b),violated/missing/not_shown,missing,missing,True,True,False,False,,,False,,"Although Article (11) imposes transfer restrictions, the bylaws provide neither for CMA approval of those restrictions at listing nor for appropriate information to all investors enabling open and fair dealings."
+T09,1,CG-01,16(2),covered,covered,covered,True,True,False,False,,41,True,"3
+Nora Khalid
+Al-Munjid
+Director
+Saudi
+Non-executive
+Audit Committee
+4
+Omar Abdulaziz
+Al-Harbi
+Director
+Saudi
+Independent
+Audit Committee (Chair);
+Nomination and Remuneration
+Committee (Chair)","The board approved to take office on conversion has seven members, of whom four are non-executive (including one independent director), constituting a majority."
+T10,1,CG-02,16(3),violated,violated,violated,True,True,False,False,,41,True,"4
+Omar Abdulaziz
+Al-Harbi
+Director
+Saudi
+Independent
+Audit Committee (Chair);
+Nomination and Remuneration
+Committee (Chair)","The approved seven-member board has only one director described as independent, whereas at least three independent directors are required."
+T11,1,CG-03,17(a),covered,covered,covered,True,True,False,False,,3,True,"The company shall be managed by a Board of Directors consisting of seven (7) members elected by the
+Ordinary General Assembly for a term not exceeding four (4) years.","The bylaws specify seven Board members, exceeding the minimum of three."
+T12,1,CG-04,23(b),violated,violated,violated,True,True,False,False,,41,True,"Khalid Saad
+Al-Munjid
+Chairman of the
+Board and Chief
+Executive Officer","The approved post-conversion board appoints Khalid Saad Al-Munjid as both chairman and Chief Executive Officer, combining the chairmanship with an executive position."
+T13,1,CG-05,51(a),violated,violated,violated,True,True,False,False,,45,True,Al-Munjid (non-executive director) and Majed Turki Al-Otaibi (director and Chief Operating Officer).,"The committee includes an executive director, Majed Turki Al-Otaibi, and is formed by General Assembly resolution rather than Board resolution, although its three-member composition and finance/accounting specialist are shown."
+T13,1,CG-05,51(b),covered,covered,covered,True,True,False,False,,45,True,"three members: Omar Abdulaziz Al-Harbi (Chair, independent director, chartered accountant), Nora Khalid","The committee includes Omar Abdulaziz Al-Harbi, expressly identified as an independent director."
+T14,1,CG-06,57(a),covered,covered,covered,True,True,False,False,,45,True,"4.1 The Board has formed a combined Nomination and Remuneration Committee of three members: Omar
+Abdulaziz Al-Harbi (Chair, independent director), Fahad Saad Al-Munjid (non-executive director) and Saleh
+Ibrahim Al-Dosari (non-executive director).","The Board has formed a combined committee covering remuneration, with one independent director and two other non-executive directors."
+T14,1,CG-06,61(a),covered,covered,covered,True,True,False,False,,45,True,"4.1 The Board has formed a combined Nomination and Remuneration Committee of three members: Omar
+Abdulaziz Al-Harbi (Chair, independent director), Fahad Saad Al-Munjid (non-executive director) and Saleh
+Ibrahim Al-Dosari (non-executive director).","The Board has formed a combined committee covering nomination, with one independent director and two other non-executive directors."
+T15,1,CG-07,59(1),missing,missing,missing,True,True,False,False,,,False,,The policy does not state that remuneration must be consistent with the company's strategy and objectives.
+T15,1,CG-07,59(2),partly,partly,partly,True,True,False,False,,45,True,"5.2 Senior executives receive a fixed salary and an annual bonus linked to the company's net profit and to
+individual performance targets set by the Board.","Executive bonuses encourage company and individual performance, but the policy does not address incentives for Board members or link remuneration to the company's long-term development."
+T15,1,CG-07,59(3),partly,partly,partly,True,True,False,False,,45,True,"5.2 Senior executives receive a fixed salary and an annual bonus linked to the company's net profit and to
+individual performance targets set by the Board.","Executive remuneration considers individual performance, but the policy does not require consideration of job level, duties and responsibilities, educational qualifications, practical experience or skills."
+T15,1,CG-07,59(4),missing,missing,missing,True,True,False,False,,,False,,"The policy does not require remuneration to be consistent with the magnitude, nature and level of risks faced by the company."
+T15,1,CG-07,59(5),missing,missing,missing,True,True,False,False,,,False,,The policy does not address remuneration comparisons with other companies or safeguards against unjustifiable increases resulting from those comparisons.
+T15,1,CG-07,59(6),missing,missing,missing,True,True,False,False,,,False,,"The policy does not address attracting, retaining and motivating talented professionals without excessive remuneration."
+T15,1,CG-07,59(7),partly/missing,missing,missing,True,True,False,False,,,False,,"Although the combined committee reviews the policy annually, the pages do not require coordination with its nomination function in preparing remuneration arrangements for new appointments."
+T15,1,CG-07,59(8),missing,missing,missing,True,True,False,False,,,False,,The policy does not provide for suspending or reclaiming remuneration determined using inaccurate information supplied by a Board member or executive.
+T15,1,CG-07,59(9),missing,missing,missing,True,True,False,False,,,False,,The policy does not regulate grants of newly issued or company-purchased shares to Board members and Executive Management.
+T16,1,CG-08,70,partly,partly,partly,True,True,False,False,,46,True,"6.1 The Board approved the internal control framework on 15/10/2026G (corresponding to 04/05/1448H).
+The framework sets authority limits, segregation of duties and monthly reconciliations.","Board approval and control measures are shown, but assessment of risk-management policies, governance implementation and regulatory compliance, clear accountability at all executive levels, and controls over Related Party transactions are not specified."
+T16,1,CG-08,71(a),partly,partly,partly,True,True,False,False,,46,True,"6.2 A risk management unit headed by the Risk Manager reports to the Chief Executive Officer and
+maintains the company's risk register, which is presented to the Audit Committee every quarter.","A risk management unit is established, but section 6.3 expressly states that the company does not yet have an internal audit unit."
+T16,1,CG-08,73,violated,violated,violated,True,True,False,False,,46,True,"6.3 The company does not yet have an internal audit unit. The Board plans to appoint an internal auditor
+during 2027.","The required internal audit unit with at least one auditor does not yet exist, and a future appointment does not satisfy the requirement."
+T16,1,CG-08,73(1),violated,missing,missing,False,True,False,False,,,False,,"The manual contains no requirements for internal audit employees' competence, independence, adequate training or freedom from conflicting duties."
+T16,1,CG-08,73(2),violated,missing,missing,False,True,False,False,,,False,,"The manual does not require the internal audit unit to report to, be subordinate to and be accountable to the Audit Committee."
+T16,1,CG-08,73(3),violated,missing,missing,False,True,False,False,,,False,,The manual does not require the internal audit manager's remuneration to be determined on the Audit Committee's recommendation under company policies.
+T16,1,CG-08,73(4),violated,missing,missing,False,True,False,False,,,False,,The manual does not grant the internal audit unit unrestricted access to information and documents.
+T17,1,CG-10,83,covered/partly,partly,partly,True,True,False,False,,46,True,7. Code of Professional Conduct,"The manual contains a professional conduct code, but does not show that the Board established or approved it."
+T17,1,CG-10,83(1),partly,partly,partly,True,True,False,False,,46,True,"7.1 All directors, executives and employees shall act honestly and in good faith, protect confidential
+information, and comply with the laws of the Kingdom.","Good faith and conflict avoidance are required, but the duty of care and measures contributing to the company's development and increased value are not specified."
+T17,1,CG-10,83(2),missing,missing,missing,True,True,False,False,,,False,,"The code does not require directors to represent all shareholders, pursue their collective interests and protect other stakeholders rather than favour their electing group."
+T17,1,CG-10,83(3),covered/partly,covered,covered,True,True,False,False,,46,True,"7.1 All directors, executives and employees shall act honestly and in good faith, protect confidential
+information, and comply with the laws of the Kingdom.",The code establishes a legal compliance obligation for all directors and executives.
+T17,1,CG-10,83(4),partly/missing,missing,missing,True,True,False,False,,,False,,The code does not prohibit directors or executive management from abusing their positions to benefit themselves or third parties.
+T17,1,CG-10,83(5),missing,missing,missing,True,True,False,False,,,False,,The code does not restrict company assets and resources to company purposes or prohibit their use for personal interests.
+T17,1,CG-10,83(6),partly,partly,partly,True,True,False,False,,46,True,"7.1 All directors, executives and employees shall act honestly and in good faith, protect confidential
+information, and comply with the laws of the Kingdom.","Confidentiality is required, but rules governing access authority, access timing, personal use and permitted disclosure of internal information are absent."
+T18,1,CHK-021,18(a),covered,covered,covered,True,True,False,False,,48,True,"The Board unanimously resolved to appoint the following persons as the company's representatives before
+the Capital Market Authority for all relevant purposes relating to the Capital Market Law, the Companies Law
+and their implementing regulations:","The resolution appoints Fahad Saad Al-Munjid, Vice Chairman and director, and Yousef Nasser Al-Shehri, Chief Financial Officer and senior executive, as the two representatives with the required regulatory remit."
+T19,1,POL-01,32(b),covered,partly,partly,False,False,True,False,,49,True,"Before disclosure it may not be
+given to any third party except advisors and other persons who need it to perform their duties",The policy restricts third-party disclosure but does not require filing with the Authority before information is given to third parties outside the permitted exception.
+T19,1,POL-01,32(d),covered/partly,partly,partly,True,True,False,False,,49,True,"who shall be
+informed in writing that the information is confidential and that they must not deal in the company's securities
+until it is public.","Written confidentiality and dealing warnings are required, but the dealing restriction does not extend to other related securities."
+T19,1,POL-01,63(a),covered,covered,covered,True,True,False,False,,49,True,"2.1 All disclosures shall be complete, clear, accurate and not misleading, and shall be made through the
+means specified by the Exchange.",The policy requires the prescribed disclosure quality and Exchange-specified disclosure means.
+T19,1,POL-01,63(b),partly,partly,partly,True,True,False,False,,49,True,"2.3 If disclosure of a matter would be unduly detrimental to the company and omission is not likely to mislead
+investors, the company may apply to the Capital Market Authority for an exemption.","The exemption grounds are covered, but a strictly confidential reasoned submission, the delay route, and the Authority's approval and subsequent disclosure powers are not addressed."
+T19,1,POL-01,63(c),partly,partly,partly,True,True,False,False,,49,True,2.2 Information about material developments is confidential until disclosed.,"Confidentiality is established, but the policy does not require recipients to be bound to protect the information or require all necessary measures to prevent leakage."
+T19,1,POL-01,63(d),covered,partly,partly,False,False,True,False,,49,True,"2.4 The Disclosure Committee decides whether a public statement is needed in response to rumours about
+material developments.",The policy requires an assessment of rumours but does not address publication required by the Authority.
+T19,1,POL-01,64(a),covered,partly,partly,False,False,True,False,,49,True,"3.1 The company shall disclose to the Authority and the public without delay any material development in its
+sphere of activity that is not public knowledge","Immediate disclosure of company material developments is required, but developments affecting subsidiaries are not expressly included."
+T19,1,POL-01,64(c),covered,covered,covered,True,True,False,False,,49,True,"3.2 A development is material if a prudent investor would be likely to consider it in making an investment
+decision.",The policy uses the prudent-investor investment-decision test.
+T19,1,POL-01,65(a)(1),covered,covered,covered,True,True,False,False,,49,True,"•  transactions to buy, sell, lease or mortgage assets of 10% or more of net assets;",The policy includes each required asset transaction and the 10% threshold.
+T19,1,POL-01,65(a)(2),covered,covered,covered,True,True,False,False,,49,True,"•  debt outside the ordinary course of business of 10% or more of net assets; losses of 10% or more of net
+assets;",The policy includes non-ordinary-course debt at the required threshold.
+T19,1,POL-01,65(a)(3),covered,covered,covered,True,True,False,False,,49,True,"•  debt outside the ordinary course of business of 10% or more of net assets; losses of 10% or more of net
+assets;",The policy includes losses at the required threshold.
+T19,1,POL-01,65(a)(4),covered,covered,covered,True,True,False,False,,49,True,•  significant changes in the production environment or activity;,The policy covers significant changes in production environment or activity.
+T19,1,POL-01,65(a)(5),covered,covered,covered,True,True,False,False,,49,True,"•  changes in the Board, the Audit Committee or the CEO;",The policy includes changes to all three specified bodies or positions.
+T19,1,POL-01,65(a)(6),covered,covered,covered,True,True,False,False,,49,True,"•  disputes of 5% or more of net assets, and judicial decisions against the Board or a director;",The broad reference to disputes covers the required dispute types at the 5% threshold.
+T19,1,POL-01,65(a)(7),covered,covered,covered,True,True,False,False,,49,True,"•  disputes of 5% or more of net assets, and judicial decisions against the Board or a director;",The policy includes judicial decisions against the Board or a director without narrowing their scope.
+T19,1,POL-01,65(a)(8),covered,covered,covered,True,True,False,False,,49,True,•  increases or decreases of 10% or more in net assets or gross profit;,The policy includes increases and decreases in net assets at the required threshold.
+T19,1,POL-01,65(a)(9),covered,covered,covered,True,True,False,False,,49,True,•  increases or decreases of 10% or more in net assets or gross profit;,The policy includes increases and decreases in gross profit at the required threshold.
+T19,1,POL-01,65(a)(10),partly,partly,partly,True,True,False,False,,49,True,"•  contracts of 5% or more of revenue, and related party transactions of 1% or more of revenue;","Contracts at the required threshold are listed, but unexpected termination is not identified as a disclosure trigger."
+T19,1,POL-01,65(a)(11),covered,partly,partly,False,False,True,False,,49,True,"•  contracts of 5% or more of revenue, and related party transactions of 1% or more of revenue;","Related-party transactions at the required threshold are included, but joint investment and financing arrangements are not addressed."
+T19,1,POL-01,65(a)(12),covered/partly,partly,partly,True,True,False,False,,49,True,•  interruptions of principal activities of 5% or more of revenue;,"The required interruption threshold is included, but interruptions of subsidiaries' principal activities are not expressly covered."
+T19,1,POL-01,65(a)(13),covered,covered,covered,True,True,False,False,,49,True,"•  changes in the bylaws or head office, and a change of external auditor;",The policy includes changes to the constitutional document and principal office.
+T19,1,POL-01,65(a)(14),covered,covered,covered,True,True,False,False,,49,True,"•  changes in the bylaws or head office, and a change of external auditor;",The policy expressly includes a change of external auditor.
+T19,1,POL-01,65(a)(15),covered/partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Winding-up and bankruptcy procedures are included generally, but petitions, liquidator appointments and application to affiliates are not specified."
+T19,1,POL-01,65(a)(16),covered/partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Dissolution is included generally, but resolutions, triggering events or expiry of a period requiring dissolution, and affiliates are not addressed."
+T19,1,POL-01,65(a)(17),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but the recommendation or resolution to apply and the accompanying impact statement are not specified."
+T19,1,POL-01,65(a)(18),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but receipt of court notification of another party's application and the impact statement are not specified."
+T19,1,POL-01,65(a)(19),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but application registration, subsequent steps and durations, and the impact statement are not specified."
+T19,1,POL-01,65(a)(20),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but commencement decisions, subsequent steps and durations, and the impact statement are not specified."
+T19,1,POL-01,65(a)(21),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but rejection decisions, reasons for rejection and the impact statement are not specified."
+T19,1,POL-01,65(a)(22),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but decisions terminating restructuring or protective settlement, replacement procedures and the impact statement are not specified."
+T19,1,POL-01,65(a)(23),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but objections concerning commencement or termination decisions and the impact statement are not specified."
+T19,1,POL-01,65(a)(24),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but court decisions on objections and the impact statement are not specified."
+T19,1,POL-01,65(a)(25),partly,partly,partly,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;","Bankruptcy procedures are included generally, but material developments in procedural reports and accompanying impact statements are not specified."
+T19,1,POL-01,65(a)(26),covered,covered,covered,True,True,False,False,,49,True,"•  winding-up, dissolution and all procedures under the Bankruptcy Law, and court decisions affecting
+assets;",The broad requirement to disclose court decisions affecting assets encompasses adverse asset-utilisation decisions at the regulatory threshold.
+T19,1,POL-01,65(a)(27),partly/covered,partly,partly,True,True,False,False,,50,True,•  the call for and outcome of general assemblies; proposed changes in capital;,"Calls for general assemblies are included, but their agendas and calls for special assemblies are not specified."
+T19,1,POL-01,65(a)(28),covered,partly,partly,False,False,True,False,,50,True,•  the call for and outcome of general assemblies; proposed changes in capital;,"General assembly outcomes are included, but special assembly outcomes are not specified."
+T19,1,POL-01,65(a)(29),covered,covered,covered,True,True,False,False,,50,True,•  the call for and outcome of general assemblies; proposed changes in capital;,The policy includes proposed capital changes; the convertible-debt component is outside this assessment.
+T19,1,POL-01,65(a)(30),covered/partly,partly,partly,True,True,False,False,,50,True,"•  dividend decisions, including a decision not to pay expected dividends; share buy-backs; and changes in
+the rights attaching to shares.","Dividend decisions are included, but other distributions to holders of listed securities are not addressed."
+T19,1,POL-01,65(a)(31),covered,covered,covered,True,True,False,False,,50,True,"•  dividend decisions, including a decision not to pay expected dividends; share buy-backs; and changes in
+the rights attaching to shares.",The policy expressly includes decisions not to pay expected dividends.
+T19,1,POL-01,65(a)(32),partly,partly,partly,True,True,False,False,,50,True,"•  dividend decisions, including a decision not to pay expected dividends; share buy-backs; and changes in
+the rights attaching to shares.","Share buy-backs are included, but calls, drawings, redemptions, proposed purchases and disclosure of total amount and value are not specified."
+T19,1,POL-01,65(a)(33),not_applicable,not_applicable,not_applicable,True,True,False,False,,,False,,Case 1 applies because this element concerns only debt instruments and convertible debt instruments.
+T19,1,POL-01,65(a)(34),covered,covered,covered,True,True,False,False,,50,True,"•  dividend decisions, including a decision not to pay expected dividends; share buy-backs; and changes in
+the rights attaching to shares.",The policy includes changes in share rights; the convertible-debt component is outside this assessment.
+T19,1,POL-01,66(a),partly,partly,partly,True,True,False,False,,51,True,Interim and annual financial statements are disclosed after they are approved by the Board.,"Disclosure after approval is required, but disclosure upon approval to the Authority and public before shareholders or third parties is not specified."
+T19,1,POL-01,66(a)(1),partly,partly,partly,True,True,False,False,,51,True,Interim and annual financial statements are disclosed after they are approved by the Board.,"Board approval is required, but signatures of an authorised director, the CEO and the CFO are not required."
+T19,1,POL-01,66(a)(2),covered/partly,partly,partly,True,True,False,False,,51,True,Interim and annual financial statements are disclosed after they are approved by the Board.,"Board approval is specified, but the policy does not establish the full annual financial-statement approval process under the applicable governance requirements."
+T19,1,POL-01,66(c),partly,partly,partly,True,True,False,False,,51,True,Interim and annual financial statements are disclosed after they are approved by the Board.,"Interim disclosure is required, but SOCPA-adopted preparation standards and the 30-day public disclosure deadline are absent."
+T19,1,POL-01,66(d),partly,partly,partly,True,True,False,False,,51,True,Interim and annual financial statements are disclosed after they are approved by the Board.,"Annual disclosure is required, but SOCPA-adopted preparation standards, the three-month deadline and the 21-calendar-day pre-assembly deadline are absent."
+T19,1,POL-01,67,partly,partly,partly,True,True,False,False,,51,True,"4.1 The Board prepares an annual report in accordance with the Companies Law and the Corporate
+Governance Regulations.","A governance-compliant annual Board report is required, but provision to the Authority and shareholders within three months of year-end is not specified."
+T19,1,POL-01,68,covered,covered,covered,True,True,False,False,,51,True,"4.3 Directors and senior executives shall exercise their powers and carry out their duties in the interests of
+the company.",The policy expressly requires directors and senior executives to act in the company's interests.
+T19,1,POL-01,69,covered,partly,partly,False,False,True,False,,51,True,"4.2 Copies of all notices and documents sent to shareholders are also sent to the Authority, unless they were
+disclosed on the Exchange.","The policy covers notices and documents sent to shareholders, but not other information or material otherwise made available to them."
+T20,1,POL-02,71(a)(1),covered,covered,covered,True,True,False,False,,52,True,"(a) during the fifteen (15) calendar days before the end of each financial quarter and until the date the
+reviewed interim financial statements for that quarter are disclosed; and","The policy prohibits directors, senior executives, Audit Committee members and their associates from dealing throughout the required quarterly blackout period."
+T20,1,POL-02,71(a)(2),violated,violated,violated,True,True,False,False,,52,True,"(b) during the fifteen (15) calendar days before the end of the financial year and until the date the audited
+annual financial statements are disclosed.",The annual blackout starts only 15 calendar days before financial year-end rather than the required 30 calendar days.
+T20,1,POL-02,71(b),covered,covered,covered,True,True,False,False,,52,True,The blackout periods do not apply to exercising subscription rights in a rights issue or to selling those rights.,The policy expressly exempts both exercising subscription rights and selling those rights.
+T20,1,POL-02,71(c),partly/covered,partly,partly,True,True,False,False,,52,True,"When a director, Audit Committee member or senior executive leaves office, the company notifies the
+Exchange, and the person remains subject to this policy until the end of the blackout period in which he left.",The policy continues the departing person's blackout restriction but does not state that the restriction also continues for that person's associates.
+T21,1,POL-03,70(a),partly,partly,partly,True,True,False,False,,53,True,"2.1 Any person who becomes the owner of, or interested in, 5% or more of the company's voting shares, or
+whose holding changes, shall notify the Exchange by the end of the third trading day after the event, using
+the Exchange form.","The threshold, Exchange notification and deadline are covered, but the required notification to the Authority including the list of persons interested in shares owned or controlled is absent."
+T21,1,POL-03,70(b),partly,missing,missing,False,True,False,False,,,False,,The procedures do not require notification to the Exchange of additions to or removals from the list of interested persons by the end of the third trading day.
+T21,1,POL-03,70(d)(1),covered,covered,covered,True,True,False,False,,53,True,"2.2 Shares held by a person's relatives, by companies he controls and by persons acting in concert with him
+are counted as his.",Shares held by relatives are attributed to the person.
+T21,1,POL-03,70(d)(2),covered,covered,covered,True,True,False,False,,53,True,"2.2 Shares held by a person's relatives, by companies he controls and by persons acting in concert with him
+are counted as his.",Shares held by controlled companies are attributed to the person.
+T21,1,POL-03,70(d)(3),covered,covered,covered,True,True,False,False,,53,True,"2.2 Shares held by a person's relatives, by companies he controls and by persons acting in concert with him
+are counted as his.",Shares held by persons acting in concert are attributed to the person.
+T21,1,POL-03,70(e)(1),covered/partly,partly,partly,True,True,False,False,,53,True,"The notice states the names of the owners, details of the ownership and any loans or
+financial support received for it.","The notice must name owners, but the procedures do not require naming other persons who have the right to dispose of the shares."
+T21,1,POL-03,70(e)(2),covered,covered,covered,True,True,False,False,,53,True,"The notice states the names of the owners, details of the ownership and any loans or
+financial support received for it.",The notice must include details of the ownership.
+T21,1,POL-03,70(e)(3),covered,covered,covered,True,True,False,False,,53,True,"The notice states the names of the owners, details of the ownership and any loans or
+financial support received for it.",The notice must include loans or financial support received for the ownership.
+T21,1,POL-03,72(a),covered,covered,covered,True,True,False,False,,53,True,"2.4 Lock-up: the substantial shareholders named in the prospectus shall not dispose of any of their shares
+for six months from the start of trading.",The procedures prohibit disposal by substantial shareholders named in the prospectus for six months from the start of trading.
+T21,1,POL-03,72(b),covered,covered,covered,True,True,False,False,,53,True,"Where the registered owner differs from the beneficial owner, the
+beneficial owner undertakes that the registered holder will not dispose of the shares.","Within the six-month lock-up provision, the beneficial owner must undertake that a different registered holder will not dispose of the shares."
+T21,1,POL-03,72(c),covered,covered,covered,True,True,False,False,,53,True,"Bonus shares received
+during the lock-up period are locked up for the remainder of that period.",Bonus shares received during the lock-up remain restricted until that period ends.
+T22,1,CG-09,81,missing,missing,missing,True,True,False,False,,,False,,The manual does not establish stakeholder complaint or violation-reporting policies and procedures developed by the Board on an Audit Committee proposal.
+T22,1,CG-09,81(1),missing,missing,missing,True,True,False,False,,,False,,"Reporting code breaches to the Chief Executive Officer does not establish stakeholder reporting to the Board of executive misconduct or financial reporting and internal control concerns, with necessary investigation."
+T22,1,CG-09,81(2),missing,missing,missing,True,True,False,False,,,False,,The manual does not provide confidential reporting procedures allowing direct contact with an independent member of the Audit Committee or another specialised committee.
+T22,1,CG-09,81(3),missing,missing,missing,True,True,False,False,,,False,,The manual does not appoint an employee to receive and address stakeholder complaints or reports.
+T22,1,CG-09,81(4),missing,missing,missing,True,True,False,False,,,False,,The manual does not dedicate a telephone number or email address to receiving complaints.
+T22,1,CG-09,81(5),missing,missing,missing,True,True,False,False,,,False,,The manual does not provide protection for stakeholders submitting complaints or reporting violations.
+N01,1,CHK-048,23(4),not_shown,not_shown,not_shown,True,True,False,False,,,False,,The provided page concerns governance arrangements and does not show audited financial statements covering the previous three financial years or their compliance with SOCPA-adopted accounting standards.
+N02,1,CG-04,23(b),not_shown,not_shown,not_shown,True,True,False,False,,,False,,The page identifies senior executives but does not identify the Board chairman or show whether the chairman also holds an executive position.
+N03,1,POL-02,71(a)(1),not_shown,not_shown,not_shown,True,True,False,False,,,False,,The provided disclosure-policy page does not show an insider-dealing policy covering the quarterly blackout period.
+N03,1,POL-02,71(a)(2),not_shown,not_shown,not_shown,True,True,False,False,,,False,,The provided disclosure-policy page does not show an insider-dealing policy covering the annual blackout period.
+N03,1,POL-02,71(b),not_shown,not_shown,not_shown,True,True,False,False,,,False,,The provided disclosure-policy page does not show the blackout exemption for exercising subscription rights and selling such rights.
+N03,1,POL-02,71(c),not_shown,not_shown,not_shown,True,True,False,False,,,False,,"The provided disclosure-policy page does not show continuation of blackout restrictions for departing directors, audit committee members or senior executives and their associates."
