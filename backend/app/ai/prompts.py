@@ -9,10 +9,12 @@ Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from diffe
 prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v11.3"  # v11 prompt text; v11.1 adds the Arabic quote check fallback (evaluator.py);
+PROMPT_VERSION = "v11.4"  # v11 prompt text; v11.1 adds the Arabic quote check fallback (evaluator.py);
 # v11.2 adds CHK-020 guidance (guidance.py) and one run per item
 # v11.3 CHK-049 guidance: an interim review stated to be in progress is a missing part, not a breach;
 #       scope check: an element starting with "Any ... must" counts as conditional (elements.py)
+# v11.4 re-check: the "fixed by the regulation" exemptions apply to a detail inside an element, not to an element
+#       whose own text is that rule (hold-out 7, POL-03 70(d)(1)-(3))
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]
@@ -90,6 +92,7 @@ Then look at what the reviewer's note says is absent. It is NOT a reason for fou
 - a power, duty or decision of the Authority or the Exchange, not of the company (for example "the Authority may require publication");
 - the formal wording of a resolution, when the pages already state who decided or formed it.
 It IS a reason for found: false when it is something the company itself must do, state, decide, have or approve, such as a required person, body, event, period, number, approval or document.
+The details that need not be repeated (here and above) are details INSIDE an element. When the element's own text is itself such a rule (for example the element only defines a term, or only says how a threshold is calculated or whose holdings count towards it), that rule is what the element requires: the pages must state it, and its absence is a reason for found: false.
 
 For each element:
 - found: true only if the pages state every substantive part of what the element requires; false otherwise.

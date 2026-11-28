@@ -115,6 +115,15 @@ def test_chk049_guidance_treats_a_review_in_progress_as_a_missing_part():
     assert not any(s in text for s in ("Met", "Partially", "Insufficient"))
 
 
+def test_recheck_exemptions_do_not_cover_an_element_that_is_itself_the_rule():
+    from app.ai.prompts import PROMPT_VERSION, RECHECK_PROMPT, SYSTEM_PROMPT
+
+    assert PROMPT_VERSION == "v11.4"
+    assert "details INSIDE an element" in RECHECK_PROMPT
+    assert "whose holdings count towards it" in RECHECK_PROMPT and "absence is a reason for found: false" in RECHECK_PROMPT
+    assert "details INSIDE an element" not in SYSTEM_PROMPT  # v11.4 changes the re-check only
+
+
 def test_reformatted_ids_still_match():
     client = FakeClient({"elements": [el("Article 16(2)", "covered", "The Board consists of seven (7) members.", 10),
                                       el(" 16 (3) ", "covered", "Omar Abdulaziz Al-Harbi is independent.", 10)]})

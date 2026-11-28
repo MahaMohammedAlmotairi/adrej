@@ -71,6 +71,9 @@ the scope check, the topic check and the re-check happen inside it. The topic ch
 the pages are the company's document on the requirement's topic; if not, "missing" becomes "not_shown", so a wrong
 upload gives Insufficient Evidence instead of Not Met. The re-check (v10) sees the first call's note and does not
 keep a gap that is only a detail fixed by the regulation, a power of the Authority or the Exchange, or resolution wording.
+v11.4: those exemptions cover a detail INSIDE an element only. When the element's own text is the rule (for example
+ROSCO 70(d): whose holdings count towards a person's 5%), the company's document must state it, so its absence stays a
+gap (hold-out 7 had three such gaps turned into "covered" by the re-check).
 
 Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
 
@@ -93,7 +96,7 @@ decrypted in memory when read; the module itself is unchanged and only ever sees
 | `reasoning` | `str` | Count of element verdicts, e.g. "9 element(s): 3 covered, 6 missing." |
 | `gap` | `str` | One line per element not covered: article, what is absent, the regulation's words (empty when `Met`) |
 | `recommendation` | `str` | The articles to meet (empty when `Met`) |
-| `prompt_version` | `str` | Currently `v11.2`; keep it so results from different versions are never mixed |
+| `prompt_version` | `str` | Currently `v11.4`; keep it so results from different versions are never mixed |
 | tokens, `cost_usd`, `notes` | | Usage of both calls, estimated cost, code notes |
 
 Offline tests (no API key): `python -m pytest -q tests`.

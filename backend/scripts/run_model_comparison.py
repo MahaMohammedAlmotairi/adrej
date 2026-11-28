@@ -1,4 +1,5 @@
-"""Run the six comparison sets (CLAUDE.md, "CLAUDE MODEL COMPARISON") with one model, one set after another.
+"""Run the development sets with one model, one set after another: the six comparison sets (CLAUDE.md, "CLAUDE MODEL
+COMPARISON") and the later hold-outs that became development data (Madarij, Wiqaa; used from v11.4 on).
 
 Each set runs 3 times, exactly as scripts.evaluate_test_set would on its own, and writes its two CSV files to
 results/. The criteria were written before any Claude run; do not change the prompt between models.
@@ -16,6 +17,8 @@ SETS = [  # (name, data room PDF, test set)
     ("Nibras", "data/tests/holdout2/Holdout_data_room.pdf", "data/tests/holdout2_test_set.json"),
     ("Rafeef", "data/tests/holdout4/Holdout_data_room.pdf", "data/tests/holdout4_test_set.json"),
     ("Murooj", "data/tests/holdout5/Holdout_data_room.pdf", "data/tests/holdout5_test_set.json"),
+    ("Madarij", "data/tests/holdout6/Holdout_data_room.pdf", "data/tests/holdout6_test_set.json"),
+    ("Wiqaa", "data/tests/holdout7/Holdout_data_room.pdf", "data/tests/holdout7_test_set.json"),
 ]
 
 
@@ -32,7 +35,7 @@ def main():
             continue
         print(f"\n===== {name} with {args.model} =====", flush=True)
         done = subprocess.run([sys.executable, "-m", "scripts.evaluate_test_set", "--pdf", pdf, "--test-set", test_set,
-                               "--repeat", args.repeat, "--model", args.model, "--workers", args.workers])
+                               "--repeat", args.repeat, "--model", args.model, "--workers", args.workers], check=False)
         if done.returncode != 0:
             sys.exit(f"{name} stopped (exit {done.returncode}). Fix the error, then rerun with --only {name},...")
 
