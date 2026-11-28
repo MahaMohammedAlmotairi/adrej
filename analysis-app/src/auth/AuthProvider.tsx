@@ -15,6 +15,7 @@ import {
   verifyOtp,
   verifyResetCode,
 } from '../services'
+import { getLanguage } from '../i18n/language'
 import type { Account, Challenge } from '../types/auth'
 import { AuthContext, type AuthContextValue } from './AuthContext'
 
@@ -64,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
                 ...prev,
                 account: {
                   ...prev.account,
-                  user: { ...prev.account.user, policyAccepted: false, policyAcceptedAt: null, currentPolicyVersion },
+                  user: { ...prev.account.user, policyAccepted: false, policyAcceptedAt: null, policyAcceptedLanguage: null, currentPolicyVersion },
                 },
               }
             : prev,
@@ -128,7 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       acceptPolicy: async () => {
         if (!session.account) throw new ApiError('unauthorized')
         try {
-          const account = await acceptPolicyRequest(session.account.user.currentPolicyVersion)
+          const account = await acceptPolicyRequest(session.account.user.currentPolicyVersion, getLanguage())
           setSession({ status: 'ready', account })
         } catch (error) {
           if (error instanceof ApiError && error.code === 'policy_version_mismatch') {

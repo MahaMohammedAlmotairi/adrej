@@ -428,6 +428,12 @@ export const en: Strings = {
     accountTitle: 'Account',
     email: 'Email',
     logout: 'Sign out',
+    policyAcceptedAt: 'Accepted on',
+    policyVersion: 'Version',
+    policyLanguage: 'Language of acceptance',
+    policyLanguages: { ar: 'Arabic', en: 'English' },
+    policyLanguageUnknown: 'Not recorded',
+    viewPolicy: 'View policy',
   },
 
   questions: {
@@ -513,38 +519,96 @@ export const en: Strings = {
     nameField: 'Company name',
   },
 
-  // TODO(policy-english): see the comment on `policy` in strings.ts. This English text is a translation of the
-  // Arabic policy; whether accepting it needs a new CURRENT_POLICY_VERSION is for the team to decide.
+  // The English policy text. ANY change to it, as to the Arabic in strings.ts, needs a new CURRENT_POLICY_VERSION in
+  // backend/app/policy.py, and both languages must always say the same thing (one version covers both).
+  // See the comment on `policy` in strings.ts.
   policy: {
-    title: 'Terms of use and privacy policy',
-    intro: 'Read the following terms before using Adrej. The system cannot be used without agreeing to them.',
+    title: 'Terms of Use and Privacy Policy',
+    intro: [
+      'This policy (the "Policy") is an agreement between you (the "User" or "you") and the Adrej platform (the "Platform" or "we"), and governs your use of the Platform and its services (the "Services").',
+      'We respect your privacy and are committed to protecting it under this Policy, which sets out the types of data we collect from you or that you provide on the Platform, why we collect it, how we use, store and protect it, who it may be shared with, and the choices available to you.',
+    ],
     sections: [
       {
-        title: 'Reading the documents',
-        text: 'The system reads the PDF files you upload and extracts their text for analysis.',
+        title: '1. Purpose of collecting data',
+        paragraphs: [
+          "Data is collected only for the purpose the Platform was built for: providing a preliminary assessment of a company's readiness for an initial public offering in the Saudi capital market. We collect only the data needed for this purpose, by clear and direct means, free of deception or misleading practices.",
+        ],
+        items: [],
       },
       {
-        title: 'Analysis by an external AI model',
-        text:
-          "The extracted text is sent to an external AI model through the OpenAI API to analyse it and compare it with the Capital Market Authority's requirements. " +
-          "The data is processed under OpenAI's API data usage policy. " +
-          "The system sends the requests with the no-storage option (store=false) so that they are not stored in the application's account at OpenAI. " +
-          'OpenAI may keep some data for a limited period under its policy linked below.',
+        title: '2. Data we collect',
+        paragraphs: [],
+        items: [
+          'Account data: your email address, company name and password. The password is not stored as it is, but as a one-way hash from which it cannot be recovered.',
+          'Company data: your answers to the readiness questions, such as the legal form, the target market and the expected market value.',
+          'Documents: the PDF files you upload and the text extracted from each of their pages.',
+          'Assessment results: the status of each requirement, the gaps and recommendations, the reports, and the names of the documents each assessment was based on.',
+          'Consent data: the version of the Policy you accepted, and the date and language of your acceptance.',
+        ],
       },
       {
-        title: 'The data we keep',
-        text:
-          'The system keeps on its server: the uploaded PDF files, the text extracted from each page, the answers to the readiness questions, the assessment results and reports, and the names of the documents each assessment was based on. ' +
-          "When a new analysis starts, the documents of the previous analysis are deleted, and its results remain in your account's history.",
+        title: '3. Data processing',
+        paragraphs: [],
+        items: [
+          "The system reads the documents you upload, extracts their text and compares it with the Capital Market Authority's requirements.",
+          'For the analysis, the text extracted from the documents, not the files themselves, is sent to an external AI model through the OpenAI API.',
+          "Requests are sent with the no-storage option (store=false) so that they are not stored in the Platform's account at OpenAI. The data is processed under OpenAI's API data usage policy, and OpenAI may keep some data for a limited period under that policy.",
+          'Your email address is used only to send verification codes when you register, sign in or reset your password.',
+        ],
       },
       {
-        title: 'Nature of the result',
-        text:
-          "Adrej's result is a preliminary, indicative assessment. It is not an official approval of the offering or listing, it is not issued by the Capital Market Authority, and it does not replace a review by licensed, qualified advisors.",
+        title: '4. Data sharing',
+        paragraphs: [
+          'We do not sell your data, and we share it only with the parties needed to provide the Service: OpenAI, to the extent needed to analyse the documents, as described in section 3, and the email service provider, which receives your email address and the verification code in order to send it to you.',
+        ],
+        items: [],
       },
       {
-        title: 'Authorisation to upload documents',
-        text: 'By agreeing, you confirm that you are authorised by the company to upload its documents and share them for this purpose.',
+        title: '5. Data protection',
+        paragraphs: [],
+        items: [
+          "The PDF files, the text extracted from them, and the texts written by the AI model in the analysis results, such as the evidence, gaps and recommendations, are stored encrypted on the Platform's server.",
+          "No other user of the Platform can view your company's data.",
+          'Signing in to your account requires your password and a verification code sent to your email.',
+        ],
+      },
+      {
+        title: '6. Your rights and choices',
+        paragraphs: [],
+        items: [
+          "You can view your company's data, your assessment results and their reports at any time from your account.",
+          'You can change your answers to the readiness questions before each new analysis.',
+          "You can delete any document you uploaded. When a new analysis starts, the documents of the previous analysis are deleted, and its results remain in your account's history.",
+        ],
+      },
+      {
+        title: '7. Nature of the result',
+        paragraphs: [
+          "The Platform's result is a preliminary, indicative assessment. It is not an official approval of the offering or listing, it is not issued by the Capital Market Authority, and it does not replace a review by licensed advisors and qualified specialists.",
+        ],
+        items: [],
+      },
+      {
+        title: '8. User obligations',
+        paragraphs: [
+          'By accepting this Policy, you confirm that you are authorised by the company to upload its documents and share them for this purpose, and that the data you provide is accurate.',
+        ],
+        items: [],
+      },
+      {
+        title: '9. Changes to the Policy',
+        paragraphs: [
+          'We may change this Policy. If we do, we will show you the new version and ask for your acceptance before you continue using the Platform.',
+        ],
+        items: [],
+      },
+      {
+        title: '10. Acceptance of the Policy',
+        paragraphs: [
+          'You confirm that you have read this Policy and agree to all its terms and conditions. If you do not agree to it, you cannot use the Platform or any of its services.',
+        ],
+        items: [],
       },
     ],
     openAiPolicyUrl: 'https://platform.openai.com/docs/guides/your-data',
@@ -553,6 +617,7 @@ export const en: Strings = {
     decline: 'I do not agree',
     acceptError: 'Could not save your agreement.',
     declineError: 'Could not sign out on the server; the session on this device has ended.',
+    close: 'Close',
   },
 
   status: {

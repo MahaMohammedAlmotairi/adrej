@@ -133,6 +133,17 @@ This directory **is the Adrej codebase**. The report and project reference docum
   to OpenAI. The client sends back the version the backend gave it; another version is refused (409). A new version
   asks every user again. The text (strings.policy in the frontend) states only what the code does; open TODOs, not
   yet decided: retention period, data deletion, hosting location, privacy contact, the OpenAI policy link.
+- 2026-11-28: policy v2026-11-28 (branch profile-policy-view). New text written by the team in both languages (10
+  sections, numbered items rendered as ordered lists, OpenAI link at the end of section 3), so CURRENT_POLICY_VERSION
+  became "2026-11-28" and every user accepts again. Rule (TODO(policy-english) resolved): the Arabic (strings.ts) and
+  English (strings.en.ts) texts say the same thing and share one version; a change to either needs a new version.
+  Each acceptance records its language: policy_acceptances.language ("ar"/"en", the interface language the text was
+  shown in, sent by the client, any other value 422; NULL for rows saved before, added by add_missing_columns), in
+  /auth/me as policy_accepted_language. The profile page shows the acceptance date, version and language and a
+  read-only view (PolicyViewModal, closable; the consent modal stays not dismissible). Shared text component:
+  PolicyContent. Tests in tests/test_policy_consent.py; ST-08 also checks the language. Checked against the code
+  before the commit, three points were reworded in the same version (password: one-way hash; encrypted: the files,
+  their text and the model's texts in the results; sharing also names the email service provider).
 
 ## Scope (narrowed)
 
@@ -285,8 +296,8 @@ This directory **is the Adrej codebase**. The report and project reference docum
   the download button says so. Report dates use LOCALES.ar (Gregorian, Latin digits). Eight light report text
   colours below 4.5:1 were darkened minimally (same hue); the PDF keeps its own colours (not changed here). English status names are the backend's (Met, Partially Met, Not Met, Insufficient
   Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
-  analysis-app/README.md. Open: TODO(policy-english) in strings.ts, whether the English policy text needs a new
-  CURRENT_POLICY_VERSION (backend not changed). Contrast: `npm run check:contrast` checks every pair in both themes,
+  analysis-app/README.md. TODO(policy-english) resolved 2026-11-28: both policy texts share one
+  CURRENT_POLICY_VERSION and each acceptance records its language (see Security measures). Contrast: `npm run check:contrast` checks every pair in both themes,
   no exemptions, exit code 1 on any failure; success/warning/danger were darkened in light (#166534/#92400e/
   #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens. Dark elevation
   (2026-11-27): page darkest, then header (own tokens header / header-border), cards and the navy sidebar (inner

@@ -73,12 +73,16 @@ class UserOut(BaseModel):
     # Terms of use and privacy policy: accepted means accepted in its current version.
     policy_accepted: bool
     policy_accepted_at: datetime | None
+    # "ar" or "en", the language the current version was accepted in; None until accepted.
+    policy_accepted_language: Literal["ar", "en"] | None
     current_policy_version: str
 
 
 class AcceptPolicyIn(BaseModel):
     # The current_policy_version the client received from the backend and showed to the user.
     policy_version: str = Field(min_length=1, max_length=32)
+    # The interface language the policy was shown in: the frontend's two string tables. Any other value is 422.
+    language: Literal["ar", "en"]
 
 
 class MeOut(BaseModel):

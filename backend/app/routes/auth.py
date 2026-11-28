@@ -237,7 +237,8 @@ def accept_policy(
 
     policy_version must be the current_policy_version the client received (and showed); an
     older one is refused, so nobody is recorded as accepting a text they were not shown.
-    Accepting a version already accepted adds no second row.
+    Accepting a version already accepted adds no second row (the first language is kept).
+    language is the interface language the text was shown in ("ar" or "en"), stored with the acceptance.
     """
     if payload.policy_version != policy.CURRENT_POLICY_VERSION:
         raise auth_error(
@@ -247,7 +248,7 @@ def accept_policy(
             current_policy_version=policy.CURRENT_POLICY_VERSION,
         )
     if not user.policy_accepted:
-        db.add(PolicyAcceptance(user=user, policy_version=payload.policy_version))
+        db.add(PolicyAcceptance(user=user, policy_version=payload.policy_version, language=payload.language))
         db.commit()
     return _me_out(user)
 
