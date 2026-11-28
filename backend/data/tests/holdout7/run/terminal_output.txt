@@ -1,0 +1,50 @@
+Holdout7 official evaluation — terminal transcript supplied in conversation
+This is a faithful copy of the pasted terminal output, not a newly executed run.
+
+Command:
+python -m scripts.evaluate_test_set --pdf data/tests/holdout7/Holdout_data_room.pdf --test-set data/tests/holdout7_test_set.json --repeat 1 --effort medium
+
+Test set: holdout7 | Model: gpt-6.1-sol | effort: medium | prompt v11.3 | 25 cases x 1 run(s) | reviewed answers used for 0
+
+H01  OK  expected Met                    got Met
+H02  OK  expected Partially Met          got Partially Met
+H03  OK  expected Met                    got Met
+H04  OK  expected Met                    got Met
+H05  OK  expected Not Met                got Not Met
+H06  OK  expected Met                    got Met
+H07  OK  expected Met                    got Met
+H08  OK  expected Partially Met          got Partially Met
+H09  OK  expected Not Met                got Not Met
+H10  OK  expected Met                    got Met
+H11  OK  expected Not Met                got Not Met
+H12  OK  expected Partially Met          got Partially Met
+H13  OK  expected Met                    got Met
+H14  OK  expected Partially Met          got Partially Met
+H15  OK  expected Not Met                got Not Met
+H16  OK  expected Met                    got Met
+H17  OK  expected Not Met                got Not Met
+H18  OK  expected Met                    got Met
+H19  OK  expected Met                    got Met
+H20  OK  expected Not Met                got Not Met
+H21  OK  expected Met                    got Met
+H22  OK  expected Partially Met          got Partially Met
+H23  OK  expected Partially Met          got Partially Met
+H24  OK  expected Partially Met          got Partially Met
+H25  OK  expected Met                    got Met
+
+Accuracy (all answers): 25/25 = 100%
+  full_company 25/25
+
+Elements with an answer key: 116
+  exact verdict right:          107/116 = 92%
+  gap / no gap right:           107/116 = 92%
+  invented gaps (false gap):    6  ['H12 32(d)', 'H12 64(a)', 'H12 65(a)(12)', 'H14 70(a)', 'H23 73(1)', 'H24 81(1)']
+  missed gaps:                  3  ['H14 70(d)(1)', 'H14 70(d)(2)', 'H14 70(d)(3)']
+  verdicts changed by the code: {'re-check': 3}
+Cases where a quote check overruled the model: 0
+Mistakes (expected -> got): none
+Tokens: 202870 in (32232 cached), 18602 out
+Cost: $0.5305
+
+Saved: C:\Users\reefa\Desktop\adrej-github\backend\results\holdout7_gpt-6.1-sol_v11.3_x1_20261127_004826.csv
+Saved: C:\Users\reefa\Desktop\adrej-github\backend\results\holdout7_gpt-6.1-sol_v11.3_x1_20261127_004826_elements.csv

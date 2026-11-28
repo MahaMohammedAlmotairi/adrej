@@ -1,0 +1,222 @@
+﻿test_id,run,checklist_id,element,expected,model_verdict,final,exact,gap_right,false_gap,missed_gap,changed_by,page,quote_verified,quote,note
+H01,1,CHK-020,17,partly/covered,partly,partly,True,True,False,False,,58,True,"The capital increase and the final terms of the
+offering shall be submitted to the Extraordinary General Assembly of the joint stock company after
+conversion for approval as required by the Companies Law and the Bylaws.","The partners approved conversion, draft Bylaws, the initial board and committees, governance policies, representatives and implementation authorisations, and the pages record approvals for annual matters, working capital, the acquisition and financing, and amended Articles, but the offering has only in-principle approval and the capital increase and final offering terms still require Extraordinary General Assembly approval after conversion."
+H02,1,CHK-021,18(a),partly,partly,partly,True,True,False,False,,58,True,"To appoint Yousef Ahmed Al-Ghamdi (Chief Financial Officer) and Ahmed Tariq Hamdan (Head of
+Legal and Company Secretary) as the Company's representatives before the Capital Market Authority","Two representatives are appointed for the relevant regulatory matters, including a senior executive, but neither is identified as a director."
+H03,1,CHK-047,23(3),covered,covered,covered,True,True,False,False,,38,True,"The principal activity of the Company since its formation is the manufacture of flexible plastic packaging
+(printed and laminated films, pouches and shrink films) for food, beverage and consumer goods producers.","The company was first registered on 12/04/2009 and has manufactured flexible plastic packaging since formation, with operating revenues across 2023–2025 and no change of main activity or prolonged interruption shown; continuity must be maintained through application submission."
+H04,1,CHK-048,23(4),covered,covered,covered,True,True,False,False,,31,True,"with International Financial Reporting Standards that are endorsed in the Kingdom of Saudi Arabia and other
+standards and pronouncements that are endorsed by the Saudi Organization for Chartered and Professional
+Accountants (SOCPA).","The pages provide audited consolidated financial statements for the three financial years ended 31 December 2023, 2024 and 2025, with auditor opinions confirming compliance with SOCPA-endorsed accounting standards."
+H05,1,CHK-049,23(5),violated/partly,violated,violated,True,True,False,False,,41,True,"It has not been
+reviewed or audited by the Group's external auditor.","The latest audited financial year ended on 31/12/2025, but the interim information for 30/06/2026 is explicitly neither reviewed nor audited, so it cannot satisfy the required financial update; the expected CMA approval date is not provided to verify the six-month timing."
+H06,1,CHK-050,23(6),covered,covered,covered,True,True,False,False,,39,True,"Arfaj's first full
+financial year within the Group ended on 31/12/2025G (corresponding to 11/07/1447H), with revenue of SAR
+88,600,000.","The SAR 96 million acquisition exceeded 30% of the Group's 2023 net assets and was completed on 1 July 2024, with a full subsequent financial year completed by 31 December 2025, satisfying the elapsed-period condition for a future application."
+H07,1,CHK-051,23(7),covered,covered,covered,True,True,False,False,,50,True,"Eng. Bandar Salem
+Al-Zahrani
+Chief Operating
+Officer (since 2020)
+B.Sc. Mechanical
+Engineering; Lean Six
+Sigma Black Belt
+19
+Production Director, a corrugated
+packaging group (2012-2020);
+maintenance engineer
+(2007-2012)","The senior management table documents relevant qualifications, 9–24 years of experience and previous positions supporting appropriate expertise across executive functions and the packaging business."
+H08,1,CHK-052,23(8),partly/covered,partly,partly,True,True,False,False,,47,True,"Based on the above, the Board of Managers is of the opinion that the Group has sufficient working capital for
+its present requirements for the twelve months ending 30/06/2027G (corresponding to 25/01/1449H).","The Board's statement and supporting forecast demonstrate working capital sufficiency through 30 June 2027, but do not establish sufficiency for at least twelve months immediately following publication of the prospectus, with an update deferred until the offering timetable is set."
+H09,1,CHK-106,26(a)(24),covered,covered,covered,True,True,False,False,,52,True,"The Manual consists of: (1) Board Charter; (2) Board Membership Standards and Procedures; (3) Conflict of
+Interest Policy; (4) Audit Committee Charter; (5) Nomination and Remuneration Committee Charter;","The partners-approved Manual, effective upon conversion, contains substantive internal governance provisions and all the specified policies, membership standards and procedures, and committee charters."
+H10,1,POL-01,32(b),covered,covered,covered,True,True,False,False,,60,True,"Information that must be disclosed may not be given to any third party (analysts, journalists, banks or
+investors) before it has been filed with the Authority and published.",The policy prohibits third-party disclosure before filing with the Authority and publication.
+H10,1,POL-01,32(d),covered,partly,partly,False,False,True,False,,60,True,"the Company must inform them in writing that the information is confidential and that they may
+not deal in the Company's securities until it is public, and keep a list of these persons.","Written confidentiality and dealing warnings are required, but the warning does not extend to other related securities."
+H10,1,POL-01,63(a),covered,covered,covered,True,True,False,False,,60,True,"All disclosures must be complete, clear, accurate and not misleading, and are published through the
+Saudi Exchange website (Tadawul) and other means specified by the Exchange in the Listing Rules,
+before or at the same time as any other channel.",The policy specifies the required disclosure quality and Exchange-prescribed publication channels.
+H10,1,POL-01,63(b),covered,covered,covered,True,True,False,False,,62,True,"providing on a strictly confidential basis a statement of the request and its reasons. The
+Company will comply with the decision of the Authority, including any later requirement to disclose.","The procedure covers detrimental disclosure, non-misleading omission, confidential waiver or delay requests with reasons, and compliance with the Authority's decisions."
+H10,1,POL-01,63(c),covered/partly,covered,covered,True,True,False,False,,60,True,"Information on material developments is treated as confidential until disclosed; the Company takes all
+reasonable steps to prevent leaks, including limiting access, project code names and confidentiality
+undertakings.","Confidential treatment, restricted access, confidentiality undertakings and leak-prevention measures substantively address protection before disclosure."
+H10,1,POL-01,63(d),covered,covered,covered,True,True,False,False,,62,True,"assess whether a rumour relates to a material development and whether an announcement is needed, in
+particular when the rumour is accurate or causes unusual price movements, and will publish an
+announcement if required by the Authority.",The Disclosure Committee must assess rumours and publish an announcement when required by the Authority.
+H10,1,POL-01,64(a),covered,covered,covered,True,True,False,False,,60,True,"The Company will disclose to the Authority and the public without delay any material development in its
+sphere of activity that is not public knowledge",Section 4 requires immediate disclosure of non-public developments affecting the Company or its subsidiaries and reasonably capable of moving the share price.
+H10,1,POL-01,64(c),covered,covered,covered,True,True,False,False,,60,True,"To decide whether a development is material, the Committee asks whether a prudent investor
+would be likely to take the information into account in making an investment decision.",The policy expressly adopts the prudent-investor materiality test.
+H10,1,POL-01,65(a)(1),covered,covered,covered,True,True,False,False,,60,True,"Any purchase, sale, lease or mortgage of an asset at a price of 10% or more of net assets.",The mandatory immediate-disclosure list includes all four asset transactions at the required threshold.
+H10,1,POL-01,65(a)(2),covered,covered,covered,True,True,False,False,,61,True,Any debt outside the ordinary course of business of 10% or more of net assets.,The mandatory immediate-disclosure list includes extraordinary debt at the required threshold.
+H10,1,POL-01,65(a)(3),covered,covered,covered,True,True,False,False,,61,True,Any losses of 10% or more of net assets.,The mandatory immediate-disclosure list includes losses at the required threshold.
+H10,1,POL-01,65(a)(4),covered,covered,covered,True,True,False,False,,61,True,"Any significant change in the production environment or activity, including the availability of resources
+and the possibility of obtaining them.","Significant production or activity changes, including resource availability, must be disclosed immediately."
+H10,1,POL-01,65(a)(5),covered,covered,covered,True,True,False,False,,61,True,"Any change in the composition of the Board, the Audit Committee or the position of Chief Executive
+Officer.",The policy covers changes to each specified body or position.
+H10,1,POL-01,65(a)(6),covered,covered,covered,True,True,False,False,,61,True,"Any dispute, litigation, arbitration or mediation where the amount involved is 5% or more of net assets.",The policy includes disputes and each specified dispute-resolution process at the required threshold.
+H10,1,POL-01,65(a)(7),missing,missing,missing,True,True,False,False,,,False,,The policy does not require disclosure of business-related judicial decisions against the Board or individual directors.
+H10,1,POL-01,65(a)(8),covered,covered,covered,True,True,False,False,,61,True,Any increase or decrease in net assets of 10% or more.,The policy requires immediate disclosure of net-asset movements at the required threshold.
+H10,1,POL-01,65(a)(9),covered,covered,covered,True,True,False,False,,61,True,"Any increase or decrease in gross profit of 10% or more according to the latest audited financial
+statements.",The policy requires immediate disclosure of gross-profit movements at the required threshold.
+H10,1,POL-01,65(a)(10),covered,covered,covered,True,True,False,False,,61,True,"Entering into, or unexpected termination of, any contract with revenues of 5% or more of the gross
+revenues in the latest audited annual financial statements.",Both contract entry and unexpected termination are included at the required threshold.
+H10,1,POL-01,65(a)(11),covered,partly,partly,False,False,True,False,,61,True,"Any transaction or joint investment arrangement with a related party of 1% or more of the gross revenues
+in the latest audited annual financial statements.","Transactions and joint investments are covered at the required threshold, but joint financing arrangements are not expressly included."
+H10,1,POL-01,65(a)(12),covered,covered,covered,True,True,False,False,,61,True,"Any interruption in the principal activities of the Company or its subsidiaries of 5% or more of the gross
+revenues in the latest audited annual financial statements.",The policy covers interruptions affecting the Company or its subsidiaries at the required threshold.
+H10,1,POL-01,65(a)(13),covered,covered,covered,True,True,False,False,,61,True,Any change in the Bylaws or in the location of the head office.,The policy includes changes to the constitutional document and principal-office location.
+H10,1,POL-01,65(a)(14),covered,covered,covered,True,True,False,False,,61,True,Any change of the external auditor.,External-auditor changes must be disclosed immediately.
+H10,1,POL-01,65(a)(15),partly,partly,partly,True,True,False,False,,61,True,"The presentation of a winding-up petition, a winding-up order or the appointment of a liquidator for the
+Company or its affiliates","Winding-up petitions, orders and liquidator appointments are covered, but commencement of other bankruptcy proceedings is absent."
+H10,1,POL-01,65(a)(16),covered,covered,covered,True,True,False,False,,61,True,"any resolution or event requiring the dissolution or liquidation of the
+Company or its affiliates.",The policy covers dissolution or liquidation resolutions and triggering events for the Company and its affiliates.
+H10,1,POL-01,65(a)(17),missing,missing,missing,True,True,False,False,,,False,,The policy omits recommendations or resolutions to apply for bankruptcy proceedings and the required statement of impact.
+H10,1,POL-01,65(a)(18),missing,missing,missing,True,True,False,False,,,False,,The policy omits court notifications of applications by others for restructuring or liquidation procedures and the required statement of impact.
+H10,1,POL-01,65(a)(19),missing,missing,missing,True,True,False,False,,,False,,"The policy omits registration of bankruptcy applications and disclosure of subsequent steps, durations and impact."
+H10,1,POL-01,65(a)(20),missing,missing,missing,True,True,False,False,,,False,,"The policy omits court decisions commencing bankruptcy procedures and disclosure of subsequent steps, durations and impact."
+H10,1,POL-01,65(a)(21),missing,missing,missing,True,True,False,False,,,False,,The policy omits court decisions rejecting bankruptcy applications or substituting procedures and disclosure of rejection reasons and impact.
+H10,1,POL-01,65(a)(22),missing,missing,missing,True,True,False,False,,,False,,"The policy omits court decisions terminating restructuring or protective settlement, including replacement procedures and their impact."
+H10,1,POL-01,65(a)(23),missing,missing,missing,True,True,False,False,,,False,,"The policy omits objections concerning commencement, rejection or termination of bankruptcy procedures and the required statement of impact."
+H10,1,POL-01,65(a)(24),missing,missing,missing,True,True,False,False,,,False,,The policy omits court decisions on bankruptcy objections and the required statement of impact.
+H10,1,POL-01,65(a)(25),missing,missing,missing,True,True,False,False,,,False,,"The policy omits material developments in bankruptcy reports, their impact and the applicable confidentiality exception."
+H10,1,POL-01,65(a)(26),missing,missing,missing,True,True,False,False,,,False,,The policy omits judicial measures adversely affecting utilisation of assets at the specified net-assets threshold.
+H10,1,POL-01,65(a)(27),covered,covered,covered,True,True,False,False,,61,True,"The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",The policy requires immediate disclosure of assembly calls and agendas.
+H10,1,POL-01,65(a)(28),covered,covered,covered,True,True,False,False,,61,True,"The call for any General Assembly or special assembly and its agenda, and the results of the assembly.",The policy requires immediate disclosure of general and special assembly results.
+H10,1,POL-01,65(a)(29),covered,covered,covered,True,True,False,False,,61,True,Any proposed change in the capital.,Proposed capital changes must be disclosed; the convertible-debt portion is outside this assessment.
+H10,1,POL-01,65(a)(30),covered,covered,covered,True,True,False,False,,61,True,"Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends
+that would otherwise have been expected.",The policy includes decisions and recommendations concerning dividends and other distributions.
+H10,1,POL-01,65(a)(31),covered,covered,covered,True,True,False,False,,61,True,"Any decision or recommendation to declare or pay dividends or other distributions, or not to pay dividends
+that would otherwise have been expected.",The policy includes decisions or recommendations not to pay expected dividends.
+H10,1,POL-01,65(a)(32),covered,partly,partly,False,False,True,False,,61,True,"Any decision to call, repurchase, redeem or propose to buy any of its securities, with the total amount and
+value.","Calls, repurchases, redemptions and proposed purchases with amounts and values are covered, but drawing securities is omitted."
+H10,1,POL-01,65(a)(33),not_applicable,not_applicable,not_applicable,True,True,False,False,,,False,,Case 1 applies because the whole element concerns debt instruments or convertible debt instruments.
+H10,1,POL-01,65(a)(34),covered,covered,covered,True,True,False,False,,61,True,Any change in the rights attached to any class of listed shares or to convertible debt instruments.,Changes in rights attaching to any class of listed shares must be disclosed.
+H10,1,POL-01,66(a),covered,covered,covered,True,True,False,False,,61,True,"Financial statements are disclosed to the Authority and the public before they are published to
+shareholders or third parties.",Section 6 links interim and annual disclosure to approval and requires disclosure to the Authority and public before shareholders or third parties.
+H10,1,POL-01,66(a)(1),covered,covered,covered,True,True,False,False,,61,True,"Interim financial statements are disclosed after being approved by the Board and signed by a director
+authorised by the Board, the Chief Executive Officer and the Chief Financial Officer",Board approval and all three required signatories are specified.
+H10,1,POL-01,66(a)(2),covered,covered,covered,True,True,False,False,,61,True,"Annual audited financial statements are disclosed upon approval in accordance with the Companies Law
+and the Corporate Governance Regulations",Annual approval is expressly governed by the Companies Law and Corporate Governance Regulations.
+H10,1,POL-01,66(c),covered,covered,covered,True,True,False,False,,61,True,"within 30 days of
+the end of the quarter. They are prepared in accordance with the accounting and auditing standards
+adopted by SOCPA and reviewed by the external auditor.",The policy requires SOCPA-standard interim statements and public disclosure within 30 days after quarter-end.
+H10,1,POL-01,66(d),partly,partly,partly,True,True,False,False,,61,True,"Annual audited financial statements are disclosed upon approval in accordance with the Companies Law
+and the Corporate Governance Regulations, and within three months of the end of the financial year.","The three-month deadline is included, but annual SOCPA preparation standards and disclosure at least 21 calendar days before the annual general assembly are absent."
+H10,1,POL-01,67,covered,covered,covered,True,True,False,False,,61,True,"The Board's annual report, containing the information required by the Corporate Governance Regulations
+and a review of the year's operations and the factors affecting the business, is provided to the Authority
+and disclosed to shareholders within three months of the end of the financial year.","The policy specifies the Board report's required content, recipients and three-month deadline."
+H10,1,POL-01,68,covered/partly,partly,partly,True,True,False,False,,60,True,"Directors and senior executives shall exercise their powers in the interest of the Company in all disclosure
+matters.","The obligation covers disclosure matters only, rather than all powers and duties of directors and senior executives."
+H10,1,POL-01,69,missing,missing,missing,True,True,False,False,,,False,,"The policy does not require sending the Authority copies of all shareholder notices, documents and information unless already disclosed on the Exchange."
+H11,1,POL-02,71(a)(1),covered,covered,covered,True,True,False,False,,63,True,"•  From 15 calendar days before the end of each financial quarter until the date of disclosure of the
+reviewed interim financial statements for that quarter.","The policy prohibits directors, senior executives, Audit Committee members and their associates from dealing throughout the required quarterly closed period."
+H11,1,POL-02,71(a)(2),covered,covered,covered,True,True,False,False,,63,True,"•  From 30 calendar days before the end of the financial year until the date of disclosure of the audited
+annual financial statements, or of the fourth-quarter interim financial statements if these have been
+reviewed and disclosed in accordance with the regulations.",The policy applies the required annual closed period to all specified persons and permits its end upon compliant disclosure of reviewed fourth-quarter statements.
+H11,1,POL-02,71(b),covered,covered,covered,True,True,False,False,,63,True,The closed periods do not apply to exercising subscription rights in a rights issue or to selling those rights.,The policy expressly exempts both exercising rights-issue subscription rights and selling those rights.
+H11,1,POL-02,71(c),covered,covered,covered,True,True,False,False,,63,True,"If a Board member's membership ends or he is dismissed, an Audit Committee member's membership ends,
+or a senior executive resigns during a closed period, the closed period continues to apply to him and his
+associates until it ends.","The policy preserves the closed period for departing directors, Audit Committee members, resigning senior executives and their associates until that period ends."
+H12,1,POL-03,70(a),covered,covered,covered,True,True,False,False,,65,True,"Any person who becomes the owner of, or interested in, 5% or more of any class of voting shares or
+convertible debt instruments of the Company must notify the Saudi Exchange by the end of the third
+trading day after the transaction or event that resulted in that ownership or interest.",The procedure requires Exchange notification at the 5% threshold within three trading days and separately requires the Authority notification to include the interested-persons list.
+H12,1,POL-03,70(b),covered,covered,covered,True,True,False,False,,65,True,"The person must notify the Exchange of any change to that list, including any event requiring a person to
+be added to or removed from it, by the end of the third trading day after the event.","The procedure requires notification of additions, removals and other list changes within the prescribed period."
+H12,1,POL-03,70(d)(1),covered,covered,covered,True,True,False,False,,65,True,"In calculating the shares in which a person is interested, the person is deemed interested in shares
+owned or controlled by (a) his relatives",The calculation expressly includes shares owned or controlled by relatives.
+H12,1,POL-03,70(d)(2),covered,covered,covered,True,True,False,False,,65,True,"In calculating the shares in which a person is interested, the person is deemed interested in shares
+owned or controlled by (a) his relatives, (b) any company he controls",The calculation expressly includes shares owned or controlled by a company the person controls.
+H12,1,POL-03,70(d)(3),covered,covered,covered,True,True,False,False,,65,True,"(c) any other persons with
+whom he has agreed to act in concert to acquire an interest in or exercise voting rights in the shares or
+convertible debt instruments of the Company.",The deemed-interest calculation includes persons acting in concert to acquire an interest or exercise voting rights.
+H12,1,POL-03,70(e)(1),covered,covered,covered,True,True,False,False,,65,True,"Notifications are made in the form prepared for this purpose and contain at least: the names of the
+persons who own or have the right to dispose of the shares or convertible debt instruments;",Notifications must identify the owners and persons entitled to dispose of the shares.
+H12,1,POL-03,70(e)(2),covered,covered,covered,True,True,False,False,,65,True,"details of the
+ownership process;",Details of the ownership process are expressly required notification contents.
+H12,1,POL-03,70(e)(3),covered,covered,covered,True,True,False,False,,65,True,"details of any loans or financial support for the ownership process received from
+any other person.",Notifications must include loans or financial support received from others for the ownership process.
+H12,1,POL-03,72(a),covered,covered,covered,True,True,False,False,,65,True,"The substantial shareholders shown in the prospectus as owners of the Company's shares may not
+dispose of any of their shares for six months from the date trading in the shares first starts on the
+Exchange, or for any longer period stated in the prospectus.",The procedure prohibits disposal by substantial shareholders for six months from first trading or any longer prospectus period.
+H12,1,POL-03,72(b),covered,covered,covered,True,True,False,False,,65,True,"Where the registered owner shown in the prospectus is different from the beneficial owner, the beneficial
+owner must undertake that the registered holder will not dispose of the shares during the same six-month
+period.",The procedure requires the beneficial owner's undertaking and defines beneficial ownership to include ultimate ownership or control through a chain of companies or otherwise.
+H12,1,POL-03,72(c),covered,covered,covered,True,True,False,False,,65,True,"Shares granted to these shareholders during the lock-up period through a capitalisation issue may not be
+disposed of until the lock-up period ends.",Capitalisation shares granted during the lock-up are expressly subject to the remaining lock-up period.
+H13,1,LR-04,6(a)(3),violated/partly,violated,violated,True,True,False,False,,4,True,"The other shareholders may buy the offered shares in proportion to their holdings within thirty days of
+the notice; only after that period lapses may the shares be sold to others at a price not lower than the price
+offered to the shareholders.","The approved conversion bylaws restrict transfers through a thirty-day right of first refusal and a minimum resale price, without excluding post-listing transfers."
+H13,1,LR-04,6(b),missing/violated,missing,missing,True,True,False,False,,,False,,The bylaws do not require CMA approval at listing for the transfer restriction or appropriate information for all investors to enable open and fair dealings.
+H14,1,CG-01,16(2),covered,covered,covered,True,True,False,False,,48,True,"The Board therefore has six non-executive members (of whom two are independent) and one executive
+member.","The partners-approved board for conversion has six non-executive directors, including two independent directors, out of seven members, satisfying the majority requirement."
+H15,1,CG-02,16(3),violated,violated,violated,True,True,False,False,,48,True,"The Board therefore has six non-executive members (of whom two are independent) and one executive
+member.","The partners-approved seven-member board has only two independent directors, below the required minimum of three."
+H16,1,CG-03,17(a),covered,covered,covered,True,True,False,False,,4,True,"Article 15 - Management of the Company. The Company is managed by a Board of Directors of seven (7)
+members elected by the Ordinary General Assembly for a term not exceeding four years, by cumulative","The partners-approved bylaws taking effect on conversion specify seven directors, exceeding the minimum of three."
+H17,1,CG-04,23(b),covered,covered,covered,True,True,False,False,,48,True,"The Chairman has not held any executive role since he stepped down as General Manager of the
+Company in 2018 and receives no salary from the Group.","The partners-approved proposed board identifies Abdulrahman Saleh Al-Qahtani as non-executive Chairman, confirms he holds no executive role, and names Faisal Nasser Al-Shehri as CEO."
+H18,1,CG-05,51(a),covered,covered,covered,True,True,False,False,,53,True,"The Audit Committee is formed by the Board (and confirmed by the General Assembly as required by the
+Bylaws) with not less than three and not more than five members, from among non-executive directors or
+others. No executive director may be a member.","The approved charter provides for Board formation, three to five members, exclusion of executive directors and a finance and accounting specialist, and names three proposed members including an accounting specialist."
+H18,1,CG-05,51(b),covered,covered,covered,True,True,False,False,,53,True,At least one member shall be an independent director,The approved charter requires at least one independent director and identifies two proposed members as independent.
+H19,1,CG-06,57(a),covered,covered,covered,True,True,False,False,,54,True,"The Board forms a combined Nomination and Remuneration Committee of three members. Members may
+not be executive directors, and at least one member shall be an independent director.","The approved conversion-effective charter provides for Board formation of a combined committee covering remuneration, excludes executive directors and requires at least one independent director."
+H19,1,CG-06,61(a),covered,covered,covered,True,True,False,False,,54,True,"The Board forms a combined Nomination and Remuneration Committee of three members. Members may
+not be executive directors, and at least one member shall be an independent director.","The approved conversion-effective charter provides for Board formation of a combined committee covering nominations, excludes executive directors and requires at least one independent director."
+H20,1,CG-07,59(1),covered,covered,covered,True,True,False,False,,54,True,Remuneration supports the Group's strategy of growth in packaging and its long-term objectives.,The policy expressly aligns remuneration with the Group's strategy and long-term objectives.
+H20,1,CG-07,59(2),partly/covered,partly,covered,True,True,False,False,re-check,54,True,Remuneration supports the Group's strategy of growth in packaging and its long-term objectives.,"Re-check found it: The policy applies to Board members and executive management and expressly links remuneration to growth and long-term objectives; linking variable pay to long-term performance is an example, not a mandatory mechanism."
+H20,1,CG-07,59(3),covered,covered,covered,True,True,False,False,,54,True,"Remuneration levels are set according to the job grade, responsibilities, qualifications, experience, skills
+and performance.","The stated remuneration criteria substantively cover job level, duties and responsibilities, qualifications, experience, skills and performance."
+H20,1,CG-07,59(4),covered,covered,covered,True,True,False,False,,54,True,"The level of risk taken by the Group is considered when setting targets, so that incentives do not
+encourage excessive risk.",The policy requires remuneration targets to reflect the Group's risk exposure and avoid incentives for excessive risk.
+H20,1,CG-07,59(5),covered,covered,covered,True,True,False,False,,54,True,"The Committee compares remuneration with similar Saudi industrial companies every two years, without
+automatically matching the highest levels.",The policy provides for peer benchmarking with a safeguard against unjustified upward matching.
+H20,1,CG-07,59(6),covered,covered,covered,True,True,False,False,,54,True,Remuneration should be sufficient to attract and retain qualified professionals without being excessive.,"The attraction and retention principle, together with the performance-linked annual bonus, addresses attracting, retaining and motivating qualified professionals without excessive remuneration."
+H20,1,CG-07,59(7),covered,covered,covered,True,True,False,False,,54,True,"Remuneration for new senior appointments is proposed by the Nomination and Remuneration Committee
+as part of the nomination process.",The combined committee prepares the remuneration policy and proposes remuneration for new senior appointments within the nomination process.
+H20,1,CG-07,59(8),missing,missing,missing,True,True,False,False,,,False,,The Manual does not provide for suspending or reclaiming remuneration set using inaccurate information supplied by a Board member or executive.
+H20,1,CG-07,59(9),missing,missing,missing,True,True,False,False,,,False,,The Manual does not regulate grants of newly issued or Company-purchased shares to Board members and executive management.
+H21,1,CG-08,70,covered/partly,partly,partly,True,True,False,False,,55,True,"regulations, and the approval and monitoring of related party transactions. Each department head is
+accountable for the controls in his area and confirms compliance annually.","The framework addresses approval, legal compliance, accountability and related party controls, but does not specify assessment of risk-management policies and procedures or implementation of the Company's governance rules."
+H21,1,CG-08,71(a),covered,covered,covered,True,True,False,False,,55,True,"The Risk and Compliance Manager maintains the Group risk register, coordinates quarterly risk
+assessments with each subsidiary",The dedicated Risk and Compliance Manager and the separately described Internal Audit department provide the required risk-management and internal-audit functions.
+H21,1,CG-08,73,partly/violated,partly,partly,True,True,False,False,,55,True,"The Internal Audit department consists of the Internal Audit Manager (Sultan Ali Al-Dossary, CIA) and
+one internal auditor; specialised IT audits are outsourced to an external firm.","The minimum audit staffing exists, but appointment on the Audit Committee's recommendation and accountability to that committee are not established; appointment and reporting instead rest with the Chief Executive Officer."
+H21,1,CG-08,73(1),partly/covered,partly,partly,True,True,False,False,,55,True,"Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not
+assigned operational duties.","Non-operational duties and the manager's CIA qualification are shown, but competence and adequate training of all audit staff and their independence from executive management are not established."
+H21,1,CG-08,73(2),violated/partly,violated,violated,True,True,False,False,,55,True,"The Internal Audit department reports administratively and functionally to the Chief Executive Officer and
+sends a summary of its findings to the Audit Committee every quarter.","The department is administratively and functionally accountable to the Chief Executive Officer rather than the Audit Committee, which receives only quarterly summaries."
+H21,1,CG-08,73(3),violated/partly,violated,violated,True,True,False,False,,55,True,"The appointment, performance evaluation and remuneration of the Internal Audit Manager are decided by
+the Chief Executive Officer in consultation with the chair of the Audit Committee.",Remuneration is decided by the Chief Executive Officer in consultation with the committee chair rather than on a recommendation of the Audit Committee.
+H21,1,CG-08,73(4),covered,covered,covered,True,True,False,False,,55,True,"Internal auditors have unrestricted access to all records, premises and staff of the Group, and are not
+assigned operational duties.","Unrestricted access to Group records, premises and staff provides the required access to information and documents."
+H22,1,CG-09,81,covered,covered,covered,True,True,False,False,,55,True,This policy was proposed by the Audit Committee designate and approved with this Manual.,"The conversion-effective Manual contains stakeholder reporting procedures proposed by the Audit Committee designate, with governance policy approval and re-adoption assigned to the Board."
+H22,1,CG-09,81(1),covered,covered,covered,True,True,False,False,,55,True,"The Compliance function (Huda Saad Al-Malki) is designated to receive and log reports, acknowledge
+receipt within five working days and coordinate the investigation under the supervision of the Audit
+Committee.","The policy enables all stakeholders, including employees, to report management misconduct and financial reporting or control concerns regardless of personal impact, provides investigation procedures, and routes material matters to the Board."
+H22,1,CG-09,81(2),covered,covered,covered,True,True,False,False,,55,True,"A reporter may contact the independent chair of the Audit Committee directly and confidentially, in
+particular where the report concerns executive management.",The policy provides direct confidential contact with the independent Audit Committee chair and protects the reporter's identity.
+H22,1,CG-09,81(3),covered,covered,covered,True,True,False,False,,55,True,"The Compliance function (Huda Saad Al-Malki) is designated to receive and log reports, acknowledge
+receipt within five working days and coordinate the investigation under the supervision of the Audit
+Committee.","A named Compliance employee is designated to receive reports, acknowledge them and coordinate their investigation."
+H22,1,CG-09,81(4),covered,covered,covered,True,True,False,False,,55,True,"Reports may be made by email to speakup@rimaalpack.example, by the dedicated telephone line
+920099990 (available 24 hours), or by letter marked confidential.",The policy specifies both a reporting email address and a dedicated telephone line.
+H22,1,CG-09,81(5),covered,covered,covered,True,True,False,False,,55,True,"The identity of the reporter is kept confidential. Reporters acting in good faith are protected from
+dismissal, demotion, harassment or any other retaliation; retaliation is a disciplinary offence.","The policy protects stakeholder reporters through confidentiality, express anti-retaliation safeguards and disciplinary consequences for retaliation."
+H23,1,CG-10,83,covered,covered,covered,True,True,False,False,,55,True,Part 10 - Code of Professional Conduct and Ethics,"The partners-approved Manual establishes a professional conduct and ethics code effective on conversion, with governance policies subject to Board approval."
+H23,1,CG-10,83(1),covered,covered,covered,True,True,False,False,,55,True,"Every Board member, executive and employee shall act with loyalty and care towards the Company,
+protect its interests and contribute to its development, and shall not put personal interests ahead of the
+Company's interests.","The Code requires directors, executives and employees to exercise loyalty and care, protect and develop the Company, and put its interests before personal interests."
+H23,1,CG-10,83(2),covered,covered,covered,True,True,False,False,,56,True,"Each Board member represents all shareholders and acts in the best interest of the Company and its
+shareholders as a whole, taking into account the rights of other stakeholders, and not only the interests of
+the party that nominated him.","Directors must represent all shareholders, pursue the Company's and shareholders' collective interests, and respect other stakeholders' rights."
+H23,1,CG-10,83(3),covered,covered,covered,True,True,False,False,,56,True,"Board members and senior executives shall comply with all applicable laws, regulations and instructions,
+and lead by example in compliance.","The Code expressly requires Board members and senior executives to comply with applicable laws, regulations and instructions."
+H23,1,CG-10,83(4),covered,covered,covered,True,True,False,False,,56,True,No Board member or executive may use his position to obtain a benefit for himself or for a third party.,The Code prohibits directors and executives from exploiting their positions for personal or third-party benefits.
+H23,1,CG-10,83(5),covered,covered,covered,True,True,False,False,,56,True,"Company assets and resources (including equipment, vehicles, information systems and staff time) are
+used only for the Company's purposes and not for personal interests.",Company assets and resources are restricted to Company purposes and prohibited from serving personal interests.
+H23,1,CG-10,83(6),covered,covered,covered,True,True,False,False,,56,True,"classification procedure, which defines who may access which information and when; no one may use
+such information for personal benefit or disclose it except as permitted by law or Company policy.","The Code requires need-to-know access under a classification procedure defining authorised persons, information and timing, and prohibits personal use and unauthorised disclosure."

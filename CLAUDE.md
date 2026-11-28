@@ -529,6 +529,144 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   the item status was still right); v11.1 sol runs (3 runs) 698 searched, 14 changed, 14 right. It removes invented
   gaps, it runs only on items with a missing/partly/not_shown element (56 of 143), and every reported number and cost
   already includes it; removing it would be an unmeasured system change.
+- HOLD-OUT 6 (third ARABIC company, synthetic group with subsidiaries and a recent material restructuring, so
+  CHK-050 applies; asked for by Maha 2026-11-21): criteria written 2026-11-22 BEFORE the company exists. Built like
+  hold-out 5: documents written by an agent that never saw the prompt, code, test sets or results; element key
+  labelled blind by two reviewers, disagreements settled by two arbiters against the regulation text. Run ONCE with
+  the current system: v11.2, gpt-6.1-sol, effort medium, ONE run per MODEL row (as the backend runs it):
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout6/Holdout_data_room.pdf --test-set data/tests/holdout6_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status accuracy >= 85% (accepted second readings counted as in
+  hold-outs 2-5). Arabic output (ar1.1, read from data/arabic_texts.json, notes by translate_notes): every Arabic text
+  shown passes check_translation (a failed one stays English, as designed); reported as a count, no pass bar. No change
+  to the prompt, guidance or checks based on its result; if one is made anyway, this set becomes development data.
+  It does not replace the real company hold-out as the reportable number.
+- HOLD-OUT 6 RESULT (Madarij Al-Ma'rifa, Arabic education group; run ONCE by Rifal 2026-11-26 17:11, the first and
+  only run, v11.2, gpt-6.1-sol, effort medium, 1 run): FAIL on the 85% criterion. Status 19/23 = 83% (none of the 4
+  misses is an accepted second reading: no model verdict is in the key's accept list); missed gaps 0 over 113 keyed
+  elements: PASS; elements exact 100/113 = 88%, gap/no-gap right 104/113 = 92%, invented gaps 9; quote check
+  overruled the model 0 times; cost $0.61. Arabic (ar1.2 file): fixed texts shown 89/89, gap notes 66/66 pass
+  check_translation. The 4 misses, all stricter than the key or the same points: H04 CHK-048 Met -> Partially Met
+  (the model counts the three years from the stated application date, 15 Jan 2027, and asks for FY2026; the key
+  counts the three audited years held now); H05 CHK-049 Partially Met -> Not Met (the September 2026 interim review
+  is stated to be in progress; the model reads it as a breach, the key as a part not yet shown; same row and
+  direction as Nibras H05 and Murooj H05, where the key also accepted Not Met); H11 POL-02 Not Met -> Insufficient
+  Evidence (the disclosure policy says the insider policy is separate and not yet approved; the model says not
+  shown, the key violated; both 0 points); H13 LR-04 Met -> Partially Met: the MODEL answered 6(b) not_applicable,
+  an accepted reading, and the SCOPE CHECK changed it to not_shown, because 6(b) ("Any restriction on transferability
+  ... must be approved") has none of the condition words. Without that code change the case is Met (20/23 = 87%).
+  Recorded as it is; the key is not changed. Hold-out 6 is development data from now on.
+- v11.3 (two changes, each tied to an error class confirmed on recorded runs): criteria written 2026-11-26 BEFORE
+  any code change or run (Maha agreed).
+  (A) Guidance for CHK-049 (app/ai/guidance.py): interim statements whose auditor review the pages say is still in
+  progress are a part not yet shown, not a breach; figures stated to be neither audited nor reviewed still break it.
+  Like all guidance it names no status. Error class: a review stated to be in progress read as a breach (Nibras H05,
+  Murooj H05, Madarij H05; the keys say partly).
+  (B) Scope check (app/ai/elements.py): an element whose text starts with "Any <thing> ... must" applies only if such
+  a thing exists, so it counts as conditional and not_applicable is accepted for it. Policy rows (POL-*) are
+  unchanged (scope words only). Error class: a condition stated as "Any X must" (LR-04 6(b); no other scored
+  element starts with "Any").
+  Pass criteria, all required: (1) offline replay of (B) on every recorded element CSV (no API): only elements whose
+  model verdict is not_applicable and whose text starts with "Any" may change, and no change creates a missed gap
+  against the key. (2) ONE run of v11.3 on the seven sets (Munjid, Barqan, Rimaal, Nibras, Rafeef, Murooj, Madarij,
+  all development data): missed gaps 0 over all keyed elements; status on the six older sets not below v11.2's
+  135/143; every CHK-049 case keyed Not Met (Munjid T03, Barqan H05, Rimaal H05, Rafeef H05) stays Not Met (the
+  guidance must not soften a real breach). (3) If any criterion fails, v11.3 is not adopted, the system stays v11.2,
+  and the result is reported as it is, with no tuning on these sets. (4) The reportable number then comes from a
+  NEW hold-out 7, built like hold-out 6 and run ONCE with v11.3: pass = 0 missed gaps and status >= 85%.
+- v11.3 RESULT (2026-11-26, gpt-6.1-sol, effort medium, ONE run, seven sets, run by Maha): criteria MET.
+  (1) Offline replay of (B) on every recorded element CSV available here (sol v11/v11.1 x3 on the six sets, the
+  hold-out 6 v11.2 run, the luna runs): 38 not_applicable verdicts, 1 changed (Madarij H13 LR-04 6(b), key
+  not_applicable/covered), 0 changed without "Any", 0 new missed gaps. The v11.2 x1 six-set CSVs, replayed by Maha
+  on her machine: 6 not_applicable verdicts, 0 changed, 0 new missed gaps.
+  (2) Missed gaps 0 over 750 keyed elements: PASS. Six older sets 135/143 = 94.4% (Munjid 25/25, Barqan 24/25,
+  Nibras 20/22, Rimaal 23/23, Rafeef 20/23, Murooj 23/25), equal to v11.2: PASS. CHK-049 keyed Not Met stay Not Met
+  (Munjid T03, Barqan H05, Rimaal H05, Rafeef H05): PASS. The six-set misses are the same 8 cases as v11.2 (Barqan
+  H01; Nibras H05, H20; Rafeef H14, H16, H23; Murooj H05, H23). Madarij (development data now) 21/23 = 91%: H05
+  and H13 now as keyed; H04 and H11 unchanged. Effect of (A): Madarij H05 Partially Met as keyed; Nibras H05 and
+  Murooj H05 still Not Met (accepted second readings in their keys), so the guidance fixed 1 of the 3 cases it
+  targeted. Invented gaps 27 on the six sets (v11.2: 30), 6 on Madarij. Cost $3.75 for 166 cases.
+  DECISION (rules written before the run): v11.3 is adopted. The reportable number comes from hold-out 7.
+- HOLD-OUT 7 (fourth ARABIC company; standalone LLC with no subsidiaries and an employee share plan, so
+  CHK-205/206/207 apply; chosen by Maha 2026-11-26): criteria written 2026-11-26 BEFORE the company exists. Built like
+  hold-out 6: documents written by an agent in an isolated folder that sees only the writer spec and the verbatim
+  requirements, never the prompt, guidance, code, test sets, keys or results; element key labelled blind by two
+  reviewers, disagreements settled by two arbiters against the regulation text; the writer's notes are sealed from
+  the reviewers. Run ONCE with v11.3, gpt-6.1-sol, effort medium, ONE run per MODEL row:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout7/Holdout_data_room.pdf --test-set data/tests/holdout7_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status accuracy >= 85% (accepted second readings counted as in
+  hold-outs 2-6). Its result is the reportable number for v11.3, reported as it is; no change to the prompt, guidance
+  or checks based on it (if one is made anyway, it becomes development data).
+  Key ready (2026-11-26): Wiqaa Packaging Industries, 48 pages, 25 cases (12 Met, 7 Partially Met, 6 Not Met), 116
+  elements; the two blind reviewers agreed on 113, the 3 others (H12 POL-01 65(a)(15) and (16), affiliates left out;
+  H14 POL-03 72(b), the employee share plan portfolio) settled by two arbiters: partly, partly, missing, the other
+  reading also accepted. Checked against the writer's sealed notes AFTER the key was final: 24/25 case statuses
+  match; H24 CG-09 (writer: Met, key: Partially Met, Met accepted) because the whistleblowing policy was proposed by
+  the board of managers, not the audit committee (81). Key not changed.
+- HOLD-OUT 7 RESULT (Wiqaa; run ONCE by Rifal 2026-11-27 00:48, the first and only run, v11.3, gpt-6.1-sol, effort
+  medium, 1 run, $0.53) - the reportable number for v11.3: FAIL on the missed-gap criterion. Status 25/25 = 100%;
+  elements exact 107/116 = 92%, gap/no-gap right 107/116 = 92%; missed gaps 3 (H14 POL-03 70(d)(1), (2), (3));
+  invented gaps 6 (H12 32(d), 64(a), 65(a)(12); H14 70(a); H23 73(1); H24 81(1)); quote check overruled 0.
+  Cause of the 3 misses: the MODEL answered 'missing' (right by the key: page 47 never says that relatives',
+  controlled companies' or concert parties' holdings count towards the 5%), and the RE-CHECK changed all three to
+  'covered', quoting the 5% notification sentence and noting that the attribution "is a regulation-fixed rule ...
+  and need not be repeated". Error class: the re-check's "detail fixed by the regulation" exemption applied to an
+  element the policy itself must state. The item status stayed right (Partially Met through 72(b), 72(c)), so the
+  score did not move, but the criterion counts elements. Recorded as it is; the key and the system are not changed
+  based on it, and hold-out 7 is development data from now on.
+  Same documents through the full app (Rifal, company named "شركة الافق", 13 files): the 25 MODEL rows give the
+  key's statuses; overall 68.4% Medium; LR-01 Insufficient Evidence because the expected market value was left
+  empty in the profile (a CODE row, not the model).
+- v11.4 (one change, tied to the error class of hold-out 7): criteria written 2026-11-28 BEFORE any code change or
+  run (Maha asked for the fix the same night).
+  Change: the re-check prompt only (app/ai/prompts.py, RECHECK_PROMPT). Its exemptions ("a detail the regulation
+  itself fixes": a definition, how a threshold is measured, an exact name) apply to a detail INSIDE an element; when
+  the element's own text IS that rule (for example 70(d): whose holdings count towards a person's interest), the
+  company's document must state it, and its absence stays a reason for found: false. The first-pass prompt, the
+  guidance and every code check are unchanged.
+  Evidence before the change: all 24 re-check flips in the recorded sol runs here (v11, v11.1, v11.2, v11.3; munjid,
+  holdout 1-7): 21 used the exemptions on a detail inside an element (Authority powers in 63(d), law names in 66(a)(2))
+  or found the text; only the 3 hold-out 7 flips (70(d)(1)-(3)) used it on an element that is itself the rule.
+  Pass criteria, all required: (1) ONE run of v11.4 on the eight development sets (Munjid, Barqan, Rimaal, Nibras,
+  Rafeef, Murooj, Madarij, Wiqaa; 191 cases): missed gaps 0 over all keyed elements; (2) status not below v11.3 on
+  each group: six older sets >= 135/143, Madarij >= 21/23, Wiqaa = 25/25; (3) Wiqaa H14 70(d)(1)-(3) end as missing;
+  (4) invented gaps over the eight sets <= 44 (v11.3: 27 + 6 + 6 = 39, plus 5 for run-to-run noise). If any fails,
+  v11.4 is not adopted, the system stays v11.3, and the result is reported as it is, without tuning on these sets.
+  The reportable number then comes from a NEW hold-out 8, built like hold-out 7 and run ONCE with v11.4:
+  pass = 0 missed gaps and status >= 85%.
+- HOLD-OUT 8 (fifth ARABIC company): built 2026-11-28 while the v11.4 regression runs, like hold-out 7 (isolated
+  writer that sees only the writer spec and the verbatim requirements; key labelled blind by two reviewers, disputes
+  settled by two arbiters; writer's notes sealed). Rifd Medical Supplies (شركة رفد للتجهيزات الطبية), family-owned
+  parent LLC with two wholly owned subsidiaries, government licences, no employee share plan, no restructuring;
+  59 pages, 22 cases. Profile chosen as the most common Saudi IPO candidate (a family group); the writer was not told
+  about 70(d) or the v11.4 change. It is run ONCE with v11.4 only if v11.4 meets its criteria above:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout8/Holdout_data_room.pdf --test-set data/tests/holdout8_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status >= 85% (accepted second readings counted as before). Its
+  result is reported as it is; no change to the system based on it.
+  Key ready (2026-11-28): 22 cases (15 Met, 4 Partially Met, 3 Not Met), 112 elements; the two blind reviewers agreed
+  on 111; the other (H09 POL-01 65(a)(21), the reasons for a rejection decision left out) settled by both arbiters as
+  partly. Checked against the writer's sealed notes AFTER the key was final: 21/22 match; H20 CG-08 (writer: partly
+  met, key: Not Met) because the writer's own text makes internal audit report to the CEO, who also sets its pay
+  (73(2), 73(3) violated); under the strict status rule any violated element gives Not Met. Key not changed. NOT RUN: v11.4 was not adopted (below), so hold-out 8 stays unseen and is kept for the next
+  system change, with criteria to be written before that change.
+- v11.4 REGRESSION RESULT (2026-11-28, run once by Maha, gpt-6.1-sol, effort medium, ONE run, eight sets, 191 cases,
+  1,019 keyed elements, $4.33): criteria NOT MET. (1) missed gaps 0: PASS. (2) six older sets 134/143 (v11.3: 135):
+  FAIL by one case (Munjid 25/25, Barqan 24/25, Nibras 20/22, Rimaal 23/23, Rafeef 20/23, Murooj 22/25); Madarij
+  21/23: PASS; Wiqaa 24/25: FAIL. (3) Wiqaa H14 70(d)(1)-(3) missing: PASS (the targeted error is fixed).
+  (4) invented gaps 47 (Munjid 6, Barqan 9, Nibras 6, Rimaal 3, Rafeef 4, Murooj 4, Madarij 9, Wiqaa 6): FAIL.
+  The two new status misses are outside the changed prompt: Murooj H07 CHK-052 (first-pass verdict partly: the
+  forecast ends 30 June 2028, the model reads it as short of 12 months after a Q3 2027 publication) and Wiqaa H07
+  CHK-052 (the model said covered; the Arabic quote check rejected the quote, so Insufficient Evidence). The re-check
+  changed one element in the eight sets (Rimaal H20 59(2) partly -> covered, accepted by the key); the rise in
+  invented gaps is consistent with a stricter re-check that clears fewer 'partly' verdicts, the cautious direction.
+  DECISION (2026-11-28, Maha, by the rules written before the run): v11.4 is NOT adopted; the system stays v11.3
+  (PROMPT_VERSION v11.3). Reported as it is, no tuning on these sets. The v11.4 code stays on branch v11.4-recheck,
+  unmerged; the run CSVs are in data/tests/v11.4_regression/. Report wording: v11.4 removed the hold-out 7 error but
+  did not pass the no-regression criteria, so it was not adopted. The reportable numbers for v11.3 stay hold-out 7
+  (status 25/25, 3 element-level missed gaps from the re-check).
+- REAL COMPANY TRIAL (planned, v11.3): run through the full app, once; Maha writes the status answer key for every
+  MODEL row that applies BEFORE the run, from the regulation text and the documents only. Files stay on her machine
+  (personal data redacted, deleted after); only counts are shared. Status-level, one labeller: reported as a
+  real-company trial, weaker than the hold-outs.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.

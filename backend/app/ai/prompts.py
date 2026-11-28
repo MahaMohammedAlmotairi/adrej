@@ -9,8 +9,10 @@ Bump PROMPT_VERSION whenever a prompt or a schema changes, so results from diffe
 prompt versions are never compared by mistake.
 """
 
-PROMPT_VERSION = "v11.2"  # v11 prompt text; v11.1 adds the Arabic quote check fallback (evaluator.py);
+PROMPT_VERSION = "v11.3"  # v11 prompt text; v11.1 adds the Arabic quote check fallback (evaluator.py);
 # v11.2 adds CHK-020 guidance (guidance.py) and one run per item
+# v11.3 CHK-049 guidance: an interim review stated to be in progress is a missing part, not a breach;
+#       scope check: an element starting with "Any ... must" counts as conditional (elements.py)
 
 STATUSES = ["Met", "Partially Met", "Not Met", "Insufficient Evidence"]
 VERDICTS = ["covered", "partly", "violated", "missing", "not_shown", "not_applicable"]
