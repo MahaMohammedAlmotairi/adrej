@@ -512,6 +512,23 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   Same documents through the full app (Rifal, company named "شركة الافق", 13 files): the 25 MODEL rows give the
   key's statuses; overall 68.4% Medium; LR-01 Insufficient Evidence because the expected market value was left
   empty in the profile (a CODE row, not the model).
+- v11.4 (one change, tied to the error class of hold-out 7): criteria written 2026-11-28 BEFORE any code change or
+  run (Maha asked for the fix the same night).
+  Change: the re-check prompt only (app/ai/prompts.py, RECHECK_PROMPT). Its exemptions ("a detail the regulation
+  itself fixes": a definition, how a threshold is measured, an exact name) apply to a detail INSIDE an element; when
+  the element's own text IS that rule (for example 70(d): whose holdings count towards a person's interest), the
+  company's document must state it, and its absence stays a reason for found: false. The first-pass prompt, the
+  guidance and every code check are unchanged.
+  Evidence before the change: all 24 re-check flips in the recorded sol runs here (v11, v11.1, v11.2, v11.3; munjid,
+  holdout 1-7): 21 used the exemptions on a detail inside an element (Authority powers in 63(d), law names in 66(a)(2))
+  or found the text; only the 3 hold-out 7 flips (70(d)(1)-(3)) used it on an element that is itself the rule.
+  Pass criteria, all required: (1) ONE run of v11.4 on the eight development sets (Munjid, Barqan, Rimaal, Nibras,
+  Rafeef, Murooj, Madarij, Wiqaa; 191 cases): missed gaps 0 over all keyed elements; (2) status not below v11.3 on
+  each group: six older sets >= 135/143, Madarij >= 21/23, Wiqaa = 25/25; (3) Wiqaa H14 70(d)(1)-(3) end as missing;
+  (4) invented gaps over the eight sets <= 44 (v11.3: 27 + 6 + 6 = 39, plus 5 for run-to-run noise). If any fails,
+  v11.4 is not adopted, the system stays v11.3, and the result is reported as it is, without tuning on these sets.
+  The reportable number then comes from a NEW hold-out 8, built like hold-out 7 and run ONCE with v11.4:
+  pass = 0 missed gaps and status >= 85%.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
