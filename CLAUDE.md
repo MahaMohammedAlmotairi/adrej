@@ -529,6 +529,15 @@ stop when good enough, high-stakes systems need a hold-out); the numbers are Adr
   v11.4 is not adopted, the system stays v11.3, and the result is reported as it is, without tuning on these sets.
   The reportable number then comes from a NEW hold-out 8, built like hold-out 7 and run ONCE with v11.4:
   pass = 0 missed gaps and status >= 85%.
+- HOLD-OUT 8 (fifth ARABIC company): built 2026-11-28 while the v11.4 regression runs, like hold-out 7 (isolated
+  writer that sees only the writer spec and the verbatim requirements; key labelled blind by two reviewers, disputes
+  settled by two arbiters; writer's notes sealed). Rifd Medical Supplies (شركة رفد للتجهيزات الطبية), family-owned
+  parent LLC with two wholly owned subsidiaries, government licences, no employee share plan, no restructuring;
+  59 pages, 22 cases. Profile chosen as the most common Saudi IPO candidate (a family group); the writer was not told
+  about 70(d) or the v11.4 change. It is run ONCE with v11.4 only if v11.4 meets its criteria above:
+  `python -m scripts.evaluate_test_set --pdf data/tests/holdout8/Holdout_data_room.pdf --test-set data/tests/holdout8_test_set.json --repeat 1 --effort medium`
+  Pass = 0 missed gaps over all keyed elements AND status >= 85% (accepted second readings counted as before). Its
+  result is reported as it is; no change to the system based on it.
 
 Rules:
 - Write the stopping rule and the pass criteria down BEFORE a tuning round, not after seeing results.
