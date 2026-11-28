@@ -39,6 +39,22 @@ This directory **is the Adrej codebase**. The report and project reference docum
   with its criterion before its first run) checks an account that has not accepted: 403 policy_not_accepted on
   upload, PUT /profile and POST /assessments, then the upload works after accepting. Free run 2026-11-19: PASS,
   9/9 scenarios; performance_test --ai off: PASS, 26/26.
+  Browser checks (2026-11-27): `python -m scripts.live_run` (test server on 8795, one Rimaal analysis; free by
+  default, `--ai live` for real output; since 2026-11-28 also a second, always free analysis) then `python -m scripts.ui_check` (own Vite on 5180, 42 checks in headless
+  Chromium: counts, score formula, accordion, filters, PDF download and file name, sidebar desktop/mobile, /settings
+  redirect, console errors). Free run 2026-11-27: 42/42; live run the same day (gpt-6.1-sol): 42/42, score 80.9.
+  After the old dashboard was restored (2026-11-27): 37 checks (result page score/level/axis bars, report summary
+  with Not Met and Insufficient Evidence apart, instead of the new dashboard's charts); free run 37/37. With the
+  PDF matching the report page: 39 checks (PDF has the summary and axes with the screen's axis numbers, and no
+  dashboard section); free run 39/39. With the consulting-style PDF (2026-11-27): 40 checks (the PDF's sections in
+  order after the cover and contents, the screen's score, axis scores and number of findings, the report number,
+  no placeholder text); free run 40/40.
+  Gap cards and recommendation filters (2026-11-28): 55 checks (each gap in a Card as on the recommendations page;
+  recommendations: one card each, the three filters alone and combined, the count, the no-match message, clear
+  filters; expected values from the API). Then 58 (2026-11-28): live_run also makes a second analysis, always free
+  (market value and public float empty, as ST-01b: 72.2 Medium), and ui_check sets the filters on both pages,
+  switches to it with the selector and checks every filter is back at «الكل» with its full count (11 gaps, 11
+  recommendations vs 9 and 9). Free run 58/58; pytest 236 passed; check:contrast 180/180.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -93,6 +109,16 @@ This directory **is the Adrej codebase**. The report and project reference docum
   values); console logs a warning at every start. Port 465 uses SMTP_SSL, other ports STARTTLS. A failed send is
   502 email_send_failed (unchanged) and logs the error type and SMTP reply code, never the code, recipient or
   password. Gmail needs an App Password. Tests: tests/test_email_sender.py (fake smtplib, no real email).
+- 2026-11-27: only the latest OTP code is valid (app/services/otp.py). Already before: a resend replaces the code
+  hash on the same challenge row and a new login/register/reset deletes every open challenge of the user (all
+  purposes), so an old code was refused in normal use. Gap found and fixed: two overlapping resends both passed the
+  cooldown check and both emailed a code, only the last saved one valid (send_count also lost a send), and a verify
+  that read the old hash just before a resend could still consume the challenge. Now resend is one conditional
+  UPDATE (WHERE send_count = the value read): the second overlapping resend gets resend_too_soon and sends nothing;
+  the consume UPDATE also requires the code hash that was checked (a replaced code -> invalid_code, no attempt
+  spent). Old codes are overwritten (no hash kept), not marked: no new column or migration. Expiry (10 min),
+  cooldown (60 s), attempts and send limit unchanged; codes are never logged. Tests in tests/test_auth_otp.py (the
+  two race tests fail on the old code).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
@@ -107,6 +133,17 @@ This directory **is the Adrej codebase**. The report and project reference docum
   to OpenAI. The client sends back the version the backend gave it; another version is refused (409). A new version
   asks every user again. The text (strings.policy in the frontend) states only what the code does; open TODOs, not
   yet decided: retention period, data deletion, hosting location, privacy contact, the OpenAI policy link.
+- 2026-11-28: policy v2026-11-28 (branch profile-policy-view). New text written by the team in both languages (10
+  sections, numbered items rendered as ordered lists, OpenAI link at the end of section 3), so CURRENT_POLICY_VERSION
+  became "2026-11-28" and every user accepts again. Rule (TODO(policy-english) resolved): the Arabic (strings.ts) and
+  English (strings.en.ts) texts say the same thing and share one version; a change to either needs a new version.
+  Each acceptance records its language: policy_acceptances.language ("ar"/"en", the interface language the text was
+  shown in, sent by the client, any other value 422; NULL for rows saved before, added by add_missing_columns), in
+  /auth/me as policy_accepted_language. The profile page shows the acceptance date, version and language and a
+  read-only view (PolicyViewModal, closable; the consent modal stays not dismissible). Shared text component:
+  PolicyContent. Tests in tests/test_policy_consent.py; ST-08 also checks the language. Checked against the code
+  before the commit, three points were reworded in the same version (password: one-way hash; encrypted: the files,
+  their text and the model's texts in the results; sharing also names the email service provider).
 
 ## Scope (narrowed)
 
@@ -181,8 +218,51 @@ This directory **is the Adrej codebase**. The report and project reference docum
 
 ### Readiness report (backend side)
 
+- PDF on the server (2026-11-27, decided with Dhuha): GET /assessments/{id}/report.pdf, Playwright (headless
+  Chromium) prints HTML built from the saved assessment (app/services/report_pdf.py). Chosen over WeasyPrint because
+  the team works on Windows (WeasyPrint needs the GTK/Pango runtime there; Playwright needs only
+  `playwright install chromium`). Owner only (404), completed only (409 report_not_ready), 503
+  report_engine_unavailable without Chromium or without the playwright package (2026-11-27: Dhuha's venv had no
+  playwright, so the lazy import raised ModuleNotFoundError, a bare 500 the client showed as "unknown"; fixed by
+  pip install -r requirements.txt, and an ImportError is now the same 503). In memory only (no file, Cache-Control: no-store), nothing of the
+  content logged, JavaScript off and network blocked in Chromium. Font embedded from app/assets/fonts. The print
+  button (window.print) is gone. No html2canvas/html2pdf. Known limit: PyMuPDF and PDFium (Chrome's viewer) misorder
+  letters inside some Arabic joined pairs when extracting or searching; WeasyPrint measured worse (1/7 vs 4/7 words).
+- Gaps and recommendations pages (2026-11-28, Dhuha, UI only): every gap is a Card like the recommendations. The
+  recommendations page has the gaps page's filters (severity, axis, status) and count, one shared filter bar and hook
+  (pages/results/ResultFilters.tsx, useResultFilters.ts). A recommendation's severity, axis and status are those of
+  the result it is built from (same checklist_id, frontend mapping only; no backend change). Filters reset when
+  another analysis is chosen.
+- Short titles (st1, 2026-11-27, Dhuha chose this over a prompt change): written ONCE per requirement by
+  scripts/build_short_titles.py into data/short_titles.json (LLM + code checks, 34/34 passed), stored on each
+  result when the assessment runs (assessment_results.short_title_ar), API field short_title. Fallback: a missing
+  stored title (older assessments) uses data/short_titles.json, then the first 8 words of the regulation text + "…". The evaluation prompt, its schema, PROMPT_VERSION and the Arabic
+  step are unchanged, so no regression run is needed; Maha owns the model part and this does not touch it.
+- Old design restored (2026-11-27, Dhuha): النتيجة and the analysis page show the score, level and axis bars; the
+  report page opens with «الملخص التنفيذي» (score circle, level, the summary text of app/services/report.py, four
+  counts) and «تقييم محاور الجاهزية». The new dashboard (score formula, status bar, heatmap, gaps by severity, first
+  3 gaps) is removed, with its code (ReadinessDashboard, report_pdf.dashboard). dashboard.ts keeps only the gaps-list
+  ordering. Not Met and Insufficient Evidence are never merged.
+- Server PDF redesigned (2026-11-27, Dhuha), after a consulting-style design reference (a mock-up: its placeholders,
+  generic actions, merged statuses and mixed scoring table were not copied). Sections: cover, contents, executive
+  summary, scope and methodology, results, detailed findings, roadmap, appendix A (every requirement), appendix B
+  (documents), disclaimer; the report page on screen is unchanged. Every number from the saved assessment; points,
+  thresholds and the cap read from scoring.py. Fixed rules, no model call: strengths = the highest axis, the Met
+  critical items, the Met CODE thresholds; highlights = the high-severity gaps; general recommendation = a template
+  chosen by capped / high / medium / none, plus the lowest axis; roadmap = high, then medium, then the WITH_ADVISORS
+  steps (one table: the checklist's category column is too coarse to group them). Findings: each article not met
+  with verdict, note_ar and verified quote; covered articles with a verified quote; recommendation_ar, else English.
+  Footer by CSS @page margin boxes (embedded font).
+- Known limits of the report:
+  - MODEL recommendations are shown (PDF findings and the recommendations page) as the generic Arabic sentence of
+    app/ai/arabic.py (arabic_recommendation: «يُرجى تعديل المستندات أو استكمالها بما يحقق متطلبات: المادة …»), because
+    only the English model recommendation (`recommendation`) is specific. Kept as it is for now (decided 2026-11-27,
+    Dhuha); translating the model's recommendation in the Arabic step is planned with Maha (her AI module: it needs
+    criteria written first and a run, like ar1).
+
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
-  model, so it always matches the scores. It names the critical item that caps the level and why.
+  model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
+  and Insufficient Evidence as two numbers (2026-11-27; before, one number for both).
 - Each assessment keeps the list of documents it was run on (`assessment_documents`), because starting a new
   analysis replaces the company's documents.
 - `GET /assessments/{id}` returns the `WITH_ADVISORS` rows as `next_steps` (the roadmap), never scored. Each next
@@ -193,11 +273,35 @@ This directory **is the Adrej codebase**. The report and project reference docum
   after the evaluation (one more call per item with gaps); DOC and CODE items from Arabic texts in the rule engine
   (LR-01/02 default texts checked with `check_translation`). Assessments saved before have null Arabic gaps: show
   the English. The summary uses the same status names (`STATUS_AR`), e.g. «لا توجد أدلة كافية».
+- Each element in GET /assessments/{id} also has text_ar (the official Arabic paragraph, from
+  data/arabic_texts.json, not stored), shown in the gaps list next to the verdict, note and evidence.
 - Arabic output in the frontend (2026-11-19): the gaps and recommendations pages and the report (screen and print)
   show `title_ar`, `gap_ar` (or `status_ar` when there is no gap text) and `recommendation_ar`; the English is kept
   in the types and shown only when the Arabic is missing (assessments saved before ar1). Every text that can be
   English (fallbacks, references, company and file names) has `dir="auto"`. The report uses "IBM Plex Sans Arabic"
   first (Tahoma/Arial have no Arabic glyphs on Linux). Display only: no change to scores, statuses or the English.
+- Interface languages and themes (2026-11-27, branch feature/i18n-dark-mode, UI only): Arabic (default) and English,
+  light and dark (default: prefers-color-scheme), kept in localStorage (adrej.language, adrej.theme) and applied
+  before the first paint by index.html. Texts: `ar` in analysis-app/src/config/strings.ts, `en` in strings.en.ts
+  (same keys, a build error otherwise); `strings` is a lazy Proxy that reads the current language when a key is
+  read, and LanguageRoot re-renders the tree without remounting (option b, chosen over useI18n() in ~41 files to
+  limit merge conflicts). Rules: (1) never copy a string from `strings` into state, a module constant computed once
+  or stored data; read it at render time or use a getter (`npm run check:i18n` fails otherwise); (2) the switch
+  relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
+  the i18n approach first. In English the results show the API's English (pickText); document type names and short
+  titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
+  on-screen report stays Arabic (texts written in ReportPage or read from the `ar` table), like the server PDF, and
+  follows the theme (2026-11-27: --report-* variables in report.css, light = the original colours, dark only in
+  @media screen, print always light); the downloaded PDF (own CSS in report_pdf.py) is always light, a line under
+  the download button says so. Report dates use LOCALES.ar (Gregorian, Latin digits). Eight light report text
+  colours below 4.5:1 were darkened minimally (same hue); the PDF keeps its own colours (not changed here). English status names are the backend's (Met, Partially Met, Not Met, Insufficient
+  Evidence). Regulatory English from data/arabic_glossary.json; terms not in it are listed for review in
+  analysis-app/README.md. TODO(policy-english) resolved 2026-11-28: both policy texts share one
+  CURRENT_POLICY_VERSION and each acceptance records its language (see Security measures). Contrast: `npm run check:contrast` checks every pair in both themes,
+  no exemptions, exit code 1 on any failure; success/warning/danger were darkened in light (#166534/#92400e/
+  #b91c1c) so plain text and text on their tint pass 4.5:1; status-pill text has its own tokens. Dark elevation
+  (2026-11-27): page darkest, then header (own tokens header / header-border), cards and the navy sidebar (inner
+  edge: 1px inset shadow in sidebar-edge); light values of the new tokens are the old ones, light unchanged.
 
 ## Evaluation workflow for the AI module (always follow)
 

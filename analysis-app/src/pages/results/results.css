@@ -1,0 +1,52 @@
+/*
+ * Typography of the gaps list. Three sizes only:
+ *   .ui-heading  section heading   20px
+ *   .ui-title    row title         16px
+ *   body text                      15px, line-height 1.8
+ * Right-aligned (start in RTL), never justified; paragraphs at most about 70 characters wide; numbers in tabular
+ * figures. The same sizes are used in the PDF (backend/app/services/report_pdf.py).
+ */
+.results-ui {
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: start;
+  color: var(--color-text);
+  /* Long words without spaces (file names such as 03d_interim_management_accounts_h1_2026.pdf) wrap instead of
+     making the page wider than a phone screen; ordinary words still break only at spaces. */
+  overflow-wrap: anywhere;
+}
+
+.results-ui :where(p, li, dd, blockquote, label, select, button, td, th, span, q) {
+  font-size: inherit;
+  line-height: inherit;
+  text-align: inherit;
+}
+
+.results-ui p,
+.results-ui blockquote {
+  max-width: 70ch;
+}
+
+.results-ui .ui-heading {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--color-heading);
+}
+
+.results-ui .ui-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--color-heading);
+}
+
+.results-ui .tabular,
+.results-ui table,
+.results-ui bdi {
+  font-variant-numeric: tabular-nums;
+}
+
+.results-ui .ui-muted {
+  color: var(--color-muted);
+}

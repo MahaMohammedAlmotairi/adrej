@@ -3,9 +3,13 @@ import type {
   AnalysisResult,
   AnalysisStatus,
   AnalysisUpload,
+  Article,
+  ArticleVerdict,
   Gap,
   ReadinessLevel,
   Recommendation,
+  RequirementResult,
+  RequirementStatus,
   ScoreGroupId,
   Severity,
 } from '../types/analysis'
@@ -13,7 +17,7 @@ import { strings } from '../config/strings'
 import { getCurrentAccount } from './accountCache'
 import { me } from './auth'
 import { ApiError } from './errors'
-import { apiRequest } from './http'
+import { apiDownload, apiRequest } from './http'
 
 /** GET /assessments: one line of the history. */
 interface AssessmentSummaryDto {
@@ -24,11 +28,27 @@ interface AssessmentSummaryDto {
   readiness_level: 'High' | 'Medium' | 'Low' | null
 }
 
+interface AssessmentElementDto {
+  element_id: string
+  text: string
+  text_ar: string | null
+  verdict: string
+  document: string | null
+  page: number | null
+  quote: string | null
+  quote_verified: boolean
+  note: string | null
+  note_ar: string | null
+}
+
 interface AssessmentResultDto {
   checklist_id: string
   title: string | null
   reference: string | null
+  score_group: ScoreGroupId | null
   status: string | null
+  short_title: string
+  elements: AssessmentElementDto[]
   severity: Severity | null
   gap: string | null
   recommendation: string | null
@@ -86,7 +106,15 @@ function toResult(dto: AssessmentDto): AnalysisResult | undefined {
       checklistId: item.checklist_id,
       reason: item.status === 'Not Met' ? 'not_met' : 'no_evidence',
     })),
-    groups: dto.groups.map((g) => ({ id: g.group, name: strings.analysis.groups[g.group], weight: g.weight, score: g.score })),
+    groups: dto.groups.map((g) => ({
+      id: g.group,
+      // A getter: the name is read when shown, in the current language (config/strings.ts, rule 1).
+      get name() {
+        return strings.analysis.groups[g.group]
+      },
+      weight: g.weight,
+      score: g.score,
+    })),
     summary: dto.summary ?? undefined,
   }
 }
@@ -121,7 +149,56 @@ function toRecommendations(dto: AssessmentDto): Recommendation[] {
       description: r.recommendation ?? '',
       descriptionAr: arabic(r.recommendation_ar),
       priority: r.severity,
+      // From the result it is built from: a recommendation has no axis or status of its own.
+      group: r.score_group,
+      status: toStatus(r.status),
     }))
+}
+
+const STATUS: Record<string, RequirementStatus> = {
+  Met: 'met',
+  'Partially Met': 'partially_met',
+  'Not Met': 'not_met',
+  'Insufficient Evidence': 'insufficient',
+  'Not Applicable': 'not_applicable',
+}
+/** Pending AI Review, or anything new, is shown as pending: never counted as met or not met. */
+function toStatus(status: string | null): RequirementStatus {
+  return (status && STATUS[status]) || 'pending'
+}
+
+const VERDICTS: ArticleVerdict[] = ['covered', 'partly', 'violated', 'missing', 'not_shown', 'not_applicable']
+
+function toArticle(e: AssessmentElementDto): Article {
+  const verified = e.quote_verified && Boolean(e.quote?.trim())
+  return {
+    id: e.element_id,
+    verdict: VERDICTS.includes(e.verdict as ArticleVerdict) ? (e.verdict as ArticleVerdict) : 'not_shown',
+    text: e.text,
+    textAr: arabic(e.text_ar),
+    note: e.note?.trim() ? e.note : undefined,
+    noteAr: arabic(e.note_ar),
+    // Only a quote the backend found on that page is evidence; its file and page come with it.
+    quote: verified ? (e.quote ?? undefined) : undefined,
+    document: verified ? (e.document ?? undefined) : undefined,
+    page: verified ? (e.page ?? undefined) : undefined,
+  }
+}
+
+function toRequirements(dto: AssessmentDto): RequirementResult[] {
+  return dto.results.map((r) => ({
+    id: r.checklist_id,
+    group: r.score_group,
+    status: toStatus(r.status),
+    severity: r.severity,
+    shortTitle: r.short_title,
+    title: r.title ?? r.checklist_id,
+    titleAr: arabic(r.title_ar),
+    reference: r.reference ?? r.checklist_id,
+    explanation: r.gap?.trim() ? r.gap : undefined,
+    explanationAr: arabic(r.gap_ar),
+    articles: r.elements.map(toArticle),
+  }))
 }
 
 function toAnalysis(dto: AssessmentDto): Analysis {
@@ -132,6 +209,7 @@ function toAnalysis(dto: AssessmentDto): Analysis {
     result: toResult(dto),
     gaps: toGaps(dto),
     recommendations: toRecommendations(dto),
+    requirements: toRequirements(dto),
     // Analyses saved before the document list was kept have none: the report then hides the section.
     files: dto.documents.length
       ? dto.documents.map((d) => ({ slotId: d.document_type, name: d.original_name }))
@@ -187,6 +265,26 @@ export async function getAnalysis(id: string): Promise<Analysis> {
 /** The company's analyses, newest first (summaries: no result, gaps or recommendations). */
 export async function listAnalyses(): Promise<Analysis[]> {
   return (await apiRequest<AssessmentSummaryDto[]>('/assessments', { auth: true })).map(toSummary)
+}
+
+/**
+ * Downloads the readiness report PDF, made on the server for one of the company's completed analyses, and saves
+ * it with the server's file name (company name and analysis date). Nothing is kept after the save.
+ */
+export async function downloadReportPdf(id: string): Promise<void> {
+  const { blob, filename } = await apiDownload(`/assessments/${encodeURIComponent(id)}/report.pdf`)
+  const url = URL.createObjectURL(blob)
+  try {
+    const link = document.createElement('a')
+    link.href = url
+    link.download = filename ?? `adrej-report-${id}.pdf`
+    document.body.append(link)
+    link.click()
+    link.remove()
+  } finally {
+    // Give the browser a moment to start the save before the in-memory copy is released.
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
 }
 
 export async function getLatestAnalysis(): Promise<Analysis | null> {

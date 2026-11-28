@@ -69,6 +69,15 @@ function toExtra(detail: Record<string, unknown>): ApiErrorExtra {
   return extra
 }
 
+/**
+ * A response that is not the backend's JSON error. Only the status code is logged, never the body: it may hold
+ * company data or a server trace.
+ */
+function unexpectedResponse(response: Response): ApiError {
+  console.error(`Adrej API: unexpected response, HTTP ${response.status}`)
+  return new ApiError('unexpected_response', { status: response.status })
+}
+
 async function toApiError(response: Response): Promise<ApiError> {
   const text = await response.text()
   // An empty 5xx means no backend answered (e.g. the dev proxy couldn't connect).
@@ -78,8 +87,9 @@ async function toApiError(response: Response): Promise<ApiError> {
   try {
     body = JSON.parse(text)
   } catch {
-    return new ApiError('unknown')
+    return unexpectedResponse(response)
   }
+  if (!body || typeof body !== 'object') return unexpectedResponse(response)
   const detail = (body as { detail?: unknown }).detail
 
   if (response.status === 422 && Array.isArray(detail)) {
@@ -127,4 +137,44 @@ export async function apiRequest<T>(path: string, { method = 'GET', body, auth =
 
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
+}
+
+/** "attachment; filename=...; filename*=UTF-8''..." → the UTF-8 file name (RFC 6266), or the plain one. */
+function filenameFrom(disposition: string | null): string | undefined {
+  if (!disposition) return undefined
+  const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition)
+  if (encoded) {
+    try {
+      return decodeURIComponent(encoded[1].trim())
+    } catch {
+      // fall through to the plain name
+    }
+  }
+  return /filename="([^"]+)"/i.exec(disposition)?.[1]
+}
+
+/**
+ * Authenticated GET of a file (the report PDF). Errors follow apiRequest: ApiError, and 401 signs the user out.
+ * The file stays in memory; the caller saves it.
+ */
+export async function apiDownload(path: string): Promise<{ blob: Blob; filename?: string }> {
+  const headers: Record<string, string> = {}
+  const token = getToken()
+  if (token) headers.Authorization = `Bearer ${token}`
+
+  let response: Response
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, { headers })
+  } catch {
+    throw new ApiError('network')
+  }
+  if (!response.ok) {
+    const error = await toApiError(response)
+    if (response.status === 401) {
+      clearToken()
+      unauthorizedListeners.forEach((listener) => listener())
+    }
+    throw error
+  }
+  return { blob: await response.blob(), filename: filenameFrom(response.headers.get('Content-Disposition')) }
 }

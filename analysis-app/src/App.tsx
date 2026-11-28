@@ -16,7 +16,6 @@ import { RegisterPage } from './pages/register/RegisterPage'
 import { ResetPasswordPage } from './pages/reset-password/ResetPasswordPage'
 import { ReportPage } from './pages/results/ReportPage'
 import { ResultsPage } from './pages/results/ResultsPage'
-import { SettingsPage } from './pages/settings/SettingsPage'
 import { VerifyPage } from './pages/verify/VerifyPage'
 
 export default function App() {
@@ -47,7 +46,8 @@ export default function App() {
             <Route path={ROUTES.reportView} element={<ResultsPage key="report" view="report" />} />
             <Route path={ROUTES.history} element={<HistoryPage />} />
             <Route path={ROUTES.profile} element={<ProfilePage />} />
-            <Route path={ROUTES.settings} element={<SettingsPage />} />
+            {/* The settings page was removed: an old link goes to the home page, never to a 404. */}
+            <Route path={ROUTES.removedSettings} element={<Navigate to={ROUTES.home} replace />} />
             <Route path="*" element={<Navigate to={ROUTES.home} replace />} />
           </Route>
         </Routes>

@@ -113,15 +113,16 @@ def stop_server(server: uvicorn.Server, factory: sessionmaker | None = None) -> 
         factory.kw["bind"].dispose()
 
 
-def accept_policy(client):
+def accept_policy(client, language="ar"):
     """Accept the current policy for the signed-in client (an httpx.Client with its bearer token).
 
     Reads current_policy_version from GET /auth/me and sends it back to POST /auth/accept-policy, as the frontend
     does; returns that response (200 with the account, policy_accepted true). Call it once per account, before its
     first PUT /profile, upload or POST /assessments. Consent belongs to the user, so later sign-ins need no new call.
+    `language` is the interface language the policy was shown in ("ar" or "en"), recorded with the acceptance.
     """
     version = client.get("/auth/me").json()["user"]["current_policy_version"]
-    return client.post("/auth/accept-policy", json={"policy_version": version})
+    return client.post("/auth/accept-policy", json={"policy_version": version, "language": language})
 
 
 # ---------------------------------------------------------------- data

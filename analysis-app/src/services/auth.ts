@@ -1,5 +1,6 @@
 /** Real /auth endpoints. snake_case stays inside this file; callers get camelCase types. */
 
+import type { Language } from '../i18n/language'
 import type { Account, Challenge, ResendResult, ResetToken, Session, User } from '../types/auth'
 import { setCurrentAccount } from './accountCache'
 import { toCompany, type CompanyDto } from './companyDto'
@@ -13,6 +14,7 @@ interface UserDto {
   created_at: string
   policy_accepted: boolean
   policy_accepted_at: string | null
+  policy_accepted_language: Language | null
   current_policy_version: string
 }
 
@@ -52,6 +54,7 @@ const toUser = (dto: UserDto): User => ({
   createdAt: dto.created_at,
   policyAccepted: dto.policy_accepted,
   policyAcceptedAt: dto.policy_accepted_at,
+  policyAcceptedLanguage: dto.policy_accepted_language,
   currentPolicyVersion: dto.current_policy_version,
 })
 
@@ -144,11 +147,16 @@ export async function me(): Promise<Account> {
 
 /**
  * Records that the user accepted the terms of use and privacy policy. `version` must be the
- * currentPolicyVersion the backend sent (the one shown), never a constant kept in the frontend.
+ * currentPolicyVersion the backend sent (the one shown), never a constant kept in the frontend. `language` is the
+ * interface language the text was shown in; the backend records it with the acceptance.
  */
-export async function acceptPolicy(version: string): Promise<Account> {
+export async function acceptPolicy(version: string, language: Language): Promise<Account> {
   const account = toAccount(
-    await apiRequest<MeDto>('/auth/accept-policy', { method: 'POST', body: { policy_version: version }, auth: true }),
+    await apiRequest<MeDto>('/auth/accept-policy', {
+      method: 'POST',
+      body: { policy_version: version, language },
+      auth: true,
+    }),
   )
   setCurrentAccount(account)
   return account

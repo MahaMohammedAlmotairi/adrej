@@ -1,4 +1,4 @@
-import { DATE_LOCALE } from '../config/locale'
+import { currentLocale } from '../config/locale'
 import { ACCEPTED_FILE_TYPES, MAX_FILE_SIZE_BYTES } from '../config/upload'
 
 export type FileValidationError = 'invalid_type' | 'too_large'
@@ -18,7 +18,7 @@ export function validateFile(file: File): FileValidationError | null {
 export function formatFileSize(bytes: number): string {
   const megabytes = bytes / (1024 * 1024)
   const [value, unit] = megabytes >= 1 ? [megabytes, 'megabyte'] : [bytes / 1024, 'kilobyte']
-  return new Intl.NumberFormat(DATE_LOCALE, {
+  return new Intl.NumberFormat(currentLocale(), {
     style: 'unit',
     unit,
     unitDisplay: 'short',

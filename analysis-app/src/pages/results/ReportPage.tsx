@@ -1,15 +1,17 @@
 
-import { Printer } from 'lucide-react'
+import { Download } from 'lucide-react'
+import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button } from '../../components/Button'
 import { Card } from '../../components/Card'
 import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
+import { LOCALES } from '../../config/locale'
 import { ROUTES } from '../../config/routes'
-import { strings } from '../../config/strings'
+import { ar, strings } from '../../config/strings'
 import { useAsync } from '../../hooks/useAsync'
 import { getCurrentAccount } from '../../services/accountCache'
-import { getAnalysis } from '../../services/analyses'
+import { downloadReportPdf, getAnalysis } from '../../services/analyses'
 import type { Analysis, Severity } from '../../types/analysis'
 import { errorMessage } from '../../utils/errors'
 import './report.css'
@@ -48,13 +50,11 @@ export function ReportDocument({
     getCurrentAccount()?.company.name ??
     'الشركة'
 
-  const generatedOn = new Intl.DateTimeFormat('ar-SA', {
-    dateStyle: 'long',
-  }).format(new Date())
-
-  const createdOn = new Intl.DateTimeFormat('ar-SA', {
-    dateStyle: 'long',
-  }).format(new Date(analysis.createdAt))
+  // The app's Arabic locale (config/locale.ts: Gregorian, Latin digits), as in the analysis selector above the
+  // report; plain 'ar-SA' gave Arabic-Indic digits, and the Hijri calendar on older browsers.
+  const reportDate = new Intl.DateTimeFormat(LOCALES.ar, { dateStyle: 'long' })
+  const generatedOn = reportDate.format(new Date())
+  const createdOn = reportDate.format(new Date(analysis.createdAt))
 
   const gaps = analysis.gaps ?? []
   const recommendations = analysis.recommendations ?? []
@@ -77,6 +77,8 @@ export function ReportDocument({
       dir="rtl"
       lang="ar"
       className="adrej-report"
+      // The report stays Arabic in every interface language, like the server PDF (texts written here or read from
+      // the Arabic table `ar`). Its colours follow the theme (report.css); the PDF is always light.
     >
       <div className="report-topline" />
 
@@ -228,8 +230,10 @@ export function ReportDocument({
               key={group.id}
             >
               <div className="report-bar-title">
-                <strong>{group.name}</strong>
-                <span>الوزن {group.weight}%</span>
+                <strong>{ar.analysis.groups[group.id]}</strong>
+                <span>
+                  الوزن <bdi dir="ltr">{group.weight}%</bdi>
+                </span>
               </div>
 
               <div
@@ -237,8 +241,8 @@ export function ReportDocument({
                 role="img"
                 aria-label={
                   group.score === null
-                    ? `${group.name}: غير محتسب`
-                    : `${group.name}: ${group.score} بالمئة`
+                    ? `${ar.analysis.groups[group.id]}: غير محتسب`
+                    : `${ar.analysis.groups[group.id]}: ${group.score} بالمئة`
                 }
               >
                 <div
@@ -249,13 +253,10 @@ export function ReportDocument({
                 />
               </div>
 
-              <strong
-                dir="auto"
-                className="report-bar-value"
-              >
+              <strong className="report-bar-value">
                 {group.score === null
                   ? 'غير محتسب'
-                  : `${group.score}%`}
+                  : <bdi dir="ltr">{group.score}%</bdi>}
               </strong>
             </div>
           ))}
@@ -405,7 +406,7 @@ export function ReportDocument({
           <div className="report-heading">
             <span className="report-heading-mark" />
             <h2 id="report-next-title">
-              {strings.report.nextStepsTitle}
+              {ar.report.nextStepsTitle}
               <span className="report-count">
                 {nextSteps.length}
               </span>
@@ -413,7 +414,7 @@ export function ReportDocument({
           </div>
 
           <p className="report-section-note">
-            {strings.report.nextStepsNote}
+            {ar.report.nextStepsNote}
           </p>
 
           <p className="report-section-note">
@@ -439,7 +440,7 @@ export function ReportDocument({
                   </h3>
 
                   <span className="report-not-scored">
-                    {strings.report.notScored}
+                    {ar.report.notScored}
                   </span>
                 </div>
 
@@ -450,7 +451,7 @@ export function ReportDocument({
                 </div>
 
                 <div className="report-reference">
-                  {strings.report.referenceLabel}{' '}
+                  {ar.report.referenceLabel}{' '}
                   <span dir="auto">
                     {step.reference}
                   </span>
@@ -521,27 +522,24 @@ export function ReportDocument({
 export function ReportUnavailable() {
   return (
     <Card>
-      <p>
-        لا يمكن إصدار تقرير قبل اكتمال التحليل
-        ووجود نتيجة.
-      </p>
+      <p>{strings.report.unavailable}</p>
 
       <Button
         to={ROUTES.home}
         variant="secondary"
         className="mt-4"
       >
-        العودة للرئيسية
+        {strings.common.backHome}
       </Button>
     </Card>
   )
 }
 
 /**
- * Printable report shared by the report routes.
- * The browser's print dialog handles PDF export.
+ * The report on screen, with the button that downloads it as a PDF made on the server
+ * (GET /assessments/{id}/report.pdf). There is no print option.
  */
-export function PrintableReport({
+export function ReportWithDownload({
   analysis,
   title,
 }: {
@@ -558,22 +556,11 @@ export function PrintableReport({
   return (
     <div className="report-page">
       <div className="report-actions">
-        <div>
-          {title && <h1>{title}</h1>}
+        {/* Part of the page frame, not of the report: it follows the theme (report.css gives it a fixed dark colour,
+            and an unlayered rule beats a Tailwind class, hence the inline style). */}
+        <div>{title && <h1 style={{ color: 'var(--color-heading)' }}>{title}</h1>}</div>
 
-          <p>
-            لحفظ نسخة PDF: اختاري «Save as PDF»
-            وألغِي خيار «Headers and footers»
-            من إعدادات الطباعة.
-          </p>
-        </div>
-
-        <Button
-          onClick={() => window.print()}
-          icon={<Printer className="size-4" />}
-        >
-          طباعة / حفظ PDF
-        </Button>
+        <DownloadReportButton analysisId={analysis.id} />
       </div>
 
       <ReportDocument analysis={analysis} />
@@ -610,9 +597,45 @@ export function ReportPage() {
   }
 
   return (
-    <PrintableReport
+    <ReportWithDownload
       analysis={state.data}
-      title="تقرير الجاهزية"
+      title={strings.report.title}
     />
+  )
+}
+
+/** Downloads the report PDF directly (no print dialog). Shows an error under the button when it fails. */
+function DownloadReportButton({ analysisId }: { analysisId: string }) {
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  const download = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      await downloadReportPdf(analysisId)
+    } catch (err) {
+      setError(errorMessage(err) || strings.report.downloadError)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="flex flex-col items-end gap-1">
+      <Button
+        onClick={download}
+        loading={busy}
+        icon={<Download aria-hidden className="size-4" />}
+      >
+        {busy ? strings.report.downloading : strings.report.download}
+      </Button>
+      <p className="text-xs text-muted">{strings.report.pdfAlwaysLight}</p>
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
+    </div>
   )
 }

@@ -36,8 +36,9 @@ export interface AnalysisResult {
 }
 
 /**
- * Results keep the English from the API and the Arabic next to it. Screens show the Arabic (titleAr,
- * descriptionAr) and fall back to the English only when the Arabic is missing (older assessments).
+ * Results keep the English from the API and the Arabic next to it. Screens pick one with pickText()
+ * (i18n/language.ts): the Arabic in the Arabic interface (the English when the Arabic is missing, as on older
+ * assessments), the English in the English interface.
  */
 export interface Gap {
   id: string
@@ -49,6 +50,53 @@ export interface Gap {
   reference: string
 }
 
+/**
+ * A requirement's status. not_met and insufficient stay separate: missing evidence is not proof of non-compliance.
+ * not_applicable and pending are not scored.
+ */
+export type RequirementStatus = 'met' | 'partially_met' | 'not_met' | 'insufficient' | 'not_applicable' | 'pending'
+
+/** The evaluator's verdict on one article (regulation paragraph) of a requirement. */
+export type ArticleVerdict = 'covered' | 'partly' | 'violated' | 'missing' | 'not_shown' | 'not_applicable'
+
+export interface Article {
+  /** The article reference, e.g. "16(2)". */
+  id: string
+  verdict: ArticleVerdict
+  /** The regulation text of the article (English); textAr is the official Arabic when there is one. */
+  text: string
+  textAr?: string
+  /** Why the verdict was given (English); noteAr is its Arabic translation when there is one. */
+  note?: string
+  noteAr?: string
+  /** The words quoted from the company's document, only when the quote was found on that page. */
+  quote?: string
+  document?: string
+  page?: number
+}
+
+/** One evaluated requirement (every scored row of the assessment, not only the gaps). */
+export interface RequirementResult {
+  id: string
+  group: ScoreGroupId | null
+  status: RequirementStatus
+  /** high or medium for a gap; null when it is not a gap. */
+  severity: Severity | null
+  /**
+   * At most 8 words (or the beginning of the regulation text and "…"): the row title in the gaps list. Arabic only
+   * (the API's short_title); the English interface uses shortTitleFor() in pages/results/dashboard.ts.
+   */
+  shortTitle: string
+  /** The full regulation text (English); titleAr is the official Arabic when available. */
+  title: string
+  titleAr?: string
+  reference: string
+  /** The gap explanation, for requirements checked by code (no articles), in English and Arabic. */
+  explanation?: string
+  explanationAr?: string
+  articles: Article[]
+}
+
 export interface Recommendation {
   id: string
   title: string
@@ -56,6 +104,9 @@ export interface Recommendation {
   description: string
   descriptionAr?: string
   priority: Severity
+  /** The axis and status of the requirement the recommendation belongs to (same checklist_id), for the filters. */
+  group: ScoreGroupId | null
+  status: RequirementStatus
 }
 
 /** A requirement for the stage after the company hires its advisors (WITH_ADVISORS): listed, never scored. */
@@ -85,6 +136,8 @@ export interface Analysis {
   nextSteps?: NextStep[]
   gaps?: Gap[]
   recommendations?: Recommendation[]
+  /** Every evaluated requirement, for the gaps list. Only from getAnalysis, once completed. */
+  requirements?: RequirementResult[]
 }
 
 /** One file chosen on the upload screen, tagged with its slot. */

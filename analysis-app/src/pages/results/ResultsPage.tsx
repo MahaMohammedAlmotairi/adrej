@@ -15,22 +15,23 @@ import { errorMessage, isNotFound } from '../../utils/errors'
 import { AnalysisSelector } from './AnalysisSelector'
 import { GapsList } from './GapsList'
 import { RecommendationsList } from './RecommendationsList'
-import { PrintableReport } from './ReportPage'
+import { ReportWithDownload } from './ReportPage'
 import { ResultView } from './ResultView'
 
 const notReady: Record<
   Exclude<AnalysisStatus, 'completed'>,
   { icon: LucideIcon; title: string; text: string }
 > = {
+  // Getters: the texts are read when rendered, in the current language (config/strings.ts, rule 1).
   in_progress: {
     icon: Clock,
-    title: strings.results.inProgressTitle,
-    text: strings.results.inProgressText,
+    get title() { return strings.results.inProgressTitle },
+    get text() { return strings.results.inProgressText },
   },
   failed: {
     icon: AlertTriangle,
-    title: strings.results.failedTitle,
-    text: strings.results.failedText,
+    get title() { return strings.results.failedTitle },
+    get text() { return strings.results.failedText },
   },
 }
 
@@ -48,16 +49,22 @@ function ViewContent({
   }
 
   if (view === 'gaps') {
-    return <GapsList gaps={analysis.gaps ?? []} />
+    return (
+      <GapsList
+        requirements={analysis.requirements ?? []}
+        groups={analysis.result?.groups ?? []}
+      />
+    )
   }
 
   if (view === 'report') {
-    return <PrintableReport analysis={analysis} />
+    return <ReportWithDownload analysis={analysis} />
   }
 
   return (
     <RecommendationsList
       recommendations={analysis.recommendations ?? []}
+      groups={analysis.result?.groups ?? []}
     />
   )
 }
@@ -191,7 +198,9 @@ export function ResultsPage({ view }: { view: View }) {
 
       {analysis?.status === 'completed' && (
         <div className="flex flex-col gap-6">
+          {/* Keyed by the analysis: another analysis starts with every filter at "الكل" and every gap closed. */}
           <ViewContent
+            key={analysis.id}
             view={view}
             analysis={analysis}
           />

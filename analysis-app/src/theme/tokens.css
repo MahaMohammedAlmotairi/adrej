@@ -16,6 +16,8 @@
   --color-primary-hover: var(--color-navy-600);
   --color-primary-soft: var(--color-navy-100);
   --color-on-primary: #ffffff;
+  /* Text on the surfaces that stay dark in both themes (sidebar, landing hero and footer). */
+  --color-on-dark: #ffffff;
   /* Headings. Body text keeps --color-text. */
   --color-heading: var(--color-navy-900);
 
@@ -23,6 +25,12 @@
   --color-sidebar-text: #cbd5e1;
   --color-sidebar-hover: #1a2c52;
   --color-sidebar-muted: #8a9bb8;
+  /* The sidebar's inner edge (Sidebar.tsx, a 1px inset shadow at the inline end): its own colour in light, so
+     nothing shows there. */
+  --color-sidebar-edge: #0f1e3d;
+  /* The app header (AppLayout.tsx). In light it is the surface with the usual border, as before. */
+  --color-header: #ffffff;
+  --color-header-border: var(--color-navy-100);
 
   --color-page: var(--color-bg-tint);
   --color-surface: #ffffff;
@@ -33,12 +41,81 @@
   /* Navy wash over the auth background image. */
   --color-auth-overlay: rgb(30 58 138 / 0.35);
 
-  --color-success: #16a34a;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
+  /* A requirement's status, the same in the gaps list and the PDF (report_pdf.py). "Insufficient
+     evidence" is grey, not red: missing evidence is not proof of non-compliance. */
+  --color-status-met: #15803d;
+  --color-status-partial: #d97706;
+  --color-status-notmet: #b91c1c;
+  --color-status-insufficient: #64748b;
+  --color-status-neutral: #cbd5e1;
+  /* Text of the status pills (on the status colour at 10-15%): the same colours the pills used before the dark
+     theme (the Partially Met and Insufficient values were color-mix(..., black) in pills.tsx); Met is one step
+     darker (#15803d was 4.39:1 on its tint). */
+  --color-status-met-text: #166534;
+  --color-status-partial-text: #985304;
+  --color-status-notmet-text: #b91c1c;
+  --color-status-insufficient-text: #4b5768;
+
+  /* Used as text, as a 5-10% tint behind that text, and as borders: dark enough for 4.5:1 on white, on the page
+     background and on their own tint (scripts/check-contrast.mjs). Were #16a34a / #d97706 / #dc2626 (3.3, 3.2
+     and 4.1:1 on their tint). */
+  --color-success: #166534;
+  --color-warning: #92400e;
+  --color-danger: #b91c1c;
 
   /* Soft navy shadow for the frosted auth card. */
   --shadow-frosted: 0 12px 32px rgb(15 31 75 / 0.18);
 
+  /* Self-hosted (src/assets/fonts, SIL Open Font License), declared in index.css: works offline. */
   --font-sans: "IBM Plex Sans Arabic", ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Dark theme: <html data-theme="dark">, set before the first paint by index.html and then by theme/theme.ts.
+ * Only the tokens that change are listed. Every pair is checked against WCAG AA by scripts/check-contrast.mjs.
+ * primary is a light blue here (text and links on the dark surface), so on-primary (text on primary buttons) is
+ * dark; on-dark stays white for the sidebar and the landing hero.
+ */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg-tint: #0b1220;
+  --color-primary: #8db0ff;
+  --color-primary-hover: #a9c3ff;
+  --color-primary-soft: #1e2b4a;
+  --color-on-primary: #0b1530;
+  --color-heading: #f1f5f9;
+
+  /* Elevation by lightness (shadows barely show on dark): page darkest, then header, cards and the navy sidebar,
+     each a visible step lighter (1.14-1.24:1 against the page), with soft borders (1.4-1.7:1), never pure black. */
+  --color-sidebar: #15254a;
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-hover: #20335f;
+  --color-sidebar-muted: #93a4c3;
+  --color-sidebar-edge: #2c3d66;
+  --color-header: #151f33;
+  --color-header-border: #33425f;
+
+  --color-page: #0b1220;
+  --color-surface: #172238;
+  --color-text: #e2e8f0;
+  --color-muted: #9fb0cc;
+  --color-border: #2e3c5c;
+  --color-overlay: #000000;
+  --color-auth-overlay: rgb(10 19 36 / 0.6);
+
+  --color-status-met: #4ade80;
+  --color-status-partial: #fbbf24;
+  --color-status-notmet: #f87171;
+  --color-status-insufficient: #94a3b8;
+  --color-status-neutral: #475569;
+  --color-status-met-text: #86efac;
+  --color-status-partial-text: #fcd34d;
+  --color-status-notmet-text: #fca5a5;
+  --color-status-insufficient-text: #cbd5e1;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
+
+  --shadow-frosted: 0 12px 32px rgb(0 0 0 / 0.45);
 }

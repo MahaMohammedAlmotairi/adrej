@@ -35,5 +35,6 @@ export const ROUTES = {
 
   history: '/history',
   profile: '/profile',
-  settings: '/settings',
+  /** The removed settings page: only redirected to home (App.tsx), never linked. */
+  removedSettings: '/settings',
 } as const

@@ -4,13 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <title>أدرِج</title>
+    <script>
+      // Before the first paint: the saved language and theme, so the page never flashes in the wrong direction or
+      // colours. Same keys and defaults as src/i18n/language.ts (Arabic) and src/theme/theme.ts (system setting).
+      (function () {
+        var root = document.documentElement
+        var language = 'ar'
+        var theme = null
+        try {
+          language = localStorage.getItem('adrej.language') === 'en' ? 'en' : 'ar'
+          theme = localStorage.getItem('adrej.theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        root.lang = language
+        root.dir = language === 'ar' ? 'rtl' : 'ltr'
+        root.setAttribute('data-theme', theme)
+        if (language === 'en') document.title = 'Adrej'
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

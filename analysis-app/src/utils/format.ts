@@ -1,16 +1,26 @@
-import { DATE_LOCALE } from '../config/locale'
+import { currentLocale } from '../config/locale'
 
-const dateFormatter = new Intl.DateTimeFormat(DATE_LOCALE, { dateStyle: 'medium', timeStyle: 'short' })
-
-export function formatDate(iso: string): string {
-  return dateFormatter.format(new Date(iso))
+/** One formatter per locale, created on first use: the locale follows the interface language. */
+function perLocale<T>(make: (locale: string) => T): () => T {
+  const cache = new Map<string, T>()
+  return () => {
+    const locale = currentLocale()
+    if (!cache.has(locale)) cache.set(locale, make(locale))
+    return cache.get(locale)!
+  }
 }
 
-const percentFormatter = new Intl.NumberFormat(DATE_LOCALE, { style: 'percent', maximumFractionDigits: 0 })
+const dateFormatter = perLocale((locale) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }))
+
+export function formatDate(iso: string): string {
+  return dateFormatter().format(new Date(iso))
+}
+
+const percentFormatter = perLocale((locale) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }))
 
 /** Formats 0–100 as a percentage. Render it through <Percent> so RTL never reorders it. */
 export function formatPercent(value: number): string {
-  return percentFormatter.format(value / 100)
+  return percentFormatter().format(value / 100)
 }
 
 /**

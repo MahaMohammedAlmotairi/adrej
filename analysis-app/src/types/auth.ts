@@ -1,3 +1,4 @@
+import type { Language } from '../i18n/language'
 import type { ProfileAnswers, ProfileStatus } from './company'
 
 /** IDs are opaque strings: display them as-is, never parse them. */
@@ -11,6 +12,8 @@ export interface User {
   policyAccepted: boolean
   /** When the current version was accepted; null until then. */
   policyAcceptedAt: string | null
+  /** The interface language the current version was accepted in; null until then. */
+  policyAcceptedLanguage: Language | null
   /** The version the backend asks for; sent back as-is when the user accepts. */
   currentPolicyVersion: string
 }

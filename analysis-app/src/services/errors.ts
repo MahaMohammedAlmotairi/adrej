@@ -17,10 +17,17 @@ export type ApiErrorCode =
   // Backend assessment errors
   | 'company_incomplete'
   | 'assessment_in_progress'
+  // Readiness report PDF
+  | 'report_not_ready'
+  | 'report_engine_unavailable'
+  // Stored data that cannot be decrypted (wrong FILE_ENCRYPTION_KEY or modified data)
+  | 'decryption_failed'
   // Client-side errors
   | 'validation_error'
   | 'network'
   | 'not_found'
+  /** The server answered with something that is not its JSON error (e.g. a bare 500 page). */
+  | 'unexpected_response'
   | 'unknown'
 
 /** Extra fields the backend sends with some errors, already in camelCase. */
@@ -33,6 +40,8 @@ export interface ApiErrorExtra {
   assessmentId?: string
   /** With policy_not_accepted / policy_version_mismatch: the version the user must accept. */
   currentPolicyVersion?: string
+  /** With unexpected_response: the HTTP status code, shown in the message. */
+  status?: number
 }
 
 /** Error thrown by every service function. Screens map `code` to a message. */

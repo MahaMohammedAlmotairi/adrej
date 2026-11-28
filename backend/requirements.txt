@@ -6,6 +6,7 @@ openpyxl==3.1.5
 python-multipart==0.0.32
 pymupdf==1.28.2
 cryptography==50.0.2
+playwright==1.65.2
 openai==3.26.1
 anthropic==2.8.0
 python-dotenv==1.2.4

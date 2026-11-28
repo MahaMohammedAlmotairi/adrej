@@ -1,8 +1,31 @@
+/*
+ * All user-facing text, in Arabic (this file) and English (strings.en.ts). Components read `strings` from here and
+ * never hardcode text.
+ *
+ * How the language switch works (option (b) in the i18n plan, chosen to keep the diff small):
+ * - `ar` below is the Arabic table; `en` in strings.en.ts must have exactly the same keys (the `Strings` type makes
+ *   a missing or extra key a build error).
+ * - `strings` (end of this file) is not a table but a lazy Proxy. Reading `strings.home.title` looks the path up in
+ *   the table of the CURRENT language (i18n/language.ts) at the moment it is read. A nested object
+ *   (`strings.questions`) is itself a lazy Proxy, so a module-level alias such as `const t = strings.questions` still
+ *   follows the language; a function (`strings.upload.conditionCount`) is resolved when it is called.
+ * - Changing the language re-renders the whole tree WITHOUT remounting it (main.tsx creates <App /> inside a
+ *   component that subscribes to the language), so form input and loaded data are kept.
+ *
+ * Rules (also in CLAUDE.md and analysis-app/README.md):
+ * 1. Never copy a string (a primitive) out of `strings` into state, a module constant computed once, or stored data:
+ *    it would keep the language it had at that moment. Read it at render time, or use a getter.
+ *    scripts/check-i18n.mjs fails on a module-level read that is not an alias of an object.
+ * 2. The switch relies on the whole tree re-rendering: adding React.memo or enabling the React Compiler requires
+ *    revisiting this approach first.
+ */
 import { COMPANY_NAME_MAX_LENGTH, PASSWORD_MIN_LENGTH } from './company'
 import { MAX_FILE_SIZE_MB } from './upload'
+import { en } from './strings.en'
+import { getLanguage, type Language } from '../i18n/language'
 
-/** All user-facing text. Components read from here, never hardcode strings. */
-export const strings = {
+/** The Arabic table: the default language. */
+export const ar = {
   appName: 'أدرِج',
   appTagline: 'تقييم الجاهزية للطرح العام',
 
@@ -14,11 +37,23 @@ export const strings = {
     required: 'مطلوب',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
+    toggleMenu: 'إظهار/إخفاء القائمة',
     copy: 'نسخ',
     copied: 'تم النسخ',
     copyFailed: 'تعذّر النسخ',
     yes: 'نعم',
     no: 'لا',
+    // Joins the items of a list in running text.
+    listSeparator: '، ',
+  },
+
+  /** The language and theme switches (app header, auth pages, landing page). */
+  preferences: {
+    // The button shows the language it switches TO, written in that language.
+    switchLanguage: 'English',
+    switchLanguageLabel: 'التبديل إلى الإنجليزية',
+    darkMode: 'تفعيل الوضع الداكن',
+    lightMode: 'تفعيل الوضع الفاتح',
   },
 
   nav: {
@@ -30,7 +65,6 @@ export const strings = {
     report: 'التقرير',
     history: 'السجل',
     profile: 'الملف الشخصي',
-    settings: 'الإعدادات',
   },
 
   login: {
@@ -158,7 +192,7 @@ export const strings = {
     },
     getStarted: 'ابدأ الآن',
     heroTitle: 'اعرف إن كانت شركتك جاهزة للطرح العام',
-    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك بالضبط ما يجب إصلاحه قبل الإدراج.',
+    heroText: 'يقيّم أدرِج جاهزية شركتك للطرح العام بالذكاء الاصطناعي، ويوضح لك ما يجب إصلاحه قبل الإدراج.',
     servicesTitle: 'خدماتنا',
     services: [
       {
@@ -199,7 +233,7 @@ export const strings = {
     subtitle:
       'ارفع مستندات الشركة. كل مستند يعتمد عليه عدد من الشروط، والمستندات الناقصة تظهر في التقرير. الملفات المرفوعة هنا تحل محل مستندات التحليل السابق.',
     checklistLabel: 'مستندات الشركة',
-    // `name` is the document type's Arabic name, e.g. "القوائم المالية".
+    // `name` is the document type's name in the current language, e.g. "القوائم المالية".
     requiredDocumentMissing: (name: string) => `يجب رفع ${name} قبل البدء`,
     documentTypesLoadError: 'تعذّر تحميل قائمة المستندات.',
     statusUploaded: 'مرفوع',
@@ -229,6 +263,12 @@ export const strings = {
     companyLoadError: 'تعذّر تحميل بيانات الشركة.',
     backToQuestions: 'رجوع إلى الأسئلة',
   },
+
+  /**
+   * Document type names by code, for languages the API does not send (GET /document-types has name_ar and
+   * description_ar only). Empty in Arabic: the API's Arabic names are shown. A code missing here shows the Arabic.
+   */
+  documentTypes: {} as Readonly<Record<string, { readonly name: string; readonly description: string }>>,
 
   analysis: {
     title: 'تحليل الجاهزية',
@@ -293,8 +333,57 @@ export const strings = {
       'متطلبات مرحلة ما بعد تعيين المستشار المالي والمستشار القانوني. تُعرض للتخطيط فقط: لم تُقيَّم، ولا تدخل في درجة الجاهزية.',
     notScored: 'غير مُقيَّم',
     referenceLabel: 'المرجع:',
-    // The button under the results and on a completed analysis page; printing / saving as PDF is on the report page.
+    // The button under the results and on a completed analysis page; the PDF download is on the report page.
     open: 'عرض التقرير',
+    // The frame around the on-screen report (the report itself and the PDF stay Arabic).
+    title: 'تقرير الجاهزية',
+    unavailable: 'لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.',
+    download: 'تنزيل التقرير (PDF)',
+    // Under the download button: the on-screen report follows the theme, the PDF does not.
+    pdfAlwaysLight: 'ملف PDF المنزّل يكون دائمًا بالألوان الفاتحة.',
+    downloading: 'جارٍ تجهيز التقرير…',
+    downloadError: 'تعذّر تنزيل التقرير. حاول مرة أخرى.',
+  },
+
+  /** Labels for a requirement's status, the same in the gaps list and the PDF. */
+  requirementStatus: {
+    met: 'مستوفى',
+    partially_met: 'مستوفى جزئيًا',
+    not_met: 'غير مستوفى',
+    insufficient: 'معلومات غير كافية',
+    not_applicable: 'لا ينطبق',
+    pending: 'بانتظار التقييم',
+  },
+
+  /** The verdict on one article (regulation paragraph) of a requirement. */
+  verdicts: {
+    covered: 'مستوفاة',
+    partly: 'مستوفاة جزئيًا',
+    violated: 'غير مستوفاة',
+    missing: 'غير مذكورة في المستند',
+    not_shown: 'لم تظهر في الصفحات المرفوعة',
+    not_applicable: 'لا تنطبق',
+  },
+
+  gapsList: {
+    filtersLabel: 'تصفية الفجوات',
+    severity: 'الأهمية',
+    axis: 'المحور',
+    status: 'الحالة',
+    all: 'الكل',
+    count: (shown: number, total: number) => (shown === total ? `${total} فجوة` : `${shown} من ${total} فجوة`),
+    noMatch: 'لا توجد فجوات تطابق التصفية.',
+    clearFilters: 'إلغاء التصفية',
+    evidence: 'من مستندات الشركة',
+    page: (page: number) => `صفحة ${page}`,
+    regulationText: 'نص المتطلب',
+  },
+
+  /** The recommendations page: its own texts; the filter labels are those of gapsList. */
+  recommendationsList: {
+    filtersLabel: 'تصفية التوصيات',
+    count: (shown: number, total: number) => (shown === total ? `${total} توصية` : `${shown} من ${total} توصية`),
+    noMatch: 'لا توجد توصيات تطابق التصفية.',
   },
 
   results: {
@@ -302,7 +391,7 @@ export const strings = {
       result: 'درجة الجاهزية وتفصيلها حسب المجموعة.',
       gaps: 'فجوات الامتثال التي ظهرت في الملفات، مرتبة حسب الأهمية.',
       recommendations: 'الخطوات المقترحة لسد الفجوات.',
-      report: 'تقرير الجاهزية للتحليل المختار، للعرض أو للطباعة وحفظه بصيغة PDF.',
+      report: 'تقرير الجاهزية للتحليل المختار، للعرض أو للتنزيل بصيغة PDF.',
     },
     selectorLabel: 'التحليل',
     selectorOption: (id: string, date: string) => `${id} — ${date}`,
@@ -335,6 +424,13 @@ export const strings = {
     accountTitle: 'الحساب',
     email: 'البريد الإلكتروني',
     logout: 'تسجيل الخروج',
+    // The policy card: its title is strings.policy.title.
+    policyAcceptedAt: 'تاريخ الموافقة',
+    policyVersion: 'النسخة',
+    policyLanguage: 'لغة الموافقة',
+    policyLanguages: { ar: 'العربية', en: 'الإنجليزية' },
+    policyLanguageUnknown: 'غير مسجّلة',
+    viewPolicy: 'عرض السياسة',
   },
 
   /** The IPO readiness questions: the first step of a new analysis, before the upload. */
@@ -421,14 +517,18 @@ export const strings = {
   },
 
   /**
-   * Terms of use and privacy policy, shown after login until accepted.
+   * Terms of use and privacy policy, shown after login until accepted, and read-only from the profile page.
    *
-   * ANY change to this text needs a new CURRENT_POLICY_VERSION in backend/app/policy.py:
-   * the backend decides which version is current, and every user must accept the new one.
-   * The frontend never keeps its own version number; it sends back the one /auth/me returned.
+   * The text exists in two languages: here (Arabic) and in strings.en.ts (English). ANY change to the policy text in
+   * EITHER language needs a new CURRENT_POLICY_VERSION in backend/app/policy.py, and both languages must always say
+   * the same thing (one version number covers both). The backend decides which version is current, and every user
+   * must accept the new one. The frontend never keeps its own version number; it sends back the one /auth/me
+   * returned, with the language the text was shown in (recorded in policy_acceptances.language).
    *
-   * Every statement here is checked against the code (2026-11-19). Open TODOs, for the team to decide,
-   * not to be filled in with guesses:
+   * Numbered items are stored without their numbers: PolicyContent renders them as a real ordered list.
+   * The OpenAI link is shown at the end of section 3 (PolicyContent, OPENAI_SECTION).
+   *
+   * Open TODOs, for the team to decide, not to be filled in with guesses:
    * - TODO(retention): how long documents, extracted text, results and accounts are kept. The code sets no limit.
    * - TODO(deletion): how a user deletes their account and all their data. No feature exists yet.
    * - TODO(hosting): where the production server and database are hosted.
@@ -437,35 +537,92 @@ export const strings = {
    */
   policy: {
     title: 'شروط الاستخدام وسياسة الخصوصية',
-    intro: 'اقرأ الشروط التالية قبل استخدام أدرِج. لا يمكن استخدام النظام دون الموافقة عليها.',
+    intro: [
+      'تُعدّ هذه السياسة ("السياسة") اتفاقية بينك ("المستخدم" أو "أنت") وبين منصة أدرِج ("المنصة" أو "نحن")، وتحكم استخدامك للمنصة وخدماتها ("الخدمات").',
+      'نحن نحترم خصوصيتك ونلتزم بحمايتها وفق هذه السياسة، التي تبيّن أنواع البيانات التي نجمعها منك أو التي تقدّمها أنت على المنصة، والغرض من جمعها، وكيفية استخدامها وحفظها وحمايتها، والجهات التي قد تُشارَك معها، والخيارات المتاحة لك بشأنها.',
+    ],
     sections: [
       {
-        title: 'قراءة المستندات',
-        text: 'يقرأ النظام ملفات PDF التي ترفعها ويستخرج النص منها لتحليله.',
+        title: 'أولًا: الغرض من جمع البيانات',
+        paragraphs: [
+          'يرتبط جمع البيانات ارتباطًا مباشرًا بالغرض الذي أُنشئت المنصة من أجله، وهو تقديم تقييم مبدئي لجاهزية الشركة للطرح العام في السوق المالية السعودية. ولا نجمع من البيانات إلا ما يلزم لتحقيق هذا الغرض، وبوسائل واضحة ومباشرة، خالية من الخداع أو التضليل.',
+        ],
+        items: [],
       },
       {
-        title: 'التحليل بنموذج ذكاء اصطناعي خارجي',
-        text:
-          'يُرسَل النص المستخرج إلى نموذج ذكاء اصطناعي خارجي عبر واجهة OpenAI البرمجية (OpenAI API) لتحليله ومقارنته بمتطلبات هيئة السوق المالية. ' +
-          'تُعالَج البيانات وفق سياسة OpenAI لاستخدام بيانات الواجهة البرمجية. ' +
-          'ويُرسل النظام الطلبات مع خيار عدم الحفظ (store=false) حتى لا تُحفظ في حساب التطبيق لدى OpenAI. ' +
-          'قد تحتفظ OpenAI ببعض البيانات لفترة محدودة وفق سياستها المرتبطة أدناه.',
+        title: 'ثانيًا: البيانات التي نجمعها',
+        paragraphs: [],
+        items: [
+          'بيانات الحساب: البريد الإلكتروني، واسم الشركة، وكلمة المرور. ولا تُحفظ كلمة المرور كما هي، بل بصيغة مُجزّأة (hash) باتجاه واحد لا يمكن استرجاعها منها.',
+          'بيانات الشركة: إجابات أسئلة الجاهزية، مثل الشكل القانوني والسوق المستهدف والقيمة السوقية المتوقعة.',
+          'المستندات: ملفات PDF التي ترفعها، والنص المستخرج من كل صفحة فيها.',
+          'نتائج التقييم: حالة كل متطلب، والفجوات والتوصيات، والتقارير، وأسماء المستندات التي بُني عليها كل تقييم.',
+          'بيانات الموافقة: نسخة السياسة التي وافقت عليها، وتاريخ الموافقة ولغتها.',
+        ],
       },
       {
-        title: 'البيانات التي نحفظها',
-        text:
-          'يحفظ النظام على خادمه: ملفات PDF المرفوعة، والنص المستخرج من كل صفحة، وإجابات أسئلة الجاهزية، ونتائج التقييم والتقارير، وأسماء المستندات التي بُني عليها كل تقييم. ' +
-          'عند بدء تحليل جديد تُحذف مستندات التحليل السابق، وتبقى نتائجه في سجل حسابك.',
+        title: 'ثالثًا: معالجة البيانات',
+        paragraphs: [],
+        items: [
+          'يقرأ النظام المستندات التي ترفعها، ويستخرج النص منها، ويقارنه بمتطلبات هيئة السوق المالية.',
+          'لإجراء التحليل، يُرسَل النص المستخرج من المستندات، دون الملفات نفسها، إلى نموذج ذكاء اصطناعي خارجي عبر واجهة OpenAI البرمجية (OpenAI API).',
+          'تُرسَل الطلبات مع خيار عدم الحفظ (store=false) حتى لا تُحفظ في حساب المنصة لدى OpenAI، وتُعالَج البيانات وفق سياسة OpenAI لاستخدام بيانات الواجهة البرمجية، وقد تحتفظ OpenAI ببعض البيانات لفترة محدودة وفق تلك السياسة.',
+          'يُستخدم بريدك الإلكتروني لإرسال رمز التحقق عند التسجيل وتسجيل الدخول واستعادة كلمة المرور فقط.',
+        ],
+      },
+      {
+        title: 'رابعًا: مشاركة البيانات',
+        paragraphs: [
+          'لا نبيع بياناتك، ولا نشاركها إلا مع الجهات اللازمة لتقديم الخدمة: OpenAI بالقدر اللازم لتحليل المستندات، كما هو موضّح في البند ثالثًا، ومزوّد خدمة البريد الإلكتروني الذي يستقبل بريدك الإلكتروني ورمز التحقق لإرساله إليك.',
+        ],
+        items: [],
+      },
+      {
+        title: 'خامسًا: حماية البيانات',
+        paragraphs: [],
+        items: [
+          'تُحفظ ملفات PDF والنص المستخرج منها، والنصوص التي يكتبها نموذج الذكاء الاصطناعي في نتائج التحليل، مثل الأدلة والفجوات والتوصيات، مشفّرة على خادم المنصة.',
+          'لا يستطيع أي مستخدم آخر في المنصة الاطلاع على بيانات شركتك.',
+          'يتطلب الدخول إلى الحساب كلمة المرور ورمز تحقق يُرسَل إلى بريدك الإلكتروني.',
+        ],
+      },
+      {
+        title: 'سادسًا: حقوقك وخياراتك',
+        paragraphs: [],
+        items: [
+          'يمكنك الاطلاع على بيانات شركتك ونتائج تقييماتك وتقاريرها في أي وقت من حسابك.',
+          'يمكنك تعديل إجابات أسئلة الجاهزية قبل كل تحليل جديد.',
+          'يمكنك حذف أي مستند رفعته، وعند بدء تحليل جديد تُحذف مستندات التحليل السابق، وتبقى نتائجه في سجل حسابك.',
+        ],
         // TODO(retention), TODO(deletion), TODO(hosting): add once the team decides; see the comment above.
       },
       {
-        title: 'طبيعة النتيجة',
-        text:
-          'نتيجة أدرِج تقييم مبدئي استرشادي. ليست موافقة رسمية على الطرح أو الإدراج، ولا تصدر عن هيئة السوق المالية، ولا تغني عن مراجعة المستشارين المرخّصين والمختصين.',
+        title: 'سابعًا: طبيعة النتيجة',
+        paragraphs: [
+          'نتيجة المنصة تقييم مبدئي استرشادي، وليست موافقة رسمية على الطرح أو الإدراج، ولا تصدر عن هيئة السوق المالية، ولا تغني عن مراجعة المستشارين المرخّصين والمختصين.',
+        ],
+        items: [],
       },
       {
-        title: 'التفويض برفع المستندات',
-        text: 'بالموافقة تقرّ بأنك مخوّل من الشركة برفع مستنداتها ومشاركتها لهذا الغرض.',
+        title: 'ثامنًا: التزامات المستخدم',
+        paragraphs: [
+          'بموافقتك على هذه السياسة، تقرّ بأنك مخوّل من الشركة برفع مستنداتها ومشاركتها لهذا الغرض، وبأن البيانات التي تقدّمها صحيحة.',
+        ],
+        items: [],
+      },
+      {
+        title: 'تاسعًا: تعديل السياسة',
+        paragraphs: [
+          'يحق لنا تعديل هذه السياسة. وفي حال تعديلها، نعرض عليك النسخة الجديدة ونطلب موافقتك عليها قبل متابعة استخدام المنصة.',
+        ],
+        items: [],
+      },
+      {
+        title: 'عاشرًا: الموافقة على السياسة',
+        paragraphs: [
+          'تقرّ بأنك قرأت هذه السياسة وتوافق على جميع شروطها وأحكامها. وإذا كنت لا توافق عليها، فلا يمكنك استخدام المنصة أو أي من خدماتها.',
+        ],
+        items: [],
       },
     ],
     // TODO(openai-link): confirm before release. This is the "Your data" page cited in CLAUDE.md (Security measures).
@@ -476,12 +633,7 @@ export const strings = {
     decline: 'لا أوافق',
     acceptError: 'تعذّر حفظ موافقتك.',
     declineError: 'تعذّر تسجيل الخروج من الخادم، وأُنهيت الجلسة على هذا الجهاز.',
-  },
-
-  settings: {
-    title: 'الإعدادات',
-    emptyTitle: 'لا توجد إعدادات حاليًا',
-    emptyText: 'ستتوفر خيارات الإعدادات في إصدار قادم.',
+    close: 'إغلاق',
   },
 
   status: {
@@ -515,6 +667,80 @@ export const strings = {
     not_found: 'العنصر المطلوب غير موجود.',
     company_incomplete: 'أجب عن جميع أسئلة الجاهزية المطلوبة قبل بدء التحليل.',
     assessment_in_progress: 'يوجد تحليل قيد التنفيذ. انتظر حتى يكتمل ثم ابدأ تحليلًا جديدًا.',
+    report_not_ready: 'لا يمكن إصدار التقرير قبل اكتمال التحليل.',
+    report_engine_unavailable: 'تعذّر إنشاء ملف PDF على الخادم. تواصل مع فريق الدعم.',
+    decryption_failed: 'تعذّر قراءة البيانات المحفوظة. تواصل مع فريق الدعم.',
+    // {status} is replaced with the HTTP status code (utils/errors.ts).
+    unexpected_response: 'أعاد الخادم استجابة غير متوقعة (رمز {status}). حاول مرة أخرى، وإن تكرر الخطأ فتواصل مع فريق الدعم.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
   },
 } as const
+
+/** A table's shape with every text widened to `string`, so the English table can (and must) have the same keys. */
+type Widen<T> = T extends string
+  ? string
+  : T extends (...args: infer A) => infer R
+    ? (...args: A) => Widen<R>
+    : T extends object
+      ? { readonly [K in keyof T]: Widen<T[K]> }
+      : T
+
+export type Strings = Widen<typeof ar>
+
+const TABLES: Record<Language, Strings> = { ar, en }
+
+/** The table of one language, regardless of the interface language (the on-screen report is always Arabic). */
+export function stringsFor(language: Language): Strings {
+  return TABLES[language]
+}
+
+type Path = readonly string[]
+type Node = Record<PropertyKey, unknown> | undefined
+
+const lookup = (path: Path): Node =>
+  path.reduce<Node>((node, key) => node?.[key] as Node, TABLES[getLanguage()] as unknown as Node)
+
+const proxies = new Map<string, unknown>()
+
+/** One cached value per path, so `strings.a.b` returns the same object or function each time. */
+function cached<T>(kind: string, path: Path, make: () => T): T {
+  const id = `${kind}:${path.join('.')}`
+  if (!proxies.has(id)) proxies.set(id, make())
+  return proxies.get(id) as T
+}
+
+/** A function from the table, looked up in the current language when it is called (not when it is read). */
+const lazyFunction = (path: Path) =>
+  cached('fn', path, () => (...args: unknown[]) => (lookup(path) as unknown as (...a: unknown[]) => unknown)(...args))
+
+/** The value at `path` + `key`: a string or array as it is now, a nested object or a function as a lazy reference. */
+function resolve(path: Path, key: PropertyKey): unknown {
+  const value = lookup(path)?.[key]
+  if (typeof key === 'symbol') return value
+  if (typeof value === 'function') return lazyFunction([...path, String(key)])
+  if (value !== null && typeof value === 'object' && !Array.isArray(value)) return lazyObject([...path, String(key)])
+  // Strings, numbers and arrays are read now: never keep them in a module constant (rule 1 above).
+  return value
+}
+
+/** A nested object of the table that follows the current language, also through a module-level alias. */
+function lazyObject(path: Path): unknown {
+  return cached('obj', path, () =>
+    new Proxy(
+      {},
+      {
+        get: (_target, key) => resolve(path, key),
+        has: (_target, key) => key in (lookup(path) ?? {}),
+        // Object.keys / Object.entries / spread: the keys of the current language's object.
+        ownKeys: () => Reflect.ownKeys(lookup(path) ?? {}),
+        getOwnPropertyDescriptor: (_target, key) =>
+          Object.prototype.hasOwnProperty.call(lookup(path) ?? {}, key)
+            ? { configurable: true, enumerable: true, writable: false, value: resolve(path, key) }
+            : undefined,
+      },
+    ),
+  )
+}
+
+/** All user-facing text, in the current language. See the comment at the top of this file. */
+export const strings = lazyObject([]) as Strings

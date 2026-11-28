@@ -62,7 +62,14 @@ Your prompt should now start with `(.venv)`. Activate the venv every time you op
 
 ```powershell
 pip install -r requirements.txt
+playwright install chromium
 ```
+
+The second command downloads the headless Chromium (about 150 MB, once) that makes the readiness report PDF on the
+server. Without it, or when `playwright` itself is missing from the venv (an old venv: run
+`pip install -r requirements.txt` again), the app works but "تنزيل التقرير (PDF)" answers
+`503 report_engine_unavailable`.
+On Linux, Playwright also needs the system library `libatomic` (Fedora: `sudo dnf install libatomic`).
 
 ### 5. Create your encryption key
 
@@ -134,7 +141,18 @@ Go to <http://127.0.0.1:8000/docs> to see and try every endpoint in the Swagger 
   `python -m scripts.system_test` (free: the model step returns Rimaal's answer-key statuses);
   `python -m scripts.system_test --ai live` runs ST-01a with the real OpenAI API (about USD 0.25).
 - Performance test: `python -m scripts.performance_test` (`--ai live` for one real assessment).
+- Browser checks of the results pages, gaps list, recommendations filters, PDF download and sidebar (58 PASS/FAIL checks, synthetic Rimaal
+  test data only), in two terminals from `backend/`:
+  1. `python -m scripts.live_run` starts a test server on 8795 with one completed analysis (free: answer-key
+     statuses, no quotes; `--ai live` for real model output, about USD 0.5-1) and a second, always free one (market
+     value and public float empty) for the filter-reset check and keeps serving until Ctrl+C.
+  2. When it says READY: `python -m scripts.ui_check` starts its own Vite server on 5180, runs the checks in
+     headless Chromium and stops Vite. Needs `npm install` in `analysis-app/` and `playwright install chromium`.
+     Screenshots and the downloaded PDF go to `backend/results/ui/` (not committed). The evidence check is only
+     meaningful with `--ai live` (the free stub has no quotes).
 - Both scripts accept the privacy policy for every account they create (`scripts/test_server.py`, `accept_policy`).
+- Frontend checks, from `analysis-app/`: `npm run check:i18n` (Arabic/English switch, module-level string
+  references, Arabic text left in the code) and `npm run check:contrast` (WCAG AA contrast, light and dark).
 - Upload list: only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are
   the evidence of a scored requirement, and an upload of any other type (e.g. advisor letters, the prospectus draft,
   underwriting agreements) is refused with 422. The stage after the advisors stays in the report as next steps.
@@ -149,6 +167,42 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Run all commands from the `backend/` folder with the venv activated.
 - The database (`*.db`), uploaded files (`backend/uploads/`), `.venv/`, and `.env` are not committed. Each teammate has their own local copies.
 - Never commit API keys. Put them in a `.env` file, which is git-ignored.
+- Readiness report PDF (`GET /assessments/{id}/report.pdf`, `backend/app/services/report_pdf.py`): made on the
+  server with Playwright (headless Chromium) from the saved assessment, so the Arabic is real text (selectable,
+  right-to-left) with IBM Plex Sans Arabic embedded (`backend/app/assets/fonts`, SIL Open Font License). Only the
+  signed-in user's own completed assessment (404 for another company's, 409 `report_not_ready` while it runs). The
+  PDF is made in memory and sent with `Cache-Control: no-store`; it is never written to disk and nothing of its
+  content is logged. Chromium runs with JavaScript off and every network request blocked. File name:
+  `تقرير-الجاهزية-<company>-<YYYY-MM-DD>.pdf` (Riyadh date, characters that are invalid in file names removed).
+  Known limit: text extraction tools (PyMuPDF, and the search of Chrome's PDF viewer, PDFium) misorder the letters
+  inside some joined Arabic letter pairs (e.g. شر، ين، لى); measured 2026-11-27 on the same sentence: Chromium 4/7
+  words found by PDFium search, WeasyPrint 1/7. The text itself is correct and the font is embedded.
+- Results pages: the result page shows the score, the readiness level and one bar per axis; the report starts with
+  the executive summary (score gauge, the summary text written by the backend, counts). The summary counts "غير
+  مستوفى" (Not Met) and "لا توجد أدلة كافية" (Insufficient Evidence) apart. The gaps list (cards under axis
+  headings, filters, accordion with each article's verdict, regulation text and evidence) is ordered by
+  `analysis-app/src/pages/results/dashboard.ts`. The server PDF has its own consulting-style layout (below); the
+  report page on screen is unchanged.
+- PDF layout (`report_pdf.py`, after the design reference): cover (company, report date in Riyadh time, report number
+  `ADR-<year>-<assessment id>`, the regulations the requirements come from, «سري») → contents → 1. executive summary
+  (score, level, met / scored, high-priority count, strengths, highlights, general recommendation) → 2. scope and
+  methodology (how each kind of requirement is checked; status points and level bands in two tables, the formula
+  Σ(axis score × weight) ÷ sum of the scored axes' weights and the critical-item cap, all read from
+  `app/services/scoring.py`) → 3. results (axes, critical items, status distribution) → 4. detailed findings (each
+  article not met with its verdict, `note_ar` and verified quote with file and page; covered articles with a verified
+  quote; `recommendation_ar`, else English) → 5. roadmap (high, then medium gaps, then the after-advisor steps) →
+  appendix A (every requirement) → appendix B (documents) → disclaimer. Strengths, highlights, the general
+  recommendation and the roadmap are fixed rules in code (docstrings of `strengths`, `highlights`,
+  `general_recommendation`, `roadmap_html`); no model call. "غير مستوفى" and "لا توجد أدلة كافية" are always apart.
+  The footer («أدرج · سري», page / pages) is drawn by CSS `@page` margin boxes in the embedded font (Playwright's
+  footer template cannot load it).
+  The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
+- A server answer that is not the backend's JSON error (for example a bare 500 page) shows «أعاد الخادم استجابة غير
+  متوقعة (رمز N)» with its HTTP status, and only the status is written to the browser console, never the body.
+- Interface languages and themes (2026-11-27): Arabic (default, right-to-left) or English, light or dark (default:
+  the system setting), switched in the app header, the auth pages and the landing page and kept in the browser.
+  UI only: the analysis, the prompts and the server PDF are unchanged; the on-screen report stays Arabic, like the
+  PDF, and follows the theme, while the downloaded PDF is always light. How it works and how to add a string: `analysis-app/README.md`, "Languages and themes".
 - Encryption at rest (`backend/app/services/crypto.py`, Fernet from the `cryptography` library, key in
   `FILE_ENCRYPTION_KEY`). Encrypted: uploaded PDFs (written as `uploads/<company>/<random>.pdf.enc`; the text is
   extracted from the upload in memory, and no decrypted copy is ever written to disk) and, in the database, the
@@ -169,7 +223,10 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Terms of use and privacy policy: after login the user must accept the current version (`app/policy.py`,
   `CURRENT_POLICY_VERSION`) before uploading documents, saving the readiness answers (`PUT /profile`) or starting
   an analysis; the backend refuses these with 403 `policy_not_accepted` otherwise. Reading and deleting stay open.
-  Each acceptance is a row in `policy_acceptances` (user, version, time), never changed or deleted.
-  `POST /auth/accept-policy {"policy_version"}` records it; `/auth/me` returns `policy_accepted`,
-  `policy_accepted_at` and `current_policy_version`. The text is in `analysis-app/src/config/strings.ts`
-  (`strings.policy`): any change to it needs a new version, and every user is asked again.
+  Each acceptance is a row in `policy_acceptances` (user, version, time, language), never changed or deleted.
+  `POST /auth/accept-policy {"policy_version", "language"}` records it (`language` is the interface language the
+  text was shown in, "ar" or "en"; anything else is 422; rows saved before 2026-11-28 have NULL); `/auth/me`
+  returns `policy_accepted`, `policy_accepted_at`, `policy_accepted_language` and `current_policy_version`. The
+  text is in `analysis-app/src/config/strings.ts` (Arabic) and `strings.en.ts` (English), `strings.policy` in
+  both: any change to it in either language needs a new version, both languages must say the same thing, and
+  every user is asked again.
