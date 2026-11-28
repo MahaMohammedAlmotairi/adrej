@@ -424,6 +424,13 @@ export const ar = {
     accountTitle: 'الحساب',
     email: 'البريد الإلكتروني',
     logout: 'تسجيل الخروج',
+    // The policy card: its title is strings.policy.title.
+    policyAcceptedAt: 'تاريخ الموافقة',
+    policyVersion: 'النسخة',
+    policyLanguage: 'لغة الموافقة',
+    policyLanguages: { ar: 'العربية', en: 'الإنجليزية' },
+    policyLanguageUnknown: 'غير مسجّلة',
+    viewPolicy: 'عرض السياسة',
   },
 
   /** The IPO readiness questions: the first step of a new analysis, before the upload. */
@@ -510,54 +517,112 @@ export const ar = {
   },
 
   /**
-   * Terms of use and privacy policy, shown after login until accepted.
+   * Terms of use and privacy policy, shown after login until accepted, and read-only from the profile page.
    *
-   * ANY change to this text needs a new CURRENT_POLICY_VERSION in backend/app/policy.py:
-   * the backend decides which version is current, and every user must accept the new one.
-   * The frontend never keeps its own version number; it sends back the one /auth/me returned.
+   * The text exists in two languages: here (Arabic) and in strings.en.ts (English). ANY change to the policy text in
+   * EITHER language needs a new CURRENT_POLICY_VERSION in backend/app/policy.py, and both languages must always say
+   * the same thing (one version number covers both). The backend decides which version is current, and every user
+   * must accept the new one. The frontend never keeps its own version number; it sends back the one /auth/me
+   * returned, with the language the text was shown in (recorded in policy_acceptances.language).
    *
-   * Every statement here is checked against the code (2026-11-19). Open TODOs, for the team to decide,
-   * not to be filled in with guesses:
+   * Numbered items are stored without their numbers: PolicyContent renders them as a real ordered list.
+   * The OpenAI link is shown at the end of section 3 (PolicyContent, OPENAI_SECTION).
+   *
+   * Open TODOs, for the team to decide, not to be filled in with guesses:
    * - TODO(retention): how long documents, extracted text, results and accounts are kept. The code sets no limit.
    * - TODO(deletion): how a user deletes their account and all their data. No feature exists yet.
    * - TODO(hosting): where the production server and database are hosted.
    * - TODO(contact): who to contact about privacy questions.
    * - TODO(openai-link): confirm openAiPolicyUrl is OpenAI's current API data usage page.
-   * - TODO(policy-english): strings.en.ts now has an English translation of this text (2026-11-27). A user who reads
-   *   the English accepts a new legal text. The team must decide whether that needs a new CURRENT_POLICY_VERSION
-   *   (and whether policy_acceptances should record the language). The backend was not changed.
    */
   policy: {
     title: 'شروط الاستخدام وسياسة الخصوصية',
-    intro: 'اقرأ الشروط التالية قبل استخدام أدرِج. لا يمكن استخدام النظام دون الموافقة عليها.',
+    intro: [
+      'تُعدّ هذه السياسة ("السياسة") اتفاقية بينك ("المستخدم" أو "أنت") وبين منصة أدرِج ("المنصة" أو "نحن")، وتحكم استخدامك للمنصة وخدماتها ("الخدمات").',
+      'نحن نحترم خصوصيتك ونلتزم بحمايتها وفق هذه السياسة، التي تبيّن أنواع البيانات التي نجمعها منك أو التي تقدّمها أنت على المنصة، والغرض من جمعها، وكيفية استخدامها وحفظها وحمايتها، والجهات التي قد تُشارَك معها، والخيارات المتاحة لك بشأنها.',
+    ],
     sections: [
       {
-        title: 'قراءة المستندات',
-        text: 'يقرأ النظام ملفات PDF التي ترفعها ويستخرج النص منها لتحليله.',
+        title: 'أولًا: الغرض من جمع البيانات',
+        paragraphs: [
+          'يرتبط جمع البيانات ارتباطًا مباشرًا بالغرض الذي أُنشئت المنصة من أجله، وهو تقديم تقييم مبدئي لجاهزية الشركة للطرح العام في السوق المالية السعودية. ولا نجمع من البيانات إلا ما يلزم لتحقيق هذا الغرض، وبوسائل واضحة ومباشرة، خالية من الخداع أو التضليل.',
+        ],
+        items: [],
       },
       {
-        title: 'التحليل بنموذج ذكاء اصطناعي خارجي',
-        text:
-          'يُرسَل النص المستخرج إلى نموذج ذكاء اصطناعي خارجي عبر واجهة OpenAI البرمجية (OpenAI API) لتحليله ومقارنته بمتطلبات هيئة السوق المالية. ' +
-          'تُعالَج البيانات وفق سياسة OpenAI لاستخدام بيانات الواجهة البرمجية. ' +
-          'ويُرسل النظام الطلبات مع خيار عدم الحفظ (store=false) حتى لا تُحفظ في حساب التطبيق لدى OpenAI. ' +
-          'قد تحتفظ OpenAI ببعض البيانات لفترة محدودة وفق سياستها المرتبطة أدناه.',
+        title: 'ثانيًا: البيانات التي نجمعها',
+        paragraphs: [],
+        items: [
+          'بيانات الحساب: البريد الإلكتروني، واسم الشركة، وكلمة المرور. ولا تُحفظ كلمة المرور كما هي، بل بصيغة مُجزّأة (hash) باتجاه واحد لا يمكن استرجاعها منها.',
+          'بيانات الشركة: إجابات أسئلة الجاهزية، مثل الشكل القانوني والسوق المستهدف والقيمة السوقية المتوقعة.',
+          'المستندات: ملفات PDF التي ترفعها، والنص المستخرج من كل صفحة فيها.',
+          'نتائج التقييم: حالة كل متطلب، والفجوات والتوصيات، والتقارير، وأسماء المستندات التي بُني عليها كل تقييم.',
+          'بيانات الموافقة: نسخة السياسة التي وافقت عليها، وتاريخ الموافقة ولغتها.',
+        ],
       },
       {
-        title: 'البيانات التي نحفظها',
-        text:
-          'يحفظ النظام على خادمه: ملفات PDF المرفوعة، والنص المستخرج من كل صفحة، وإجابات أسئلة الجاهزية، ونتائج التقييم والتقارير، وأسماء المستندات التي بُني عليها كل تقييم. ' +
-          'عند بدء تحليل جديد تُحذف مستندات التحليل السابق، وتبقى نتائجه في سجل حسابك.',
+        title: 'ثالثًا: معالجة البيانات',
+        paragraphs: [],
+        items: [
+          'يقرأ النظام المستندات التي ترفعها، ويستخرج النص منها، ويقارنه بمتطلبات هيئة السوق المالية.',
+          'لإجراء التحليل، يُرسَل النص المستخرج من المستندات، دون الملفات نفسها، إلى نموذج ذكاء اصطناعي خارجي عبر واجهة OpenAI البرمجية (OpenAI API).',
+          'تُرسَل الطلبات مع خيار عدم الحفظ (store=false) حتى لا تُحفظ في حساب المنصة لدى OpenAI، وتُعالَج البيانات وفق سياسة OpenAI لاستخدام بيانات الواجهة البرمجية، وقد تحتفظ OpenAI ببعض البيانات لفترة محدودة وفق تلك السياسة.',
+          'يُستخدم بريدك الإلكتروني لإرسال رمز التحقق عند التسجيل وتسجيل الدخول واستعادة كلمة المرور فقط.',
+        ],
+      },
+      {
+        title: 'رابعًا: مشاركة البيانات',
+        paragraphs: [
+          'لا نبيع بياناتك، ولا نشاركها إلا مع الجهات اللازمة لتقديم الخدمة: OpenAI بالقدر اللازم لتحليل المستندات، كما هو موضّح في البند ثالثًا، ومزوّد خدمة البريد الإلكتروني الذي يستقبل بريدك الإلكتروني ورمز التحقق لإرساله إليك.',
+        ],
+        items: [],
+      },
+      {
+        title: 'خامسًا: حماية البيانات',
+        paragraphs: [],
+        items: [
+          'تُحفظ ملفات PDF والنص المستخرج منها، والنصوص التي يكتبها نموذج الذكاء الاصطناعي في نتائج التحليل، مثل الأدلة والفجوات والتوصيات، مشفّرة على خادم المنصة.',
+          'لا يستطيع أي مستخدم آخر في المنصة الاطلاع على بيانات شركتك.',
+          'يتطلب الدخول إلى الحساب كلمة المرور ورمز تحقق يُرسَل إلى بريدك الإلكتروني.',
+        ],
+      },
+      {
+        title: 'سادسًا: حقوقك وخياراتك',
+        paragraphs: [],
+        items: [
+          'يمكنك الاطلاع على بيانات شركتك ونتائج تقييماتك وتقاريرها في أي وقت من حسابك.',
+          'يمكنك تعديل إجابات أسئلة الجاهزية قبل كل تحليل جديد.',
+          'يمكنك حذف أي مستند رفعته، وعند بدء تحليل جديد تُحذف مستندات التحليل السابق، وتبقى نتائجه في سجل حسابك.',
+        ],
         // TODO(retention), TODO(deletion), TODO(hosting): add once the team decides; see the comment above.
       },
       {
-        title: 'طبيعة النتيجة',
-        text:
-          'نتيجة أدرِج تقييم مبدئي استرشادي. ليست موافقة رسمية على الطرح أو الإدراج، ولا تصدر عن هيئة السوق المالية، ولا تغني عن مراجعة المستشارين المرخّصين والمختصين.',
+        title: 'سابعًا: طبيعة النتيجة',
+        paragraphs: [
+          'نتيجة المنصة تقييم مبدئي استرشادي، وليست موافقة رسمية على الطرح أو الإدراج، ولا تصدر عن هيئة السوق المالية، ولا تغني عن مراجعة المستشارين المرخّصين والمختصين.',
+        ],
+        items: [],
       },
       {
-        title: 'التفويض برفع المستندات',
-        text: 'بالموافقة تقرّ بأنك مخوّل من الشركة برفع مستنداتها ومشاركتها لهذا الغرض.',
+        title: 'ثامنًا: التزامات المستخدم',
+        paragraphs: [
+          'بموافقتك على هذه السياسة، تقرّ بأنك مخوّل من الشركة برفع مستنداتها ومشاركتها لهذا الغرض، وبأن البيانات التي تقدّمها صحيحة.',
+        ],
+        items: [],
+      },
+      {
+        title: 'تاسعًا: تعديل السياسة',
+        paragraphs: [
+          'يحق لنا تعديل هذه السياسة. وفي حال تعديلها، نعرض عليك النسخة الجديدة ونطلب موافقتك عليها قبل متابعة استخدام المنصة.',
+        ],
+        items: [],
+      },
+      {
+        title: 'عاشرًا: الموافقة على السياسة',
+        paragraphs: [
+          'تقرّ بأنك قرأت هذه السياسة وتوافق على جميع شروطها وأحكامها. وإذا كنت لا توافق عليها، فلا يمكنك استخدام المنصة أو أي من خدماتها.',
+        ],
+        items: [],
       },
     ],
     // TODO(openai-link): confirm before release. This is the "Your data" page cited in CLAUDE.md (Security measures).
@@ -568,6 +633,7 @@ export const ar = {
     decline: 'لا أوافق',
     acceptError: 'تعذّر حفظ موافقتك.',
     declineError: 'تعذّر تسجيل الخروج من الخادم، وأُنهيت الجلسة على هذا الجهاز.',
+    close: 'إغلاق',
   },
 
   status: {

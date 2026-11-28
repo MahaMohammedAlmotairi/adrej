@@ -90,6 +90,8 @@ ADDED_COLUMNS = [
     ("assessment_elements", "note_ar", "TEXT"),
     # Assessments saved before this column were evaluated in the request, so they are complete.
     ("assessments", "status", "VARCHAR(20) NOT NULL DEFAULT 'completed'"),
+    # Acceptances saved before 2026-11-28 did not record the language: NULL.
+    ("policy_acceptances", "language", "VARCHAR(2)"),
 ]
 
 

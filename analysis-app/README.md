@@ -67,8 +67,15 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
 - `/verify`: enter the emailed 6-digit code. The pending challenge is kept in memory only, so a reload returns to `/login`.
 - After login, every signed-in page shows only the terms of use and privacy policy modal (`PolicyConsentModal`,
   text in `strings.policy`) until the user accepts the current version. It cannot be closed; "لا أوافق" logs out.
-  The version comes from `/auth/me` (`current_policy_version`) and is sent back as-is to `POST /auth/accept-policy`.
-  Changing the text needs a new `CURRENT_POLICY_VERSION` in `backend/app/policy.py`.
+  The version comes from `/auth/me` (`current_policy_version`) and is sent back as-is to `POST /auth/accept-policy`,
+  with the current interface language (`language`, "ar" or "en"). Changing the text in EITHER language
+  (`strings.ts` or `strings.en.ts`) needs a new `CURRENT_POLICY_VERSION` in `backend/app/policy.py`, and both
+  languages must say the same thing. The text is rendered by `PolicyContent` (numbered items are real ordered
+  lists: Arabic-Indic numbers in Arabic, decimal in English; the OpenAI link at the end of section 3); the text
+  scrolls inside the modal and the buttons stay visible.
+- The profile page shows the accepted policy: acceptance date, version and language, and «عرض السياسة», which opens
+  `PolicyViewModal`: the same `PolicyContent` in the current language, read-only (no accept/decline), closed by
+  the close buttons, Escape or a click outside.
 - `/analysis/new`: two steps on one page. (1) The IPO readiness questions, pre-filled with the company's saved
   answers; "التالي" saves them with `PUT /profile` and opens step 2 only when the backend returns
   `profile_complete`. (2) The document upload, with "رجوع إلى الأسئلة". It lists only the pre-advisor documents
@@ -194,8 +201,9 @@ float (%)" as the label (the description still explains it), and the glossary's 
 for إعادة الهيكلة الجوهرية. Status names are the backend's: Met, Partially Met, Not Met, Insufficient Evidence,
 Not Applicable.
 
-Privacy policy: the English text is a translation of the Arabic policy. TODO(policy-english) in `strings.ts`: the
-team must decide whether accepting the English needs a new `CURRENT_POLICY_VERSION` (backend not changed).
+Privacy policy: the Arabic and English texts say the same thing and share one `CURRENT_POLICY_VERSION` (decided
+2026-11-28; TODO(policy-english) resolved). A change to either needs a new version; each acceptance records its
+language.
 
 ### Theme (light / dark)
 

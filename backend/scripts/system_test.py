@@ -144,6 +144,7 @@ PASS_CRITERIA = {
              "policy_accepted_at and a current_policy_version; upload, PUT /profile and POST /assessments each 403 "
              "policy_not_accepted naming that version; nothing saved (no documents, no assessment, profile still "
              "incomplete). After POST /auth/accept-policy with that version: 200, policy_accepted true with a time; "
+             "(added 2026-11-28, before its run) sent with language 'en', policy_accepted_language is 'en'; "
              "the same upload 201 and listed.",
     "live": "ST-01a's checks with the expected score computed from the statuses the system returned; missed gaps "
             "(key Not Met / Partially Met, system Met) = 0; status agreement with the key >= 85%; cost printed "
@@ -784,8 +785,9 @@ def st08(h: Harness, s: Scenario) -> None:
     s.check("profile not saved (still incomplete)", False, account.client.get("/profile").json()["profile_complete"])
 
     accepted = s.http("accept the policy", account.client.post(
-        "/auth/accept-policy", json={"policy_version": version}), 200).json()["user"]
+        "/auth/accept-policy", json={"policy_version": version, "language": "en"}), 200).json()["user"]
     s.check("accepted", True, accepted["policy_accepted"])
+    s.check("acceptance language recorded", "en", accepted["policy_accepted_language"])
     s.check("acceptance time recorded", True, bool(accepted["policy_accepted_at"]), bool(accepted["policy_accepted_at"]))
     s.check("GET /auth/me shows it", True, account.client.get("/auth/me").json()["user"]["policy_accepted"])
     s.http("the same upload after accepting", upload(), 201)

@@ -4,6 +4,7 @@ import { useAuth } from '../auth/useAuth'
 import { strings } from '../config/strings'
 import { errorMessage } from '../utils/errors'
 import { Button } from './Button'
+import { PolicyContent } from './PolicyContent'
 
 const t = strings.policy
 
@@ -82,37 +83,19 @@ export function PolicyConsentModal() {
         onKeyDown={handleKeyDown}
         className="flex max-h-[90dvh] w-full max-w-2xl flex-col rounded-2xl border border-border bg-surface shadow-frosted outline-none"
       >
-        <div className="flex items-center gap-3 border-b border-border px-6 py-4">
+        <div className="flex shrink-0 items-center gap-3 border-b border-border px-6 py-4">
           <ShieldCheck aria-hidden className="size-6 shrink-0 text-primary" />
           <h2 id={titleId} className="text-lg font-semibold text-heading">
             {t.title}
           </h2>
         </div>
 
-        <div id={textId} className="flex-1 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-text">
-          <p className="mb-4 text-muted">{t.intro}</p>
-          <ol className="flex list-decimal flex-col gap-4 ps-5">
-            {t.sections.map((section, index) => (
-              <li key={section.title}>
-                <h3 className="font-semibold text-heading">{section.title}</h3>
-                <p className="mt-1">{section.text}</p>
-                {/* The OpenAI section links to OpenAI's data usage page. */}
-                {index === 1 && (
-                  <a
-                    href={t.openAiPolicyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-1 inline-block font-medium text-primary underline"
-                  >
-                    {t.openAiPolicyLink}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ol>
+        {/* min-h-0 lets the text scroll inside the dialog, so the buttons below stay visible on every screen size. */}
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
+          <PolicyContent id={textId} />
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-border px-6 py-4">
+        <div className="flex shrink-0 flex-col gap-3 border-t border-border px-6 py-4">
           {error && (
             <p role="alert" className="rounded-lg bg-danger/10 px-3 py-2 text-sm text-danger">
               {error}

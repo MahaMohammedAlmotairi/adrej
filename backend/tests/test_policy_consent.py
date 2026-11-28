@@ -59,9 +59,9 @@ def upload(client, company_id):
     )
 
 
-def accept(client, version=None):
+def accept(client, version=None, language="ar"):
     version = version or client.get("/auth/me").json()["user"]["current_policy_version"]
-    return client.post("/auth/accept-policy", json={"policy_version": version})
+    return client.post("/auth/accept-policy", json={"policy_version": version, "language": language})
 
 
 def assert_not_accepted(response):
@@ -115,6 +115,7 @@ def test_me_reports_no_consent_for_a_new_user(client, user_without_consent):
     user = client.get("/auth/me").json()["user"]
     assert user["policy_accepted"] is False
     assert user["policy_accepted_at"] is None
+    assert user["policy_accepted_language"] is None
     assert user["current_policy_version"] == policy.CURRENT_POLICY_VERSION
 
 
@@ -136,6 +137,46 @@ def test_consent_is_saved_with_version_and_time(client, db_factory, user_without
     assert datetime.fromisoformat(me["policy_accepted_at"]) == rows[0].accepted_at
 
 
+# The language the policy was shown in is recorded with each acceptance (2026-11-28).
+
+def test_the_language_is_saved_and_returned(client, db_factory, user_without_consent):
+    response = accept(client, language="en")
+    assert response.status_code == 200
+    assert response.json()["user"]["policy_accepted_language"] == "en"
+    with db_factory() as db:
+        assert [row.language for row in db.scalars(select(PolicyAcceptance))] == ["en"]
+    me = client.get("/auth/me").json()["user"]
+    assert me["policy_accepted_language"] == "en"
+    assert me["policy_accepted_at"] is not None
+
+
+def test_arabic_is_saved_too(client, db_factory, user_without_consent):
+    assert accept(client, language="ar").json()["user"]["policy_accepted_language"] == "ar"
+    with db_factory() as db:
+        assert [row.language for row in db.scalars(select(PolicyAcceptance))] == ["ar"]
+
+
+@pytest.mark.parametrize("body_language", ["fr", "", "AR", "english", None])
+def test_another_or_missing_language_is_refused(client, db_factory, user_without_consent, body_language):
+    version = client.get("/auth/me").json()["user"]["current_policy_version"]
+    body = {"policy_version": version}
+    if body_language is not None:
+        body["language"] = body_language
+    response = client.post("/auth/accept-policy", json=body)
+    assert response.status_code == 422
+    with db_factory() as db:
+        assert db.scalars(select(PolicyAcceptance)).all() == []
+    assert client.get("/auth/me").json()["user"]["policy_accepted"] is False
+
+
+def test_accepting_again_keeps_the_first_language(client, db_factory, user_without_consent):
+    accept(client, language="en")
+    accept(client, language="ar")
+    with db_factory() as db:
+        assert [row.language for row in db.scalars(select(PolicyAcceptance))] == ["en"]
+    assert client.get("/auth/me").json()["user"]["policy_accepted_language"] == "en"
+
+
 def test_accepting_twice_keeps_one_row(client, db_factory, user_without_consent):
     accept(client)
     accept(client)
@@ -153,7 +194,8 @@ def test_a_version_other_than_the_current_one_is_refused(client, db_factory, use
 
 
 def test_accepting_requires_a_session(client):
-    assert client.post("/auth/accept-policy", json={"policy_version": policy.CURRENT_POLICY_VERSION}).status_code == 401
+    body = {"policy_version": policy.CURRENT_POLICY_VERSION, "language": "ar"}
+    assert client.post("/auth/accept-policy", json=body).status_code == 401
 
 
 # (3) A new policy version resets the status for everyone, and every acceptance is kept.
@@ -198,9 +240,41 @@ def test_existing_database_gets_the_policy_acceptances_table(tmp_path):
     inspector = inspect(engine)
     assert inspector.has_table("policy_acceptances")
     assert {c["name"] for c in inspector.get_columns("policy_acceptances")} == {
-        "id", "user_id", "policy_version", "accepted_at"
+        "id", "user_id", "policy_version", "accepted_at", "language"
     }
     with engine.connect() as conn:
         assert conn.execute(text("SELECT email FROM users")).all() == [("old@example.com",)]
         assert conn.execute(text("SELECT COUNT(*) FROM policy_acceptances")).scalar() == 0
+    engine.dispose()
+
+
+def test_an_old_policy_acceptances_table_gets_the_language_column(tmp_path):
+    """A database made before 2026-11-28: the table exists without language; old rows are kept, language NULL."""
+    engine = create_engine(f"sqlite:///{tmp_path / 'old.db'}")
+    init_db(bind=engine)
+    with engine.begin() as conn:
+        conn.execute(text("DROP TABLE policy_acceptances"))
+        conn.execute(text(
+            "CREATE TABLE policy_acceptances (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), "
+            "policy_version VARCHAR(32) NOT NULL, accepted_at DATETIME NOT NULL)"
+        ))
+        conn.execute(text("INSERT INTO companies (id, name, created_at) VALUES (1, 'Old Co', '2026-01-01')"))
+        conn.execute(text(
+            "INSERT INTO users (id, email, password_hash, company_id, is_active, created_at) "
+            "VALUES (1, 'old@example.com', 'x', 1, 1, '2026-01-01')"
+        ))
+        conn.execute(text(
+            "INSERT INTO policy_acceptances (id, user_id, policy_version, accepted_at) "
+            "VALUES (1, 1, '2026-11-19', '2026-11-20 10:00:00')"
+        ))
+    assert "language" not in {c["name"] for c in inspect(engine).get_columns("policy_acceptances")}
+
+    init_db(bind=engine)
+    init_db(bind=engine)  # second run is a no-op
+
+    assert "language" in {c["name"] for c in inspect(engine).get_columns("policy_acceptances")}
+    with engine.connect() as conn:
+        assert conn.execute(text("SELECT user_id, policy_version, language FROM policy_acceptances")).all() == [
+            (1, "2026-11-19", None)
+        ]
     engine.dispose()

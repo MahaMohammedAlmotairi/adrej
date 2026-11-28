@@ -45,6 +45,12 @@ class User(Base):
         return acceptance.accepted_at if acceptance else None
 
     @property
+    def policy_accepted_language(self) -> str | None:
+        """The language ("ar" or "en") the current version was accepted in; None until then."""
+        acceptance = self.current_policy_acceptance
+        return acceptance.language if acceptance else None
+
+    @property
     def current_policy_version(self) -> str:
         return policy.CURRENT_POLICY_VERSION
 
@@ -62,6 +68,9 @@ class PolicyAcceptance(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     policy_version: Mapped[str] = mapped_column(String(32))
     accepted_at: Mapped[datetime] = mapped_column(UTCDateTime, default=utc_now)
+    # The interface language the text was shown in ("ar" or "en"). Every new row has it (validated in
+    # AcceptPolicyIn); rows saved before this column (2026-11-28) are NULL: the language was not recorded.
+    language: Mapped[str | None] = mapped_column(String(2))
 
     user: Mapped[User] = relationship(back_populates="policy_acceptances")
 

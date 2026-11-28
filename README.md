@@ -223,7 +223,10 @@ Both scripts start the app on their own port (8766 and 8765) with a temporary da
 - Terms of use and privacy policy: after login the user must accept the current version (`app/policy.py`,
   `CURRENT_POLICY_VERSION`) before uploading documents, saving the readiness answers (`PUT /profile`) or starting
   an analysis; the backend refuses these with 403 `policy_not_accepted` otherwise. Reading and deleting stay open.
-  Each acceptance is a row in `policy_acceptances` (user, version, time), never changed or deleted.
-  `POST /auth/accept-policy {"policy_version"}` records it; `/auth/me` returns `policy_accepted`,
-  `policy_accepted_at` and `current_policy_version`. The text is in `analysis-app/src/config/strings.ts`
-  (`strings.policy`): any change to it needs a new version, and every user is asked again.
+  Each acceptance is a row in `policy_acceptances` (user, version, time, language), never changed or deleted.
+  `POST /auth/accept-policy {"policy_version", "language"}` records it (`language` is the interface language the
+  text was shown in, "ar" or "en"; anything else is 422; rows saved before 2026-11-28 have NULL); `/auth/me`
+  returns `policy_accepted`, `policy_accepted_at`, `policy_accepted_language` and `current_policy_version`. The
+  text is in `analysis-app/src/config/strings.ts` (Arabic) and `strings.en.ts` (English), `strings.policy` in
+  both: any change to it in either language needs a new version, both languages must say the same thing, and
+  every user is asked again.
