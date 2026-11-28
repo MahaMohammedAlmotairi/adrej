@@ -104,6 +104,9 @@ export interface Recommendation {
   description: string
   descriptionAr?: string
   priority: Severity
+  /** The axis and status of the requirement the recommendation belongs to (same checklist_id), for the filters. */
+  group: ScoreGroupId | null
+  status: RequirementStatus
 }
 
 /** A requirement for the stage after the company hires its advisors (WITH_ADVISORS): listed, never scored. */

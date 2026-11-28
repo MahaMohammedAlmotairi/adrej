@@ -381,6 +381,15 @@ export const en: Strings = {
     regulationText: 'Requirement text',
   },
 
+  recommendationsList: {
+    filtersLabel: 'Filter recommendations',
+    count: (shown: number, total: number) => {
+      const noun = total === 1 ? 'recommendation' : 'recommendations'
+      return shown === total ? `${total} ${noun}` : `${shown} of ${total} ${noun}`
+    },
+    noMatch: 'No recommendations match the filters.',
+  },
+
   results: {
     subtitle: {
       result: 'The readiness score and its breakdown by group.',

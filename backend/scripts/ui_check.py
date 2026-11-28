@@ -3,7 +3,8 @@
 Checks (PASS/FAIL each): the result page shows the score, level and one bar per axis as stored, without the
 removed dashboard (donut, "How was the score calculated?", heatmap, gaps by severity); the report's executive summary
 (gauge equal to the score, summary text with "not met" and "insufficient" counted apart); the accordion (mouse and
-keyboard, aria-expanded) and the three filters; evidence with its file and page; the PDF downloads directly with a
+keyboard, aria-expanded), each gap in a card and the three filters; the recommendations page (one card each, the
+same three filters alone and combined, the count, the message when nothing matches, clear filters); on both pages, choosing another analysis resets the filters; evidence with its file and page; the PDF downloads directly with a
 valid file name, real text and the embedded font, without sidebar or button text, with the reference sections in
 order, the screen's score, axis scores and number of findings, the report number and no placeholder text; the sidebar on desktop (full width
 when closed, bars follow, remembered after a refresh) and on mobile (closed by default, overlay, Esc, click outside,
@@ -86,6 +87,10 @@ api = httpx.Client(base_url=f"http://127.0.0.1:{state['port']}", headers={"Autho
 body = api.get(f"/assessments/{AID}").json()
 api_results = body["results"]
 api_gaps = [r for r in api_results if r["severity"]]
+# The second analysis of live_run (market value and public float empty), for the filter reset on switching.
+AID2 = state["second_assessment_id"]
+api_gaps2 = [r for r in api.get(f"/assessments/{AID2}").json()["results"] if r["severity"]]
+api_recs2 = [r for r in api_gaps2 if r.get("recommendation") or r.get("recommendation_ar")]
 
 
 def new_page(browser, width: int, height: int, sidebar: str | None = None):
@@ -156,8 +161,11 @@ with sync_playwright() as p:
     # ---------------------------------------------------------------- gaps list
     page.goto(f"{APP}/gaps?id={AID}")
     page.wait_for_selector("[aria-controls] >> nth=1")
-    rows = page.locator("li > h3 > button[aria-expanded]")
+    # Each gap is a card (components/Card, as on the recommendations page): li > Card div > h3 > button.
+    rows = page.locator("li h3 > button[aria-expanded]")
     check("one row per gap", rows.count() == len(api_gaps), f"{rows.count()} rows, {len(api_gaps)} gaps")
+    check("every gap in a card (rounded-xl border bg-surface, as the recommendations)",
+          page.locator("li > div.rounded-xl.border.bg-surface h3 > button[aria-expanded]").count() == len(api_gaps))
     first = rows.nth(0)
     check("rows collapsed at first", first.get_attribute("aria-expanded") == "false")
     first.click()
@@ -204,6 +212,81 @@ with sync_playwright() as p:
     elig = sum(r["score_group"] == "ELIGIBILITY" for r in api_gaps)
     check("axis filter", rows.count() == elig, f"{rows.count()} vs {elig}")
     axis_select.select_option("")
+
+    # ---------------------------------------------------------------- recommendations filters
+    # Expected values from the API, never from app code: a recommendation is a gap with a recommendation text, and
+    # its importance, axis and status are those of that result.
+    api_recs = [r for r in api_gaps if r.get("recommendation") or r.get("recommendation_ar")]
+    page.goto(f"{APP}/recommendations?id={AID}")
+    page.wait_for_selector("main ol > li")
+    cards = page.locator("main ol > li")
+    rec_count = page.locator("main fieldset p[aria-live]")
+    check("recommendations: one card per recommendation", cards.count() == len(api_recs),
+          f"{cards.count()} vs {len(api_recs)}")
+    check("recommendations: count label", rec_count.inner_text().strip() == f"{len(api_recs)} توصية",
+          rec_count.inner_text())
+    selects = {name: page.get_by_label(name) for name in ("الأهمية", "المحور", "الحالة")}
+    check("recommendations: the three filters default to الكل",
+          all(sel.input_value() == "" and sel.locator("option").first.inner_text() == "الكل" for sel in selects.values()))
+
+    def recs_matching(severity="", group="", status=""):
+        return [r for r in api_recs if (not severity or r["severity"] == severity)
+                and (not group or r["score_group"] == group) and (not status or r["status"] == to_api[status])]
+
+    def set_filters(severity="", group="", status=""):
+        selects["الأهمية"].select_option(severity)
+        selects["المحور"].select_option(group)
+        selects["الحالة"].select_option(status)
+
+    combos = [("high", "", ""), ("medium", "", ""), ("", "DOCS_GOVERNANCE", ""), ("", "ELIGIBILITY", ""),
+              ("", "", "not_met"), ("", "", "partially_met"), ("high", "DOCS_GOVERNANCE", ""),
+              ("high", "ELIGIBILITY", "partially_met"), ("medium", "", "partially_met")]
+    for combo in combos:
+        set_filters(*combo)
+        expected = len(recs_matching(*combo))
+        label = rec_count.inner_text().strip()
+        check(f"recommendations filter {combo}", cards.count() == expected
+              and label == (f"{expected} توصية" if expected == len(api_recs) else f"{expected} من {len(api_recs)} توصية"),
+              f"{cards.count()} cards, label {label!r}, expected {expected}")
+    # A combination that matches nothing: the empty-state message, not a blank page.
+    empty = next(((sv, g, st) for sv in ("high", "medium") for g in {r["score_group"] for r in api_recs}
+                  for st in ("not_met", "partially_met") if not recs_matching(sv, g, st)), None)
+    if empty:
+        set_filters(*empty)
+        check("recommendations: no match shows the message", cards.count() == 0
+              and page.locator("text=لا توجد توصيات تطابق التصفية.").is_visible(), f"{empty}")
+    page.screenshot(path=str(OUT / "ui_recommendations_filtered.png"), full_page=True)
+    page.get_by_role("button", name="إلغاء التصفية").click()
+    check("recommendations: clear filters shows all again", cards.count() == len(api_recs)
+          and all(sel.input_value() == "" for sel in selects.values()))
+    page.screenshot(path=str(OUT / "ui_recommendations.png"), full_page=True)
+
+    # ---------------------------------------------------------------- filters reset on another analysis
+    def reset_on_switch(view: str, items: list, noun: str, item_locator: str, first_total: int) -> None:
+        page.goto(f"{APP}/{view}?id={AID}")
+        page.wait_for_selector(item_locator)
+        count = page.locator("main fieldset p[aria-live]")
+        for name in ("الأهمية", "المحور", "الحالة"):
+            select = page.get_by_label(name)
+            values = [v for v in select.locator("option").evaluate_all("els => els.map(e => e.value)") if v]
+            select.select_option(values[0])
+        set_ok = count.inner_text().strip() != f"{first_total} {noun}"
+        page.get_by_label("التحليل", exact=True).select_option(str(AID2))
+        page.wait_for_url(re.compile(rf"id={AID2}\b"))
+        expected = f"{len(items)} {noun}"
+        page.wait_for_function(
+            "t => document.querySelector('main fieldset p[aria-live]')?.textContent.trim() === t", arg=expected)
+        check(f"{view}: switching analysis resets every filter to الكل with the full count",
+              set_ok and all(page.get_by_label(n).input_value() == "" for n in ("الأهمية", "المحور", "الحالة"))
+              and page.locator(item_locator).count() == len(items),
+              f"filters set first {set_ok}; label {count.inner_text().strip()!r}, expected {expected!r}; "
+              f"{page.locator(item_locator).count()} items vs {len(items)}")
+
+    check("second analysis differs from the first (so the reset is visible)",
+          (len(api_gaps2), len(api_recs2)) != (len(api_gaps), len(api_recs)),
+          f"gaps {len(api_gaps)} -> {len(api_gaps2)}, recommendations {len(api_recs)} -> {len(api_recs2)}")
+    reset_on_switch("gaps", api_gaps2, "فجوة", "li h3 > button[aria-expanded]", len(api_gaps))
+    reset_on_switch("recommendations", api_recs2, "توصية", "main ol > li", len(api_recs))
 
     # ---------------------------------------------------------------- report download
     page.goto(f"{APP}/report?id={AID}")

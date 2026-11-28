@@ -149,6 +149,9 @@ function toRecommendations(dto: AssessmentDto): Recommendation[] {
       description: r.recommendation ?? '',
       descriptionAr: arabic(r.recommendation_ar),
       priority: r.severity,
+      // From the result it is built from: a recommendation has no axis or status of its own.
+      group: r.score_group,
+      status: toStatus(r.status),
     }))
 }
 
@@ -159,6 +162,11 @@ const STATUS: Record<string, RequirementStatus> = {
   'Insufficient Evidence': 'insufficient',
   'Not Applicable': 'not_applicable',
 }
+/** Pending AI Review, or anything new, is shown as pending: never counted as met or not met. */
+function toStatus(status: string | null): RequirementStatus {
+  return (status && STATUS[status]) || 'pending'
+}
+
 const VERDICTS: ArticleVerdict[] = ['covered', 'partly', 'violated', 'missing', 'not_shown', 'not_applicable']
 
 function toArticle(e: AssessmentElementDto): Article {
@@ -181,8 +189,7 @@ function toRequirements(dto: AssessmentDto): RequirementResult[] {
   return dto.results.map((r) => ({
     id: r.checklist_id,
     group: r.score_group,
-    // Pending AI Review, or anything new, is shown as pending: never counted as met or not met.
-    status: (r.status && STATUS[r.status]) || 'pending',
+    status: toStatus(r.status),
     severity: r.severity,
     shortTitle: r.short_title,
     title: r.title ?? r.checklist_id,

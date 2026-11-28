@@ -78,10 +78,16 @@ Analysis and company IDs are opaque strings: the UI displays them as-is and neve
 - `/result`, `/gaps`, `/recommendations`: one part of a completed analysis. Pick it with the selector or `?id=`; defaults to the latest completed.
   - `/result`: the score (whole percent), the readiness level with the critical-item warning, and one progress
     bar per axis with its score and weight (`ResultView`).
-  - `/gaps`: rows under axis headings (number, short title, severity, status) with filters for severity, axis and
-    status. A row opens (button with `aria-expanded`) to each article: its verdict badge and note, the regulation
+  - `/gaps`: one card per gap (`components/Card`, as on `/recommendations`) under axis headings (number, short
+    title, severity, status) with filters for severity, axis and status. A card opens (button with `aria-expanded`) to each article: its verdict badge and note, the regulation
     text as a quote, the evidence from the company's document with file and page when the quote was found, and
     "requirement ID · reference". The short title comes from the API (`short_title`).
+  - `/recommendations`: one card per recommendation with the same filters and count as `/gaps`. A recommendation
+    has no severity, axis or status of its own: they are those of the result it is built from (same checklist_id,
+    `toRecommendations` in `services/analyses.ts`). The filter bar is `pages/results/ResultFilters.tsx` and the
+    filtering `pages/results/useResultFilters.ts`, shared by both pages; each filter offers only the values present,
+    a number stays the item's place in the full list, and nothing matching shows a message. The filters start at
+    «الكل» again when another analysis is chosen (`ResultsPage` keys the view by the analysis ID).
   - Typography (`pages/results/results.css`): three sizes (heading 20px, row title 16px, body 15px / 1.8),
     paragraphs at most 70ch, right-aligned, tabular figures, numbers in `<bdi dir="ltr">` (so "35%" not "%35").
   Results are shown in the interface language with `pickText()`: in Arabic `title_ar`, `gap_ar`,
