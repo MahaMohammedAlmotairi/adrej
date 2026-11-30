@@ -17,7 +17,7 @@ def extract_pages(data: bytes) -> list[str]:
     try:
         with pymupdf.open(stream=data, filetype="pdf") as doc:
             pages = [page.get_text("text") for page in doc]
-    except Exception as exc:
+    except (pymupdf.FileDataError, pymupdf.mupdf.FzErrorBase) as exc:
         raise ExtractionError(f"Could not read the PDF: {exc}") from exc
     # PDFs often store Arabic as presentation forms (shaped glyphs such as U+FEB7).
     # NFKC maps them back to the base letters so the text can be searched and analysed.

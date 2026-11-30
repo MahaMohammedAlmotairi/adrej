@@ -1,8 +1,9 @@
 """Unit tests for PDF text extraction (run from backend/: python -m pytest)."""
 
 import pymupdf
+import pytest
 
-from app.services.extractor import extract_pages, join_pages
+from app.services.extractor import ExtractionError, extract_pages, join_pages
 
 
 def make_pdf(*page_texts: str) -> bytes:
@@ -25,3 +26,9 @@ def test_empty_page_is_kept_so_page_numbers_stay_correct():
 
 def test_join_pages_separates_pages_with_a_blank_line():
     assert join_pages(["First page", "Second page"]) == "First page\n\nSecond page"
+
+
+def test_broken_pdf_raises_extraction_error():
+    broken = make_pdf("First page")[:200]  # starts like a PDF, but the rest of the file is cut off
+    with pytest.raises(ExtractionError):
+        extract_pages(broken)
