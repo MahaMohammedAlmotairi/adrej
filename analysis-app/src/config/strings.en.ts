@@ -655,6 +655,7 @@ export const en: Strings = {
     report_not_ready: 'The report cannot be issued before the analysis is completed.',
     report_engine_unavailable: 'Could not create the PDF on the server. Contact the support team.',
     decryption_failed: 'Could not read the saved data. Contact the support team.',
+    internal_error: 'Something went wrong on the server. Please try again, and if the error persists, contact the support team.',
     document_type_not_allowed: 'This document type cannot be uploaded.',
     too_many_files: 'At most {maxFiles} files can be uploaded at once.',
     file_too_large: 'The file exceeds the size limit ({maxMb} MB).',

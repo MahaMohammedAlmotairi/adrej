@@ -348,3 +348,52 @@ def test_failed_cleanup_keeps_the_original_error(client, company_id, db_factory,
     assert str(tmp_path) not in caplog.text and ".pdf.enc" not in caplog.text
     with db_factory() as db:
         assert db.query(Document).count() == 0  # rows rolled back
+
+
+# --- An exception from outside PyMuPDF during upload (a bug): nothing kept, a safe 500, logged on the server ---
+
+
+def explode_on_second_extraction(monkeypatch, tmp_path):
+    """The first file is read and stored; reading the second raises a RuntimeError whose text holds content and a path."""
+    real_open = pymupdf.open
+    calls = []
+
+    def open_or_explode(*args, **kwargs):
+        if kwargs.get("stream") is not None:
+            calls.append(1)
+            if len(calls) == 2:
+                raise RuntimeError(f"{SECRET} at {tmp_path}/secret.pdf")
+        return real_open(*args, **kwargs)
+
+    monkeypatch.setattr(pymupdf, "open", open_or_explode)
+
+
+def test_unexpected_upload_error_keeps_nothing(client, company_id, db_factory, tmp_path, monkeypatch):
+    first, second = make_pdf(SECRET), make_pdf("second")  # built before PyMuPDF is replaced
+    explode_on_second_extraction(monkeypatch, tmp_path)
+
+    with pytest.raises(RuntimeError):  # the test client re-raises server errors by default
+        upload(client, company_id, [("a.pdf", first), ("b.pdf", second)])
+
+    assert stored(db_factory, tmp_path) == (0, [])  # the first file, already written, was removed; no row
+
+
+def test_unexpected_upload_error_is_a_safe_json_500_and_logged(client, company_id, db_factory, tmp_path, monkeypatch, caplog):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    first, second = make_pdf(SECRET), make_pdf("second")
+    explode_on_second_extraction(monkeypatch, tmp_path)
+    safe_client = TestClient(app, raise_server_exceptions=False)  # answers as a real server does
+    safe_client.headers.update(client.headers)
+
+    response = upload(safe_client, company_id, [("a.pdf", first), ("b.pdf", second)])
+
+    assert response.status_code == 500
+    assert response.headers["content-type"].startswith("application/json")
+    assert response.json() == {"detail": {"code": "internal_error", "message": response.json()["detail"]["message"]}}
+    assert_nothing_private(response, tmp_path)
+    assert "RuntimeError" not in response.text and "secret.pdf" not in response.text
+    assert "RuntimeError" in caplog.text  # logged on the server
+    assert stored(db_factory, tmp_path) == (0, [])

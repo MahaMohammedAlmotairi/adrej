@@ -30,6 +30,8 @@ export type ApiErrorCode =
   | 'corrupted_file'
   | 'document_not_found'
   | 'document_storage_failed'
+  // Any server error no other code describes (backend app/main.py, internal_error)
+  | 'internal_error'
   // Stored data that cannot be decrypted (wrong FILE_ENCRYPTION_KEY or modified data)
   | 'decryption_failed'
   // Client-side errors

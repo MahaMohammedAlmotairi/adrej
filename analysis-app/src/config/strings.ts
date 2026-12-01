@@ -672,6 +672,7 @@ export const ar = {
     report_not_ready: 'لا يمكن إصدار التقرير قبل اكتمال التحليل.',
     report_engine_unavailable: 'تعذّر إنشاء ملف PDF على الخادم. تواصل مع فريق الدعم.',
     decryption_failed: 'تعذّر قراءة البيانات المحفوظة. تواصل مع فريق الدعم.',
+    internal_error: 'حدث خطأ في الخادم. حاول مرة أخرى، وإن تكرر الخطأ فتواصل مع فريق الدعم.',
     // Document upload; {maxMb} and {maxFiles} come from the backend (utils/errors.ts).
     document_type_not_allowed: 'لا يمكن رفع هذا النوع من المستندات.',
     too_many_files: 'يمكن رفع {maxFiles} ملفًا على الأكثر في المرة الواحدة.',

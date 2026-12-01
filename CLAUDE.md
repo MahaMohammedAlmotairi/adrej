@@ -137,6 +137,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   PDFs are still accepted with the warning (no NoExtractableTextError). Unchanged: DecryptionError /
   decryption_failed, storage.load_pdf, get_company_or_404 (its 404 stays a plain string). Tests in
   tests/test_document_upload.py and tests/test_extractor.py (PDFs built in the test, no binary fixtures).
+  Global handler (2026-12-01, on specific-exceptions): any exception no other handler answers gives 500
+  internal_error in the same shape (app/main.py), never the exception's text; logged as the exception type and the
+  route only (Starlette re-raises it after the response, so the server's log keeps the traceback). Before, a bare
+  "Internal Server Error" text the frontend showed as unexpected_response. Tested with an exception from outside
+  PyMuPDF during an upload: JSON 500, nothing private in the body, and no file or row kept.
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
