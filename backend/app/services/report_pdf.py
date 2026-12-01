@@ -159,7 +159,8 @@ class ReportEngineError(Exception):
 # --- Numbers -----------------------------------------------------------------------------------------------------
 
 def number(value: float) -> str:
-    """80.0 -> "80", 80.94 -> "80.9" (one decimal, as the score is stored)."""
+    """80.0 -> "80", 2.5 -> "2.5". Scores arrive as whole numbers (rounded once in scoring.py); the one
+    decimal is for earned points (halves) and assessments saved before the scores were whole numbers."""
     rounded = round(value, 1)
     return str(int(rounded)) if rounded == int(rounded) else f"{rounded:.1f}"
 

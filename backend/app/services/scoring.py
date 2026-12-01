@@ -6,6 +6,8 @@ design, not official CMA weights.
 
 from collections.abc import Iterable
 from dataclasses import dataclass
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 
 # Points per status. Statuses not listed here (Not Applicable, Pending AI Review) are not scored.
 STATUS_POINTS = {
@@ -44,13 +46,14 @@ class GroupScore:
     weight: int
     earned: float
     scoreable: int
-    # 0-100, or None when the group has nothing to score yet.
-    score: float | None
+    # 0-100 as a whole number (rounded half up), or None when the group has nothing to score yet.
+    score: int | None
 
 
 @dataclass
 class Score:
-    overall: float | None
+    # 0-100 as a whole number (rounded half up); the level is read from this rounded value.
+    overall: int | None
     level: str | None
     capped_by_critical_item: bool
     groups: list[GroupScore]
@@ -71,6 +74,12 @@ def severity_for(status: str | None, is_critical: bool) -> str | None:
     return "medium"
 
 
+def round_half_up(value: Fraction) -> int:
+    """82.5 -> 83 (Python's round() would give 82: it rounds halves to the even number)."""
+    exact = Decimal(value.numerator) / Decimal(value.denominator)
+    return int(exact.quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
 def level_for(score: float) -> str:
     if score >= HIGH_THRESHOLD:
         return "High"
@@ -85,23 +94,30 @@ def calculate_score(items: Iterable[ScoredItem]) -> Score:
     Groups with nothing to score are left out and the other weights are scaled up, so a
     company is not marked down for a group that does not apply to it. A critical item that
     is Not Met or Insufficient Evidence caps the level at Low whatever the percentage.
+
+    Every score is worked out exactly (fractions, no float error) and rounded ONCE, half up, to a whole
+    number at the end: the overall comes from the exact group scores, not from the rounded ones, so the
+    rounded group scores may not add up exactly to the rounded overall. The level is read from the
+    rounded overall, so a score shown as 80% is always High (unless capped).
     """
     items = list(items)
     groups = []
+    exact = {}
     for group, weight in GROUP_WEIGHTS.items():
         scored = [i for i in items if i.score_group == group and i.status in STATUS_POINTS]
         earned = sum(STATUS_POINTS[i.status] for i in scored)
-        score = round(earned / len(scored) * 100, 1) if scored else None
+        if scored:
+            exact[group] = Fraction(earned) / len(scored) * 100
+        score = round_half_up(exact[group]) if scored else None
         groups.append(GroupScore(group, weight, earned, len(scored), score))
 
     critical = [i for i in items if i.is_critical and i.status in CAPPING_STATUSES]
     capped = bool(critical)
-    counted = [g for g in groups if g.score is not None]
-    if not counted:
+    if not exact:
         return Score(None, None, capped, groups, critical)
 
-    total_weight = sum(g.weight for g in counted)
-    overall = round(sum(g.score * g.weight for g in counted) / total_weight, 1)
+    total_weight = sum(GROUP_WEIGHTS[g] for g in exact)
+    overall = round_half_up(sum(score * GROUP_WEIGHTS[g] for g, score in exact.items()) / total_weight)
     level = "Low" if capped else level_for(overall)
     return Score(overall, level, capped, groups, critical)
 

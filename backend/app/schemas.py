@@ -203,7 +203,8 @@ class GroupScoreOut(BaseModel):
     weight: int
     earned: float
     scoreable: int
-    score: float | None
+    # A whole number, rounded half up in app/services/scoring.py.
+    score: int | None
 
 
 class CriticalItemOut(BaseModel):
@@ -254,6 +255,8 @@ class AssessmentOut(BaseModel):
     created_at: datetime
     # in_progress, completed or failed. Poll GET /assessments/{id} until it is not in_progress.
     status: str
+    # A whole number (rounded half up in app/services/scoring.py) since 2026-12-01; float because assessments
+    # saved before keep their one-decimal score.
     overall_score: float | None
     readiness_level: str | None
     capped_by_critical_item: bool

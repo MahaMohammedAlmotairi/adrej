@@ -143,13 +143,13 @@ def test_assessment_is_scored(client, auth):
     body = assess(client, auth)
 
     # ELIGIBILITY: LR-01 Not Met -> 0. DOCS_GOVERNANCE: DOC-CR Met, DOC-AOA Insufficient -> 50.
-    assert body["overall_score"] == round(50 * 25 / 60, 1)
+    assert body["overall_score"] == 21  # 50 x 25 / 60 = 20.83, a whole number
     assert body["readiness_level"] == "Low"
     assert body["capped_by_critical_item"] is False
     assert body["critical_items"] == []
     assert {g["group"]: g["score"] for g in body["groups"]} == {
-        "ELIGIBILITY": 0.0,
-        "DOCS_GOVERNANCE": 50.0,
+        "ELIGIBILITY": 0,
+        "DOCS_GOVERNANCE": 50,
         "POST_LISTING": None,
         "SUBMISSION": None,
     }
@@ -231,7 +231,7 @@ def test_report_has_a_summary_written_from_the_results(client, auth):
     body = assess(client, auth)
 
     assert body["summary"] == (
-        "درجة الجاهزية 20.8% بمستوى منخفض. "
+        "درجة الجاهزية 21% بمستوى منخفض. "
         "الشروط المقيّمة: 3. المستوفاة: 1، والمستوفاة جزئيًا: 0، وغير المستوفاة: 1، والتي لا توجد لها أدلة كافية: 1. "
         "أعلى المحاور: المستندات النظامية والحوكمة (50%)، وأدناها: الأهلية (0%). "
         "الفجوات عالية الأهمية: 1، وتُعالج أولًا. "

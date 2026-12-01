@@ -57,6 +57,8 @@ import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime
+from decimal import ROUND_HALF_UP, Decimal
+from fractions import Fraction
 from pathlib import Path
 
 # Before anything from `app`: the shared set-up sets the console email backend and the OTP key.
@@ -91,7 +93,6 @@ GROUP_WEIGHTS = {"ELIGIBILITY": 35, "DOCS_GOVERNANCE": 25, "POST_LISTING": 20, "
 HIGH, MEDIUM = 80, 50
 CRITICAL_ITEMS = {"CHK-047", "CHK-048", "CHK-052"}
 CAPPING = {"Not Met", "Insufficient Evidence"}
-TOLERANCE = 0.1  # the app rounds group scores to 0.1 before the overall; the oracle keeps exact values
 STATUS_AR = {
     "Met": "مستوفى",
     "Partially Met": "مستوفى جزئياً",
@@ -116,19 +117,19 @@ PASS_CRITERIA = {
     "ST-01a": "A session only after the OTP; profile_complete true; 13 uploads 201. Exactly the 34 non-INFO rows, "
               "each with a status (none Pending); every status equals the oracle (MODEL = key, CHK-205/206/207 and "
               "CHK-090 (DOC, no government approvals) Not Applicable, the other 5 DOC rows Met, LR-01/02 Met at exactly 300,000,000 and 30%); no MODEL row "
-              "contradicts its own elements; groups within 0.1 of 81.25 / 73.33 / 83.33 / 87.5, overall within 0.1 "
-              "of 80.94, High, not capped; summary gives the score and the level in Arabic and no cap; next_steps = "
+              "contradicts its own elements; groups 81 / 73 / 83 / 88 (exact 81.25 / 73.33 / 83.33 / 87.5), overall 81 "
+              "(exact 80.94), High, not capped; summary gives the score and the level in Arabic and no cap; next_steps = "
               "the WITH_ADVISORS rows of GET /requirements and none of them scored; documents = the 13 files with "
               "their page counts; every row has an Arabic title_ar and status_ar, and an Arabic gap_ar / "
               "recommendation_ar wherever it has an English gap / recommendation.",
     "ST-01b": "LR-01/02 Insufficient Evidence with an 'Enter the ... in the company profile' recommendation; "
-              "ELIGIBILITY within 0.1 of 56.25; overall within 0.1 of 72.19; Medium; all ST-01a report checks.",
+              "ELIGIBILITY 56 (exact 56.25); overall 72 (exact 72.19); Medium; all ST-01a report checks.",
     "ST-02": "CHK-047/048/049/050/052 Insufficient Evidence with a recommendation starting 'Upload'; critical items "
-             "exactly {CHK-047, CHK-048, CHK-052}; level Low although the overall (within 0.1 of 65.63) is >= 50; "
+             "exactly {CHK-047, CHK-048, CHK-052}; level Low although the overall (66, exact 65.63) is >= 50; "
              "the summary names the three items and says to check the right document was uploaded.",
     "ST-03": "CHK-106, CG-05..CG-10 (MODEL) and CHK-099 (DOC) Insufficient Evidence (none Not Met), recommendation "
-             "starting 'Upload' and an Arabic one; DOCS_GOVERNANCE within 0.1 of 36.67, SUBMISSION 62.5, overall "
-             "66.77, Medium.",
+             "starting 'Upload' and an Arabic one; DOCS_GOVERNANCE 37 (exact 36.67), SUBMISSION 63 (exact 62.5), "
+             "overall 67 (exact 66.77), Medium.",
     "ST-04": "With B's token: A's company, documents, document pages, upload, delete and assessment all 404 (also A's "
              "document ids under B's own company); B's history does not contain A's assessment; without a token "
              "401; afterwards A still has the same documents, profile and assessment.",
@@ -196,27 +197,36 @@ def expected_status(row: dict, profile: dict, uploaded_types: set[str], model_st
     return model_status[row["checklist_id"]]
 
 
+def half_up(value: Fraction) -> int:
+    """The specification's rounding: to a whole number, halves up (82.5 -> 83), never Python's round()."""
+    return int((Decimal(value.numerator) / Decimal(value.denominator)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
+
+
 @dataclass
 class Expected:
-    groups: dict[str, float | None]  # exact, unrounded
+    groups: dict[str, int | None]  # whole numbers, each rounded once from its exact value
+    exact_groups: dict[str, Fraction | None]
     scoreable: dict[str, int]
-    overall: float
-    level: str
+    overall: int  # rounded once from the exact weighted sum of the exact group scores
+    exact_overall: Fraction
+    level: str  # from the rounded overall
     capped: bool
     critical: set[str]
 
 
 def expected_score(rows: dict[str, dict], statuses: dict[str, str]) -> Expected:
-    groups, scoreable = {}, {}
+    exact, scoreable = {}, {}
     for group in GROUP_WEIGHTS:
         scored = [s for cid, s in statuses.items() if rows[cid]["score_group"] == group and s in STATUS_POINTS]
         scoreable[group] = len(scored)
-        groups[group] = sum(STATUS_POINTS[s] for s in scored) / len(scored) * 100 if scored else None
-    counted = {g: v for g, v in groups.items() if v is not None}
-    overall = sum(v * GROUP_WEIGHTS[g] for g, v in counted.items()) / sum(GROUP_WEIGHTS[g] for g in counted)
+        exact[group] = Fraction(sum(STATUS_POINTS[s] for s in scored)) / len(scored) * 100 if scored else None
+    counted = {g: v for g, v in exact.items() if v is not None}
+    exact_overall = sum(v * GROUP_WEIGHTS[g] for g, v in counted.items()) / sum(GROUP_WEIGHTS[g] for g in counted)
+    overall = half_up(exact_overall)
+    groups = {g: None if v is None else half_up(v) for g, v in exact.items()}
     critical = {cid for cid in CRITICAL_ITEMS if statuses.get(cid) in CAPPING}
     level = "Low" if critical else ("High" if overall >= HIGH else "Medium" if overall >= MEDIUM else "Low")
-    return Expected(groups, scoreable, overall, level, bool(critical), critical)
+    return Expected(groups, exact, scoreable, overall, exact_overall, level, bool(critical), critical)
 
 
 # ---------------------------------------------------------------- the model stub (--ai key)
@@ -354,9 +364,10 @@ class Scenario:
         self.checks.append(Check(what, short(expected), short(actual), bool(ok)))
         return bool(ok)
 
-    def near(self, what: str, expected: float, actual) -> bool:
-        ok = isinstance(actual, (int, float)) and abs(actual - expected) <= TOLERANCE + 1e-9
-        return self.check(what, f"{expected:.2f} ± {TOLERANCE}", actual, ok)
+    def whole(self, what: str, expected: int, exact: Fraction, actual) -> bool:
+        """The app must send exactly the whole number (JSON 81 or 81.0), rounded half up from the exact value."""
+        ok = isinstance(actual, (int, float)) and actual == expected
+        return self.check(what, f"{expected} (exact {float(exact):.2f})", actual, ok)
 
     def http(self, what: str, response: httpx.Response, code: int, abort: bool = True) -> httpx.Response:
         ok = self.check(f"{what}: HTTP", code, response.status_code)
@@ -522,10 +533,10 @@ class Harness:
             if value is None:
                 s.check(f"{group} not scored", None, g.get("score"))
             else:
-                s.near(f"{group} score", value, g.get("score"))
+                s.whole(f"{group} score", value, exp.exact_groups[group], g.get("score"))
                 s.check(f"{group} scoreable items", exp.scoreable[group], g.get("scoreable"))
             s.check(f"{group} weight", GROUP_WEIGHTS[group], g.get("weight"))
-        s.near("overall score", exp.overall, body["overall_score"])
+        s.whole("overall score", exp.overall, exp.exact_overall, body["overall_score"])
         s.check("readiness level", exp.level, body["readiness_level"])
         s.check("capped by a critical item", exp.capped, body["capped_by_critical_item"])
         s.check("critical items that cap", sorted(exp.critical), sorted(i["checklist_id"] for i in body["critical_items"]))
@@ -898,7 +909,7 @@ def write_results(scenarios: list[Scenario], info: dict, args: argparse.Namespac
             "Oracle: MODEL items take the answer-key status (data/tests/holdout3_test_set.json) through a stub at "
             "evaluate_requirement; all other statuses, the group scores, the overall score, the level and the "
             "critical-item cap are computed by hand in the test from the rules in CLAUDE.md (not by the app's "
-            f"scoring code) and compared with a tolerance of {TOLERANCE}. "
+            "scoring code), each score rounded once to a whole number, halves up, and compared exactly. "
             f"Stub calls: {info['stub_calls']}. Element verdicts: "
             + ("first accepted key verdict of every element gives the key status for all 23 MODEL rows."
                if not info.get("stub_preflight") else "; ".join(info["stub_preflight"]))

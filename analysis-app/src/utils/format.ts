@@ -16,11 +16,15 @@ export function formatDate(iso: string): string {
   return dateFormatter().format(new Date(iso))
 }
 
-const percentFormatter = perLocale((locale) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }))
+// No rounding here: the backend sends scores already rounded to whole numbers (app/services/scoring.py), and a
+// value is shown as it is received. The 'percent' unit takes 0–100 as is (no division by 100, so no float error).
+const percentFormatter = perLocale(
+  (locale) => new Intl.NumberFormat(locale, { style: 'unit', unit: 'percent', maximumFractionDigits: 20 }),
+)
 
-/** Formats 0–100 as a percentage. Render it through <Percent> so RTL never reorders it. */
+/** Formats 0–100 as a percentage, as received. Render it through <Percent> so RTL never reorders it. */
 export function formatPercent(value: number): string {
-  return percentFormatter().format(value / 100)
+  return percentFormatter().format(value)
 }
 
 /**

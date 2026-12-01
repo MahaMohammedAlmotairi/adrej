@@ -203,6 +203,18 @@ This directory **is the Adrej codebase**. The report and project reference docum
   - SUBMISSION = readiness to engage advisors (issuer representatives, list of directors and shareholders, group structure presentation, employee share scheme if it applies): 20%
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
+- Whole-number scores (2026-12-01, Dhuha): every group score and the overall score are rounded ONCE in
+  app/services/scoring.py, to a whole number, half up (Decimal ROUND_HALF_UP: 82.5 -> 83; Python's round() would
+  give 82). The calculation is exact (fractions); the overall comes from the exact group scores, not the rounded
+  ones. The level is read from the rounded overall, so 79.5 is shown as 80 and is High. The frontend shows the value
+  as received (formatPercent no longer rounds; it used to round on the result page while the report page showed
+  one decimal); the PDF and the summary print it as is. The rounded group scores are NOT adjusted to add up to the
+  rounded overall and can differ by a point (e.g. ELIGIBILITY 0/1 and DOCS_GOVERNANCE 3.5/4 = 87.5 -> 88: overall
+  exact 36.46 -> 36, from the rounded groups 36.67 -> 37). Assessments saved before keep their one-decimal
+  overall_score and level in the database (shown as stored); their group scores are recomputed, so whole numbers.
+  system_test oracle rounds the same way in its own code and compares exactly (no 0.1 tolerance): ST-01a 81
+  (81/73/83/88) High, ST-01b 72 Medium, ST-02 66 capped Low, ST-03 67 Medium. Free run 2026-12-01: PASS 9/9;
+  pytest 256 passed.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met or Insufficient Evidence, the overall level is capped at Low regardless of the percentage (Insufficient Evidence added 2026-11-09, Maha: no proof of a mandatory condition cannot be Medium). The message names the reason: not met, or no evidence found (check the right document was uploaded). Partially Met does not cap.
 - SUPERSEDED 2026-11-14 by the single run decision (v11.2, one call per MODEL row; see below). Was: every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
 
