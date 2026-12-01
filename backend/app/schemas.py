@@ -223,7 +223,8 @@ class AssessmentSummaryOut(BaseModel):
     id: int
     created_at: datetime
     status: str
-    overall_score: float | None
+    # A whole number: Assessment.display_score (older one-decimal scores rounded half up on read).
+    overall_score: int | None = Field(validation_alias="display_score")
     readiness_level: str | None
 
 
@@ -255,9 +256,9 @@ class AssessmentOut(BaseModel):
     created_at: datetime
     # in_progress, completed or failed. Poll GET /assessments/{id} until it is not in_progress.
     status: str
-    # A whole number (rounded half up in app/services/scoring.py) since 2026-12-01; float because assessments
-    # saved before keep their one-decimal score.
-    overall_score: float | None
+    # A whole number: Assessment.display_score (rounded half up in app/services/scoring.py; an assessment saved
+    # before 2026-12-01 keeps its one-decimal score in the database and is rounded the same way on read).
+    overall_score: int | None = Field(validation_alias="display_score")
     readiness_level: str | None
     capped_by_critical_item: bool
     critical_items: list[CriticalItemOut]

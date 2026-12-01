@@ -211,7 +211,11 @@ This directory **is the Adrej codebase**. The report and project reference docum
   one decimal); the PDF and the summary print it as is. The rounded group scores are NOT adjusted to add up to the
   rounded overall and can differ by a point (e.g. ELIGIBILITY 0/1 and DOCS_GOVERNANCE 3.5/4 = 87.5 -> 88: overall
   exact 36.46 -> 36, from the rounded groups 36.67 -> 37). Assessments saved before keep their one-decimal
-  overall_score and level in the database (shown as stored); their group scores are recomputed, so whole numbers.
+  overall_score and level in the database (not changed); the API (GET /assessments and /assessments/{id}), the
+  summary and the PDF show Assessment.display_score, the stored value rounded half up with the same round_half_up
+  (Fraction(str(stored)): 80.9 -> 81, 79.5 -> 80), and the STORED level, never recomputed. Known limit: an old
+  assessment stored at 79.5-79.9 shows 80 with its original level (Medium). Their group scores are recomputed, so
+  whole numbers. Tests: tests/test_display_score.py.
   system_test oracle rounds the same way in its own code and compares exactly (no 0.1 tolerance): ST-01a 81
   (81/73/83/88) High, ST-01b 72 Medium, ST-02 66 capped Low, ST-03 67 Medium. Free run 2026-12-01: PASS 9/9;
   pytest 256 passed.

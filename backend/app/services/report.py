@@ -57,7 +57,7 @@ def summary_for(assessment: Assessment, language: str = "ar") -> str | None:
 
     level = LEVEL_NAMES_AR.get(assessment.readiness_level, assessment.readiness_level)
     lines = [
-        f"درجة الجاهزية {assessment.overall_score:g}% بمستوى {level}.",
+        f"درجة الجاهزية {assessment.display_score}% بمستوى {level}.",
         f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة: {not_met}، والتي لا توجد لها أدلة كافية: {no_evidence}.",
     ]
     if len(counted) > 1 and best.score != worst.score:
@@ -81,7 +81,7 @@ def _summary_en(assessment, scored, met, partly, not_met, no_evidence, pending, 
                 counted) -> str:
     """The English summary: the same sentences as the Arabic one, in the same order."""
     lines = [
-        f"Readiness score {assessment.overall_score:g}%, {assessment.readiness_level} level.",
+        f"Readiness score {assessment.display_score}%, {assessment.readiness_level} level.",
         (f"Requirements assessed: {len(scored)}. Met: {met}, Partially Met: {partly}, Not Met: {not_met}, "
          f"Insufficient Evidence: {no_evidence}."),
     ]

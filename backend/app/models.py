@@ -3,6 +3,7 @@
 import enum
 from datetime import date, datetime, timezone
 from decimal import Decimal
+from fractions import Fraction
 
 from sqlalchemy import BigInteger, Boolean, Date, DateTime, Enum, Float, ForeignKey, Integer, Numeric, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, object_session, relationship
@@ -239,6 +240,18 @@ class Assessment(Base):
         from app.services.report import next_steps
 
         return next_steps(object_session(self))
+
+    @property
+    def display_score(self) -> int | None:
+        """overall_score as it is shown: a whole number, rounded half up as in app/services/scoring.py.
+
+        Assessments saved before 2026-12-01 stored one decimal (80.9 is shown as 81); the database is not changed,
+        and readiness_level is shown as stored (never recomputed from this value). Fraction(str(...)) reads the
+        stored number as written, so 79.5 is exactly a half and rounds up to 80.
+        """
+        from app.services.scoring import round_half_up
+
+        return None if self.overall_score is None else round_half_up(Fraction(str(self.overall_score)))
 
     @property
     def capped_by_critical_item(self) -> bool:

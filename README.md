@@ -54,7 +54,9 @@ Adrej helps Saudi Limited Liability Companies (LLCs) check whether they are read
    - Every score is rounded once, to a whole number, half up (82.5 → 83, never Python's `round()`), after the exact
      calculation: each axis score from its exact value, the overall from the exact axis scores. The frontend and the
      PDF show the numbers as received, without rounding again. The rounded axis scores can differ from the rounded
-     overall by one point (they are not adjusted).
+     overall by one point (they are not adjusted). An assessment saved before (one decimal, for example 80.9) is
+     shown rounded the same way (81) with the level it was saved with; the database is not changed, so one stored at
+     79.5–79.9 shows 80 with its original level.
    - Readiness level bands at 80 and 50, read from the rounded score (80% is always High unless capped).
    - A failed critical requirement caps the score.
 5. The report summary, strengths, highlights, general recommendation and roadmap are written by code (`backend/app/services/report.py`, `report_pdf.py`), not by the model.

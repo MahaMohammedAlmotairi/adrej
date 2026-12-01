@@ -567,7 +567,7 @@ def general_recommendation(d: ReportData) -> str:
 
 
 def executive_html(assessment: Assessment, company_name: str, d: ReportData) -> str:
-    score = assessment.overall_score or 0
+    score = assessment.display_score or 0
     level = level_label(assessment.readiness_level)
     capping = [r for r in d.critical if r.status in CAPPING_STATUSES]
     if capping:
@@ -688,7 +688,7 @@ def results_html(assessment: Assessment, d: ReportData) -> str:
                  f"<td>{num(g.scoreable)}</td><td>{num(g.earned)}</td><td>{score}</td></tr>")
     counted = counted_groups(d)
     rows += (f'<tr class="total"><td>{t("الإجمالي", "Total")}</td><td>{percent(sum(g.weight for g in counted))}</td>'
-             f"<td>{num(len(d.scored))}</td><td></td><td>{percent(assessment.overall_score or 0)}</td></tr>")
+             f"<td>{num(len(d.scored))}</td><td></td><td>{percent(assessment.display_score or 0)}</td></tr>")
     skipped = [g for g in d.groups if g.score is None]
     skipped_note = (f'<p class="note">{t("محاور غير محتسبة (لا شروط مقيّمة فيها):", "Axes not counted (no assessed requirements):")} '
                     f'{join(e(group_label(g.group)) for g in skipped)}.</p>') if skipped else ""
