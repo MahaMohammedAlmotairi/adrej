@@ -95,6 +95,24 @@ def test_invalid_file_is_named_and_nothing_is_kept(client, company_id, db_factor
     assert stored(db_factory, tmp_path) == (0, [])
 
 
+def test_empty_file_is_named_and_nothing_is_kept(client, company_id, db_factory, tmp_path):
+    response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("empty.pdf", b"")])
+
+    assert response.status_code == 400
+    assert "empty.pdf" in response.json()["detail"]
+    assert stored(db_factory, tmp_path) == (0, [])
+
+
+def test_broken_pdf_is_named_and_nothing_is_kept(client, company_id, db_factory, tmp_path):
+    # Starts like a PDF, so it passes the %PDF- check, but PyMuPDF cannot open it (extractor.py).
+    response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("broken.pdf", b"%PDF-1.7 broken")])
+
+    assert response.status_code == 400
+    assert "broken.pdf" in response.json()["detail"]
+    assert "Could not read the PDF" in response.json()["detail"]
+    assert stored(db_factory, tmp_path) == (0, [])
+
+
 def test_too_many_files_is_rejected(client, company_id, db_factory, tmp_path):
     files = [(f"{i}.pdf", make_pdf(str(i))) for i in range(MAX_FILES_PER_UPLOAD + 1)]
 
