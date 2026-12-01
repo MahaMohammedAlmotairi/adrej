@@ -80,7 +80,7 @@ async def upload_documents(
         db.add_all(documents)
         db.commit()
     except Exception:
-        # Do not leave orphaned files behind if any file or the database write failed.
+        # Any failure: delete the partly saved files (no orphans on disk), then re-raise the original error.
         db.rollback()
         _remove_saved_files(saved_paths)
         raise  # the original error, never one from the clean-up
