@@ -97,18 +97,6 @@ def test_model_items_stay_pending_without_an_api_key(db_factory):
     assert result.status == PENDING_AI
 
 
-def test_failed_call_leaves_the_item_pending(db_factory, calls, monkeypatch):
-    def broken(client, **kwargs):
-        raise TimeoutError
-
-    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", broken)
-    with db_factory() as db:
-        result = run_assessment(db, company_with(db, BOARD)).results[0]
-
-    assert result.status == PENDING_AI
-    assert result.evidence == "AI evaluation failed (TimeoutError)."
-
-
 def test_item_without_regulation_text_is_not_sent(db_factory, calls):
     with db_factory() as db:
         company = company_with(db, BOARD)
@@ -181,10 +169,13 @@ def test_model_item_gets_its_arabic_texts(db_factory, calls, monkeypatch):
 
 
 def test_failed_translation_keeps_the_english_inside_the_arabic_fields(db_factory, calls, monkeypatch):
+    import httpx2
+    from openai import APITimeoutError
+
     from app.ai import arabic
 
-    def broken(client, notes, model=None):
-        raise TimeoutError
+    def broken(client, notes, model=None):  # what the OpenAI client raises on a timeout
+        raise APITimeoutError(request=httpx2.Request("POST", "https://example.com"))
 
     monkeypatch.setattr(ai_evaluation, "evaluate_requirement", lambda client, **kwargs: partly_result())
     monkeypatch.setattr(arabic, "translate_notes", broken)
@@ -202,3 +193,344 @@ def test_model_item_without_its_document_has_an_arabic_gap(db_factory, calls):
 
     assert result.gap_ar == "لم يُرفع مستند «معلومات المجلس والتنفيذيين» بنص قابل للقراءة."
     assert result.status_ar == "لا توجد أدلة كافية"
+
+
+def test_authentication_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import AuthenticationError
+
+    response = httpx2.Response(
+        401,
+        request=httpx2.Request("GET", "https://example.com"),
+    )
+
+    error = AuthenticationError(
+        "Invalid API key",
+        response=response,
+        body={"message": "Invalid API key"},
+    )
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI authentication failed (AuthenticationError)."
+    )
+
+
+def test_rate_limit_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import RateLimitError
+
+    response = httpx2.Response(
+        429,
+        request=httpx2.Request("GET", "https://example.com"),
+    )
+
+    error = RateLimitError(
+        "Rate limit exceeded",
+        response=response,
+        body={"message": "Rate limit exceeded"},
+    )
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI rate limit failed (RateLimitError)."
+    )
+
+
+def test_api_timeout_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import APITimeoutError
+
+    request = httpx2.Request(
+        "POST",
+        "https://example.com",
+    )
+    error = APITimeoutError(request=request)
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI request timeout failed (APITimeoutError)."
+    )
+
+
+def test_api_connection_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import APIConnectionError
+
+    request = httpx2.Request(
+        "POST",
+        "https://example.com",
+    )
+    error = APIConnectionError(
+        message="Connection failed",
+        request=request,
+    )
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI connection failed (APIConnectionError)."
+    )
+
+
+def test_bad_request_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import BadRequestError
+
+    response = httpx2.Response(
+        400,
+        request=httpx2.Request("POST", "https://example.com"),
+    )
+
+    error = BadRequestError(
+        "Invalid request",
+        response=response,
+        body={"message": "Invalid request"},
+    )
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI invalid request failed (BadRequestError)."
+    )
+
+
+def test_api_status_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    import httpx2
+    from openai import APIStatusError
+
+    response = httpx2.Response(
+        503,
+        request=httpx2.Request("POST", "https://example.com"),
+    )
+
+    error = APIStatusError(
+        "Service unavailable",
+        response=response,
+        body={"message": "Service unavailable"},
+    )
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI API status failed (APIStatusError)."
+    )
+
+
+def test_openai_error_leaves_the_item_pending(
+    db_factory, calls, monkeypatch
+):
+    from openai import OpenAIError
+
+    error = OpenAIError("Generic OpenAI failure")
+
+    def broken(client, **kwargs):
+        raise error
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        broken,
+    )
+
+    with db_factory() as db:
+        result = run_assessment(
+            db,
+            company_with(db, BOARD),
+        ).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI API failed (OpenAIError)."
+    )
+
+
+def test_openai_client_initialization_error_leaves_items_pending(
+    db_factory, monkeypatch
+):
+    from openai import OpenAIError
+
+    def broken_client():
+        raise OpenAIError("Client initialization failed")
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "openai_client",
+        broken_client,
+    )
+
+    with db_factory() as db:
+        company = company_with(db, BOARD)
+        result = run_assessment(db, company).results[0]
+
+    assert result.status == PENDING_AI
+    assert result.evidence == (
+        "OpenAI client initialization failed (OpenAIError)."
+    )
+
+
+def test_one_failed_requirement_does_not_stop_others(
+    db_factory, calls, monkeypatch
+):
+    monkeypatch.setattr(
+        ai_evaluation,
+        "arabic_result",
+        lambda client, checklist_id, result: {},
+    )
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "guidance_for",
+        lambda checklist_id: "",
+    )
+
+    import httpx2
+    from openai import APITimeoutError
+
+    def evaluate_with_one_failure(client, **kwargs):
+        if kwargs["checklist_id"] == "CG-01":
+            request = httpx2.Request(
+                "POST",
+                "https://example.com",
+            )
+            raise APITimeoutError(request=request)
+
+        return fake_result()
+
+    monkeypatch.setattr(
+        ai_evaluation,
+        "evaluate_requirement",
+        evaluate_with_one_failure,
+    )
+
+    with db_factory() as db:
+        company = company_with(db, BOARD)
+
+        second_requirement = Requirement(
+            checklist_id="CG-02",
+            evaluated_by="MODEL",
+            score_group="DOCS_GOVERNANCE",
+            condition_text="Additional board requirement",
+            evidence_document="board_information",
+            regulation_text=REGULATION,
+        )
+        db.add(second_requirement)
+        db.commit()
+
+        requirements = [
+            db.get(Requirement, "CG-01"),
+            db.get(Requirement, "CG-02"),
+        ]
+
+        documents = (
+            db.query(Document)
+            .filter(Document.company_id == company.id)
+            .all()
+        )
+
+        results = ai_evaluation.evaluate_model_requirements(
+            requirements,
+            documents,
+        )
+
+    assert results["CG-01"].status == PENDING_AI
+    assert results["CG-02"].status == "Partially Met"

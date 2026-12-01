@@ -10,6 +10,7 @@ from pathlib import Path
 from fastapi import UploadFile
 
 from app.database import BACKEND_DIR
+from app.errors.documents import FileTooLargeError
 from app.services import crypto
 
 UPLOAD_DIR = BACKEND_DIR / "uploads"
@@ -19,18 +20,14 @@ MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024
 CHUNK_SIZE = 1024 * 1024
 
 
-class FileTooLargeError(Exception):
-    pass
-
-
 async def read_upload_limited(file: UploadFile, max_bytes: int = MAX_UPLOAD_BYTES) -> bytes:
-    """Read an upload into memory, stopping as soon as it exceeds max_bytes."""
+    """Read an upload into memory, stopping as soon as it exceeds max_bytes (FileTooLargeError, no file name)."""
     chunks = []
     total = 0
     while chunk := await file.read(CHUNK_SIZE):
         total += len(chunk)
         if total > max_bytes:
-            raise FileTooLargeError
+            raise FileTooLargeError(max_bytes // (1024 * 1024))
         chunks.append(chunk)
     return b"".join(chunks)
 

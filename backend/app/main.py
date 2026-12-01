@@ -1,5 +1,6 @@
 """Adrej backend entry point."""
 
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
@@ -7,6 +8,7 @@ from fastapi.responses import JSONResponse
 
 from app import auth_models  # noqa: F401  (registers auth tables for create_all)
 from app.database import SessionLocal, init_db
+from app.errors.documents import DocumentError
 from app.migrations import encrypt_existing_files
 from app.routes import (
     assessments,
@@ -22,6 +24,8 @@ from app.services import crypto
 from app.services.assessment import fail_unfinished_assessments
 from app.services.email_sender import EmailConfigError, check_email_settings
 from app.services.storage import UPLOAD_DIR
+
+logger = logging.getLogger(__name__)
 
 
 @asynccontextmanager
@@ -68,4 +72,25 @@ async def decryption_failed(request: Request, exc: crypto.DecryptionError) -> JS
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"detail": {"code": "decryption_failed", "message": str(exc)}},
+    )
+
+
+@app.exception_handler(DocumentError)
+async def document_error(request: Request, exc: DocumentError) -> JSONResponse:
+    """Every document error, in the project's error shape {"detail": {"code", "message", ...extra}}."""
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail()})
+
+
+@app.exception_handler(Exception)
+async def internal_error(request: Request, exc: Exception) -> JSONResponse:
+    """Any exception no other handler answers (a bug): the project's error shape, never the exception's text.
+
+    The log line names only the exception type and the route; the exception's message can hold anything (document
+    text, a path), so it is not repeated here. Starlette still re-raises the exception after this response, so the
+    server's own log keeps the traceback for debugging; nothing of it reaches the client.
+    """
+    logger.error("Unexpected %s on %s %s.", type(exc).__name__, request.method, request.url.path)
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": {"code": "internal_error", "message": "Something went wrong on the server. Try again later."}},
     )

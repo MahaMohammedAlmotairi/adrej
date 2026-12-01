@@ -34,6 +34,8 @@ export const ar = {
     retry: 'إعادة المحاولة',
     backHome: 'العودة للرئيسية',
     genericError: 'حدث خطأ غير متوقع. حاول مرة أخرى.',
+    // {file} is the user's file name, {message} the error (utils/errors.ts).
+    fileError: 'الملف «{file}»: {message}',
     required: 'مطلوب',
     openMenu: 'فتح القائمة',
     closeMenu: 'إغلاق القائمة',
@@ -670,6 +672,17 @@ export const ar = {
     report_not_ready: 'لا يمكن إصدار التقرير قبل اكتمال التحليل.',
     report_engine_unavailable: 'تعذّر إنشاء ملف PDF على الخادم. تواصل مع فريق الدعم.',
     decryption_failed: 'تعذّر قراءة البيانات المحفوظة. تواصل مع فريق الدعم.',
+    internal_error: 'حدث خطأ في الخادم. حاول مرة أخرى، وإن تكرر الخطأ فتواصل مع فريق الدعم.',
+    // Document upload; {maxMb} and {maxFiles} come from the backend (utils/errors.ts).
+    document_type_not_allowed: 'لا يمكن رفع هذا النوع من المستندات.',
+    too_many_files: 'يمكن رفع {maxFiles} ملفًا على الأكثر في المرة الواحدة.',
+    file_too_large: 'حجم الملف يتجاوز الحد المسموح ({maxMb} ميجابايت).',
+    empty_file: 'الملف فارغ.',
+    unsupported_file_type: 'الملف ليس بصيغة PDF.',
+    password_protected_file: 'الملف محمي بكلمة مرور. ارفع نسخة بدون كلمة مرور.',
+    corrupted_file: 'تعذّرت قراءة الملف، وقد يكون تالفًا.',
+    document_not_found: 'المستند غير موجود.',
+    document_storage_failed: 'تعذّر حفظ المستند. حاول مرة أخرى لاحقًا.',
     // {status} is replaced with the HTTP status code (utils/errors.ts).
     unexpected_response: 'أعاد الخادم استجابة غير متوقعة (رمز {status}). حاول مرة أخرى، وإن تكرر الخطأ فتواصل مع فريق الدعم.',
     unknown: 'حدث خطأ غير متوقع. حاول مرة أخرى.',

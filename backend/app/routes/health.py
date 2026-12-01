@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -14,6 +15,6 @@ def health(db: Session = Depends(get_db)) -> HealthOut:
     try:
         db.execute(text("SELECT 1"))
         database = "ok"
-    except Exception:
+    except SQLAlchemyError:
         database = "unavailable"
     return HealthOut(status="ok", database=database)
