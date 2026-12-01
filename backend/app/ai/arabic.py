@@ -17,6 +17,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+from openai import OpenAIError
+
 DATA = Path(__file__).resolve().parents[2] / "data"
 ARABIC_VERSION = "ar1.2"
 
@@ -183,6 +185,13 @@ def arabic_recommendation(status: str, gap_ids: list[str]) -> str:
     return "يُرجى تعديل المستندات أو استكمالها بما يحقق متطلبات: " + "، ".join(f"المادة {i}" for i in gap_ids) + "."
 
 
+# What translate_notes can raise: the OpenAI call fails (OpenAIError: no connection, timeout, quota, bad key), or the
+# reply is not the JSON the schema asks for (ValueError for bad JSON, KeyError for a missing field, TypeError or
+# AttributeError for a wrong type, e.g. no output_text or a note that is not text). Any other exception is a bug and
+# is not hidden here.
+TRANSLATION_ERRORS = (OpenAIError, ValueError, KeyError, TypeError, AttributeError)
+
+
 def arabic_result(client, checklist_id: str, result) -> dict:
     """Arabic fields for one evaluated item (an evaluator.ItemResult), to store next to the English ones.
 
@@ -192,7 +201,7 @@ def arabic_result(client, checklist_id: str, result) -> dict:
     gaps = [e for e in result.elements if e.verdict in VERDICT_AR]
     try:
         notes_ar = translate_notes(client, {e.id: e.note for e in gaps}) if gaps and result.status != "Met" else {}
-    except Exception:  # the English is still there; never fail an evaluation over its translation
+    except TRANSLATION_ERRORS:  # the English is still there; never fail an evaluation over its translation
         notes_ar = {}
     return {
         "title_ar": item_title_ar(checklist_id),

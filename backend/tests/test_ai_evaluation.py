@@ -181,10 +181,13 @@ def test_model_item_gets_its_arabic_texts(db_factory, calls, monkeypatch):
 
 
 def test_failed_translation_keeps_the_english_inside_the_arabic_fields(db_factory, calls, monkeypatch):
+    import httpx2
+    from openai import APITimeoutError
+
     from app.ai import arabic
 
-    def broken(client, notes, model=None):
-        raise TimeoutError
+    def broken(client, notes, model=None):  # what the OpenAI client raises on a timeout
+        raise APITimeoutError(request=httpx2.Request("POST", "https://example.com"))
 
     monkeypatch.setattr(ai_evaluation, "evaluate_requirement", lambda client, **kwargs: partly_result())
     monkeypatch.setattr(arabic, "translate_notes", broken)
