@@ -178,8 +178,10 @@ names come in Arabic only, so the English names are in `strings.documentTypes` b
 new code without an English name shows the Arabic. Short titles (`short_title`) are Arabic only: the English
 interface uses the first 8 words of the English regulation text and "…", the backend's own fallback rule.
 
-The on-screen report (`ReportPage`) stays Arabic and right-to-left in every language, like the server PDF: inside it,
-texts are written in Arabic in `ReportPage.tsx` or read from the `ar` table (never from `strings`). Its colours follow
+The on-screen report (`ReportPage`) follows the interface language (2026-12-01), like the server PDF, which it
+downloads with `?lang=` set to the interface language: each fixed text is written in both languages in
+`ReportPage.tsx` (`t('عربي', 'English')`), the results come through `pickText`, and the summary is `summary` or
+`summary_en`. In English it is left to right (`dir="ltr"`, mirrored rules at the end of `report.css`). Its colours follow
 the theme (decided 2026-11-27): `report.css` uses `--report-*` variables, the light values being the report's
 original colours and the dark ones (in `@media screen` only) matching the dark UI (the sheet is a card on the
 page). Eight light text colours that were below 4.5:1 (muted labels, axis weights, references, gap numbers, the

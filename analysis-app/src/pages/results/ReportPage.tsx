@@ -8,7 +8,9 @@ import { ErrorState } from '../../components/ErrorState'
 import { LoadingState } from '../../components/LoadingState'
 import { LOCALES } from '../../config/locale'
 import { ROUTES } from '../../config/routes'
-import { ar, strings } from '../../config/strings'
+import { strings } from '../../config/strings'
+import { directionOf, pickText } from '../../i18n/language'
+import { useLanguage } from '../../i18n/useLanguage'
 import { useAsync } from '../../hooks/useAsync'
 import { getCurrentAccount } from '../../services/accountCache'
 import { downloadReportPdf, getAnalysis } from '../../services/analyses'
@@ -27,6 +29,16 @@ const levelLabel = {
   medium: 'متوسطة',
   low: 'منخفضة',
 }
+const severityLabelEn: Record<Severity, string> = {
+  high: 'High',
+  medium: 'Medium',
+  low: 'Low',
+}
+const levelLabelEn = {
+  high: 'High',
+  medium: 'Medium',
+  low: 'Low',
+}
 
 const clampScore = (value: number) =>
   Math.max(0, Math.min(100, Number.isFinite(value) ? value : 0))
@@ -42,17 +54,26 @@ export function ReportDocument({
   analysis: Analysis
   previewCompanyName?: string
 }) {
+  // The report follows the interface language (2026-12-01): Arabic texts and the Arabic of the results in Arabic,
+  // English texts and the results' own English in English. The downloaded PDF follows it too (?lang=).
+  const [language] = useLanguage()
+  const en = language === 'en'
+  const t = (arabic: string, english: string) => (en ? english : arabic)
+
   if (!analysis.result) return null
 
   const result = analysis.result
   const companyName =
     previewCompanyName ??
     getCurrentAccount()?.company.name ??
-    'الشركة'
+    t('الشركة', 'The company')
+  const severity = (value: Severity) => (en ? severityLabelEn : severityLabel)[value]
+  const groupName = (id: keyof typeof strings.analysis.groups) => strings.analysis.groups[id]
 
-  // The app's Arabic locale (config/locale.ts: Gregorian, Latin digits), as in the analysis selector above the
-  // report; plain 'ar-SA' gave Arabic-Indic digits, and the Hijri calendar on older browsers.
-  const reportDate = new Intl.DateTimeFormat(LOCALES.ar, { dateStyle: 'long' })
+  // The locale of the report's language (config/locale.ts): Arabic in Gregorian with Latin digits, as in the analysis
+  // selector above the report (plain 'ar-SA' gave Arabic-Indic digits, and the Hijri calendar on older browsers);
+  // English as en-GB.
+  const reportDate = new Intl.DateTimeFormat(LOCALES[language], { dateStyle: 'long' })
   const generatedOn = reportDate.format(new Date())
   const createdOn = reportDate.format(new Date(analysis.createdAt))
 
@@ -74,60 +95,62 @@ export function ReportDocument({
   return (
     <article
       id="adrej-report"
-      dir="rtl"
-      lang="ar"
+      dir={directionOf(language)}
+      lang={language}
       className="adrej-report"
-      // The report stays Arabic in every interface language, like the server PDF (texts written here or read from
-      // the Arabic table `ar`). Its colours follow the theme (report.css); the PDF is always light.
+      // The report follows the interface language, like the server PDF. Its colours follow the theme (report.css);
+      // the PDF is always light.
     >
       <div className="report-topline" />
 
       {/* Report Header */}
       <header className="report-hero report-unit">
         <div className="report-brand">
-          <span className="report-monogram">أ</span>
+          <span className="report-monogram">{t('أ', 'A')}</span>
           <span>
-            <strong>أدرج</strong>
+            <strong>{t('أدرج', 'Adrej')}</strong>
             <small>ADREJ · IPO READINESS</small>
           </span>
         </div>
 
         <span className="report-document-type">
-          تقرير تقييم أولي · IPO READINESS REPORT
+          {t('تقرير تقييم أولي · IPO READINESS REPORT', 'PRELIMINARY ASSESSMENT · IPO READINESS REPORT')}
         </span>
 
-        <h1>تقرير تقييم الجاهزية للإدراج</h1>
+        <h1>{t('تقرير تقييم الجاهزية للإدراج', 'Listing Readiness Assessment Report')}</h1>
 
         <p className="report-lead">
-          نظرة تنفيذية على مستوى جاهزية الشركة،
-          والفجوات المحددة، وأولويات المعالجة.
+          {t(
+            'نظرة تنفيذية على مستوى جاهزية الشركة، والفجوات المحددة، وأولويات المعالجة.',
+            "An executive view of the company's readiness level, the gaps found, and the priorities for addressing them.",
+          )}
         </p>
       </header>
 
       {/* Company and Assessment Information */}
       <section
         className="report-meta report-unit"
-        aria-label="بيانات التقرير"
+        aria-label={t('بيانات التقرير', 'Report details')}
       >
         <div>
-          <span>اسم الشركة</span>
+          <span>{t('اسم الشركة', 'Company name')}</span>
           <strong dir="auto">{companyName}</strong>
         </div>
 
         <div>
-          <span>رقم التحليل</span>
+          <span>{t('رقم التحليل', 'Analysis number')}</span>
           <strong dir="ltr" className="report-ltr">
             {analysis.id}
           </strong>
         </div>
 
         <div>
-          <span>تاريخ التحليل</span>
+          <span>{t('تاريخ التحليل', 'Analysis date')}</span>
           <strong>{createdOn}</strong>
         </div>
 
         <div>
-          <span>تاريخ إصدار التقرير</span>
+          <span>{t('تاريخ إصدار التقرير', 'Report issued on')}</span>
           <strong>{generatedOn}</strong>
         </div>
       </section>
@@ -140,7 +163,7 @@ export function ReportDocument({
         <div className="report-heading">
           <span className="report-heading-mark" />
           <h2 id="report-overview-title">
-            الملخص التنفيذي
+            {t('الملخص التنفيذي', 'Executive summary')}
           </h2>
         </div>
 
@@ -153,52 +176,54 @@ export function ReportDocument({
                   '--report-score': `${score}%`,
                 } as React.CSSProperties
               }
-              aria-label={`درجة الجاهزية ${score} بالمئة`}
+              aria-label={t(`درجة الجاهزية ${score} بالمئة`, `Readiness score ${score} percent`)}
             >
               <div className="report-gauge-inner">
                 <b dir="ltr">{score}%</b>
-                <span>درجة الجاهزية</span>
+                <span>{t('درجة الجاهزية', 'Readiness score')}</span>
               </div>
             </div>
 
             <span
               className={`report-level report-level-${result.level}`}
             >
-              الجاهزية {levelLabel[result.level]}
+              {en ? `${levelLabelEn[result.level]} readiness` : `الجاهزية ${levelLabel[result.level]}`}
             </span>
           </div>
 
           <div className="report-summary-card">
-            {result.summary && (
-              <p>{result.summary}</p>
+            {(en ? result.summaryEn : result.summary) && (
+              <p>{en ? result.summaryEn : result.summary}</p>
             )}
 
             {result.cappedByCriticalItem && (
               <p className="report-caution">
-                تنبيه: تم تقييد مستوى الجاهزية بسبب
-                متطلب حرج غير مستوفى.
+                {t(
+                  'تنبيه: تم تقييد مستوى الجاهزية بسبب متطلب حرج غير مستوفى.',
+                  'Note: the readiness level is capped because a critical requirement is not met.',
+                )}
               </p>
             )}
 
             <div className="report-kpis">
               <div>
                 <b>{result.groups.length}</b>
-                <span>محاور التقييم</span>
+                <span>{t('محاور التقييم', 'Assessment axes')}</span>
               </div>
 
               <div>
                 <b>{gaps.length}</b>
-                <span>فجوات محددة</span>
+                <span>{t('فجوات محددة', 'Gaps found')}</span>
               </div>
 
               <div>
                 <b>{highGaps}</b>
-                <span>فجوات عالية الأهمية</span>
+                <span>{t('فجوات عالية الأهمية', 'High-priority gaps')}</span>
               </div>
 
               <div>
                 <b>{recommendations.length}</b>
-                <span>توصيات</span>
+                <span>{t('توصيات', 'Recommendations')}</span>
               </div>
             </div>
           </div>
@@ -213,14 +238,15 @@ export function ReportDocument({
         <div className="report-heading">
           <span className="report-heading-mark" />
           <h2 id="report-groups-title">
-            تقييم محاور الجاهزية
+            {t('تقييم محاور الجاهزية', 'Readiness by axis')}
           </h2>
         </div>
 
         <p className="report-section-note">
-          تعرض الأشرطة نتيجة كل محور، ويشير الوزن
-          إلى مساهمته النسبية في التقييم.
-          المحاور غير المحتسبة لا تدخل في الدرجة الإجمالية.
+          {t(
+            'تعرض الأشرطة نتيجة كل محور، ويشير الوزن إلى مساهمته النسبية في التقييم. المحاور غير المحتسبة لا تدخل في الدرجة الإجمالية.',
+            "The bars show each axis's result, and the weight shows its share of the assessment. Axes that are not counted are not part of the overall score.",
+          )}
         </p>
 
         <div className="report-bars">
@@ -230,9 +256,9 @@ export function ReportDocument({
               key={group.id}
             >
               <div className="report-bar-title">
-                <strong>{ar.analysis.groups[group.id]}</strong>
+                <strong>{groupName(group.id)}</strong>
                 <span>
-                  الوزن <bdi dir="ltr">{group.weight}%</bdi>
+                  {t('الوزن', 'Weight')} <bdi dir="ltr">{group.weight}%</bdi>
                 </span>
               </div>
 
@@ -241,8 +267,8 @@ export function ReportDocument({
                 role="img"
                 aria-label={
                   group.score === null
-                    ? `${ar.analysis.groups[group.id]}: غير محتسب`
-                    : `${ar.analysis.groups[group.id]}: ${group.score} بالمئة`
+                    ? `${groupName(group.id)}: ${t('غير محتسب', 'not counted')}`
+                    : `${groupName(group.id)}: ${group.score} ${t('بالمئة', 'percent')}`
                 }
               >
                 <div
@@ -255,7 +281,7 @@ export function ReportDocument({
 
               <strong className="report-bar-value">
                 {group.score === null
-                  ? 'غير محتسب'
+                  ? t('غير محتسب', 'Not counted')
                   : <bdi dir="ltr">{group.score}%</bdi>}
               </strong>
             </div>
@@ -271,7 +297,7 @@ export function ReportDocument({
         <div className="report-heading">
           <span className="report-heading-mark" />
           <h2 id="report-gaps-title">
-            الفجوات المحددة
+            {t('الفجوات المحددة', 'Gaps found')}
             <span className="report-count">
               {gaps.length}
             </span>
@@ -291,28 +317,28 @@ export function ReportDocument({
                   </span>
 
                   <h3 dir="auto">
-                    {gap.titleAr ?? gap.title}
+                    {pickText(gap.titleAr, gap.title, language)}
                   </h3>
 
                   <span
                     className={`report-severity report-severity-${gap.severity}`}
                   >
-                    {severityLabel[gap.severity]}
+                    {severity(gap.severity)}
                   </span>
                 </div>
 
                 <p dir="auto">
-                  {gap.descriptionAr ?? gap.description}
+                  {pickText(gap.descriptionAr, gap.description, language)}
                 </p>
 
                 {/* Regulatory Traceability */}
                 <div className="report-reference">
-                  معرّف المتطلب:{' '}
+                  {t('معرّف المتطلب:', 'Requirement ID:')}{' '}
                   <strong dir="ltr">{gap.id}</strong>
                 </div>
 
                 <div className="report-reference">
-                  المرجع التنظيمي:{' '}
+                  {t('المرجع التنظيمي:', 'Regulatory reference:')}{' '}
                   <span dir="auto">{gap.reference}</span>
                 </div>
               </article>
@@ -320,7 +346,7 @@ export function ReportDocument({
           </div>
         ) : (
           <p className="report-empty">
-            لا توجد فجوات مسجلة لهذه النتيجة.
+            {t('لا توجد فجوات مسجلة لهذه النتيجة.', 'No gaps are recorded for this result.')}
           </p>
         )}
       </section>
@@ -333,7 +359,7 @@ export function ReportDocument({
         <div className="report-heading">
           <span className="report-heading-mark" />
           <h2 id="report-recs-title">
-            التوصيات وخطوات المعالجة
+            {t('التوصيات وخطوات المعالجة', 'Recommendations and remediation steps')}
             <span className="report-count">
               {recommendations.length}
             </span>
@@ -357,30 +383,30 @@ export function ReportDocument({
                     </span>
 
                     <h3 dir="auto">
-                      {rec.titleAr ?? rec.title}
+                      {pickText(rec.titleAr, rec.title, language)}
                     </h3>
 
                     <span
                       className={`report-severity report-severity-${rec.priority}`}
                     >
-                      أولوية {severityLabel[rec.priority]}
+                      {en ? `${severity(rec.priority)} priority` : `أولوية ${severity(rec.priority)}`}
                     </span>
                   </div>
 
                   <p dir="auto">
-                    {rec.descriptionAr ?? rec.description}
+                    {pickText(rec.descriptionAr, rec.description, language)}
                   </p>
 
                   {/* Requirement ID */}
                   <div className="report-reference">
-                    معرّف المتطلب:{' '}
+                    {t('معرّف المتطلب:', 'Requirement ID:')}{' '}
                     <strong dir="ltr">{rec.id}</strong>
                   </div>
 
                   {/* Only show verified linked reference */}
                   {regulatoryReference && (
                     <div className="report-reference">
-                      المرجع التنظيمي:{' '}
+                      {t('المرجع التنظيمي:', 'Regulatory reference:')}{' '}
                       <span dir="auto">
                         {regulatoryReference}
                       </span>
@@ -392,7 +418,7 @@ export function ReportDocument({
           </div>
         ) : (
           <p className="report-empty">
-            لا توجد توصيات مسجلة لهذه النتيجة.
+            {t('لا توجد توصيات مسجلة لهذه النتيجة.', 'No recommendations are recorded for this result.')}
           </p>
         )}
       </section>
@@ -406,7 +432,7 @@ export function ReportDocument({
           <div className="report-heading">
             <span className="report-heading-mark" />
             <h2 id="report-next-title">
-              {ar.report.nextStepsTitle}
+              {strings.report.nextStepsTitle}
               <span className="report-count">
                 {nextSteps.length}
               </span>
@@ -414,14 +440,14 @@ export function ReportDocument({
           </div>
 
           <p className="report-section-note">
-            {ar.report.nextStepsNote}
+            {strings.report.nextStepsNote}
           </p>
 
           <p className="report-section-note">
-            هذه المتطلبات تخص المرحلة التالية بعد
-            تعيين المستشارين، وتُعرض لأغراض التخطيط.
-            لا تدخل في احتساب درجة الجاهزية الحالية،
-            ولا تُصنَّف كفجوات ضمن هذا التقييم.
+            {t(
+              'هذه المتطلبات تخص المرحلة التالية بعد تعيين المستشارين، وتُعرض لأغراض التخطيط. لا تدخل في احتساب درجة الجاهزية الحالية، ولا تُصنَّف كفجوات ضمن هذا التقييم.',
+              'These requirements belong to the next stage, after appointing the advisors, and are shown for planning. They are not part of the current readiness score and are not counted as gaps in this assessment.',
+            )}
           </p>
 
           <div className="report-findings">
@@ -436,22 +462,22 @@ export function ReportDocument({
                   </span>
 
                   <h3 dir="auto">
-                    {step.titleAr ?? step.title}
+                    {pickText(step.titleAr, step.title, language)}
                   </h3>
 
                   <span className="report-not-scored">
-                    {ar.report.notScored}
+                    {strings.report.notScored}
                   </span>
                 </div>
 
                 {/* Next Step Requirement ID */}
                 <div className="report-reference">
-                  معرّف المتطلب:{' '}
+                  {t('معرّف المتطلب:', 'Requirement ID:')}{' '}
                   <strong dir="ltr">{step.id}</strong>
                 </div>
 
                 <div className="report-reference">
-                  {ar.report.referenceLabel}{' '}
+                  {strings.report.referenceLabel}{' '}
                   <span dir="auto">
                     {step.reference}
                   </span>
@@ -471,7 +497,7 @@ export function ReportDocument({
           <div className="report-heading">
             <span className="report-heading-mark" />
             <h2 id="report-files-title">
-              المستندات المسجلة
+              {t('المستندات المسجلة', 'Submitted documents')}
               <span className="report-count">
                 {analysis.files.length}
               </span>
@@ -492,7 +518,7 @@ export function ReportDocument({
             </ul>
           ) : (
             <p className="report-empty">
-              لا توجد ملفات مسجلة.
+              {t('لا توجد ملفات مسجلة.', 'No files are recorded.')}
             </p>
           )}
         </section>
@@ -500,17 +526,18 @@ export function ReportDocument({
 
       {/* Disclaimer */}
       <footer className="report-footer report-unit">
-        <strong>تنويه مهم</strong>
+        <strong>{t('تنويه مهم', 'Important notice')}</strong>
 
         <p>
-          هذا التقرير أداة تقييم أولي مساعدة،
-          ولا يمثل موافقة أو شهادة امتثال صادرة
-          عن هيئة السوق المالية. تُراجع النتائج
-          والمراجع من قبل مختصين قبل اتخاذ أي قرار بالإدراج.
+          
+          {t(
+            'هذا التقرير أداة تقييم أولي مساعدة، ولا يمثل موافقة أو شهادة امتثال صادرة عن هيئة السوق المالية. تُراجع النتائج والمراجع من قبل مختصين قبل اتخاذ أي قرار بالإدراج.',
+            'This report is a preliminary assessment aid. It is not an approval or a certificate of compliance issued by the Capital Market Authority. The results and references should be reviewed by specialists before any listing decision.',
+          )}
         </p>
 
         <div className="report-footer-brand">
-          ADREJ | أدرج
+          {t('ADREJ | أدرج', 'ADREJ')}
           <span>IPO Readiness Assessment</span>
         </div>
       </footer>

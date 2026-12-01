@@ -14,6 +14,7 @@ import type {
   Severity,
 } from '../types/analysis'
 import { strings } from '../config/strings'
+import { getLanguage, type Language } from '../i18n/language'
 import { getCurrentAccount } from './accountCache'
 import { me } from './auth'
 import { ApiError } from './errors'
@@ -66,6 +67,7 @@ const arabic = (text: string | null | undefined): string | undefined => (text?.t
 /** GET /assessments/{id} and POST /assessments. */
 interface AssessmentDto extends AssessmentSummaryDto {
   summary: string | null
+  summary_en?: string | null
   documents: { document_type: string; original_name: string }[]
   // title_ar: read when the backend sends it; next_steps has no Arabic title yet.
   next_steps: { checklist_id: string; title: string | null; title_ar?: string | null; reference: string | null }[]
@@ -116,6 +118,7 @@ function toResult(dto: AssessmentDto): AnalysisResult | undefined {
       score: g.score,
     })),
     summary: dto.summary ?? undefined,
+    summaryEn: dto.summary_en ?? undefined,
   }
 }
 
@@ -271,8 +274,9 @@ export async function listAnalyses(): Promise<Analysis[]> {
  * Downloads the readiness report PDF, made on the server for one of the company's completed analyses, and saves
  * it with the server's file name (company name and analysis date). Nothing is kept after the save.
  */
-export async function downloadReportPdf(id: string): Promise<void> {
-  const { blob, filename } = await apiDownload(`/assessments/${encodeURIComponent(id)}/report.pdf`)
+/** Downloads the report PDF in the given language (default: the interface language). */
+export async function downloadReportPdf(id: string, language: Language = getLanguage()): Promise<void> {
+  const { blob, filename } = await apiDownload(`/assessments/${encodeURIComponent(id)}/report.pdf?lang=${language}`)
   const url = URL.createObjectURL(blob)
   try {
     const link = document.createElement('a')
