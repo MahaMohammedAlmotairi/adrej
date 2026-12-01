@@ -120,22 +120,6 @@ This directory **is the Adrej codebase**. The report and project reference docum
   spent). Old codes are overwritten (no hash kept), not marked: no new column or migration. Expiry (10 min),
   cooldown (60 s), attempts and send limit unchanged; codes are never logged. Tests in tests/test_auth_otp.py (the
   two race tests fail on the old code).
-- 2026-12-01: document errors (branch specific-exception). `backend/app/errors/documents.py`: DocumentError
-  (code, status_code, message, optional file_name and extras) and one handler in app/main.py giving the project's
-  shape {"detail": {"code", "message", ...}} (as auth_error; services/auth.py not changed). Codes:
-  document_type_not_allowed 422, too_many_files 400, file_too_large 413, empty_file 422 (was 400),
-  unsupported_file_type 415 (was 400), password_protected_file 422 (new: doc.needs_pass; was a generic 400),
-  corrupted_file 422 (was 400 with PyMuPDF's message in the text), document_not_found 404 (also another company's
-  document, same body), document_storage_failed 500 (OSError on save; was a bare 500). Before, the document routes
-  answered a plain-text detail, which the frontend showed as "unknown". Messages and logs never hold document text,
-  paths, the stored uuid name or a library message (only the exception type is logged); file_name is the user's
-  original name, shown by the frontend (strings.common.fileError). Upload stays all or nothing. Delete: rows first,
-  then the file; an OSError on the file is logged (document id + type) and the delete still answers 204. Upload
-  rollback: an OSError removing an already stored file is logged (its position in the upload + type: no document id
-  exists before the commit) and the ORIGINAL error is raised (before, the clean-up error replaced it). Scanned
-  PDFs are still accepted with the warning (no NoExtractableTextError). Unchanged: DecryptionError /
-  decryption_failed, storage.load_pdf, get_company_or_404 (its 404 stays a plain string). Tests in
-  tests/test_document_upload.py and tests/test_extractor.py (PDFs built in the test, no binary fixtures).
 - The real company's files: confidential, seen by Maha only, personal data redacted before any upload, never
   committed to GitHub, deleted from the system after the evaluation; processed only by the system model
   (gpt-6.1-sol), never by a model with longer retention (claude-fable-5-2 requires 30-day retention).
