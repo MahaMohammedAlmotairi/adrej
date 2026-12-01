@@ -20,16 +20,6 @@ export type ApiErrorCode =
   // Readiness report PDF
   | 'report_not_ready'
   | 'report_engine_unavailable'
-  // Document upload and lookup (backend app/errors/documents.py)
-  | 'document_type_not_allowed'
-  | 'too_many_files'
-  | 'file_too_large'
-  | 'empty_file'
-  | 'unsupported_file_type'
-  | 'password_protected_file'
-  | 'corrupted_file'
-  | 'document_not_found'
-  | 'document_storage_failed'
   // Stored data that cannot be decrypted (wrong FILE_ENCRYPTION_KEY or modified data)
   | 'decryption_failed'
   // Client-side errors
@@ -52,12 +42,6 @@ export interface ApiErrorExtra {
   currentPolicyVersion?: string
   /** With unexpected_response: the HTTP status code, shown in the message. */
   status?: number
-  /** With a document error about one file: the user's own file name (never a server path). */
-  fileName?: string
-  /** With file_too_large: the per-file limit in MB. */
-  maxMb?: number
-  /** With too_many_files: how many files one upload may hold. */
-  maxFiles?: number
 }
 
 /** Error thrown by every service function. Screens map `code` to a message. */

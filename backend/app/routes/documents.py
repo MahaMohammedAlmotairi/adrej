@@ -1,15 +1,15 @@
-from fastapi import APIRouter, Depends, File, Form, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.auth_models import User
 from app.database import get_db
-from app.errors.documents import DocumentNotFoundError
 from app.models import Company, Document, DocumentPage
 from app.routes.companies import get_company_or_404
 from app.schemas import DocumentOut, DocumentPageOut, DocumentUploadOut
 from app.services import documents as document_service
 from app.services.auth import require_policy_consent
+from app.services.storage import MAX_UPLOAD_MB, FileTooLargeError
 
 router = APIRouter(prefix="/companies/{company_id}/documents", tags=["documents"])
 
@@ -26,9 +26,21 @@ async def upload_documents(
     """Upload one or more PDFs of the same document type, extract their text, and store them.
 
     All or nothing: if any file is rejected, none are saved. Needs the current policy accepted.
-    A rejected upload raises a DocumentError (app/errors/documents.py), answered by the handler in app/main.py.
     """
-    results = await document_service.upload_documents(db, company.id, document_type, file)
+    try:
+        results = await document_service.upload_documents(db, company.id, document_type, file)
+    except document_service.InvalidDocumentTypeError:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail=f"Unknown document_type '{document_type}'. See GET /document-types.",
+        )
+    except (document_service.InvalidFileError, document_service.TooManyFilesError) as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+    except FileTooLargeError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+            detail=f"'{exc.args[0]}' exceeds the {MAX_UPLOAD_MB} MB limit.",
+        )
 
     return [
         DocumentUploadOut(
@@ -84,7 +96,7 @@ def list_document_pages(
     """Return the extracted text of each page, with its real page number."""
     document = db.get(Document, document_id)
     if document is None or document.company_id != company.id:
-        raise DocumentNotFoundError()
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     return document.pages
 
 
@@ -97,5 +109,5 @@ def delete_document(
     """Delete a document's database row and its file on disk."""
     document = db.get(Document, document_id)
     if document is None or document.company_id != company.id:
-        raise DocumentNotFoundError()
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Document not found.")
     document_service.delete_document(db, document)

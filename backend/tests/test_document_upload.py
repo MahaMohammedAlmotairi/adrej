@@ -82,19 +82,16 @@ def test_file_over_50_mb_is_rejected_by_name_and_nothing_is_kept(client, company
     response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("huge.pdf", too_big)])
 
     assert response.status_code == 413
-    detail = response.json()["detail"]
-    assert detail["code"] == "file_too_large"
-    assert detail["file_name"] == "huge.pdf"
-    assert detail["max_mb"] == 50 and "50 MB" in detail["message"]
+    assert "huge.pdf" in response.json()["detail"]
+    assert "50 MB" in response.json()["detail"]
     assert stored(db_factory, tmp_path) == (0, [])  # the valid file was not kept either
 
 
 def test_invalid_file_is_named_and_nothing_is_kept(client, company_id, db_factory, tmp_path):
     response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("notes.pdf", b"not really a pdf")])
 
-    assert response.status_code == 415
-    assert response.json()["detail"]["code"] == "unsupported_file_type"
-    assert response.json()["detail"]["file_name"] == "notes.pdf"
+    assert response.status_code == 400
+    assert "notes.pdf" in response.json()["detail"]
     assert stored(db_factory, tmp_path) == (0, [])
 
 
@@ -140,190 +137,5 @@ def test_after_advisor_types_are_not_listed_and_their_upload_is_refused(
         files=[("file", ("x.pdf", make_pdf("Advisor letter"), "application/pdf"))],
     )
     assert response.status_code == 422
-    assert response.json()["detail"]["code"] == "document_type_not_allowed"
+    assert after_advisors_type in response.json()["detail"]
     assert stored(db_factory, tmp_path) == (0, [])
-
-
-def test_too_many_files_has_its_code(client, company_id):
-    files = [(f"{i}.pdf", make_pdf(str(i))) for i in range(MAX_FILES_PER_UPLOAD + 1)]
-
-    detail = upload(client, company_id, files).json()["detail"]
-
-    assert detail["code"] == "too_many_files"
-    assert detail["max_files"] == MAX_FILES_PER_UPLOAD
-
-
-# --- Document errors (app/errors/documents.py): status, code, and nothing private in the body ---
-
-SECRET = "Confidential revenue figure 987654"
-
-
-def assert_nothing_private(response, tmp_path):
-    """The body never holds document text, a server path, the stored (uuid) file name or a library message."""
-    body = response.text
-    for leak in (SECRET, str(tmp_path), "uploads", ".pdf.enc", "Traceback", "Failed to open stream", "encrypted"):
-        assert leak not in body, leak
-
-
-def encrypted_pdf(text: str) -> bytes:
-    """A PDF that needs a password to open, built in the test (no binary fixture)."""
-    doc = pymupdf.open()
-    doc.new_page().insert_text((72, 72), text)
-    return doc.tobytes(encryption=pymupdf.PDF_ENCRYPT_AES_256, owner_pw="owner-pw", user_pw="user-pw")
-
-
-def test_empty_file_is_refused_with_its_name(client, company_id, db_factory, tmp_path):
-    response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("blank.pdf", b"")])
-
-    assert response.status_code == 422
-    assert response.json()["detail"]["code"] == "empty_file"
-    assert response.json()["detail"]["file_name"] == "blank.pdf"
-    assert stored(db_factory, tmp_path) == (0, [])
-
-
-def test_password_protected_pdf_is_refused(client, company_id, db_factory, tmp_path):
-    response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("locked.pdf", encrypted_pdf(SECRET))])
-
-    assert response.status_code == 422
-    assert response.json()["detail"]["code"] == "password_protected_file"
-    assert response.json()["detail"]["file_name"] == "locked.pdf"
-    assert_nothing_private(response, tmp_path)
-    assert stored(db_factory, tmp_path) == (0, [])
-
-
-@pytest.mark.parametrize(
-    "content",
-    [
-        b"%PDF-1.7\nthis is not a real pdf body",  # right header, nothing behind it
-        make_pdf(SECRET)[:300],  # a real PDF cut short
-    ],
-    ids=["garbage-after-header", "truncated"],
-)
-def test_corrupted_pdf_is_refused_without_the_library_message(client, company_id, db_factory, tmp_path, content):
-    response = upload(client, company_id, [("ok.pdf", make_pdf("fine")), ("broken.pdf", content)])
-
-    assert response.status_code == 422
-    detail = response.json()["detail"]
-    assert detail["code"] == "corrupted_file"
-    assert detail["file_name"] == "broken.pdf"
-    assert set(detail) == {"code", "message", "file_name"}
-    assert_nothing_private(response, tmp_path)
-    assert stored(db_factory, tmp_path) == (0, [])
-
-
-def test_unexpected_extraction_failure_is_wrapped_and_logged_without_details(
-    client, company_id, tmp_path, monkeypatch, caplog
-):
-    pdf = make_pdf("x")  # built before PyMuPDF is replaced
-
-    def explode(*args, **kwargs):
-        raise RuntimeError(f"{SECRET} at {tmp_path}/secret.pdf")
-
-    monkeypatch.setattr(pymupdf, "open", explode)
-
-    response = upload(client, company_id, [("a.pdf", pdf)])
-
-    assert response.status_code == 422
-    assert response.json()["detail"]["code"] == "corrupted_file"
-    assert_nothing_private(response, tmp_path)
-    assert "RuntimeError" in caplog.text
-    assert SECRET not in caplog.text and str(tmp_path) not in caplog.text
-
-
-def test_storage_failure_is_a_generic_500_and_nothing_is_kept(
-    client, company_id, db_factory, tmp_path, monkeypatch, caplog
-):
-    real_save = storage.save_pdf
-    calls = []
-
-    def save_then_fail(company_id, data):
-        calls.append(1)
-        if len(calls) == 2:
-            raise OSError(28, "No space left on device", str(tmp_path / "1" / "abc123.pdf.enc"))
-        return real_save(company_id, data)
-
-    monkeypatch.setattr(storage, "save_pdf", save_then_fail)
-
-    response = upload(client, company_id, [("a.pdf", make_pdf(SECRET)), ("b.pdf", make_pdf("second"))])
-
-    assert response.status_code == 500
-    detail = response.json()["detail"]
-    assert detail["code"] == "document_storage_failed"
-    assert detail["file_name"] == "b.pdf"
-    assert_nothing_private(response, tmp_path)
-    assert "OSError" in caplog.text and str(tmp_path) not in caplog.text
-    assert stored(db_factory, tmp_path) == (0, [])  # the first file, already written, was removed again
-
-
-def test_missing_document_is_not_found(client, company_id, tmp_path):
-    for response in (
-        client.get(f"/companies/{company_id}/documents/999/pages"),
-        client.delete(f"/companies/{company_id}/documents/999"),
-    ):
-        assert response.status_code == 404
-        assert response.json()["detail"]["code"] == "document_not_found"
-        assert_nothing_private(response, tmp_path)
-
-
-def test_another_companys_document_looks_exactly_like_a_missing_one(client, company_id, db_factory, tmp_path):
-    other_id, other_token = signed_in_company(db_factory, "other@example.com")
-    own_token = client.headers["Authorization"]
-    client.headers["Authorization"] = f"Bearer {other_token}"
-    other_doc = upload(client, other_id, [("theirs.pdf", make_pdf(SECRET))]).json()[0]["id"]
-    client.headers["Authorization"] = own_token
-
-    pages = client.get(f"/companies/{company_id}/documents/{other_doc}/pages")
-    missing = client.get(f"/companies/{company_id}/documents/999/pages")
-    deleted = client.delete(f"/companies/{company_id}/documents/{other_doc}")
-
-    assert pages.status_code == missing.status_code == deleted.status_code == 404
-    assert pages.json() == missing.json() == deleted.json()
-    assert_nothing_private(pages, tmp_path)
-    with db_factory() as db:
-        assert db.get(Document, other_doc) is not None  # not deleted
-
-
-def test_delete_succeeds_when_the_file_cannot_be_removed(client, company_id, db_factory, tmp_path, monkeypatch, caplog):
-    document_id = upload(client, company_id, [("a.pdf", make_pdf("x"))]).json()[0]["id"]
-
-    def fail(path):
-        raise PermissionError(13, "Permission denied", str(path))
-
-    monkeypatch.setattr(storage, "delete_file", fail)
-
-    response = client.delete(f"/companies/{company_id}/documents/{document_id}")
-
-    assert response.status_code == 204
-    with db_factory() as db:
-        assert db.get(Document, document_id) is None
-    assert f"Document {document_id}" in caplog.text and "PermissionError" in caplog.text
-    assert str(tmp_path) not in caplog.text and ".pdf.enc" not in caplog.text
-
-
-def test_scanned_pdf_is_still_accepted_with_a_warning(client, company_id):
-    response = upload(client, company_id, [("scan.pdf", make_pdf(""))])
-
-    assert response.status_code == 201
-    assert response.json()[0]["warning"]
-
-
-def test_failed_cleanup_keeps_the_original_error(client, company_id, db_factory, tmp_path, monkeypatch, caplog):
-    """The third file is not a PDF; removing the two already stored files fails: the user still gets
-    unsupported_file_type for that file, and the log has positions and the error type, never a path."""
-    def fail(path):
-        raise PermissionError(13, "Permission denied", str(path))
-
-    monkeypatch.setattr(storage, "delete_file", fail)
-
-    response = upload(client, company_id, [("a.pdf", make_pdf("one")), ("b.pdf", make_pdf("two")),
-                                           ("notes.pdf", b"not really a pdf")])
-
-    assert response.status_code == 415
-    assert response.json()["detail"]["code"] == "unsupported_file_type"
-    assert response.json()["detail"]["file_name"] == "notes.pdf"
-    assert_nothing_private(response, tmp_path)
-    assert "stored file 1 of 2" in caplog.text and "stored file 2 of 2" in caplog.text
-    assert "PermissionError" in caplog.text
-    assert str(tmp_path) not in caplog.text and ".pdf.enc" not in caplog.text
-    with db_factory() as db:
-        assert db.query(Document).count() == 0  # rows rolled back

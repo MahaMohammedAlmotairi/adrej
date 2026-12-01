@@ -66,9 +66,6 @@ function toExtra(detail: Record<string, unknown>): ApiErrorExtra {
   if (typeof detail.resend_available_at === 'string') extra.resendAvailableAt = detail.resend_available_at
   if (typeof detail.assessment_id === 'number') extra.assessmentId = String(detail.assessment_id)
   if (typeof detail.current_policy_version === 'string') extra.currentPolicyVersion = detail.current_policy_version
-  if (typeof detail.file_name === 'string') extra.fileName = detail.file_name
-  if (typeof detail.max_mb === 'number') extra.maxMb = detail.max_mb
-  if (typeof detail.max_files === 'number') extra.maxFiles = detail.max_files
   return extra
 }
 
