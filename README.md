@@ -260,7 +260,7 @@ The system and performance tests use ports 8766 and 8765. Results are saved to `
 | `document_not_found` | 404 | Missing, or belongs to another company (same answer) |
 | `document_storage_failed` | 500 | The encrypted file could not be written; the error type is logged, never the path |
 
-A scanned PDF with little text is still accepted, with a `warning`. If a document's file cannot be removed after its rows were deleted, the delete still succeeds and the server logs a warning with the document id and error type.
+A scanned PDF with little text is still accepted, with a `warning`. If a document's file cannot be removed after its rows were deleted, the delete still succeeds and the server logs a warning with the document id and error type. If a failed upload's already stored files cannot be removed during the clean-up, the user still gets the error that stopped the upload, and the server logs each file's position in the upload and the error type.
 
 ## Security and privacy
 

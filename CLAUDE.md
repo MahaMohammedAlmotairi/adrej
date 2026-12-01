@@ -131,7 +131,9 @@ This directory **is the Adrej codebase**. The report and project reference docum
   answered a plain-text detail, which the frontend showed as "unknown". Messages and logs never hold document text,
   paths, the stored uuid name or a library message (only the exception type is logged); file_name is the user's
   original name, shown by the frontend (strings.common.fileError). Upload stays all or nothing. Delete: rows first,
-  then the file; an OSError on the file is logged (document id + type) and the delete still answers 204. Scanned
+  then the file; an OSError on the file is logged (document id + type) and the delete still answers 204. Upload
+  rollback: an OSError removing an already stored file is logged (its position in the upload + type: no document id
+  exists before the commit) and the ORIGINAL error is raised (before, the clean-up error replaced it). Scanned
   PDFs are still accepted with the warning (no NoExtractableTextError). Unchanged: DecryptionError /
   decryption_failed, storage.load_pdf, get_company_or_404 (its 404 stays a plain string). Tests in
   tests/test_document_upload.py and tests/test_extractor.py (PDFs built in the test, no binary fixtures).

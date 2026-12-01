@@ -326,3 +326,25 @@ def test_scanned_pdf_is_still_accepted_with_a_warning(client, company_id):
 
     assert response.status_code == 201
     assert response.json()[0]["warning"]
+
+
+def test_failed_cleanup_keeps_the_original_error(client, company_id, db_factory, tmp_path, monkeypatch, caplog):
+    """The third file is not a PDF; removing the two already stored files fails: the user still gets
+    unsupported_file_type for that file, and the log has positions and the error type, never a path."""
+    def fail(path):
+        raise PermissionError(13, "Permission denied", str(path))
+
+    monkeypatch.setattr(storage, "delete_file", fail)
+
+    response = upload(client, company_id, [("a.pdf", make_pdf("one")), ("b.pdf", make_pdf("two")),
+                                           ("notes.pdf", b"not really a pdf")])
+
+    assert response.status_code == 415
+    assert response.json()["detail"]["code"] == "unsupported_file_type"
+    assert response.json()["detail"]["file_name"] == "notes.pdf"
+    assert_nothing_private(response, tmp_path)
+    assert "stored file 1 of 2" in caplog.text and "stored file 2 of 2" in caplog.text
+    assert "PermissionError" in caplog.text
+    assert str(tmp_path) not in caplog.text and ".pdf.enc" not in caplog.text
+    with db_factory() as db:
+        assert db.query(Document).count() == 0  # rows rolled back
