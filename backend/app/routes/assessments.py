@@ -1,6 +1,7 @@
 """Readiness assessments of the signed-in user's company."""
 
 import logging
+from typing import Literal
 from urllib.parse import quote
 
 from fastapi import APIRouter, BackgroundTasks, Depends, Response, status
@@ -13,7 +14,13 @@ from app.models import Assessment
 from app.schemas import AssessmentOut, AssessmentSummaryOut
 from app.services import assessment as assessment_service
 from app.services.auth import auth_error, get_current_user, require_policy_consent
-from app.services.report_pdf import ReportEngineError, ascii_filename, build_report_html, render_pdf, report_filename
+from app.services.report_pdf import (
+    ReportEngineError,
+    ascii_filename,
+    build_report_html,
+    render_pdf,
+    report_filename,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -82,9 +89,15 @@ def get_assessment(
     responses={200: {"content": {"application/pdf": {}}, "description": "The readiness report as a PDF file."}},
 )
 def download_report(
-    assessment_id: int, user: User = Depends(get_current_user), db: Session = Depends(get_db)
+    assessment_id: int,
+    lang: Literal["ar", "en"] = "ar",
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ) -> Response:
     """The readiness report of one of the company's completed assessments, as a PDF made on the server.
+
+    `lang` is the interface language: "ar" (default) gives the Arabic report, "en" the English one (any other value
+    is 422).
 
     404 for another company's assessment (checked before anything is read), 409 report_not_ready while it is not
     completed, 503 report_engine_unavailable when Chromium is not installed (`playwright install chromium`).
@@ -93,7 +106,7 @@ def download_report(
     assessment = _owned_assessment(db, assessment_id, user)
     if assessment.status != assessment_service.COMPLETED or assessment.overall_score is None:
         raise auth_error(status.HTTP_409_CONFLICT, "report_not_ready", "The assessment is not completed yet.")
-    report_html = build_report_html(assessment, user.company.name)
+    report_html = build_report_html(assessment, user.company.name, language=lang)
     try:
         pdf = render_pdf(report_html)
     except ReportEngineError as exc:
@@ -103,7 +116,7 @@ def download_report(
             "report_engine_unavailable",
             "The PDF report cannot be generated on this server (run: playwright install chromium).",
         )
-    filename = report_filename(user.company.name, assessment.created_at)
+    filename = report_filename(user.company.name, assessment.created_at, lang)
     disposition = (
         f'attachment; filename="{ascii_filename(assessment.id, assessment.created_at)}"; '
         f"filename*=UTF-8''{quote(filename, safe='')}"

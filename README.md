@@ -298,7 +298,8 @@ A scanned PDF with little text is still accepted, with a `warning`. If a documen
 - Made on the server with Playwright (headless Chromium) from the saved assessment, so the Arabic is real text (selectable, right-to-left) with IBM Plex Sans Arabic embedded (`backend/app/assets/fonts`).
 - Only for the signed-in user's own completed assessment: 404 for another company's, `409 report_not_ready` while it runs.
 - Made in memory and sent with `Cache-Control: no-store`. It is never written to disk, and nothing of its content is logged. Chromium runs with JavaScript off and every network request blocked.
-- File name: `تقرير-الجاهزية-<company>-<YYYY-MM-DD>.pdf` (Riyadh date, characters that are invalid in file names removed).
+- Language: `?lang=ar` (default) or `?lang=en`; the app sends the interface language, so the report is Arabic in the Arabic interface and English in the English one (any other value: 422). Arabic uses the Arabic texts of the results (`title_ar`, `gap_ar`, `note_ar`, `recommendation_ar`, short titles); English uses the English the evaluation itself wrote (`title`, `gap`, `note`, `recommendation`) and the backend's status names, left to right. Same sections, numbers and rules in both.
+- File name: `تقرير-الجاهزية-<company>-<YYYY-MM-DD>.pdf`, in English `Readiness-Report-<company>-<YYYY-MM-DD>.pdf` (Riyadh date, characters that are invalid in file names removed).
 - The downloaded PDF is always light theme.
 
 **Layout:**
@@ -320,7 +321,7 @@ Strengths, highlights, the general recommendation and the roadmap are fixed rule
 
 - Arabic (default, right-to-left) or English; light or dark theme (default: the system setting).
 - Switched in the app header, the auth pages and the landing page, and kept in the browser.
-- UI only: the analysis, the prompts and the server PDF are unchanged. The on-screen report stays Arabic, like the PDF, and follows the theme.
+- UI only: the analysis and the prompts are unchanged. The report (on screen and the downloaded PDF) follows the interface language (2026-12-01) and the on-screen report follows the theme.
 - The font is self-hosted (`analysis-app/src/assets/fonts`), so the app works offline.
 - How it works and how to add a string: `analysis-app/README.md`, "Languages and themes".
 

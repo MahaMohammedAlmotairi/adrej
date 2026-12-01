@@ -230,6 +230,15 @@
 .report-demo-warning { color:var(--report-warning-text); }
 .report-footer-brand { display:flex; justify-content:space-between; border-top:1px solid var(--report-footer-divider); padding-top:9px; margin-top:10px; font-weight:700; color:var(--report-footer-brand); }
 .report-footer-brand span { font-weight:400; direction:ltr; }
+/* The English report (dir="ltr", 2026-12-01): the same layout, mirrored. The Arabic rules above are unchanged. */
+.adrej-report[dir="ltr"] { direction:ltr; }
+.adrej-report[dir="ltr"] .report-gauge-inner { direction:ltr; }
+.adrej-report[dir="ltr"] .report-ltr { text-align:left; }
+.adrej-report[dir="ltr"] .report-bar-value { text-align:right; }
+.adrej-report[dir="ltr"] .report-count { margin-right:0; margin-left:3px; }
+.adrej-report[dir="ltr"] .report-finding { border-right:1px solid var(--report-finding-border); border-left:3px solid var(--report-finding-side); }
+.adrej-report[dir="ltr"] .report-recommendation { border-left-color:var(--report-rec-side); }
+.adrej-report[dir="ltr"] .report-next-step { border-left-color:var(--report-next-side); }
 @media(max-width:650px){ .adrej-report { padding:22px 18px; } .report-topline { margin:-22px -18px 20px; } .report-meta { grid-template-columns:repeat(2,minmax(0,1fr)); } .report-overview-grid { grid-template-columns:1fr; } .report-gauge-card { flex-direction:row; } .report-bar-row { grid-template-columns:minmax(0,1fr) minmax(0,1fr) 40px; gap:6px; } .report-documents { grid-template-columns:1fr; } }
 @page { size:A4; margin:12mm 13mm; }
 @media print {

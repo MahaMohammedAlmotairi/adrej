@@ -337,7 +337,7 @@ export const ar = {
     referenceLabel: 'المرجع:',
     // The button under the results and on a completed analysis page; the PDF download is on the report page.
     open: 'عرض التقرير',
-    // The frame around the on-screen report (the report itself and the PDF stay Arabic).
+    // The frame around the on-screen report (the report itself and the PDF follow the interface language).
     title: 'تقرير الجاهزية',
     unavailable: 'لا يمكن إصدار تقرير قبل اكتمال التحليل ووجود نتيجة.',
     download: 'تنزيل التقرير (PDF)',
@@ -701,7 +701,7 @@ export type Strings = Widen<typeof ar>
 
 const TABLES: Record<Language, Strings> = { ar, en }
 
-/** The table of one language, regardless of the interface language (the on-screen report is always Arabic). */
+/** The table of one language, regardless of the interface language. */
 export function stringsFor(language: Language): Strings {
   return TABLES[language]
 }

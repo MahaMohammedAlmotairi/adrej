@@ -1,8 +1,9 @@
 """What the company's readiness report needs beyond the scores: a written summary and the next steps.
 
 The summary is written by code from the saved results, never by the model, so it always matches the
-numbers on the page. It uses the same Arabic status names as the results (app.ai.arabic.STATUS_AR), and counts Not
-Met and Insufficient Evidence apart.
+numbers on the page. It exists in Arabic (the same status names as the results, app.ai.arabic.STATUS_AR) and in
+English (the backend's status names), for the report in each interface language. Both count Not Met and
+Insufficient Evidence apart and say the same thing.
 """
 
 from sqlalchemy import select
@@ -19,13 +20,20 @@ GROUP_NAMES_AR = {
     "SUBMISSION": "الجاهزية للتعاقد مع المستشارين",
 }
 LEVEL_NAMES_AR = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}
+# The English interface's names (analysis-app/src/config/strings.en.ts, analysis.groups).
+GROUP_NAMES_EN = {
+    "ELIGIBILITY": "Eligibility",
+    "DOCS_GOVERNANCE": "Constitutional Documents and Governance",
+    "POST_LISTING": "Post-Listing Readiness",
+    "SUBMISSION": "Readiness to Engage Advisors",
+}
 
 # Rows Adrej does not score because they come after the company hires its advisors (CLAUDE.md).
 WITH_ADVISORS = "WITH_ADVISORS"
 
 
-def summary_for(assessment: Assessment) -> str | None:
-    """A short Arabic summary of a completed assessment, built from its saved results."""
+def summary_for(assessment: Assessment, language: str = "ar") -> str | None:
+    """A short summary of a completed assessment, built from its saved results, in Arabic ("ar") or English ("en")."""
     if assessment.status != "completed" or assessment.overall_score is None:
         return None
 
@@ -42,6 +50,10 @@ def summary_for(assessment: Assessment) -> str | None:
     counted = [g for g in score.groups if g.score is not None]
     best = max(counted, key=lambda g: g.score)
     worst = min(counted, key=lambda g: g.score)
+
+    if language == "en":
+        return _summary_en(assessment, scored, met, partly, not_met, no_evidence, pending, high_gaps, score, best, worst,
+                           counted)
 
     level = LEVEL_NAMES_AR.get(assessment.readiness_level, assessment.readiness_level)
     lines = [
@@ -62,6 +74,32 @@ def summary_for(assessment: Assessment) -> str | None:
         lines.append(f"المستوى محدود بـ«منخفض» لأن الشرط الحرج {item.checklist_id} {reason}.")
     if pending:
         lines.append(f"شروط لم تُقيَّم بعد ولم تدخل في الدرجة: {pending}.")
+    return " ".join(lines)
+
+
+def _summary_en(assessment, scored, met, partly, not_met, no_evidence, pending, high_gaps, score, best, worst,
+                counted) -> str:
+    """The English summary: the same sentences as the Arabic one, in the same order."""
+    lines = [
+        f"Readiness score {assessment.overall_score:g}%, {assessment.readiness_level} level.",
+        (f"Requirements assessed: {len(scored)}. Met: {met}, Partially Met: {partly}, Not Met: {not_met}, "
+         f"Insufficient Evidence: {no_evidence}."),
+    ]
+    if len(counted) > 1 and best.score != worst.score:
+        lines.append(
+            f"Highest axis: {GROUP_NAMES_EN[best.group]} ({best.score:g}%); "
+            f"lowest: {GROUP_NAMES_EN[worst.group]} ({worst.score:g}%)."
+        )
+    if high_gaps:
+        lines.append(f"High-priority gaps: {high_gaps}, to be addressed first.")
+    for item in score.critical_items:
+        if item.status == "Insufficient Evidence":
+            reason = "has “Insufficient Evidence” (check that the right document was uploaded)"
+        else:
+            reason = f"is “{item.status}”"
+        lines.append(f"The level is capped at “Low” because critical requirement {item.checklist_id} {reason}.")
+    if pending:
+        lines.append(f"Requirements not yet assessed and not in the score: {pending}.")
     return " ".join(lines)
 
 
