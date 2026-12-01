@@ -1,6 +1,8 @@
 import json
 from types import SimpleNamespace
 
+import pytest
+
 from app.ai import arabic
 from app.ai.arabic import arabic_gap, arabic_recommendation, check_translation, terms_in, translate_notes
 
@@ -83,10 +85,12 @@ def test_arabic_recommendation():
 
 
 def test_arabic_result_does_not_change_the_evaluation_and_survives_api_errors():
+    from openai import APIConnectionError
+
     from app.ai.arabic import arabic_result
 
     class Broken:
-        responses = SimpleNamespace(create=lambda **_: (_ for _ in ()).throw(RuntimeError("quota")))
+        responses = SimpleNamespace(create=lambda **_: (_ for _ in ()).throw(APIConnectionError(request=None)))
 
     el = SimpleNamespace(id="1", verdict="missing", note="Not in the policy.", text="The policy must cover X.")
     result = SimpleNamespace(status="Not Met", gap="Article 1 ...", recommendation="Amend ...", elements=[el])
@@ -160,3 +164,36 @@ def test_arabic_report_builds_from_recorded_run(tmp_path, monkeypatch):
     page = run.with_name("run_arabic.html").read_text(encoding="utf-8")
     assert "مستوفى جزئياً" in page and "ليس لدى المُصدر لجنة مراجعة." in page
     assert client.calls[0]["store"] is False
+
+
+@pytest.mark.parametrize("output_text", [
+    "not json",                                   # ValueError (bad JSON)
+    "{}",                                         # KeyError (no "notes")
+    '{"notes": [{"id": "1"}]}',                   # KeyError (no "arabic")
+    '{"notes": [{"id": "1", "arabic": null}]}',   # AttributeError (None.strip)
+    None,                                         # TypeError (no output_text)
+])
+def test_arabic_result_survives_a_reply_that_is_not_the_expected_json(output_text):
+    from app.ai.arabic import arabic_result
+
+    class BadReply:
+        responses = SimpleNamespace(create=lambda **_: SimpleNamespace(output_text=output_text))
+
+    el = SimpleNamespace(id="1", verdict="missing", note="Not in the policy.", text="The policy must cover X.")
+    result = SimpleNamespace(status="Not Met", gap="Article 1 ...", recommendation="Amend ...", elements=[el])
+    out = arabic_result(BadReply(), "POL-01", result)
+    assert out["notes_ar"] == {}
+    assert "Not in the policy." in out["gap_ar"]  # English note kept
+
+
+def test_arabic_result_does_not_hide_a_bug():
+    """Only the API and reply errors are caught; any other exception (a bug) is raised, not hidden."""
+    from app.ai.arabic import arabic_result
+
+    class Bug:
+        responses = SimpleNamespace(create=lambda **_: (_ for _ in ()).throw(RuntimeError("bug")))
+
+    el = SimpleNamespace(id="1", verdict="missing", note="Not in the policy.", text="The policy must cover X.")
+    result = SimpleNamespace(status="Not Met", gap="Article 1 ...", recommendation="Amend ...", elements=[el])
+    with pytest.raises(RuntimeError):
+        arabic_result(Bug(), "POL-01", result)

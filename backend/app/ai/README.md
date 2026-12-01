@@ -134,7 +134,7 @@ The evaluation stays in English (the measured system). After it, call:
 
 ```python
 from app.ai.arabic import arabic_result
-ar = arabic_result(client, row.checklist_id, result)   # never changes `result`, never raises
+ar = arabic_result(client, row.checklist_id, result)   # never changes `result`; an API or reply error leaves the notes in English
 # ar = {"title_ar", "status_ar", "gap_ar", "recommendation_ar", "notes_ar": {element_id: note}, "arabic_version"}
 ```
 
