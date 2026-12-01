@@ -56,6 +56,10 @@ This directory **is the Adrej codebase**. The report and project reference docum
   switches to it with the selector and checks every filter is back at «الكل» with its full count (11 gaps, 11
   recommendations vs 9 and 9). Free run 58/58; pytest 236 passed; check:contrast 180/180.
   Then 61 (2026-12-01): the report in English (see "Report in both languages"); free run 61/61.
+  Dummy OpenAI client (2026-12-01): system_test's DummyClient (also used by live_run) refuses every call with a real
+  openai.APIConnectionError, not a RuntimeError: after df3efe8 (#54) only OpenAI errors and the translation errors
+  are caught, so a RuntimeError failed every assessment (system_test 3/9, live_run failed). Test code only, no app
+  change. After the fix: system_test free PASS 9/9; performance_test --ai off PASS 26/26; ui_check 61/61.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.

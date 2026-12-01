@@ -73,6 +73,7 @@ from scripts.test_server import (
 )
 
 import httpx2 as httpx  # noqa: E402  (the project pins httpx2; same API)
+import openai  # noqa: E402  (only its error type, raised by the dummy client)
 
 from app.ai import evaluator  # noqa: E402  (only the result types the stub must hand back)
 from app.services import ai_evaluation  # noqa: E402
@@ -252,7 +253,11 @@ def eval_size(options: list[list[str]]) -> int:
 
 
 class DummyClient:
-    """Stands in for the OpenAI client in --ai key mode. Refuses every call, so nothing can reach OpenAI."""
+    """Stands in for the OpenAI client in --ai key mode. Refuses every call, so nothing can reach OpenAI.
+
+    It raises a real OpenAI error (as when the API cannot be reached), so the app takes the same path as with a
+    failed call: the Arabic translation falls back to English. Nothing is sent: the request is only built.
+    """
 
     def __init__(self) -> None:
         self.refused = 0
@@ -260,7 +265,10 @@ class DummyClient:
 
     def create(self, **kwargs):
         self.refused += 1
-        raise RuntimeError("system test --ai key: no OpenAI call is allowed")
+        raise openai.APIConnectionError(
+            message="system test --ai key: no OpenAI call is allowed",
+            request=httpx.Request("POST", "https://api.openai.com/v1/responses"),
+        )
 
 
 class KeyStub:
