@@ -7,6 +7,7 @@ from fastapi.responses import JSONResponse
 
 from app import auth_models  # noqa: F401  (registers auth tables for create_all)
 from app.database import SessionLocal, init_db
+from app.errors.documents import DocumentError
 from app.migrations import encrypt_existing_files
 from app.routes import (
     assessments,
@@ -69,3 +70,9 @@ async def decryption_failed(request: Request, exc: crypto.DecryptionError) -> JS
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={"detail": {"code": "decryption_failed", "message": str(exc)}},
     )
+
+
+@app.exception_handler(DocumentError)
+async def document_error(request: Request, exc: DocumentError) -> JSONResponse:
+    """Every document error, in the project's error shape {"detail": {"code", "message", ...extra}}."""
+    return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail()})
