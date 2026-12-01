@@ -373,3 +373,87 @@ def test_pdf_downloads_with_selectable_arabic_and_the_embedded_font(client, db_f
     # No sidebar, button or filter text.
     for absent in ("إظهار/إخفاء القائمة", "تنزيل التقرير", "تصفية"):
         assert absent not in text
+
+
+# --- English report (the report follows the interface language) ----------------------------------------------------
+
+ARABIC_LETTERS = re.compile(r"[؀-ۿ]")
+HEADINGS_EN = ["Contents", "1. Executive summary", "2. Scope and methodology", "3. Assessment results",
+               "4. Detailed findings", "5. Roadmap", "Appendix A: Compliance matrix",
+               "Appendix B: Submitted documents", "Disclaimer"]
+
+
+def built_en(db_factory):
+    db = db_factory()
+    company = Company(name="Co", legal_form="LLC", market="Main")
+    db.add(company)
+    db.flush()
+    assessment = db.get(Assessment, make_assessment(db, company.id))
+    return db, assessment, build_report_html(assessment, "Co", now=NOW, language="en")
+
+
+def test_english_report_has_the_same_sections_left_to_right_and_no_arabic_text(db_factory):
+    db, _, report_html = built_en(db_factory)
+    with db:
+        assert '<html lang="en" dir="ltr">' in report_html
+        assert "direction: ltr" in report_html and "Adrej · Confidential" in report_html
+        text = visible_text(report_html)
+        positions = [text.index(h) for h in HEADINGS_EN]
+        assert positions == sorted(positions)
+        # Every fixed text and every result text is English; the test data has no Arabic company name or file name,
+        # and the only Arabic in it is the Arabic version of the results (gap_ar, note_ar, recommendation_ar) and the
+        # verified quote (the company's own words, shown as written).
+        assert not ARABIC_LETTERS.search(text.replace(QUOTE, "")), ARABIC_LETTERS.findall(text.replace(QUOTE, ""))[:20]
+        assert "27 November 2026" in text and "ADR-2026-" in text
+
+
+def test_english_report_uses_the_english_results_and_the_same_numbers(db_factory):
+    db, assessment, report_html = built_en(db_factory)
+    with db:
+        arabic_html = build_report_html(assessment, "Co", now=NOW)
+        findings = visible_text(section(report_html, "4. Detailed findings"))
+        # Rows without articles show their English gap (gap), never the Arabic one (gap_ar); CG-02 shows the English
+        # note of each article.
+        assert "English gap" in findings and "فجوة بالعربية" not in findings
+        assert "Not stated." in findings and "(Not mentioned in the document)" in findings
+        assert "Not Met" in findings and "Partially Met" in findings
+        # The same numbers in both languages: the score and every percentage in the results chapter.
+        def percentages(fragment: str) -> list[str]:
+            return re.findall(r"\d+(?:\.\d+)?%", fragment)
+
+        assert percentages(section(report_html, "3. Assessment results")) == percentages(
+            section(arabic_html, "3. نتائج التقييم"))
+        # The Arabic report is unchanged by the English one (the language is per report, not global).
+        assert '<html lang="ar" dir="rtl">' in arabic_html and "1. الملخص التنفيذي" in arabic_html
+
+
+def test_english_summary_says_what_the_arabic_one_says(db_factory):
+    from app.services.report import summary_for
+
+    db, assessment, _ = built_en(db_factory)
+    with db:
+        english, arabic = summary_for(assessment, "en"), summary_for(assessment)
+        assert english.startswith(f"Readiness score {assessment.overall_score:g}%, {assessment.readiness_level} level.")
+        assert not ARABIC_LETTERS.search(english)
+        assert re.findall(r"\d+(?:\.\d+)?", english) == re.findall(r"\d+(?:\.\d+)?", arabic)
+
+
+def test_english_filename_and_the_language_parameter(client, db_factory, monkeypatch):
+    created = datetime(2026, 11, 26, 22, 30, tzinfo=timezone.utc)
+    assert report_filename("Co: A/B", created, "en") == "Readiness-Report-Co-A-B-2026-11-27.pdf"
+    assert report_filename("..", created, "en") == "Readiness-Report-Company-2026-11-27.pdf"
+
+    company_id, token = signed_in_company(db_factory, "owner@example.com")
+    with db_factory() as db:
+        assessment_id = make_assessment(db, company_id)
+    seen = []
+    monkeypatch.setattr("app.routes.assessments.render_pdf", lambda h: seen.append(h) or b"%PDF-1.7 test")
+    headers = {"Authorization": f"Bearer {token}"}
+    en = client.get(f"/assessments/{assessment_id}/report.pdf?lang=en", headers=headers)
+    assert en.status_code == 200 and 'lang="en"' in seen[-1]
+    assert "Readiness-Report-" in en.headers["content-disposition"]
+    default = client.get(f"/assessments/{assessment_id}/report.pdf", headers=headers)
+    assert default.status_code == 200 and 'lang="ar"' in seen[-1]
+    assert client.get(f"/assessments/{assessment_id}/report.pdf?lang=fr", headers=headers).status_code == 422
+    body = client.get(f"/assessments/{assessment_id}", headers=headers).json()
+    assert body["summary_en"].startswith("Readiness score") and body["summary"].startswith("درجة الجاهزية")

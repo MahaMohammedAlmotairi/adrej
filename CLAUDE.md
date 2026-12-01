@@ -55,6 +55,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
   (market value and public float empty, as ST-01b: 72.2 Medium), and ui_check sets the filters on both pages,
   switches to it with the selector and checks every filter is back at «الكل» with its full count (11 gaps, 11
   recommendations vs 9 and 9). Free run 58/58; pytest 236 passed; check:contrast 180/180.
+  Then 61 (2026-12-01): the report in English (see "Report in both languages"); free run 61/61.
   Encryption at rest (2026-11-19): pytest and test_server.py use a fresh random FILE_ENCRYPTION_KEY, never the one
   in .env. After the change: pytest 199 passed (12 new in tests/test_crypto.py); system_test free PASS 9/9;
   performance_test --ai off PASS 26/26.
@@ -260,6 +261,19 @@ This directory **is the Adrej codebase**. The report and project reference docum
     Dhuha); translating the model's recommendation in the Arabic step is planned with Maha (her AI module: it needs
     criteria written first and a run, like ar1).
 
+- Report in both languages (2026-12-01, Maha): the report, on screen and the PDF, follows the interface language.
+  GET /assessments/{id}/report.pdf?lang=ar|en (default ar, other values 422; the client sends the interface
+  language). Arabic: the Arabic texts of the results (title_ar, gap_ar, note_ar, recommendation_ar, short titles), as
+  before, unchanged. English: the English the evaluation wrote (title, gap, note, recommendation, which is specific,
+  unlike the generic Arabic recommendation sentence) and the backend's status names, left to right; file name
+  Readiness-Report-<company>-<date>.pdf. Every fixed text of report_pdf.py and ReportPage.tsx is written in both
+  languages side by side, t("عربي", "English"); numbers, rules and layout are the same. GET /assessments/{id} also
+  returns summary_en (app/services/report.py, the same sentences as the Arabic summary). English short titles are
+  the first 8 words of the English title (no English short titles exist); in the PDF's lists they carry the code too,
+  because CHK-047 and CHK-048 start with the same 8 words. Display only: no change to the evaluation, scores,
+  statuses or the Arabic. Checks: pytest (4 new tests in test_report_pdf.py), ui_check 61/61 (3 new English checks:
+  report left to right with the English heading and summary_en, same score, English PDF file name, headings and
+  score).
 - The report's summary is written by code from the saved results (`app/services/report.py`, Arabic), never by the
   model, so it always matches the scores. It names the critical item that caps the level and why. It counts Not Met
   and Insufficient Evidence as two numbers (2026-11-27; before, one number for both).
@@ -290,7 +304,7 @@ This directory **is the Adrej codebase**. The report and project reference docum
   relies on the whole tree re-rendering, so adding React.memo or enabling the React Compiler requires revisiting
   the i18n approach first. In English the results show the API's English (pickText); document type names and short
   titles have no English from the API (strings.documentTypes; first 8 words of the English title + "…"). The
-  on-screen report stays Arabic (texts written in ReportPage or read from the `ar` table), like the server PDF, and
+  on-screen report follows the interface language since 2026-12-01 (see "Report in both languages" below), and
   follows the theme (2026-11-27: --report-* variables in report.css, light = the original colours, dark only in
   @media screen, print always light); the downloaded PDF (own CSS in report_pdf.py) is always light, a line under
   the download button says so. Report dates use LOCALES.ar (Gregorian, Latin digits). Eight light report text

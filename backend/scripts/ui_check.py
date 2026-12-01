@@ -6,7 +6,8 @@ removed dashboard (donut, "How was the score calculated?", heatmap, gaps by seve
 keyboard, aria-expanded), each gap in a card and the three filters; the recommendations page (one card each, the
 same three filters alone and combined, the count, the message when nothing matches, clear filters); on both pages, choosing another analysis resets the filters; evidence with its file and page; the PDF downloads directly with a
 valid file name, real text and the embedded font, without sidebar or button text, with the reference sections in
-order, the screen's score, axis scores and number of findings, the report number and no placeholder text; the sidebar on desktop (full width
+order, the screen's score, axis scores and number of findings, the report number and no placeholder text; the report
+in the English interface (left to right, English heading and summary, the same score, an English PDF); the sidebar on desktop (full width
 when closed, bars follow, remembered after a refresh) and on mobile (closed by default, overlay, Esc, click outside,
 link); /settings redirects home; the landing page; no console errors.
 
@@ -345,6 +346,34 @@ with sync_playwright() as p:
     check("PDF cover has the report number and no placeholder text",
           f"ADR-{created}-{int(AID):04d}" in text and all(w not in text for w in ("[هنا", "هنا تظهر", "placeholder")))
     page.screenshot(path=str(OUT / "ui_report.png"))
+
+    # ---------------------------------------------------------------- the report in English (2026-12-01)
+    # Criteria written before the first run: in the English interface the report reads left to right in English
+    # (heading, summary from summary_en, no Arabic in its fixed texts), shows the same score as the Arabic one, and
+    # its PDF downloads in English (file name Readiness-Report-..., English headings, the same score).
+    en_context, en_page = new_page(browser, 1366, 900)
+    en_page.add_init_script("localStorage.setItem('adrej.language', 'en');")
+    en_page.goto(f"{APP}/report?id={AID}")
+    en_page.wait_for_selector("#adrej-report")
+    report = en_page.locator("#adrej-report")
+    en_text = report.inner_text()
+    check("report (English): left to right with the English heading and summary",
+          report.get_attribute("dir") == "ltr" and report.get_attribute("lang") == "en"
+          and "Listing Readiness Assessment Report" in en_text and body["summary_en"] in en_text,
+          en_text[:120])
+    check("report (English): the same score as the Arabic report", f"{gauge:g}%" in en_text, f"{gauge}")
+    with en_page.expect_download(timeout=60000) as info:
+        en_page.get_by_role("button", name="Download report (PDF)").click()
+    en_download = info.value
+    en_target = OUT / "downloaded_report_en.pdf"
+    en_download.save_as(str(en_target))
+    with pymupdf.open(stream=en_target.read_bytes(), filetype="pdf") as pdf:
+        en_pdf = "".join(pg.get_text() for pg in pdf)
+    check("PDF (English): English file name, headings and the same score",
+          en_download.suggested_filename.startswith("Readiness-Report-") and "1. Executive summary" in en_pdf
+          and "Appendix A: Compliance matrix" in en_pdf and f"{gauge:g}%" in en_pdf.replace(" ", ""),
+          en_download.suggested_filename)
+    en_context.close()
 
     # ---------------------------------------------------------------- settings route, landing page
     page.goto(f"{APP}/settings")

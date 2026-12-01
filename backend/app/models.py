@@ -227,6 +227,13 @@ class Assessment(Base):
         return summary_for(self)
 
     @property
+    def summary_en(self) -> str | None:
+        """The same summary in English, for the report in the English interface."""
+        from app.services.report import summary_for
+
+        return summary_for(self, "en")
+
+    @property
     def next_steps(self) -> list:
         """Requirements for the stage after hiring advisors: shown in the report as next steps, never scored."""
         from app.services.report import next_steps

@@ -262,6 +262,7 @@ class AssessmentOut(BaseModel):
     # For the report: a summary written by code (null until completed), the documents the assessment
     # was run on, and the requirements that come after hiring advisors (not scored).
     summary: str | None
+    summary_en: str | None
     documents: list[AssessmentDocumentOut]
     next_steps: list[NextStepOut]
     results: list[AssessmentResultOut]

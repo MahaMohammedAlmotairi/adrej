@@ -58,7 +58,7 @@ export function subscribeLanguage(listener: () => void): () => void {
 /**
  * Picks the text for the current language from an API result that carries both: the Arabic when the interface is
  * Arabic (the English when the Arabic is missing, as for assessments saved before the Arabic output), the English
- * otherwise. `language` overrides the interface language (the on-screen report is always Arabic).
+ * otherwise. `language` overrides the interface language.
  */
 export function pickText<T extends string | undefined>(
   arabic: string | undefined,

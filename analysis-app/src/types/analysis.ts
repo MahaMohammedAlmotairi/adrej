@@ -31,8 +31,10 @@ export interface AnalysisResult {
   cappedByCriticalItem: boolean
   criticalItems: CriticalItem[]
   groups: ScoreGroup[]
-  /** A short written summary for the report, written by the backend from the results. */
+  /** A short written summary for the report, written by the backend from the results (Arabic). */
   summary?: string
+  /** The same summary in English, for the report in the English interface. */
+  summaryEn?: string
 }
 
 /**
