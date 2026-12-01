@@ -97,18 +97,6 @@ def test_model_items_stay_pending_without_an_api_key(db_factory):
     assert result.status == PENDING_AI
 
 
-def test_failed_call_leaves_the_item_pending(db_factory, calls, monkeypatch):
-    def broken(client, **kwargs):
-        raise TimeoutError
-
-    monkeypatch.setattr(ai_evaluation, "evaluate_requirement", broken)
-    with db_factory() as db:
-        result = run_assessment(db, company_with(db, BOARD)).results[0]
-
-    assert result.status == PENDING_AI
-    assert result.evidence == "AI evaluation failed (TimeoutError)."
-
-
 def test_item_without_regulation_text_is_not_sent(db_factory, calls):
     with db_factory() as db:
         company = company_with(db, BOARD)
@@ -207,7 +195,6 @@ def test_model_item_without_its_document_has_an_arabic_gap(db_factory, calls):
     assert result.status_ar == "لا توجد أدلة كافية"
 
 
-
 def test_authentication_error_leaves_the_item_pending(
     db_factory, calls, monkeypatch
 ):
@@ -244,7 +231,6 @@ def test_authentication_error_leaves_the_item_pending(
     assert result.evidence == (
         "OpenAI authentication failed (AuthenticationError)."
     )
-
 
 
 def test_rate_limit_error_leaves_the_item_pending(
@@ -318,7 +304,6 @@ def test_api_timeout_error_leaves_the_item_pending(
     )
 
 
-
 def test_api_connection_error_leaves_the_item_pending(
     db_factory, calls, monkeypatch
 ):
@@ -353,7 +338,6 @@ def test_api_connection_error_leaves_the_item_pending(
     assert result.evidence == (
         "OpenAI connection failed (APIConnectionError)."
     )
-
 
 
 def test_bad_request_error_leaves_the_item_pending(
@@ -394,7 +378,6 @@ def test_bad_request_error_leaves_the_item_pending(
     )
 
 
-
 def test_api_status_error_leaves_the_item_pending(
     db_factory, calls, monkeypatch
 ):
@@ -433,7 +416,6 @@ def test_api_status_error_leaves_the_item_pending(
     )
 
 
-
 def test_openai_error_leaves_the_item_pending(
     db_factory, calls, monkeypatch
 ):
@@ -460,7 +442,6 @@ def test_openai_error_leaves_the_item_pending(
     assert result.evidence == (
         "OpenAI API failed (OpenAIError)."
     )
-
 
 
 def test_openai_client_initialization_error_leaves_items_pending(
@@ -502,9 +483,16 @@ def test_one_failed_requirement_does_not_stop_others(
         lambda checklist_id: "",
     )
 
+    import httpx2
+    from openai import APITimeoutError
+
     def evaluate_with_one_failure(client, **kwargs):
         if kwargs["checklist_id"] == "CG-01":
-            raise TimeoutError("Simulated failure")
+            request = httpx2.Request(
+                "POST",
+                "https://example.com",
+            )
+            raise APITimeoutError(request=request)
 
         return fake_result()
 

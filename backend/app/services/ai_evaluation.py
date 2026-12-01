@@ -1,3 +1,4 @@
+
 """Run the AI evaluator (app/ai) on the MODEL requirements of an assessment.
 
 Each requirement is judged against every page of the company's uploaded documents of the
@@ -6,9 +7,9 @@ page search exists). One requirement takes several seconds, so they are evaluate
 parallel. The worker threads never touch the database: the pages are read before and the
 results are saved after.
 
-After the English evaluation (the measured system), each item gets its Arabic texts from
-app.ai.arabic.arabic_result (app/ai/README.md, "Arabic output"): one more call per item with
-gaps, to translate the notes. It never changes the English result and never raises.
+After the English evaluation, each item gets its Arabic texts from
+app.ai.arabic.arabic_result (app/ai/README.md, "Arabic output").
+Arabic translation failures are handled separately and never change the English result.
 """
 
 import logging
@@ -121,7 +122,7 @@ def evaluate_one(
     requirement: Requirement,
     pages: list[Page],
 ) -> AIResult:
-    """Evaluate one MODEL requirement. Never raises: a failure leaves it pending."""
+    """Evaluate one MODEL requirement. Known OpenAI failures leave it pending."""
 
     doc_type = requirement.evidence_document
 
@@ -177,20 +178,13 @@ def evaluate_one(
     except OpenAIError as exc:
         return _pending_result(requirement, exc, "OpenAI API")
 
-    except Exception as exc:
-        return _pending_result(requirement, exc, "AI evaluation")
-
-    # Arabic translation is separate from English evaluation.
-    # A translation failure must not invalidate the English result.
-    try:
-        arabic = arabic_result(client, requirement.checklist_id, result) or {}
-
-    except Exception:
-        logger.exception(
-            "Arabic translation failed for requirement %s.",
-            requirement.checklist_id,
-        )
-        arabic = {}
+    # Arabic translation handles its own API errors.
+    # It never changes the English evaluation.
+    arabic = arabic_result(
+        client,
+        requirement.checklist_id,
+        result,
+    )
 
     notes_ar = arabic.get("notes_ar") or {}
 
@@ -198,7 +192,11 @@ def evaluate_one(
     evidence = None
 
     if result.evidence_page is not None:
-        document = document_of(result.evidence_quote, result.evidence_page, pages)
+        document = document_of(
+            result.evidence_quote,
+            result.evidence_page,
+            pages,
+        )
         evidence = f'{document}, page {result.evidence_page}: "{result.evidence_quote}"'
 
     # Build the final result without changing the English evaluation.
@@ -217,7 +215,11 @@ def evaluate_one(
                 "text": e.text,
                 "verdict": e.verdict,
                 "model_verdict": e.model_verdict,
-                "document": document_of(e.quote, e.page, pages) if e.quote_verified else None,
+                "document": (
+                    document_of(e.quote, e.page, pages)
+                    if e.quote_verified
+                    else None
+                ),
                 "page": e.page,
                 "quote": e.quote or None,
                 "quote_verified": e.quote_verified,
@@ -239,7 +241,7 @@ def evaluate_model_requirements(
     if not requirements:
         return {}
 
-    # Handle failures while creating the OpenAI client.
+    # Handle OpenAI errors while creating the client.
     try:
         client = openai_client()
 
@@ -249,16 +251,6 @@ def evaluate_model_requirements(
             r.checklist_id: AIResult(
                 PENDING_AI,
                 evidence=f"OpenAI client initialization failed ({type(exc).__name__}).",
-            )
-            for r in requirements
-        }
-
-    except Exception as exc:
-        logger.exception("Unexpected error initializing the OpenAI client.")
-        return {
-            r.checklist_id: AIResult(
-                PENDING_AI,
-                evidence=f"AI client initialization failed ({type(exc).__name__}).",
             )
             for r in requirements
         }
