@@ -1,5 +1,6 @@
 """Document upload and deletion: validation, text extraction, and storage."""
 
+import logging
 from dataclasses import dataclass
 
 from fastapi import UploadFile
@@ -7,6 +8,14 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import delete
 from sqlalchemy.orm import Session
 
+from app.errors.documents import (
+    DocumentError,
+    DocumentStorageError,
+    DocumentTypeNotAllowedError,
+    EmptyFileError,
+    TooManyFilesError,
+    UnsupportedFileTypeError,
+)
 from app.models import Document, DocumentPage
 from app.services import extractor, storage
 from app.services.document_types import get_allowed_document_types
@@ -18,17 +27,7 @@ SCANNED_PDF_WARNING = (
     "Little or no text could be extracted. This may be a scanned PDF that needs OCR."
 )
 
-
-class InvalidDocumentTypeError(Exception):
-    pass
-
-
-class InvalidFileError(Exception):
-    pass
-
-
-class TooManyFilesError(Exception):
-    pass
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -42,14 +41,13 @@ async def upload_documents(
 ) -> list[UploadResult]:
     """Validate each upload, extract its text, save it to disk, and record all of them.
 
-    All or nothing: if any file is rejected, none are kept. Error messages name the file.
-    Raises InvalidDocumentTypeError, TooManyFilesError, InvalidFileError, or
-    storage.FileTooLargeError (with the file name as its argument).
+    All or nothing: if any file is rejected, none are kept. Raises a DocumentError (app/errors/documents.py);
+    an error about one file carries that file's original name in file_name.
     """
     if document_type not in get_allowed_document_types(db):
-        raise InvalidDocumentTypeError(document_type)
+        raise DocumentTypeNotAllowedError()
     if len(files) > MAX_FILES_PER_UPLOAD:
-        raise TooManyFilesError(f"At most {MAX_FILES_PER_UPLOAD} files can be uploaded at once.")
+        raise TooManyFilesError(MAX_FILES_PER_UPLOAD)
 
     saved_paths = []
     documents: list[Document] = []
@@ -58,7 +56,11 @@ async def upload_documents(
         # One file at a time, so only one file's bytes are in memory.
         for file in files:
             name = (file.filename or "unnamed.pdf")[:ORIGINAL_NAME_MAX_LENGTH]
-            pages, path = await _validate_and_save(company_id, file, name)
+            try:
+                pages, path = await _validate_and_save(company_id, file)
+            except DocumentError as exc:
+                exc.file_name = name  # the user's own name, never the stored path
+                raise
             saved_paths.append(path)
             text = extractor.join_pages(pages)
             texts.append(text)
@@ -90,23 +92,27 @@ async def upload_documents(
     ]
 
 
-async def _validate_and_save(company_id: int, file: UploadFile, name: str):
-    """Read, check, and extract one upload, then write it to disk. Returns (pages, path)."""
-    try:
-        data = await storage.read_upload_limited(file)
-    except storage.FileTooLargeError:
-        raise storage.FileTooLargeError(name)
+async def _validate_and_save(company_id: int, file: UploadFile):
+    """Read, check, and extract one upload, then write it to disk. Returns (pages, path).
+
+    Raises FileTooLargeError, EmptyFileError, UnsupportedFileTypeError, PasswordProtectedFileError,
+    CorruptedFileError or DocumentStorageError, without the file name (the caller adds it).
+    """
+    data = await storage.read_upload_limited(file)
     if not data:
-        raise InvalidFileError(f"'{name}' is empty.")
+        raise EmptyFileError()
     if not storage.is_pdf(data):
-        raise InvalidFileError(f"'{name}' is not a PDF.")
+        raise UnsupportedFileTypeError()
+
+    pages = await run_in_threadpool(extractor.extract_pages, data)
 
     try:
-        pages = await run_in_threadpool(extractor.extract_pages, data)
-    except extractor.ExtractionError as exc:
-        raise InvalidFileError(f"'{name}': {exc}") from exc
-
-    return pages, storage.save_pdf(company_id, data)
+        path = storage.save_pdf(company_id, data)
+    except OSError as exc:
+        # Disk full, permissions...: the error type only, never the path (it is in the OSError's message).
+        logger.error("An uploaded PDF could not be saved (%s).", type(exc).__name__)
+        raise DocumentStorageError() from None
+    return pages, path
 
 
 def delete_document(db: Session, document: Document) -> None:
@@ -114,9 +120,15 @@ def delete_document(db: Session, document: Document) -> None:
 
     SQL deletes instead of db.delete(): the ORM cascade would load the pages and decrypt their text, so a document
     whose stored text cannot be decrypted (modified, or another key) could never be deleted.
+
+    The rows are already gone when the file is removed, so a failure there is not reported to the user (the
+    document no longer exists for them): a warning with the document id and the error type, never the path.
     """
-    path = document.file_path
-    db.execute(delete(DocumentPage).where(DocumentPage.document_id == document.id))
-    db.execute(delete(Document).where(Document.id == document.id))
+    document_id, path = document.id, document.file_path
+    db.execute(delete(DocumentPage).where(DocumentPage.document_id == document_id))
+    db.execute(delete(Document).where(Document.id == document_id))
     db.commit()
-    storage.delete_file(path)
+    try:
+        storage.delete_file(path)
+    except OSError as exc:
+        logger.warning("Document %s: its stored file could not be deleted (%s).", document_id, type(exc).__name__)

@@ -82,6 +82,8 @@ backend/
     schemas.py         API request/response shapes
     policy.py          Current version of the terms of use and privacy policy
     migrations.py      Adds missing columns to an older database at start-up
+    errors/
+      documents.py     Document upload/lookup errors (one JSON handler in main.py)
     routes/            API endpoints
     services/          Business logic
       scoring.py       Status points, axis weights, level bands, critical-item cap
@@ -242,7 +244,23 @@ The system and performance tests use ports 8766 and 8765. Results are saved to `
 1. `python -m scripts.live_run` starts a test server on port 8795 with one completed analysis (free: answer-key statuses, no quotes; `--ai live` for real model output, about USD 0.5–1) and a second, always free one (market value and public float empty) for the filter-reset check. It keeps serving until Ctrl+C.
 2. When it says READY: `python -m scripts.ui_check` starts its own Vite server on port 5180, runs the checks in headless Chromium and stops Vite. It needs `npm install` in `analysis-app/` and `playwright install chromium`. Screenshots and the downloaded PDF go to `backend/results/ui/` (not committed). The evidence check is only meaningful with `--ai live`, because the free stub has no quotes.
 
-**Upload list:** only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are the evidence of a scored requirement. An upload of any other type (for example advisor letters, the prospectus draft, underwriting agreements) is refused with 422.
+**Upload list:** only pre-advisor documents can be uploaded. `GET /document-types` lists the document types that are the evidence of a scored requirement. An upload of any other type (for example advisor letters, the prospectus draft, underwriting agreements) is refused with `422 document_type_not_allowed`.
+
+**Document errors** (`backend/app/errors/documents.py`): every upload or lookup error has the project's error shape, `{"detail": {"code", "message", ...}}`, from one handler in `app/main.py`. An upload stays all or nothing, and an error about one file names it in `file_name` (the user's own file name, never the server path); the screen shows that name in the message.
+
+| Code | HTTP | When |
+|---|---|---|
+| `document_type_not_allowed` | 422 | Type not offered by `GET /document-types` |
+| `too_many_files` | 400 | More than 20 files in one request (`max_files`) |
+| `file_too_large` | 413 | A file over 50 MB (`max_mb`) |
+| `empty_file` | 422 | An empty file |
+| `unsupported_file_type` | 415 | Not a PDF (first bytes are not `%PDF-`) |
+| `password_protected_file` | 422 | The PDF needs a password to open |
+| `corrupted_file` | 422 | Any other failure reading the PDF; PyMuPDF's message is never sent, only its type is logged |
+| `document_not_found` | 404 | Missing, or belongs to another company (same answer) |
+| `document_storage_failed` | 500 | The encrypted file could not be written; the error type is logged, never the path |
+
+A scanned PDF with little text is still accepted, with a `warning`. If a document's file cannot be removed after its rows were deleted, the delete still succeeds and the server logs a warning with the document id and error type.
 
 ## Security and privacy
 
