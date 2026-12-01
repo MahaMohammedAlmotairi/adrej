@@ -31,6 +31,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from app.models import Assessment, AssessmentResult, utc_now
+from app.services.report import format_number
 from app.services.scoring import CAPPING_STATUSES, GROUP_WEIGHTS, HIGH_THRESHOLD, MEDIUM_THRESHOLD, STATUS_POINTS
 
 LANGUAGES = ("ar", "en")
@@ -159,9 +160,8 @@ class ReportEngineError(Exception):
 # --- Numbers -----------------------------------------------------------------------------------------------------
 
 def number(value: float) -> str:
-    """80.0 -> "80", 80.94 -> "80.9" (one decimal, as the score is stored)."""
-    rounded = round(value, 1)
-    return str(int(rounded)) if rounded == int(rounded) else f"{rounded:.1f}"
+    """80.0 -> "80", 80.9 -> "80.9": the score as stored, in the one format of the report (report.format_number)."""
+    return format_number(value)
 
 
 def percent(value: float) -> str:

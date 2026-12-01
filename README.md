@@ -51,7 +51,10 @@ Adrej helps Saudi Limited Liability Companies (LLCs) check whether they are read
    - Status points: Met = 1, Partially Met = 0.5, otherwise 0.
    - Axis weights: 35 / 25 / 20 / 20.
    - Score = Σ(axis score × weight) ÷ the sum of the scored axes' weights.
-   - Readiness level bands at 80 and 50.
+   - Readiness level bands at 80 and 50, read from the stored score (one decimal).
+   - The score is shown as stored, never rounded to a whole number: at most one decimal and no trailing ".0"
+     (80.9 → "80.9%", 81.0 → "81%"), the same on the result page, the history list, the report page, the summary and
+     the PDF (`formatPercent` in `analysis-app/src/utils/format.ts`, `format_number` in `backend/app/services/report.py`).
    - A failed critical requirement caps the score.
 5. The report summary, strengths, highlights, general recommendation and roadmap are written by code (`backend/app/services/report.py`, `report_pdf.py`), not by the model.
 

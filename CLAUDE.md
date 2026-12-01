@@ -226,6 +226,12 @@ This directory **is the Adrej codebase**. The report and project reference docum
   - SUBMISSION = readiness to engage advisors (issuer representatives, list of directors and shareholders, group structure presentation, employee share scheme if it applies): 20%
 - Each group score = earned points / scoreable points in that group. Overall score = weighted sum of group scores.
 - Readiness levels: High >= 80%, Medium 50-79%, Low < 50%.
+- Score shown as stored (2026-12-01, Dhuha; replaces the whole-number rounding of PR #53, closed unmerged): the
+  overall and axis scores keep the one decimal scoring.py stores and are never rounded for display. One format
+  everywhere: at most one decimal, no trailing ".0" (80.9 -> "80.9%", 81.0 -> "81%"): formatPercent (frontend: result
+  page, history list, report page) and report.format_number (summary and PDF, via report_pdf.number). Before, only
+  formatPercent rounded (to a whole number, with the Arabic sign ٪); now every page uses "%". The level is read from
+  the same stored value (scoring.py: `level = "Low" if capped else level_for(overall)`), so 79.6 shows 79.6%, Medium.
 - Critical items: if CHK-047 (operating history), CHK-048 (3 years of audited financial statements), or CHK-052 (working capital) is Not Met or Insufficient Evidence, the overall level is capped at Low regardless of the percentage (Insufficient Evidence added 2026-11-09, Maha: no proof of a mandatory condition cannot be Medium). The message names the reason: not met, or no evidence found (check the right document was uploaded). Partially Met does not cap.
 - SUPERSEDED 2026-11-14 by the single run decision (v11.2, one call per MODEL row; see below). Was: every MODEL row is evaluated 3 times and the majority status is kept, a tie going to the more cautious status (decided 2026-11-09, Maha): the test sets are scored the same way, so the delivered system is the measured one. `evaluate_requirement_majority()` in app/ai/majority.py; the test runner uses the same `majority_status()`. On the clean hold-outs a single run gave 196/213 = 92% and 1 missed gap; the majority 66/71 = 93% and 0. Cost about 3x (about USD 1.3 per company with gpt-6.1-sol).
 

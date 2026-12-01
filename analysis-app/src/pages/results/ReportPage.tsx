@@ -16,6 +16,7 @@ import { getCurrentAccount } from '../../services/accountCache'
 import { downloadReportPdf, getAnalysis } from '../../services/analyses'
 import type { Analysis, Severity } from '../../types/analysis'
 import { errorMessage } from '../../utils/errors'
+import { formatPercent } from '../../utils/format'
 import './report.css'
 
 const severityLabel: Record<Severity, string> = {
@@ -179,7 +180,7 @@ export function ReportDocument({
               aria-label={t(`درجة الجاهزية ${score} بالمئة`, `Readiness score ${score} percent`)}
             >
               <div className="report-gauge-inner">
-                <b dir="ltr">{score}%</b>
+                <b dir="ltr">{formatPercent(score)}</b>
                 <span>{t('درجة الجاهزية', 'Readiness score')}</span>
               </div>
             </div>
@@ -282,7 +283,7 @@ export function ReportDocument({
               <strong className="report-bar-value">
                 {group.score === null
                   ? t('غير محتسب', 'Not counted')
-                  : <bdi dir="ltr">{group.score}%</bdi>}
+                  : <bdi dir="ltr">{formatPercent(group.score)}</bdi>}
               </strong>
             </div>
           ))}

@@ -16,11 +16,14 @@ export function formatDate(iso: string): string {
   return dateFormatter().format(new Date(iso))
 }
 
-const percentFormatter = perLocale((locale) => new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 }))
-
-/** Formats 0–100 as a percentage. Render it through <Percent> so RTL never reorders it. */
+/**
+ * Formats 0–100 as a percentage, as the backend stores it: at most one decimal, no trailing ".0"
+ * (80.9 -> "80.9%", 81 -> "81%"). The same format as the PDF and the report summary (backend format_number).
+ * Render it through <Percent> (or a <bdi dir="ltr">) so RTL never reorders it.
+ */
 export function formatPercent(value: number): string {
-  return percentFormatter().format(value / 100)
+  const fixed = value.toFixed(1)
+  return `${fixed.endsWith('.0') ? fixed.slice(0, -2) : fixed}%`
 }
 
 /**

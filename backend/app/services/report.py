@@ -13,6 +13,16 @@ from app.ai.arabic import STATUS_AR
 from app.models import Assessment, Requirement
 from app.services.scoring import STATUS_POINTS, score_results
 
+
+def format_number(value: float) -> str:
+    """A score as stored: at most one decimal, no trailing ".0" (80.9 -> "80.9", 81.0 -> "81").
+
+    The one format of the report summary and the PDF; the frontend's formatPercent writes the same.
+    """
+    fixed = f"{value:.1f}"
+    return fixed[:-2] if fixed.endswith(".0") else fixed
+
+
 GROUP_NAMES_AR = {
     "ELIGIBILITY": "الأهلية",
     "DOCS_GOVERNANCE": "المستندات النظامية والحوكمة",
@@ -57,13 +67,13 @@ def summary_for(assessment: Assessment, language: str = "ar") -> str | None:
 
     level = LEVEL_NAMES_AR.get(assessment.readiness_level, assessment.readiness_level)
     lines = [
-        f"درجة الجاهزية {assessment.overall_score:g}% بمستوى {level}.",
+        f"درجة الجاهزية {format_number(assessment.overall_score)}% بمستوى {level}.",
         f"الشروط المقيّمة: {len(scored)}. المستوفاة: {met}، والمستوفاة جزئيًا: {partly}، وغير المستوفاة: {not_met}، والتي لا توجد لها أدلة كافية: {no_evidence}.",
     ]
     if len(counted) > 1 and best.score != worst.score:
         lines.append(
-            f"أعلى المحاور: {GROUP_NAMES_AR[best.group]} ({best.score:g}%)، "
-            f"وأدناها: {GROUP_NAMES_AR[worst.group]} ({worst.score:g}%)."
+            f"أعلى المحاور: {GROUP_NAMES_AR[best.group]} ({format_number(best.score)}%)، "
+            f"وأدناها: {GROUP_NAMES_AR[worst.group]} ({format_number(worst.score)}%)."
         )
     if high_gaps:
         lines.append(f"الفجوات عالية الأهمية: {high_gaps}، وتُعالج أولًا.")
@@ -81,14 +91,14 @@ def _summary_en(assessment, scored, met, partly, not_met, no_evidence, pending, 
                 counted) -> str:
     """The English summary: the same sentences as the Arabic one, in the same order."""
     lines = [
-        f"Readiness score {assessment.overall_score:g}%, {assessment.readiness_level} level.",
+        f"Readiness score {format_number(assessment.overall_score)}%, {assessment.readiness_level} level.",
         (f"Requirements assessed: {len(scored)}. Met: {met}, Partially Met: {partly}, Not Met: {not_met}, "
          f"Insufficient Evidence: {no_evidence}."),
     ]
     if len(counted) > 1 and best.score != worst.score:
         lines.append(
-            f"Highest axis: {GROUP_NAMES_EN[best.group]} ({best.score:g}%); "
-            f"lowest: {GROUP_NAMES_EN[worst.group]} ({worst.score:g}%)."
+            f"Highest axis: {GROUP_NAMES_EN[best.group]} ({format_number(best.score)}%); "
+            f"lowest: {GROUP_NAMES_EN[worst.group]} ({format_number(worst.score)}%)."
         )
     if high_gaps:
         lines.append(f"High-priority gaps: {high_gaps}, to be addressed first.")
