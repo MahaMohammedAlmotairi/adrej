@@ -82,14 +82,27 @@ async def upload_documents(
     except Exception:
         # Do not leave orphaned files behind if any file or the database write failed.
         db.rollback()
-        for path in saved_paths:
-            storage.delete_file(path)
-        raise
+        _remove_saved_files(saved_paths)
+        raise  # the original error, never one from the clean-up
 
     return [
         UploadResult(document=document, warning=SCANNED_PDF_WARNING if extractor.is_probably_scanned(text) else None)
         for document, text in zip(documents, texts)
     ]
+
+
+def _remove_saved_files(paths: list) -> None:
+    """Clean-up after a failed upload. A file that cannot be removed is logged and skipped, so the error the user
+    gets is the one that stopped the upload. Nothing is committed yet, so there is no document id: the log names the
+    file's position in the upload and the error type, never its path or name."""
+    for number, path in enumerate(paths, start=1):
+        try:
+            storage.delete_file(path)
+        except OSError as exc:
+            logger.warning(
+                "Upload rolled back: stored file %s of %s could not be removed (%s).",
+                number, len(paths), type(exc).__name__,
+            )
 
 
 async def _validate_and_save(company_id: int, file: UploadFile):
