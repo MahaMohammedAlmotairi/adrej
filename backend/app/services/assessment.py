@@ -8,9 +8,11 @@ to failed if anything goes wrong. The frontend polls GET /assessments/{id} meanw
 import logging
 
 from sqlalchemy import select, update
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.models import Assessment, AssessmentDocument, AssessmentElement, AssessmentResult, Company, Requirement
+from app.services.crypto import DecryptionError
 from app.services.ai_evaluation import PENDING_AI, AIResult, evaluate_model_requirements
 from app.services.rule_engine import evaluate_rule
 from app.services.scoring import score_results
@@ -116,13 +118,17 @@ def complete_assessment(db: Session, assessment: Assessment) -> None:
 def complete_in_background(session_factory: sessionmaker, assessment_id: int) -> None:
     """Background task: complete the assessment in its own session; mark it failed on any error."""
     with session_factory() as db:
+        finished = False
         try:
             complete_assessment(db, db.get(Assessment, assessment_id))
-        except Exception:
+            finished = True
+        except (SQLAlchemyError, DecryptionError, ValueError):
             logger.exception("Assessment %s failed.", assessment_id)
-            db.rollback()
-            db.get(Assessment, assessment_id).status = FAILED
-            db.commit()
+        finally:
+            if not finished:
+                db.rollback()
+                db.get(Assessment, assessment_id).status = FAILED
+                db.commit()
 
 
 def run_assessment(db: Session, company: Company) -> Assessment:
