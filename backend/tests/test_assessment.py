@@ -2,6 +2,7 @@
 
 import pytest
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 
 from app import policy
 from app.auth_models import PolicyAcceptance, User
@@ -166,11 +167,23 @@ def test_saved_assessment_can_be_read_again(client, auth):
 
 def test_failed_evaluation_marks_the_assessment_failed(client, auth, monkeypatch):
     def broken(*args):
-        raise RuntimeError("database gone")
+        raise SQLAlchemyError("database gone")
 
     monkeypatch.setattr("app.services.assessment.evaluate_rule", broken)
 
     assert assess(client, auth)["status"] == "failed"
+
+
+def test_unexpected_error_still_marks_the_assessment_failed(client, auth, monkeypatch):
+    def bug(*args):
+        raise TypeError("a bug in the code")
+
+    monkeypatch.setattr("app.services.assessment.evaluate_rule", bug)
+
+    with pytest.raises(TypeError):
+        client.post("/assessments", headers=auth)
+    listed = client.get("/assessments", headers=auth).json()
+    assert listed[0]["status"] == "failed"
 
 
 def test_second_assessment_is_refused_while_one_is_in_progress(client, db_factory, auth):
