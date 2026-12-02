@@ -118,9 +118,6 @@ def complete_in_background(session_factory: sessionmaker, assessment_id: int) ->
     with session_factory() as db:
         try:
             complete_assessment(db, db.get(Assessment, assessment_id))
-        # Broad on purpose: the last line of defence of a background task, which has no caller to raise to.
-        # Expected errors are caught specifically before this point; anything else is logged with its traceback
-        # (server log only, never stored or sent to the user) and the assessment is marked failed.
         except Exception:
             logger.exception("Assessment %s failed.", assessment_id)
             db.rollback()
