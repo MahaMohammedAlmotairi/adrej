@@ -120,7 +120,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(500)
     stored = body["overall_score"]
     shown = nums(page.locator("p.text-5xl").inner_text())[0]
-    check("result: score shown equals the stored score (whole percent)", shown == int(stored + 0.5), f"{shown} vs {stored}")
+    # Shown as stored (at most one decimal), never rounded to a whole number.
+    check("result: score shown equals the stored score (as stored, not rounded)", shown == stored, f"{shown} vs {stored}")
     level_ar = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}[body["readiness_level"]]
     level_text = page.locator("text=مستوى الجاهزية").first.inner_text()
     check("result: level badge matches the stored level", level_ar in level_text, level_text.replace("\n", " "))

@@ -58,6 +58,12 @@ def test_levels_use_80_and_50_thresholds():
     assert calculate_score([item("ELIGIBILITY", "Met")] + [item("ELIGIBILITY", "Not Met")] * 2).level == "Low"
 
 
+def test_level_is_read_from_the_stored_one_decimal_score():
+    # 199 of 250 = 79.6: stored and shown as 79.6, so Medium (never rounded up to 80).
+    score = calculate_score([item("ELIGIBILITY", "Met")] * 199 + [item("ELIGIBILITY", "Not Met")] * 51)
+    assert (score.overall, score.level) == (79.6, "Medium")
+
+
 def test_critical_item_not_met_caps_level_at_low():
     score = calculate_score([item("ELIGIBILITY", "Met")] * 9 + [item("ELIGIBILITY", "Not Met", critical=True)])
 
