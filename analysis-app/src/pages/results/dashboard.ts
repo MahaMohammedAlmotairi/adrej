@@ -39,8 +39,8 @@ export function formatNumber(value: number, decimals = 1): string {
 
 /**
  * A requirement's row title in the given language (default: the interface language). The API sends Arabic short
- * titles only (short_title), so the English interface uses the backend's own fallback rule (CLAUDE.md, short
- * titles): the first 8 words of the English regulation text and "…".
+ * titles only (short_title), so the English interface uses the backend's own fallback rule for short
+ * titles: the first 8 words of the English regulation text and "…".
  */
 export function shortTitleFor(requirement: RequirementResult, language: Language = getLanguage()): string {
   if (language === 'ar') return requirement.shortTitle

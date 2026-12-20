@@ -28,7 +28,7 @@ GROUP_NAMES_EN = {
     "SUBMISSION": "Readiness to Engage Advisors",
 }
 
-# Rows Adrej does not score because they come after the company hires its advisors (CLAUDE.md).
+# Rows Adrej does not score because they come after the company hires its advisors (docs/DECISIONS.md, Scope).
 WITH_ADVISORS = "WITH_ADVISORS"
 
 

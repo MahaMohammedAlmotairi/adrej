@@ -34,7 +34,7 @@ PERMISSIONS = {
 }
 
 # Words that mark an element (or part of one) as outside Adrej's scope: Saudi LLCs offering shares
-# on the Main Market (CLAUDE.md: no debt instruments, special purposes entities or foreign issuers).
+# on the Main Market (docs/DECISIONS.md, Scope: no debt instruments, special purposes entities or foreign issuers).
 OUT_OF_SCOPE = re.compile(r"debt instrument|sukuk|special purposes? entit|foreign issuer", re.I)
 # Words that make an element conditional on a fact about the company.
 CONDITIONAL = re.compile(r"\b(if|where|in case|unless|as applicable|when)\b", re.I)

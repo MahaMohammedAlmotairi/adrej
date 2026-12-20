@@ -1,5 +1,5 @@
-"""Run the development sets with one model, one set after another: the six comparison sets (CLAUDE.md, "CLAUDE MODEL
-COMPARISON") and the later hold-outs that became development data (Madarij, Wiqaa; used from v11.4 on).
+"""Run the development sets with one model, one set after another: the six comparison sets (docs/DECISIONS.md,
+"AI evaluation history") and the later hold-outs that became development data (Madarij, Wiqaa; used from v11.4 on).
 
 Each set runs 3 times, exactly as scripts.evaluate_test_set would on its own, and writes its two CSV files to
 results/. The criteria were written before any Claude run; do not change the prompt between models.

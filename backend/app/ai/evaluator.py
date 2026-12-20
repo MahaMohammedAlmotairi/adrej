@@ -25,7 +25,7 @@ from app.ai.elements import Element
 from app.ai.prompts import (OUTPUT_SCHEMA, PROMPT_VERSION, RECHECK_PROMPT, RECHECK_SCHEMA, SYSTEM_PROMPT,
                             build_recheck_message, build_user_message)
 
-# Decided 2026-11-07 (CLAUDE.md): gpt-6.1-sol at effort medium passed the Munjid criteria and scored 25/25 on Barqan;
+# Decided 2026-11-07 (docs/DECISIONS.md): gpt-6.1-sol at effort medium passed the Munjid criteria and scored 25/25 on Barqan;
 # gpt-6-luna scored 88% there. Change only together with a new test run.
 DEFAULT_MODEL = "gpt-6.1-sol"
 DEFAULT_EFFORT = "medium"

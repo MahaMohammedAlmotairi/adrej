@@ -12,7 +12,7 @@
  * - Changing the language re-renders the whole tree WITHOUT remounting it (main.tsx creates <App /> inside a
  *   component that subscribes to the language), so form input and loaded data are kept.
  *
- * Rules (also in CLAUDE.md and analysis-app/README.md):
+ * Rules (also in analysis-app/README.md):
  * 1. Never copy a string (a primitive) out of `strings` into state, a module constant computed once, or stored data:
  *    it would keep the language it had at that moment. Read it at render time, or use a getter.
  *    scripts/check-i18n.mjs fails on a module-level read that is not an alias of an object.
@@ -627,7 +627,7 @@ export const ar = {
         items: [],
       },
     ],
-    // TODO(openai-link): confirm before release. This is the "Your data" page cited in CLAUDE.md (Security measures).
+    // TODO(openai-link): confirm before release. This is OpenAI's "Your data" page (docs/DECISIONS.md, Security and privacy).
     openAiPolicyUrl: 'https://platform.openai.com/docs/guides/your-data',
     openAiPolicyLink: 'سياسة OpenAI لاستخدام بيانات الواجهة البرمجية',
     // TODO(contact): privacy contact, once decided.

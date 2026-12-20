@@ -5,7 +5,7 @@ element and the code derives the status, so no guidance names a status.
 
 The backend passes guidance_for(checklist_id) as evaluate_requirement's guidance argument, so real
 assessments send exactly what the hold-out tests sent. Changing this text is a system change: rerun the
-development set and treat the hold-outs as used (CLAUDE.md, "Evaluation workflow").
+development set and treat the hold-outs as used (docs/DECISIONS.md, "AI evaluation method").
 """
 
 GUIDANCE = {

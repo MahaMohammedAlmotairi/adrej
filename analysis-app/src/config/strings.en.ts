@@ -311,7 +311,7 @@ export const en: Strings = {
     groupsTitle: 'Score by group',
     groupWeight: 'Weight',
     groupNotScored: 'Not applicable',
-    // Adrej's own score groups (CLAUDE.md, "Score groups and weights"), not CMA terms.
+    // Adrej's own score groups (docs/DECISIONS.md, Scoring), not CMA terms.
     groups: {
       ELIGIBILITY: 'Eligibility',
       DOCS_GOVERNANCE: 'Constitutional Documents and Governance',
@@ -346,7 +346,7 @@ export const en: Strings = {
     downloadError: 'Could not download the report. Please try again.',
   },
 
-  // The backend's status names (CLAUDE.md, Scoring).
+  // The backend's status names (docs/DECISIONS.md, Scoring).
   requirementStatus: {
     met: 'Met',
     partially_met: 'Partially Met',
