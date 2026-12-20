@@ -3,7 +3,7 @@
 Black-box, end-to-end: the real FastAPI app runs on a local HTTP port with a temporary database and upload folder
 (scripts/test_server.py; adrej.db and backend/uploads/ are never touched). Every scenario is played as a user
 would, through HTTP only, and every result is read back from the API. Nothing inside the app is called to check
-a result. The expected values come from the specification (CLAUDE.md "Decisions (scoring & evaluation)", the
+a result. The expected values come from the specification (docs/DECISIONS.md "Scoring", the
 checklist rows served by GET /requirements, and the answer key of Rimaal, data/tests/holdout3_test_set.json),
 computed in this file independently of the app's own scoring code.
 
@@ -85,7 +85,7 @@ PORT = 8766  # not 8000/5173 (the developers' servers) nor 8765 (performance_tes
 PASSWORD = "System-test-1234"
 NEW_PASSWORD = "System-test-5678"
 
-# ---------------------------------------------------------------- the specification (CLAUDE.md), not app code
+# ---------------------------------------------------------------- the specification (docs/DECISIONS.md), not app code
 
 STATUS_POINTS = {"Met": 1.0, "Partially Met": 0.5, "Not Met": 0.0, "Insufficient Evidence": 0.0}
 GROUP_WEIGHTS = {"ELIGIBILITY": 35, "DOCS_GOVERNANCE": 25, "POST_LISTING": 20, "SUBMISSION": 20}
@@ -104,7 +104,7 @@ LEVEL_AR = {"High": "مرتفع", "Medium": "متوسط", "Low": "منخفض"}
 CHECK_UPLOAD_AR = "تأكد من رفع المستند الصحيح"  # the summary's advice when a critical item has no evidence
 ARABIC = re.compile(r"[؀-ۿ]")
 
-# Live mode: the hold-out pass rule of CLAUDE.md, applied to this end-to-end run.
+# Live mode: the hold-out pass rule of docs/DECISIONS.md, applied to this end-to-end run.
 LIVE_MIN_ACCURACY = 0.85
 LIVE_COST_LIMIT_USD = 2.00
 
@@ -166,7 +166,7 @@ REPORT_VS_CODE = [
 
 
 def derive_status(verdicts: list[str]) -> str:
-    """Item status from element verdicts, the strict rule of CLAUDE.md (decided 2026-11-07), written here again."""
+    """Item status from element verdicts, the strict rule of docs/DECISIONS.md (decided 2026-11-07), written here again."""
     verdicts = [v for v in verdicts if v != "not_applicable"]
     if not verdicts:
         return "Met"
@@ -905,7 +905,7 @@ def write_results(scenarios: list[Scenario], info: dict, args: argparse.Namespac
         lines += [
             "Oracle: MODEL items take the answer-key status (data/tests/holdout3_test_set.json) through a stub at "
             "evaluate_requirement; all other statuses, the group scores, the overall score, the level and the "
-            "critical-item cap are computed by hand in the test from the rules in CLAUDE.md (not by the app's "
+            "critical-item cap are computed by hand in the test from the rules in docs/DECISIONS.md (not by the app's "
             f"scoring code) and compared with a tolerance of {TOLERANCE}. "
             f"Stub calls: {info['stub_calls']}. Element verdicts: "
             + ("first accepted key verdict of every element gives the key status for all 23 MODEL rows."

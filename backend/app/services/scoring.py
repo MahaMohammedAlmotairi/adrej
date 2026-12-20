@@ -1,6 +1,6 @@
 """Readiness score: turns requirement statuses into group scores, an overall score and a level.
 
-The rules are the team's scoring design (CLAUDE.md, "Scoring"). The weights are Adrej's own
+The rules are the team's scoring design (docs/DECISIONS.md, "Scoring"). The weights are Adrej's own
 design, not official CMA weights.
 """
 

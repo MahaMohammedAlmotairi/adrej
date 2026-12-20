@@ -5,7 +5,7 @@ The backend calls it once per requirement, stores the result, and computes the s
 The model never computes the score.
 
 Model: `gpt-6.1-sol`, reasoning effort `medium` (`DEFAULT_MODEL`, `DEFAULT_EFFORT` in `evaluator.py`). Pass them as they are;
-they are what was tested (CLAUDE.md, "Evaluation workflow").
+they are what was tested (docs/DECISIONS.md, "AI evaluation method").
 
 ## How it works (prompt v8 and later)
 
@@ -72,7 +72,7 @@ the pages are the company's document on the requirement's topic; if not, "missin
 upload gives Insufficient Evidence instead of Not Met. The re-check (v10) sees the first call's note and does not
 keep a gap that is only a detail fixed by the regulation, a power of the Authority or the Exchange, or resolution wording.
 v11.4 tried limiting those exemptions to a detail inside an element (hold-out 7, ROSCO 70(d)); it fixed that error but did
-not pass its no-regression criteria, so it was not adopted (branch v11.4-recheck; CLAUDE.md).
+not pass its no-regression criteria, so it was not adopted (branch v11.4-recheck; docs/DECISIONS.md).
 
 Page numbers must be the real page numbers in the uploaded file, because the evidence page is shown to the user.
 
@@ -173,7 +173,7 @@ its checks stays in English inside the Arabic fields (a gap line keeps its Engli
 
 ## Other models (comparison only, not used by the system)
 
-The system model stays `gpt-6.1-sol` (model comparison, 2026-11-14, in CLAUDE.md: `claude-fable-5-2` missed 18
+The system model stays `gpt-6.1-sol` (model comparison, 2026-11-14, in docs/DECISIONS.md: `claude-fable-5-2` missed 18
 gaps, `gpt-6-astra` tied with sol). `evaluate_requirement` can also run Claude models (`model="claude-fable-5-2"`): the same
 instructions, message and JSON schema go through the Anthropic Messages API (`output_config` with the effort and
 the schema). Create the client with `make_client(model)`; it reads `ANTHROPIC_API_KEY` from `backend/.env`.

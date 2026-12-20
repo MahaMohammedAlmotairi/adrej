@@ -3,7 +3,7 @@
 v11.3 counts an element that starts with "Any <thing> ... must" as conditional, so a not_applicable verdict from the
 model is kept for it (app/ai/elements.py, IMPLICIT_CONDITION). This script finds every recorded element whose
 model verdict was not_applicable, decides it with the old rule and the new rule, and lists every element where the
-two differ, with the answer key's verdict, so criterion (1) of v11.3 in CLAUDE.md can be checked:
+two differ, with the answer key's verdict, so criterion (1) of v11.3 (docs/DECISIONS.md) can be checked:
 only elements that start with "Any" may change, and no change may turn a keyed gap into a non-gap (missed gap).
 
 Run from backend/:  python -m scripts.replay_scope_check results/*_elements.csv

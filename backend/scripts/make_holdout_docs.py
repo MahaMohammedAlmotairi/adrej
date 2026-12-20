@@ -1,8 +1,8 @@
 """Render the hold-out company's documents from data/tests/holdout/content.json into PDFs.
 
 The hold-out company is a second FICTIONAL limited liability company planning a Main Market IPO. Its documents
-were written by an agent that never saw the evaluator's prompt, code, test sets or results (CLAUDE.md,
-"Evaluation workflow", step 5). This script only lays the written text out as PDFs, in the same visual style as
+were written by an agent that never saw the evaluator's prompt, code, test sets or results (docs/DECISIONS.md,
+"AI evaluation method", step 5). This script only lays the written text out as PDFs, in the same visual style as
 the Munjid documents; it does not change any wording, except that every {{D:dd/mm/yyyy}} date becomes
 "dd/mm/yyyyG (corresponding to dd/mm/yyyyH)" with the Umm al-Qura Hijri date.
 

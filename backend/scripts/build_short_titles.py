@@ -91,7 +91,7 @@ def write_title(client, model: str, checklist_id: str, english: str, arabic: str
             model=model,
             input=prompt,
             reasoning={"effort": "low"},
-            store=False,  # same rule as every OpenAI call in Adrej (CLAUDE.md, Security measures)
+            store=False,  # same rule as every OpenAI call in Adrej (docs/DECISIONS.md, Security and privacy)
             text={"format": {"type": "json_schema", "name": "short_title", "schema": SCHEMA, "strict": True}},
         )
         title = json.loads(response.output_text)["title"].strip()

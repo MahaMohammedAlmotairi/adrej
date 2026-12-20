@@ -60,7 +60,7 @@ STATUS_LABEL_AR = {
     "Not Applicable": "لا ينطبق",
     "Pending AI Review": "بانتظار التقييم",
 }
-# The backend's own status names (CLAUDE.md, Scoring), as the English interface shows them.
+# The backend's own status names (docs/DECISIONS.md, Scoring), as the English interface shows them.
 STATUS_LABEL_EN = {
     "Met": "Met",
     "Partially Met": "Partially Met",

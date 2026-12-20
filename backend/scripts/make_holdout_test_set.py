@@ -1,4 +1,4 @@
-"""Build data/tests/holdout_test_set.json: the hold-out test (CLAUDE.md, "Evaluation workflow", step 5).
+"""Build data/tests/holdout_test_set.json: the hold-out test (docs/DECISIONS.md, "AI evaluation method", step 5).
 
 Unlike the Munjid development set, the cases are not hand-picked: there is one case for EVERY checklist row the
 model evaluates (evaluated_by = MODEL) that applies to this company, and each case receives ALL pages of the

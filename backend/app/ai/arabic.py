@@ -144,7 +144,7 @@ def translate_notes(client, notes: dict[str, str], model: str | None = None) -> 
         instructions=NOTES_PROMPT.format(terms=glossary_prompt(list(notes.values()))),
         input=message,
         reasoning={"effort": "low"},
-        store=False,  # company content is confidential (CLAUDE.md, Security measures)
+        store=False,  # company content is confidential (docs/DECISIONS.md, Security and privacy)
         text={"format": {"type": "json_schema", "name": "notes", "schema": NOTES_SCHEMA, "strict": True}},
     )
     answer = {n["id"]: n["arabic"].strip() for n in json.loads(response.output_text)["notes"]}
